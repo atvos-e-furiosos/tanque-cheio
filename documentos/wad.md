@@ -91,13 +91,40 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-*Explique detalhadamente os seguintes aspectos (até 60 palavras por item):*
-1. Problema a ser resolvido
-2. Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”)
-3. Solução proposta
-4. Forma de utilização da solução
-5. Benefícios esperados
-6. Critério de sucesso e como será avaliado
+
+1. Problema Identificado
+
+O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Essa fragmentação impede a tomada de decisões ágil e aumenta o risco de inconsistências nos dados de parceiros e fornecedores.
+
+
+
+2. Dados Disponíveis
+
+Não se aplica.
+
+
+
+3. Solução Proposta
+
+É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. A plataforma permitirá que os usuários administradores realizem o cadastro, a edição e a consulta de registros de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
+
+
+
+4. Forma de Utilização da Solução
+
+O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, será possível ao usuário registrar informações sobre parceiros e fornecedores, visualizá-las nos dashboards correspondentes e consultá-las por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
+
+
+
+5. Benefícios Esperados
+
+Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. A redução da dispersão de dados deverá contribuir diretamente para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
+
+
+
+6. Critérios de Sucesso e Forma de Avaliação
+
+A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 *Sem limite de palavras – usar template do curso*
