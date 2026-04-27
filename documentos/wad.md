@@ -54,9 +54,20 @@ O protótipo funcional visa transformar gestão reativa em estratégica, fornece
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-*Preencha com até 100 palavras – sem necessidade de fonte*
+&emsp;A análise SWOT é uma ferramenta que ajuda a entender um negócio ou projeto por meio de quatro aspectos essenciais:
 
-*Apresente uma visão geral da situação do parceiro com base na matriz SWOT (forças, fraquezas, oportunidades e ameaças). Foque na relação com os concorrentes e o posicionamento da instituição.*
+Strengths (Forças): diferenciais e pontos fortes do negócio.
+Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
+Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
+Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
+<div align="center">
+  <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
+  <img src="../assets/swot.png">
+
+  </sup>
+</div>
+&emsp;A imagem apresenta uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. A matriz mostra como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
+
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
