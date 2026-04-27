@@ -67,11 +67,11 @@ _Explique detalhadamente os seguintes aspectos (até 60 palavras por item):_
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-<p>O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.</p>
+O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.
 
-<img>
+<img src="../assets/Value Proposition Canvas.png">
 
-<p>Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.</p>
+Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
