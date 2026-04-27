@@ -52,6 +52,8 @@
 
 O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.  
 
+![alt text](<../assets/Infográfico 5 Forças de Porters.png>)
+
 #### Ameaça de novos entrantes - Intensidade Média.
 
 Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora o faturamento elevado torne o mercado atraente, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que a necessidade de capital inicial significativo para viabilizar operações competitivas limita o ingresso de novos competidores
