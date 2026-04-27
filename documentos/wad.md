@@ -50,26 +50,27 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
+O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.  
+
 #### Ameaça de novos entrantes - Intensidade Média.
-Em 2024, o setor de bioenergia faturou R$ 37,1 bilhões, enquanto apenas no interior do estado de São Paulo a folha salarial do setor totalizou R$ 4,1 bilhões (G1, 2025). O elevado faturamento torna o setor atrativo a novos entrantes; no entanto, o alto custo com mão de obra representa uma barreira estrutural relevante, exigindo capital inicial significativo para viabilizar operações competitivas. 
 
+Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora o faturamento elevado torne o mercado atraente, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que a necessidade de capital inicial significativo para viabilizar operações competitivas limita o ingresso de novos competidores
 
-#### Poder de barganha dos fornecedores - Intensidade Média.
-O Brasil dispõe de vasto potencial territorial para expansão do cultivo de insumos bioenergéticos. A utilização de áreas de pastagem degradada poderia dobrar a produção nacional de bioenergia (Alisson, 2025), o que reconfigura as relações de poder na cadeia. Proprietários de terras de alta qualidade perdem barganha à medida que novas áreas se tornam disponíveis para cultivo próprio pelas indústrias. Em contrapartida, fornecedores de tecnologia agrícola tendem a ganhar poder, dado o aumento da demanda por soluções tecnológicas necessárias à incorporação de novos territórios produtivos. 
+#### Poder de barganha dos fornecedores: Média.
 
+Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, um aumento de poder foi atribuído aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos. 
 
-#### Poder de barganha dos clientes - Intensidade Média/Baixa.
-Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia — especialmente dos derivados da cana-de-açúcar — amplia a base de consumidores para múltiplos setores (Cruz, 2025). Destaca-se, porém, que alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor. 
+#### Poder de barganha dos clientes: Média/Baixa.
 
+Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, amplia a base de consumidores para múltiplos setores (Cruz, 2025). Porém  alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor.
 
-#### Ameaça de produtos substitutos - Intensidade Baixa.
-O biocombustível é amplamente reconhecido como substituto aos combustíveis fósseis. No contexto inverso, os fósseis vêm perdendo espaço diante de instabilidades geopolíticas, como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O etanol brasileiro desempenhou papel relevante na contenção dos efeitos dessa crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia. 
+#### Ameaça de produtos substitutos: Baixa.
 
+O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio,  como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O desempenho do etanol brasileiro tem papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
 
-#### Rivalidade entre concorrentes - Intensidade Alta. 
-Os elevados custos com mão de obra, combinados à expansão acelerada do setor e ao crescimento consistente da demanda, apontam para um aumento progressivo da rivalidade. Trata-se de um mercado em ascensão, com espaço para novos competidores, o que tende a intensificar a disputa entre os players já estabelecidos. 
+#### Rivalidade entre concorrentes: Alta. 
 
-
+O crescimento do mercado atrai investimentos e aumenta a disputa entre empresas já estabelecidas. Somam-se a isso os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais. 
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
