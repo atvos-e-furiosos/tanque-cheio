@@ -83,6 +83,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
   </sup>
 </div>
+
 &emsp;A imagem apresenta uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. A matriz mostra como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
 
 ### 2.1.3. Solução (sprints 1 a 5)
@@ -128,7 +129,8 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 
   </sup>
 </div>
-##  Ameaças (Riscos)
+
+### Ameaças (Riscos)
 
 ### Problema com banco de dados
 
@@ -222,7 +224,31 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 
 ## 2.2. Personas (sprint 1)
 
-_Posicione aqui suas Personas em forma de texto markdown com imagens, ou como imagem de template preenchido. Atualize esta seção ao longo do módulo se necessário._
+&emsp; As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto orientou o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
+
+<div align="center">
+  <sub>Imagem 4 - Análise SWOT - ATVOS</sub>
+  <img src="../assets/Persona_Coordenador_Fornecedores.png">
+  </sup>
+</div>
+
+<div align="center">
+  <sub>Imagem 5 - Análise SWOT - ATVOS</sub>
+  <img src="../assets/Persona_Coordenador_Parceiros.png">
+  </sup>
+</div>
+
+<div align="center">
+  <sub>Imagem 6 - Análise SWOT - ATVOS</sub>
+  <img src="../assets/Persona_Gerente.png">
+  </sup>
+</div>
+
+&emsp; As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Elas permitem compreender de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, direcionando o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
+
+&emsp; O Coordenador de Relacionamento com Parceiros representa o usuário responsável pela gestão de proprietários rurais e contratos de arrendamento de terras, demandando organização cadastral, controle contratual e histórico de interações. O Coordenador de Relacionamento com Fornecedores reflete o profissional focado na compra de cana-de-açúcar, acompanhamento de entregas, qualidade e pagamentos, necessitando acesso rápido a dados operacionais e comparativos de desempenho. Já o Gerente de Operações simboliza o perfil estratégico, que precisa de visão consolidada, indicadores confiáveis, aprovações ágeis e suporte à tomada de decisão.
+
+&emsp; Dessa forma, a utilização dessas três personas garante uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, assegurando que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
 
 ## 2.3. User Stories (sprints 1 a 5)
 
