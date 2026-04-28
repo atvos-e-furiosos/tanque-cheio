@@ -44,7 +44,7 @@ O protótipo funcional visa transformar gestão reativa em estratégica, fornece
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.  
+O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
 
 ![alt text](<../assets/Infográfico 5 Forças de Porters.png>)
 
@@ -54,19 +54,19 @@ Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entan
 
 #### Poder de barganha dos fornecedores: Média.
 
-Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, um aumento de poder foi atribuído aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos. 
+Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, um aumento de poder foi atribuído aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
 
 #### Poder de barganha dos clientes: Média/Baixa.
 
-Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, amplia a base de consumidores para múltiplos setores (Cruz, 2025). Porém  alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor.
+Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, amplia a base de consumidores para múltiplos setores (Cruz, 2025). Porém alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor.
 
 #### Ameaça de produtos substitutos: Baixa.
 
-O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio,  como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O desempenho do etanol brasileiro tem papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
+O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O desempenho do etanol brasileiro tem papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
 
-#### Rivalidade entre concorrentes: Alta. 
+#### Rivalidade entre concorrentes: Alta.
 
-O crescimento do mercado atrai investimentos e aumenta a disputa entre empresas já estabelecidas. Somam-se a isso os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais. 
+O crescimento do mercado atrai investimentos e aumenta a disputa entre empresas já estabelecidas. Somam-se a isso os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -76,6 +76,7 @@ Strengths (Forças): diferenciais e pontos fortes do negócio.
 Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
 Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
 Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
+
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
   <img src="../assets/swot.png">
@@ -84,39 +85,27 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 </div>
 &emsp;A imagem apresenta uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. A matriz mostra como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
 
-
 ### 2.1.3. Solução (sprints 1 a 5)
-
 
 1. Problema Identificado
 
 O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Essa fragmentação impede a tomada de decisões ágil e aumenta o risco de inconsistências nos dados de parceiros e fornecedores.
 
-
-
 2. Dados Disponíveis
 
 Não se aplica.
-
-
 
 3. Solução Proposta
 
 É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. A plataforma permitirá que os usuários administradores realizem o cadastro, a edição e a consulta de registros de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
 
-
-
 4. Forma de Utilização da Solução
 
 O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, será possível ao usuário registrar informações sobre parceiros e fornecedores, visualizá-las nos dashboards correspondentes e consultá-las por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
 
-
-
 5. Benefícios Esperados
 
 Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. A redução da dispersão de dados deverá contribuir diretamente para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
-
-
 
 6. Critérios de Sucesso e Forma de Avaliação
 
@@ -175,10 +164,17 @@ _Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser 
 
 _Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3._
 
-| ID   | Descrição | RF associado |
-| ---- | --------- | ------------ |
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| ID   | Descrição                                                                              | RF associado |
+| ---- | -------------------------------------------------------------------------------------- | ------------ |
+| RN01 | Apenas usuários cadastrados podem acessar o sistema                                    | RF001, RF002 |
+| RN02 | Todo novo usuário deve ser aprovado por um administrador antes de acessar o sistema    | RF001        |
+| RN03 | Colaboradores não podem excluir parceiros/fornecedores, apenas cadastrar e atualizar   | RF001        |
+| RN04 | Parceiros/fornecedores devem possuir nome para identificação                           | RF001        |
+| RN05 | O acesso às funcionalidades do sistema deve respeitar o nível de permissão do usuário  | RF001        |
+| RN06 | Cada usuário é responsável pela manutenção dos seus próprios dados cadastrais          | RF001        |
+| RN07 | As informações dos parceiros devem estar centralizadas e disponíveis para visualização | RF001        |
+| RN08 | Todo parceiro/fornecedor deve possuir um responsável associado                         | RF001        |
+| RN09 | Não deve ser possivel cadastrar parceiro sem responsável                               | RF001        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -437,7 +433,7 @@ Cruz, D. M. (s.d.). Crescem as opções de mercado para a eletricidade feita a p
 
 g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 bilhões em 2024 no interior de SP, aponta estudo inédito. G1. https://g1.globo.com/sp/ribeirao-preto-franca/estacao-agro/noticia/2025/08/16/industrias-do-setor-de-bioenergia-faturaram-r-371-bilhoes-em-2024-no-interior-de-sp-aponta-estudo-inedito.ghtml
 
-g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml 
+g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
 # <a name="c9"></a>Anexos
 
