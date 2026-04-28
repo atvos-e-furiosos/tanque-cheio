@@ -121,9 +121,104 @@ Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site 
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-_Sem limite de palavras – usar template do curso_
+A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Ao organizar esses fatores e cruzar essas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+<div align="center">
+  <sub>Imagem 3 - Matriz de Riscos- ATVOS</sub>
+  <img src="../assets/Matriz_De_Risco.png">
 
-_Registre na matriz os riscos identificados no projeto._
+  </sup>
+</div>
+##  Ameaças (Riscos)
+
+### Problema com banco de dados
+
+- Probabilidade: 30
+- Impacto: Muito alto
+- Justificativa: A aplicação depende do banco de dados para armazenamento de informações e centralização dos dados, bem como para a geração de dashboards e metadados para análise por parte da empresa.
+- **Plano de ação**: 
+  - Prevenção: Modelagem dos dados de acordo com os modelos de uso e backups regulares.
+  - Mitigação/Contingência: Plano de recuperação de desastres 
+
+### Erro técnico de aplicação
+
+- Probabilidade: 70
+- Impacto: Alto
+- Justificativa: Bugs e falhas graves que podem comprometer toda estrutura e funcionamento do projeto
+- **Plano de ação**:
+  - Prevenção: Implementar testes abrangentes e revisões de código.
+  - Mitigação/Contingência: Manter controle de versão (Git) para rollback e processo ágil de hotfix.
+
+### Erro de design
+
+- Probabilidade: 10
+- Impacto: Muito baixo
+- Justificativa: UI mal desenvolvido que pode prejudicar a interação do usuário com o produto.
+- **Plano de ação**:
+  - Prevenção: Basear design em princípios de UI, validar com usuários e seguir guia de estilos
+  - Mitigação/Contingência: Usar variáveis de CSS de fácil alteração
+
+
+### Interface mal otimizada
+
+- Probabilidade: 50
+- Impacto: Moderado
+- Justificativa: Poderia ocorrer uma má otimização da interface para o usuário, impactando a experiência de usuário
+- **Plano de ação**:
+  - Prevenção: Seguir guia de estilos e realizar revisões de design.
+  - Mitigação/Contingência: Auditorias de UI periódicas para identificar e corrigir inconsistências.
+
+### Problemas de desempenho
+
+- Probabilidade: 30
+- Impacto: Baixo
+- Justificativa: Problemas em relação ao desempenho da aplicação, no caso, a lentidão do sistema iria atrapalhar o trabalho do cliente.
+- **Plano de ação**:
+  - Prevenção: Realizar testes e projetar otimização do sistema
+  - Mitigação/Contingência: Priorizar correções críticas 
+
+
+
+### Atraso nos entregáveis do projeto
+
+- Probabilidade: 50
+- Impacto: Alto
+- Justificativa: Atrasos podem comprometer o cronograma do módulo e prejudicar a entrega do produto final
+- **Plano de ação**:
+  - Prevenção: Planejar sprints com tarefas realistas e manter contato constante com o parceiro de projeto
+  - Mitigação/Contingência: Realizar um planejamento conciso e manter backlog flexível para ajustes e feedbacks
+
+
+
+
+## Oportunidades
+
+### Aprender segurança e integração de dados
+
+- Probabilidade: 50
+- Impacto: Moderado
+- Justificativa: Ao compreender como proteger e integrar dados a aplicações de sistemas futuros, o projeto é melhor arquitetado e aplicável a contextos reais.
+
+
+
+### Melhorar a experiência do usuário
+
+- Probabilidade: 50
+- Impacto: Moderado
+- Justificativa: Criar um design coeso e limpo, de forma a ser intuitivo para o usuário e facilitar sua navegação
+
+### Solução completa e alinhada às expectativas do parceiro
+
+- Probabilidade: 70
+- Impacto: Muito alto
+- Justificativa: Foco em entregar uma solução que atenda todas as dores do parceiro e alinhado às suas expectativas
+
+
+### Integração de Inteligência Artificial
+
+- Probabilidade: 10
+- Impacto: Alto
+- Justificativa: Entregar uma solução integrada com Inteligência Artificial superaria as expectativas do parceiro e aumentaria a credibilidade do projeto.
+
 
 ## 2.2. Personas (sprint 1)
 
@@ -153,12 +248,18 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._
-
-| ID    | Descrição | Prioridade | Status       |
-| ----- | --------- | ---------- | ------------ |
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+| ID    | Descrição                                                                 | Prioridade | Status       |
+|-------|---------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve permitir login com e-mail e senha                          | Alta       | Planejado    |
+| RF002 | O sistema deve controlar acesso conforme o perfil do usuário              | Alta       | Planejado    |
+| RF003 | O sistema deve permitir cadastrar parceiros e fornecedores                | Alta       | Planejado    |
+| RF004 | O sistema deve permitir edição de dados apenas por Gerentes        | Alta       | Planejado    |
+| RF005 | O sistema deve permitir exclusão de registros apenas por Gerentes  | Alta       | Planejado    |
+| RF006 | O sistema deve permitir que coordenadores adicionem informações           | Média      | Planejado    |
+| RF007 | O sistema deve permitir visualização de dados conforme permissão          | Alta       | Planejado    |
+| RF008 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado    |
+| RF009 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado    |
+| RF010 | O sistema deve permitir busca e filtro de parceiros                       | Média      | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
