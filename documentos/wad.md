@@ -260,12 +260,18 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-*Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
-
-| ID    | Descrição | Prioridade | Status       |
-|-------|-----------|------------|--------------|
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+| ID    | Descrição                                                                 | Prioridade | Status       |
+|-------|---------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve permitir login com e-mail e senha                          | Alta       | Planejado    |
+| RF002 | O sistema deve controlar acesso conforme o perfil do usuário              | Alta       | Planejado    |
+| RF003 | O sistema deve permitir cadastrar parceiros e fornecedores                | Alta       | Planejado    |
+| RF004 | O sistema deve permitir edição de dados apenas por Gerentes        | Alta       | Planejado    |
+| RF005 | O sistema deve permitir exclusão de registros apenas por Gerentes  | Alta       | Planejado    |
+| RF006 | O sistema deve permitir que coordenadores adicionem informações           | Média      | Planejado    |
+| RF007 | O sistema deve permitir visualização de dados conforme permissão          | Alta       | Planejado    |
+| RF008 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado    |
+| RF009 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado    |
+| RF010 | O sistema deve permitir busca e filtro de parceiros                       | Média      | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
