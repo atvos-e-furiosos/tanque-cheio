@@ -332,7 +332,156 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-_Apresente o diagrama de casos de uso com atores (boneco), casos (elipse) e as relações `<<include>>` / `<<extend>>` com semântica correta. Consulte a notação de referência em `in02/suporte/use-case_3.0_v1.0.pdf`._
+# Casos de Uso – Sistema de Parceiros e Fornecedores
+
+---
+
+## UC-01: Efetuar login
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
+| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
+| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento de página |
+
+### Fluxo principal
+
+1. Usuário insere login e senha
+2. Usuário acessa página inicial
+3. Usuário tem acesso a informações sobre os parceiros e fornecedores
+
+### Critérios de aceite
+
+| Critério |
+|---|
+| Login bem-sucedido |
+| Usuário cadastrado |
+| Tentativa com senha incorreta retorna erro |
+| Senha no banco de dados deve estar criptografada |
+
+---
+
+## UC-02: Gerenciar acesso
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RN02 |
+| **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
+| **Pré-condição** | Gerente autenticado no sistema |
+| **Pós-condição** | Status do novo usuário alterado para ativo no banco de dados; o usuário passa a ter permissão para executar o UC-01 |
+
+### Fluxo principal
+
+1. Gerente acessa tela de "cadastro novos usuários"
+2. Gerente cadastra novo usuário (coordenador)
+3. Sistema registra novo usuário
+4. Sistema permite login de novo usuário
+
+### Critérios de aceite
+
+| Critério |
+|---|
+| Apenas gerentes podem cadastrar novos usuários |
+| Após aprovação, status do usuário muda no banco de dados para ativo |
+
+---
+
+## UC-03: Manter parceiros e fornecedores (CRUD)
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF008, RF009 |
+| **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
+| **Pré-condição** | Usuário com perfil autenticado que permita realizar alterações; identificação de um responsável ativo para associação (RF009) |
+| **Pós-condição** | Novo registro inserido na tabela de dados; log de criação registrado no histórico (RF008); registro disponível para busca imediata |
+
+### Fluxo principal
+
+1. Coordenador/Gerente preenche ficha de novo parceiro/fornecedor
+2. Usuário associa um responsável ao cadastro (RN08)
+3. Usuário tem acesso a todas as informações do parceiro/fornecedor
+4. Usuário consegue acompanhar a situação atual da relação entre parceiro/fornecedor e empresa
+
+### Critérios de aceite
+
+| Critério |
+|---|
+| Usuário autenticado com perfil que possua permissão de escrita |
+| Identificação de um responsável ativo para associação (RN09) |
+
+---
+
+## UC-04: Registrar interações / informações
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
+| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
+| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
+
+### Fluxo principal
+
+1. Gerente/Coordenador busca por um parceiro registrado (RF010)
+2. Usuário seleciona opção de alterar informações
+3. Usuário realiza alterações desejadas
+4. Usuário vincula as informações ao ID do parceiro
+5. Usuário visualiza linha temporal das alterações
+
+### Critérios de aceite
+
+| Critério |
+|---|
+| Usuário autenticado como Coordenador ou Gerente (RF006) |
+| Parceiro previamente cadastrado e selecionado |
+
+---
+
+## UC-05: Visualizar gráficos
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF007, RF009 |
+| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
+| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
+
+### Fluxo principal
+
+1. Usuário acessa a página inicial/dashboard
+2. Sistema executa consultas ao banco de dados
+3. Sistema processa os dados de parceiros e interações
+4. Sistema renderiza gráficos de desempenho e mapas de calor de visitas
+
+---
+
+## UC-06: Consultar histórico
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF008 |
+| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
+| **Pré-condição** | Informações do parceiro/fornecedor cadastradas no banco de dados; usuário autenticado como gerente |
+| **Pós-condição** | Interação vinculada ao ID do parceiro e ao ID do usuário responsável; exibição de linha temporal das alterações |
+
+### Fluxo principal
+
+1. Usuário acessa página de históricos
+2. Usuário busca por um parceiro/fornecedor
+3. Usuário visualiza linha temporal de alterações das informações
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
