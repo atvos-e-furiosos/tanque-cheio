@@ -116,13 +116,14 @@ A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key P
 
 O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.
 
-<img src="../assets/Value Proposition Canvas.png">
+<img src="../documentos/assets/ValuePropositionCanvas.png">
 
 Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
 A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Ao organizar esses fatores e cruzar essas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+
 <div align="center">
   <sub>Imagem 3 - Matriz de Riscos- ATVOS</sub>
   <img src="../assets/Matriz_De_Risco.png">
@@ -137,9 +138,9 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 - Probabilidade: 30
 - Impacto: Muito alto
 - Justificativa: A aplicação depende do banco de dados para armazenamento de informações e centralização dos dados, bem como para a geração de dashboards e metadados para análise por parte da empresa.
-- **Plano de ação**: 
+- **Plano de ação**:
   - Prevenção: Modelagem dos dados de acordo com os modelos de uso e backups regulares.
-  - Mitigação/Contingência: Plano de recuperação de desastres 
+  - Mitigação/Contingência: Plano de recuperação de desastres
 
 ### Erro técnico de aplicação
 
@@ -159,7 +160,6 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
   - Prevenção: Basear design em princípios de UI, validar com usuários e seguir guia de estilos
   - Mitigação/Contingência: Usar variáveis de CSS de fácil alteração
 
-
 ### Interface mal otimizada
 
 - Probabilidade: 50
@@ -176,9 +176,7 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 - Justificativa: Problemas em relação ao desempenho da aplicação, no caso, a lentidão do sistema iria atrapalhar o trabalho do cliente.
 - **Plano de ação**:
   - Prevenção: Realizar testes e projetar otimização do sistema
-  - Mitigação/Contingência: Priorizar correções críticas 
-
-
+  - Mitigação/Contingência: Priorizar correções críticas
 
 ### Atraso nos entregáveis do projeto
 
@@ -189,9 +187,6 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
   - Prevenção: Planejar sprints com tarefas realistas e manter contato constante com o parceiro de projeto
   - Mitigação/Contingência: Realizar um planejamento conciso e manter backlog flexível para ajustes e feedbacks
 
-
-
-
 ## Oportunidades
 
 ### Aprender segurança e integração de dados
@@ -199,8 +194,6 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 - Probabilidade: 50
 - Impacto: Moderado
 - Justificativa: Ao compreender como proteger e integrar dados a aplicações de sistemas futuros, o projeto é melhor arquitetado e aplicável a contextos reais.
-
-
 
 ### Melhorar a experiência do usuário
 
@@ -214,13 +207,11 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 - Impacto: Muito alto
 - Justificativa: Foco em entregar uma solução que atenda todas as dores do parceiro e alinhado às suas expectativas
 
-
 ### Integração de Inteligência Artificial
 
 - Probabilidade: 10
 - Impacto: Alto
 - Justificativa: Entregar uma solução integrada com Inteligência Artificial superaria as expectativas do parceiro e aumentaria a credibilidade do projeto.
-
 
 ## 2.2. Personas (sprint 1)
 
@@ -274,18 +265,18 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-| ID    | Descrição                                                                 | Prioridade | Status       |
-|-------|---------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve permitir login com e-mail e senha                          | Alta       | Planejado    |
-| RF002 | O sistema deve controlar acesso conforme o perfil do usuário              | Alta       | Planejado    |
-| RF003 | O sistema deve permitir cadastrar parceiros e fornecedores                | Alta       | Planejado    |
-| RF004 | O sistema deve permitir edição de dados apenas por Gerentes        | Alta       | Planejado    |
-| RF005 | O sistema deve permitir exclusão de registros apenas por Gerentes  | Alta       | Planejado    |
-| RF006 | O sistema deve permitir que coordenadores adicionem informações           | Média      | Planejado    |
-| RF007 | O sistema deve permitir visualização de dados conforme permissão          | Alta       | Planejado    |
-| RF008 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado    |
-| RF009 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado    |
-| RF010 | O sistema deve permitir busca e filtro de parceiros                       | Média      | Planejado    |
+| ID    | Descrição                                                         | Prioridade | Status    |
+| ----- | ----------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve permitir login com e-mail e senha                  | Alta       | Planejado |
+| RF002 | O sistema deve controlar acesso conforme o perfil do usuário      | Alta       | Planejado |
+| RF003 | O sistema deve permitir cadastrar parceiros e fornecedores        | Alta       | Planejado |
+| RF004 | O sistema deve permitir edição de dados apenas por Gerentes       | Alta       | Planejado |
+| RF005 | O sistema deve permitir exclusão de registros apenas por Gerentes | Alta       | Planejado |
+| RF006 | O sistema deve permitir que coordenadores adicionem informações   | Média      | Planejado |
+| RF007 | O sistema deve permitir visualização de dados conforme permissão  | Alta       | Planejado |
+| RF008 | O sistema deve registrar histórico de alterações                  | Alta       | Planejado |
+| RF009 | O sistema deve exibir dashboard com dados consolidados            | Média      | Planejado |
+| RF010 | O sistema deve permitir busca e filtro de parceiros               | Média      | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -305,16 +296,16 @@ _Numere e redija as RN de forma implementável e testável. Toda RN deve ter pel
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito | Métrica / Critério | Como atendido |
-|--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Interface operacional simples para uso diário por coordenação e campo, com navegação clara entre Busca de Parceiros/Fornecedores, Encontros e Perfil. | 90% dos usuários de teste executam 3 tarefas-chave (buscar parceiro, registrar encontro, abrir visão 360°) sem ajuda em até 3 minutos; SUS alvo ≥ 75. | Layout SaaS com sidebar retrátil, hierarquia visual forte, formulários objetivos, labels claras, modo claro/escuro e fluxo “buscar → abrir parceiro full screen”. |
-| CONF — Confiabilidade    | Dados de parceiros e encontros devem permanecer consistentes e recuperáveis após reinício da aplicação. | 0 perda de registros em testes de reinício; 100% das operações críticas (cadastro/encontro) com persistência confirmada no SQLite; taxa de erro funcional < 2% em smoke tests. | Persistência em SQLite, chaves estrangeiras ativas, validações no backend, transações nos fluxos críticos (ex.: aprovação de acesso/cadastro), e consultas por relacionamento `partner_id`. |
-| DES — Desempenho         | Respostas rápidas para uso operacional e buscas e detalhamento do cliente sem travamento. | p95 `< 500 ms` para `GET /partners`, `GET /interactions`, `GET /dashboard/stats` em ambiente local de homologação (base acadêmica). | Endpoints enxutos, agregações SQL diretas, índices nas tabelas principais, paginação/filtros por query e renderização frontend sem frameworks pesados. |
-| SUP — Suportabilidade    | Código deve ser fácil de manter e evoluir por sprints, com separação clara de responsabilidades. | tempo médio para alterar 1 regra de tela/endpoint prioritário ≤ 4h; 0 duplicação crítica identificada em revisão técnica. | Estrutura modular (routes/db/frontend separados), convenções de nomes consistentes, CSS organizado por blocos, funções JS por responsabilidade e documentação técnica em `docs/`. |
-| SEG — Segurança          | Garantir autenticação, autorização por perfil e proteção básica de credenciais/dados internos. | 100% das rotas sensíveis protegidas por middleware; senha nunca em texto plano; bloqueio de acesso sem token/role com HTTP 401/403. | Login com JWT, hash de senha com bcrypt, RBAC (`viewer/collaborator/coordinator/admin`), aprovação administrativa de acesso e validação de payload no backend. |
-| CAP — Capacidade         | Suportar crescimento inicial da base sem degradação relevante para o escopo MVP. | operação estável com até 5.000 parceiros e 50.000 encontros em ambiente local, mantendo p95 `< 800 ms` nas consultas principais. | Modelo relacional normalizado, índices em campos de busca/filtro, consultas agregadas para dashboard e filtros por período/tipo/parceiro para reduzir volume processado. |
-| REST — Restrições Design | Respeitar stack e limites acadêmicos/parceiro: web app simples, sem integrações externas no MVP. | 100% aderência à stack mandatória (HTML/CSS/JS + Node/Express + SQLite) e 0 dependência de APIs externas fora de escopo. | Implementação no stack obrigatório, dashboard interno (sem BI externo), autenticação própria validada com parceiro, e roadmap futuro separado para integrações (INCRA/SICAR etc.). |
-| ORG — Organizacionais    | Entrega deve cumprir critérios Inteli + ATVOS (MVP funcional + documentação + apresentação). | 100% dos entregáveis obrigatórios concluídos (MVP, modelagem, WAD, protótipo, narrativa de banca); aceite interno do grupo em checklist final. | Planejamento por sprint, documentação contínua, alinhamento com dor real do parceiro (centralização e histórico), e demonstração ponta a ponta orientada a decisão estratégica. |
+| Eixo                     | Requisito                                                                                                                                             | Métrica / Critério                                                                                                                                                             | Como atendido                                                                                                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAB — Usabilidade       | Interface operacional simples para uso diário por coordenação e campo, com navegação clara entre Busca de Parceiros/Fornecedores, Encontros e Perfil. | 90% dos usuários de teste executam 3 tarefas-chave (buscar parceiro, registrar encontro, abrir visão 360°) sem ajuda em até 3 minutos; SUS alvo ≥ 75.                          | Layout SaaS com sidebar retrátil, hierarquia visual forte, formulários objetivos, labels claras, modo claro/escuro e fluxo “buscar → abrir parceiro full screen”.                           |
+| CONF — Confiabilidade    | Dados de parceiros e encontros devem permanecer consistentes e recuperáveis após reinício da aplicação.                                               | 0 perda de registros em testes de reinício; 100% das operações críticas (cadastro/encontro) com persistência confirmada no SQLite; taxa de erro funcional < 2% em smoke tests. | Persistência em SQLite, chaves estrangeiras ativas, validações no backend, transações nos fluxos críticos (ex.: aprovação de acesso/cadastro), e consultas por relacionamento `partner_id`. |
+| DES — Desempenho         | Respostas rápidas para uso operacional e buscas e detalhamento do cliente sem travamento.                                                             | p95 `< 500 ms` para `GET /partners`, `GET /interactions`, `GET /dashboard/stats` em ambiente local de homologação (base acadêmica).                                            | Endpoints enxutos, agregações SQL diretas, índices nas tabelas principais, paginação/filtros por query e renderização frontend sem frameworks pesados.                                      |
+| SUP — Suportabilidade    | Código deve ser fácil de manter e evoluir por sprints, com separação clara de responsabilidades.                                                      | tempo médio para alterar 1 regra de tela/endpoint prioritário ≤ 4h; 0 duplicação crítica identificada em revisão técnica.                                                      | Estrutura modular (routes/db/frontend separados), convenções de nomes consistentes, CSS organizado por blocos, funções JS por responsabilidade e documentação técnica em `docs/`.           |
+| SEG — Segurança          | Garantir autenticação, autorização por perfil e proteção básica de credenciais/dados internos.                                                        | 100% das rotas sensíveis protegidas por middleware; senha nunca em texto plano; bloqueio de acesso sem token/role com HTTP 401/403.                                            | Login com JWT, hash de senha com bcrypt, RBAC (`viewer/collaborator/coordinator/admin`), aprovação administrativa de acesso e validação de payload no backend.                              |
+| CAP — Capacidade         | Suportar crescimento inicial da base sem degradação relevante para o escopo MVP.                                                                      | operação estável com até 5.000 parceiros e 50.000 encontros em ambiente local, mantendo p95 `< 800 ms` nas consultas principais.                                               | Modelo relacional normalizado, índices em campos de busca/filtro, consultas agregadas para dashboard e filtros por período/tipo/parceiro para reduzir volume processado.                    |
+| REST — Restrições Design | Respeitar stack e limites acadêmicos/parceiro: web app simples, sem integrações externas no MVP.                                                      | 100% aderência à stack mandatória (HTML/CSS/JS + Node/Express + SQLite) e 0 dependência de APIs externas fora de escopo.                                                       | Implementação no stack obrigatório, dashboard interno (sem BI externo), autenticação própria validada com parceiro, e roadmap futuro separado para integrações (INCRA/SICAR etc.).          |
+| ORG — Organizacionais    | Entrega deve cumprir critérios Inteli + ATVOS (MVP funcional + documentação + apresentação).                                                          | 100% dos entregáveis obrigatórios concluídos (MVP, modelagem, WAD, protótipo, narrativa de banca); aceite interno do grupo em checklist final.                                 | Planejamento por sprint, documentação contínua, alinhamento com dor real do parceiro (centralização e histórico), e demonstração ponta a ponta orientada a decisão estratégica.             |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
