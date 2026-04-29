@@ -273,19 +273,25 @@ Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que �
 _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
+&emsp; Os requisitos do projeto descrevem as funcionalidades e características necessárias para o desenvolvimento do jogo, considerando as demandas do parceiro e as decisões do grupo. Eles orientam a implementação técnica e a experiência do usuário, devendo ser atualizados sempre que houver mudanças no projeto.
+<div align="center">
+<sub>Tabela 1 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                 | Prioridade | Status       |
-|-------|---------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve permitir login com e-mail e senha                          | Alta       | Planejado    |
-| RF002 | O sistema deve controlar acesso conforme o perfil do usuário              | Alta       | Planejado    |
-| RF003 | O sistema deve permitir cadastrar parceiros e fornecedores                | Alta       | Planejado    |
-| RF004 | O sistema deve permitir edição de dados apenas por Gerentes        | Alta       | Planejado    |
-| RF005 | O sistema deve permitir exclusão de registros apenas por Gerentes  | Alta       | Planejado    |
-| RF006 | O sistema deve permitir que coordenadores adicionem informações           | Média      | Planejado    |
-| RF007 | O sistema deve permitir visualização de dados conforme permissão          | Alta       | Planejado    |
-| RF008 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado    |
-| RF009 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado    |
-| RF010 | O sistema deve permitir busca e filtro de parceiros                       | Média      | Planejado    |
+| ID    | Descrição                                                                 | Prioridade | Status    |
+|-------|---------------------------------------------------------------------------|------------|-----------|
+| RF001 | O sistema deve permitir autenticação de usuários via e-mail e senha       | Alta       | Planejado |
+| RF002 | O sistema deve permitir cadastro de novos usuários                        | Alta       | Planejado |
+| RF003 | O sistema deve permitir aprovação de usuários por administradores         | Alta       | Planejado |
+| RF004 | O sistema deve controlar acesso às funcionalidades conforme perfil (RBAC) | Alta       | Planejado |
+| RF005 | O sistema deve permitir cadastro de parceiros e fornecedores              | Alta       | Planejado |
+| RF006 | O sistema deve permitir edição de parceiros e fornecedores                | Alta       | Planejado |
+| RF007 | O sistema deve permitir exclusão de parceiros e fornecedores              | Alta       | Planejado |
+| RF008 | O sistema deve permitir visualização de parceiros e fornecedores          | Alta       | Planejado |
+| RF009 | O sistema deve permitir edição dos próprios dados cadastrais              | Média      | Planejado |
+| RF010 | O sistema deve associar parceiros/fornecedores a um responsável           | Alta       | Planejado |
+| RF011 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado |
+| RF012 | O sistema deve permitir busca e filtro de parceiros/fornecedores          | Média      | Planejado |
+| RF013 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
