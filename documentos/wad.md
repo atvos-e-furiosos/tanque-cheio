@@ -280,7 +280,11 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-_Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3._
+As regras de negócio representam as políticas, restrições e condições que definem como o negócio deve operar. Elas são independentes do sistema e refletem necessidades reais da organização, garantindo que processos e decisões sigam padrões estabelecidos.
+
+Essas regras determinam o que é permitido ou não dentro do contexto do negócio, servindo como base para a definição dos requisitos do sistema. A partir delas, são derivados os requisitos funcionais, que especificam como o sistema deve se comportar para garantir o cumprimento dessas regras.
+
+Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegurando que ele esteja alinhado com os objetivos e processos da organização.
 
 | ID   | Descrição                                                                              | RF associado |
 | ---- | -------------------------------------------------------------------------------------- | ------------ |
@@ -293,6 +297,8 @@ _Numere e redija as RN de forma implementável e testável. Toda RN deve ter pel
 | RN07 | As informações dos parceiros devem estar centralizadas e disponíveis para visualização | RF001        |
 | RN08 | Todo parceiro/fornecedor deve possuir um responsável associado                         | RF001        |
 | RN09 | Não deve ser possivel cadastrar parceiro sem responsável                               | RF001        |
+
+Com isso, é possível delimitar as funcionalidades do sistema, facilitando o planejamento e o desenvolvimento futuro. Além disso, as regras de negócio servem como base para a definição e complementação dos requisitos funcionais e não funcionais, garantindo maior alinhamento entre as necessidades do negócio e a solução proposta.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
