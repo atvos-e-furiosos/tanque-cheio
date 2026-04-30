@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="assets/logointeli.png">
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
@@ -32,11 +32,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-O setor agrícola enfrenta desafios críticos na gestão de relacionamentos com parceiros de terras e fornecedores de cana-de-açúcar. Atualmente, informações estratégicas encontram-se dispersas em múltiplos controles manuais e planilhas descentralizadas, resultando em perda sistemática do histórico de relacionamento, inconsistência nos dados cadastrais e ausência de governança informacional. Essa fragmentação impede visualização clara do cenário operacional, compromete decisões estratégicas e dificulta manutenção de relações comerciais de longo prazo.
-A problemática central reside na impossibilidade de stakeholders acessarem base unificada e atualizada sobre parceiros e fornecedores. Sem padronização, cada área mantém registros próprios, gerando conflitos informacionais, duplicidades e dificuldade em rastrear histórico de interações. Esse cenário impacta diretamente capacidade de análise, planejamento e continuidade negocial.
-Para endereçar essas lacunas, foi desenvolvida aplicação web de gestão de parceiros que centraliza cadastros, dados relacionais e histórico de interações em banco de dados estruturado. Sistema implementa governança através de níveis hierárquicos de acesso: coordenadores gerenciam cadastro de gerentes e possuem permissões de exclusão; gerentes realizam cadastro e atualização de parceiros e fornecedores, mantidos em dashboards segregados.
-A solução entrega valor através de três pilares essenciais: (1) centralização informacional em fonte única de verdade, eliminando redundâncias; (2) interfaces intuitivas que facilitam consulta, registro e visualização estatística para apoio decisório; (3) estrutura de permissões que garante integridade dos dados e rastreabilidade de alterações.
-O protótipo funcional visa transformar gestão reativa em estratégica, fornecendo fundamento sólido para relações sustentáveis com fornecedores e parceiros agrícolas, permitindo decisões baseadas em dados consolidados e histórico completo de relacionamento.
+&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela dispersão de dados em planilhas e controles manuais. Como consequência, foram observadas inconsistências cadastrais, duplicidades de registros e perda de histórico de interações. Também foi constatado que a ausência de uma base única dificulta a rastreabilidade das decisões e reduz a agilidade operacional das áreas responsáveis pelo relacionamento.
+
+&emsp;Concluiu-se, portanto, que o problema central está na inexistência de uma governança informacional integrada, capaz de sustentar análises confiáveis e decisões de negócio em tempo oportuno. Sem padronização, informações estratégicas passam a ser mantidas por áreas distintas, o que amplia o risco de retrabalho e compromete a continuidade das relações comerciais.
+
+&emsp;Como resposta, foi proposta uma aplicação web para centralização de dados de parceiros e fornecedores, com armazenamento estruturado, controle de acesso por perfil e registro do histórico de interações. A solução foi concebida para apoiar o ciclo completo de consulta, cadastro e atualização de informações, com visualização em dashboards específicos por tipo de relacionamento.
+
+&emsp;A criação de valor foi definida em três frentes: confiabilidade dos dados (fonte única de verdade), eficiência operacional (redução de tempo de busca e consolidação) e suporte à decisão (visão histórica e consolidada dos relacionamentos). Espera-se, com isso, que a gestão evolua de um modelo reativo para um modelo orientado por dados, com maior previsibilidade e qualidade na tomada de decisão.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -44,33 +46,38 @@ O protótipo funcional visa transformar gestão reativa em estratégica, fornece
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+&emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+<div align="center">
+  <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
+  <img src="assets/Infográfico 5 Forças de Porters.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-![alt text](<../assets/Infográfico 5 Forças de Porters.png>)
+</div>
 
 #### Ameaça de novos entrantes - Intensidade Média.
 
-Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora o faturamento elevado torne o mercado atraente, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que a necessidade de capital inicial significativo para viabilizar operações competitivas limita o ingresso de novos competidores
+&emsp;Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora a atratividade do mercado seja ampliada pelo faturamento elevado, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que o ingresso de novos competidores é limitado pela necessidade de capital inicial significativo para viabilizar operações competitivas.
 
 #### Poder de barganha dos fornecedores: Média.
 
-Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, um aumento de poder foi atribuído aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
+&emsp;Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, foi atribuído aumento de poder aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
 
 #### Poder de barganha dos clientes: Média/Baixa.
 
-Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, amplia a base de consumidores para múltiplos setores (Cruz, 2025). Porém alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor.
+&emsp;Nos principais clientes do setor, são incluídos postos de combustível, indústrias e empresas com alta demanda energética. Pela expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, a base de consumidores para múltiplos setores é ampliada (Cruz, 2025). Porém, por alguns grandes clientes, como a Raízen (Basso, 2025), já possuir produção própria de matéria-prima, a dependência externa é reduzida e, consequentemente, o poder de barganha dos fornecedores do setor também é reduzido.
 
 #### Ameaça de produtos substitutos: Baixa.
 
-O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O desempenho do etanol brasileiro tem papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
+&emsp;O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, pelas quais a busca por alternativas energéticas é impulsionada. Ao desempenho do etanol brasileiro foi atribuído papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
 
 #### Rivalidade entre concorrentes: Alta.
 
-O crescimento do mercado atrai investimentos e aumenta a disputa entre empresas já estabelecidas. Somam-se a isso os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
+&emsp;O crescimento do mercado é acompanhado pela atração de investimentos e pelo aumento da disputa entre empresas já estabelecidas. A esse cenário, são somados os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-&emsp;A análise SWOT é uma ferramenta que ajuda a entender um negócio ou projeto por meio de quatro aspectos essenciais:
+&emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
 
 Strengths (Forças): diferenciais e pontos fortes do negócio.
 Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
@@ -79,60 +86,63 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/swot.png">
+  <img src="assets/swot.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
-&emsp;A imagem apresenta uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. A matriz mostra como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
+&emsp;Na imagem, é apresentada uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. Pela matriz, é mostrado como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
 1. Problema Identificado
 
-O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Essa fragmentação impede a tomada de decisões ágil e aumenta o risco de inconsistências nos dados de parceiros e fornecedores.
+&emsp;O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Por essa fragmentação, a tomada de decisões ágil é impedida e o risco de inconsistências nos dados de parceiros e fornecedores é aumentado.
 
 2. Dados Disponíveis
 
-Não se aplica.
+&emsp;Não se aplica.
 
 3. Solução Proposta
 
-É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. A plataforma permitirá que os usuários administradores realizem o cadastro, a edição e a consulta de registros de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
+&emsp;É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. Pela plataforma, o cadastro, a edição e a consulta de registros poderão ser realizados por usuários administradores de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
 
 4. Forma de Utilização da Solução
 
-O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, será possível ao usuário registrar informações sobre parceiros e fornecedores, visualizá-las nos dashboards correspondentes e consultá-las por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
+&emsp;O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, o registro de informações sobre parceiros e fornecedores poderá ser realizado pelo usuário, bem como sua visualização nos dashboards correspondentes e sua consulta por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
 
 5. Benefícios Esperados
 
-Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. A redução da dispersão de dados deverá contribuir diretamente para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
+&emsp;Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. Pela redução da dispersão de dados, contribuição direta deverá ser gerada para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
 
 6. Critérios de Sucesso e Forma de Avaliação
 
-A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
+&emsp;A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.
+&emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
 <div align="center">
-  <sub>Imagem 2 - Canvas da proposta de valor- ATVOS</sub>
-  <img src="../assets/canvasValor.png">
+  <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
+  <img src="assets/ValuePropositionCanvas.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
-Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
+&emsp;Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, esses aspectos foram relacionados às funcionalidades da aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Ao organizar esses fatores e cruzar essas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+&emsp;A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Pela organização desses fatores e pelo cruzamento dessas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
 
 <div align="center">
-  <sub>Imagem 3 - Matriz de Riscos- ATVOS</sub>
-  <img src="../assets/Matriz_De_Risco.png">
+  <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
+  <img src="assets/Matriz_De_Risco.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
 ### Ameaças (Riscos)
@@ -219,31 +229,34 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 
 ## 2.2. Personas (sprint 1)
 
-&emsp; As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto orientou o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
+&emsp;As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
-  <sub>Imagem 4 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Coordenador_Fornecedores.png">
-  </sup>
+  <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
+  <img src="assets/Persona_Coordenador_Fornecedores.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 5 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Coordenador_Parceiros.png">
-  </sup>
+  <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
+  <img src="assets/Persona_Coordenador_Parceiros.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 6 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Gerente.png">
-  </sup>
+  <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
+  <img src="assets/Persona_Gerente.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-&emsp; As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Elas permitem compreender de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, direcionando o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
+&emsp;As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Por elas, são compreendidas de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, sendo direcionado o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
 
-&emsp; O Coordenador de Relacionamento com Parceiros representa o usuário responsável pela gestão de proprietários rurais e contratos de arrendamento de terras, demandando organização cadastral, controle contratual e histórico de interações. O Coordenador de Relacionamento com Fornecedores reflete o profissional focado na compra de cana-de-açúcar, acompanhamento de entregas, qualidade e pagamentos, necessitando acesso rápido a dados operacionais e comparativos de desempenho. Já o Gerente de Operações simboliza o perfil estratégico, que precisa de visão consolidada, indicadores confiáveis, aprovações ágeis e suporte à tomada de decisão.
+&emsp;Pelo Coordenador de Relacionamento com Parceiros, é representado o usuário responsável pela gestão de proprietários rurais e contratos de arrendamento de terras, sendo demandados organização cadastral, controle contratual e histórico de interações. Pelo Coordenador de Relacionamento com Fornecedores, é representado o profissional focado na compra de cana-de-açúcar, no acompanhamento de entregas, na qualidade e nos pagamentos, sendo necessário acesso rápido a dados operacionais e comparativos de desempenho. Já pelo Gerente de Operações, é simbolizado o perfil estratégico, para o qual são requeridos visão consolidada, indicadores confiáveis, aprovações ágeis e suporte à tomada de decisão.
 
-&emsp; Dessa forma, a utilização dessas três personas garante uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, assegurando que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
+&emsp;Dessa forma, pela utilização dessas três personas, é garantida uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, sendo assegurado que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
 
 ## 2.3. User Stories (sprints 1 a 5)
 
@@ -412,69 +425,126 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
-&emsp; Os requisitos do projeto descrevem as funcionalidades e características necessárias para o desenvolvimento do jogo, considerando as demandas do parceiro e as decisões do grupo. Eles orientam a implementação técnica e a experiência do usuário, devendo ser atualizados sempre que houver mudanças no projeto.
+ 
+&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade._
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+
 <div align="center">
 <sub>Tabela 1 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                 | Prioridade | Status    |
-|-------|---------------------------------------------------------------------------|------------|-----------|
-| RF001 | O sistema deve permitir autenticação de usuários via e-mail e senha       | Alta       | Planejado |
-| RF002 | O sistema deve permitir cadastro de novos usuários                        | Alta       | Planejado |
-| RF003 | O sistema deve permitir aprovação de usuários por administradores         | Alta       | Planejado |
-| RF004 | O sistema deve controlar acesso às funcionalidades conforme perfil (RBAC) | Alta       | Planejado |
-| RF005 | O sistema deve permitir cadastro de parceiros e fornecedores              | Alta       | Planejado |
-| RF006 | O sistema deve permitir edição de parceiros e fornecedores                | Alta       | Planejado |
-| RF007 | O sistema deve permitir exclusão de parceiros e fornecedores              | Alta       | Planejado |
-| RF008 | O sistema deve permitir visualização de parceiros e fornecedores          | Alta       | Planejado |
-| RF009 | O sistema deve permitir edição dos próprios dados cadastrais              | Média      | Planejado |
-| RF010 | O sistema deve associar parceiros/fornecedores a um responsável           | Alta       | Planejado |
-| RF011 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado |
-| RF012 | O sistema deve permitir busca e filtro de parceiros/fornecedores          | Média      | Planejado |
-| RF013 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado |
+| ID    | Descrição                                                                | Prioridade | Status    |
+|-------|--------------------------------------------------------------------------|------------|-----------|
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                  | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).   | Alta       | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
+| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
+| RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
+| RF006 | O sistema deve permitir cadastro de fornecedores.                        | Alta       | Planejado |
+| RF007 | O sistema deve permitir consulta/listagem com busca e filtros.           | Alta       | Planejado |
+| RF008 | O sistema deve permitir edição de parceiros e fornecedores.              | Alta       | Planejado |
+| RF009 | O sistema deve permitir exclusão de registros conforme perfil permitido. | Média      | Planejado |
+| RF010 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.   | Alta       | Planejado |
+| RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
+| RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
+| RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
+| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).   | Média      | Planejado |
+| RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+&emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
+
+</div>
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-As regras de negócio representam as políticas, restrições e condições que definem como o negócio deve operar. Elas são independentes do sistema e refletem necessidades reais da organização, garantindo que processos e decisões sigam padrões estabelecidos.
+&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
-Essas regras determinam o que é permitido ou não dentro do contexto do negócio, servindo como base para a definição dos requisitos do sistema. A partir delas, são derivados os requisitos funcionais, que especificam como o sistema deve se comportar para garantir o cumprimento dessas regras.
+| ID   | Descrição                                                                             | RF associado             |
+|------|----------------------------------------------------------------------------------------|--------------------------|
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
+| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                      | RF004                    |
+| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.       | RF005, RF006             |
+| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.         | RF005, RF006, RF008      |
+| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.           | RF009                    |
+| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.               | RF010                    |
+| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                   | RF011                    |
+| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                 | RF013                    |
+| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa.    | RF004, RF013             |
+| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.        | RF012, RF014             |
+| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.       | RF015                    |
 
-Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegurando que ele esteja alinhado com os objetivos e processos da organização.
+<sub>Fonte: Elaboração própria (2026).</sub>
 
-| ID   | Descrição                                                                              | RF associado |
-| ---- | -------------------------------------------------------------------------------------- | ------------ |
-| RN01 | Apenas usuários cadastrados podem acessar o sistema                                    | RF001, RF002 |
-| RN02 | Todo novo usuário deve ser aprovado por um administrador antes de acessar o sistema    | RF001        |
-| RN03 | Colaboradores não podem excluir parceiros/fornecedores, apenas cadastrar e atualizar   | RF001        |
-| RN04 | Parceiros/fornecedores devem possuir nome para identificação                           | RF001        |
-| RN05 | O acesso às funcionalidades do sistema deve respeitar o nível de permissão do usuário  | RF001        |
-| RN06 | Cada usuário é responsável pela manutenção dos seus próprios dados cadastrais          | RF001        |
-| RN07 | As informações dos parceiros devem estar centralizadas e disponíveis para visualização | RF001        |
-| RN08 | Todo parceiro/fornecedor deve possuir um responsável associado                         | RF001        |
-| RN09 | Não deve ser possivel cadastrar parceiro sem responsável                               | RF001        |
-
-Com isso, é possível delimitar as funcionalidades do sistema, facilitando o planejamento e o desenvolvimento futuro. Além disso, as regras de negócio servem como base para a definição e complementação dos requisitos funcionais e não funcionais, garantindo maior alinhamento entre as necessidades do negócio e a solução proposta.
+&emsp;Com essa estrutura, cada RN pode ser convertido em ao menos um teste automatizado de service ou endpoint, garantindo rastreabilidade entre especificação, implementação e validação.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito                                                                                                                                             | Métrica / Critério                                                                                                                                                             | Como atendido                                                                                                                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| USAB — Usabilidade       | Interface operacional simples para uso diário por coordenação e campo, com navegação clara entre Busca de Parceiros/Fornecedores, Encontros e Perfil. | 90% dos usuários de teste executam 3 tarefas-chave (buscar parceiro, registrar encontro, abrir visão 360°) sem ajuda em até 3 minutos; SUS alvo ≥ 75.                          | Layout SaaS com sidebar retrátil, hierarquia visual forte, formulários objetivos, labels claras, modo claro/escuro e fluxo “buscar → abrir parceiro full screen”.                           |
-| CONF — Confiabilidade    | Dados de parceiros e encontros devem permanecer consistentes e recuperáveis após reinício da aplicação.                                               | 0 perda de registros em testes de reinício; 100% das operações críticas (cadastro/encontro) com persistência confirmada no SQLite; taxa de erro funcional < 2% em smoke tests. | Persistência em SQLite, chaves estrangeiras ativas, validações no backend, transações nos fluxos críticos (ex.: aprovação de acesso/cadastro), e consultas por relacionamento `partner_id`. |
-| DES — Desempenho         | Respostas rápidas para uso operacional e buscas e detalhamento do cliente sem travamento.                                                             | p95 `< 500 ms` para `GET /partners`, `GET /interactions`, `GET /dashboard/stats` em ambiente local de homologação (base acadêmica).                                            | Endpoints enxutos, agregações SQL diretas, índices nas tabelas principais, paginação/filtros por query e renderização frontend sem frameworks pesados.                                      |
-| SUP — Suportabilidade    | Código deve ser fácil de manter e evoluir por sprints, com separação clara de responsabilidades.                                                      | tempo médio para alterar 1 regra de tela/endpoint prioritário ≤ 4h; 0 duplicação crítica identificada em revisão técnica.                                                      | Estrutura modular (routes/db/frontend separados), convenções de nomes consistentes, CSS organizado por blocos, funções JS por responsabilidade e documentação técnica em `docs/`.           |
-| SEG — Segurança          | Garantir autenticação, autorização por perfil e proteção básica de credenciais/dados internos.                                                        | 100% das rotas sensíveis protegidas por middleware; senha nunca em texto plano; bloqueio de acesso sem token/role com HTTP 401/403.                                            | Login com JWT, hash de senha com bcrypt, RBAC (`viewer/collaborator/coordinator/admin`), aprovação administrativa de acesso e validação de payload no backend.                              |
-| CAP — Capacidade         | Suportar crescimento inicial da base sem degradação relevante para o escopo MVP.                                                                      | operação estável com até 5.000 parceiros e 50.000 encontros em ambiente local, mantendo p95 `< 800 ms` nas consultas principais.                                               | Modelo relacional normalizado, índices em campos de busca/filtro, consultas agregadas para dashboard e filtros por período/tipo/parceiro para reduzir volume processado.                    |
-| REST — Restrições Design | Respeitar stack e limites acadêmicos/parceiro: web app simples, sem integrações externas no MVP.                                                      | 100% aderência à stack mandatória (HTML/CSS/JS + Node/Express + SQLite) e 0 dependência de APIs externas fora de escopo.                                                       | Implementação no stack obrigatório, dashboard interno (sem BI externo), autenticação própria validada com parceiro, e roadmap futuro separado para integrações (INCRA/SICAR etc.).          |
-| ORG — Organizacionais    | Entrega deve cumprir critérios Inteli + ATVOS (MVP funcional + documentação + apresentação).                                                          | 100% dos entregáveis obrigatórios concluídos (MVP, modelagem, WAD, protótipo, narrativa de banca); aceite interno do grupo em checklist final.                                 | Planejamento por sprint, documentação contínua, alinhamento com dor real do parceiro (centralização e histórico), e demonstração ponta a ponta orientada a decisão estratégica.             |
+&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo e às prioridades do parceiro, agrupados segundo os oito eixos da ISO/IEC 25010. Cada eixo contém métricas verificáveis que servirão como critérios de aceite técnico e base para os testes de validação durante as sprints.
+
+| Eixo                     | ID RNF      | Requisito                                                                                                                                    | Métrica / Critério verificável                                                                                                            | Evidência esperada                           |
+|--------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                                           | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                               | Relatório de teste de usabilidade e SUS      |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                                                        | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.           | Testes de integração e logs de transação     |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                                            | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                | Relatório de benchmark local                 |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                                                | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.      | Histórico de PR e execução de testes         |
+| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                                               | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                            | Testes automatizados de autorização          |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                                                | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.              | Teste de carga controlado                    |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro.                            | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura               |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                                                 | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.    | Checklist de entrega do sprint               |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+#### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
+
+**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
+
+**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
+
+**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
+
+**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
+
+**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
+
+**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
+
+**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
+
+
+**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
+
+&emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade que orientarão o desenvolvimento, os planos de teste e os critérios de aceite do parceiro. As métricas e evidências propostas serão verificadas por meio de testes automatizados, benchmarks controlados e demonstrações de sprint, garantindo que os requisitos de qualidade sejam validados em ambiente de homologação antes do aceite final.
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-_Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
+&emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
-| RF    | RN associadas | Endpoint    | Método |
-| ----- | ------------- | ----------- | ------ |
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
+
+| RF    | RN associadas      | Endpoint                                                  | Método     |
+|-------|--------------------|-----------------------------------------------------------|------------|
+| RF001 | RN01, RN02         | `/auth/login`                                             | POST       |
+| RF002 | RN03               | `/auth/validate`                                          | GET        |
+| RF003 | RN04               | `/usuarios`                                               | POST       |
+| RF004 | RN01, RN05, RN12   | `/usuarios/{id}/aprovacao`                               | PATCH      |
+| RF005 | RN06, RN07         | `/parceiros`                                              | POST       |
+| RF006 | RN06, RN07         | `/fornecedores`                                           | POST       |
+| RF007 | RN03, RN13         | `/parceiros` ; `/fornecedores`                           | GET        |
+| RF008 | RN07, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | PUT        |
+| RF009 | RN08, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | DELETE     |
+| RF010 | RN09               | `/interacoes`                                             | POST       |
+| RF011 | RN10               | `/auditoria` ; `/interacoes/{entidadeId}/historico`      | GET        |
+| RF012 | RN13               | `/dashboard/kpis`                                         | GET        |
+| RF013 | RN11, RN12         | `/aprovacoes` ; `/aprovacoes/{id}`                       | GET; PATCH |
+| RF014 | RN13               | `/relatorios` ; `/relatorios/export`                     | GET; POST  |
+| RF015 | RN14               | `/notificacoes`                                           | POST       |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+&emsp;Observações importantes sobre a matriz: (1) Cada RF possui ao menos uma RN associada, garantindo que todas as funcionalidades sejam reguladas por regras de negócio explícitas. (2) Cada endpoint implementa um ou mais RFs, permitindo reutilização de rotas em operações CRUD (Create, Read, Update, Delete). (3) Métodos HTTP foram padronizados conforme convenção RESTful (POST para criação, GET para leitura, PUT/PATCH para atualização, DELETE para exclusão). (4) Esta matriz será validada durante a Sprint 3 quando a implementação dos endpoints iniciar, e mantida atualizada conforme novos RFs ou endpoints forem adicionados nas sprints subsequentes.
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -486,9 +556,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 # Casos de Uso – Sistema de Parceiros e Fornecedores
 
----
-
-## UC-01: Efetuar login
+## UC-01: Autenticar usuário
 
 | Campo | Descrição |
 |---|---|
@@ -499,7 +567,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
-### Fluxo principal
+#### Fluxo Principal:
+1. Usuário acessa tela de login
+2. Sistema exibe campos de e-mail e senha
+3. Usuário insere e-mail válido
+4. Usuário insere senha
+5. Usuário clica em "Entrar"
+6. Sistema valida credenciais contra banco (RN01, RN02)
+7. Sistema verifica status de aprovação do usuário
+8. Sistema gera sessão/JWT e carrega perfil de acesso
+9. Sistema redireciona para página inicial conforme perfil (RF002 — RBAC)
+10. Sessão autenticada iniciada com sucesso
 
 1. A tela de login é acessada pelo usuário
 2. As credenciais de acesso são informadas pelo usuário
@@ -507,7 +585,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 4. A página inicial é acessada pelo usuário
 5. As informações sobre parceiros e fornecedores são visualizadas pelo usuário
 
-### Critérios de aceite
+#### Fluxo Alternativo - Usuário Não Aprovado:
+1-7. [Até validação]
+7. Sistema verifica status e encontra status "pendente" ou "reprovado"
+8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
+9. Sistema oferece opção de contatar administrador
+10. Usuário não consegue autenticar
 
 | Critério |
 |---|
@@ -535,7 +618,18 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O gerente deve estar autenticado no sistema |
 | **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
-### Fluxo principal
+#### Fluxo Principal - Cadastrar Novo Usuário:
+1. Gerente acessa seção de gerenciamento de usuários
+2. Sistema valida perfil gerente (RN03 — RBAC)
+3. Gerente clica em "Novo Usuário"
+4. Sistema exibe formulário com campos: nome, e-mail, telefone, perfil (Coordenador Parceiros, Coordenador Fornecedores, Gerente)
+5. Gerente preenche todos os campos obrigatórios
+6. Gerente clica em "Criar"
+7. Sistema valida unicidade do e-mail
+8. Sistema cria usuário com status "pendente" (RN04) e gera senha temporária
+9. Sistema envia convite por e-mail com credenciais temporárias (RF015)
+10. Sistema exibe mensagem de sucesso
+11. Novo usuário aparece em fila de aprovação pendente
 
 1. A tela de cadastro de novos usuários é acessada pelo gerente
 2. Os dados do novo usuário são preenchidos pelo gerente
@@ -544,7 +638,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. O novo usuário é registrado pelo sistema
 6. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
-### Critérios de aceite
+#### Fluxo Alternativo - E-mail Duplicado:
+1-6. [Até validação]
+7. Sistema detecta e-mail já existente
+8. Sistema exibe aviso: "Este e-mail já está cadastrado"
+9. Gerente pode editar o e-mail ou cancelar
+10. Operação interrompida até correção
 
 | Critério |
 |---|
@@ -569,7 +668,21 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
 | **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
 
-### Fluxo principal
+#### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
+1. Coordenador acessa seção de cadastros (Parceiros ou Fornecedores)
+2. Sistema valida perfil (RN03)
+3. Coordenador clica em "Novo Parceiro" ou "Novo Fornecedor"
+4. Sistema exibe formulário com campos obrigatórios: nome, CPF/CNPJ, contato, localização, responsável ativo
+5. Coordenador preenche todos os campos obrigatórios
+6. Sistema valida formatação e unicidade de CPF/CNPJ (RN06)
+7. Coordenador seleciona responsável ativo da lista (RN07)
+8. Coordenador clica em "Salvar"
+9. Sistema inicia transação (ACID — RN10)
+10. Sistema cria registro com status "ativo"
+11. Sistema gera trilha de auditoria com usuário, data/hora e dados (RN10)
+12. Sistema confirma transação
+13. Sistema exibe mensagem: "[Tipo] cadastrado com sucesso"
+14. Novo registro aparece em listagens
 
 1. A ficha de novo parceiro ou fornecedor é preenchida pelo usuário (Coordenador ou Gerente)
 2. Um responsável ativo é associado ao cadastro pelo usuário (RN08)
@@ -577,7 +690,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 4. Todas as informações do parceiro ou fornecedor são acessadas pelo usuário
 5. A situação atual da relação entre o parceiro ou fornecedor e a empresa é acompanhada pelo usuário
 
-### Critérios de aceite
+#### Fluxo Principal - Excluir Registro:
+1. Coordenador seleciona registro
+2. Coordenador clica em "Excluir"
+3. Sistema valida permissão do perfil (RN08 — apenas Gerente ou Coordenador autorizado pode excluir)
+4. Sistema exibe confirmação: "Esta ação não pode ser desfeita"
+5. Coordenador confirma
+6. Sistema marca registro como deletado (soft delete) em vez de remover fisicamente
+7. Sistema gera trilha de auditoria (RN10)
+8. Sistema oculta registro de listagens (RN13)
+9. Sistema exibe mensagem de sucesso
 
 | Critério |
 |---|
@@ -602,7 +724,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
-### Fluxo principal
+#### Fluxo Principal - Buscar e Listar:
+1. Coordenador/Gerente acessa seção de Parceiros ou Fornecedores
+2. Sistema valida autenticação (RN01, RF001)
+3. Sistema exibe listagem padrão de registros (primeiros 20, ordenado por data)
+4. Usuário insere termo de busca (por nome ou CPF/CNPJ)
+5. Usuário clica em "Buscar" ou pressiona Enter
+6. Sistema filtra registros com termo (RN13 — apenas dados não excluídos)
+7. Sistema executa query com p95 <300ms (RNF-DES-01)
+8. Sistema exibe resultados em tabela com colunas: nome, CPF/CNPJ, responsável, status, data cadastro
+9. Sistema exibe número total de resultados
+10. Se nenhum resultado encontrado, Sistema exibe: "Nenhum resultado encontrado"
 
 1. Um parceiro previamente registrado é buscado pelo usuário (Gerente ou Coordenador) conforme RF010
 2. A opção de alteração de informações é selecionada pelo usuário
@@ -610,7 +742,14 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 4. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
 5. A linha temporal das alterações é visualizada pelo usuário
 
-### Critérios de aceite
+#### Fluxo Principal - Aplicar Filtros Avançados:
+1. Usuário clica em "Filtros Avançados"
+2. Sistema exibe painel com opções: data cadastro, responsável, status, região
+3. Usuário seleciona filtros desejados
+4. Usuário clica em "Aplicar"
+5. Sistema aplica todos os filtros combinados (AND logic)
+6. Sistema executa query otimizada (RNF-DES-01 — p95 <300ms para ≤100 registros)
+7. Sistema exibe resultados filtrados
 
 | Critério |
 |---|
@@ -624,7 +763,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 </div>
 ---
 
-## UC-05: Visualizar gráficos
+## UC-05: Registrar interação
 
 | Campo | Descrição |
 |---|---|
@@ -635,7 +774,19 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
-### Fluxo principal
+#### Fluxo Principal - Registrar Encontro/Interação:
+1. Coordenador visualiza registro de Parceiro/Fornecedor (UC-04)
+2. Coordenador clica em "Registrar Interação" ou "Novo Encontro"
+3. Sistema exibe formulário com campos: data do encontro, tipo (reunião, visita, telefonema, e-mail), descrição/observações, responsável autor (pré-preenchido com usuário logado)
+4. Coordenador preenche todos os campos (data, tipo, descrição)
+5. Coordenador clica em "Salvar Interação"
+6. Sistema valida obrigatoriedade de vínculo com entidade (RN09 — interação deve estar vinculada a parceiro/fornecedor válido)
+7. Sistema cria registro de interação com timestamp
+8. Sistema gera trilha de auditoria imutável (RN10)
+9. Sistema vincula automaticamente ao autor logado (RN09)
+10. Sistema atualiza histórico do parceiro/fornecedor
+11. Sistema exibe mensagem: "Interação registrada com sucesso"
+12. Coordenador pode visualizar interação imediatamente no histórico da entidade
 
 1. A página de gráficos é acessada pelo usuário
 2. O período de análise é selecionado pelo usuário
@@ -658,9 +809,21 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
   </sup>
 </div>
 
----
+#### Fluxo Alternativo - Entidade Inativa:
+1-6. [Até validação]
+6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
+7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
+8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
+9. Operação bloqueada até reativação
 
-## UC-06: Consultar histórico
+#### Fluxo Alternativo - Campos Incompletos:
+1-5. [Até validação]
+5. Coordenador tenta salvar sem preencher campos obrigatórios
+6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
+7. Operação bloqueada até correção
+8. Usuário completa campos e retenta
+
+## UC-06: Aprovar alterações críticas
 
 | Campo | Descrição |
 |---|---|
@@ -671,7 +834,23 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
 | **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
-### Fluxo principal
+#### Fluxo Principal - Aprovar Solicitação:
+1. Gerente acessa seção "Aprovações Pendentes"
+2. Sistema valida perfil Gerente (RN05, RN03)
+3. Sistema lista todas as solicitações com status "pendente" (RN11)
+4. Gerente seleciona uma solicitação (ex: mudança de responsável de parceiro)
+5. Sistema exibe detalhes: tipo de mudança, dados anterior/novo, solicitante, data da solicitação
+6. Gerente revisa comparativo versões (dados antes e depois) (RF013)
+7. Gerente clica em "Aprovar"
+8. Sistema exibe campo opcional para justificativa (RN12)
+9. Gerente (opcionalmente) insere justificativa
+10. Gerente confirma
+11. Sistema registra decisor, data/hora, justificativa e resultado (RN12)
+12. Sistema aplica a mudança no banco de dados (transação ACID — RN10)
+13. Sistema gera trilha de auditoria da aprovação (RN10)
+14. Sistema envia notificação ao solicitante (RF015, RN14)
+15. Status da solicitação muda para "aprovada"
+16. Sistema exibe mensagem de sucesso
 
 1. A página de históricos é acessada pelo usuário
 2. O parceiro ou fornecedor desejado é buscado pelo usuário
@@ -900,14 +1079,6 @@ _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futu
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
-
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
-
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
 Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
@@ -918,6 +1089,11 @@ g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 b
 
 g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
+PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
+. <br>
+
+SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira
+. <br><br>
 # <a name="c9"></a>Anexos
 
 _Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)_
