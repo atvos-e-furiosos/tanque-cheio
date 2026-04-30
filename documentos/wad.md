@@ -568,22 +568,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
 #### Fluxo Principal:
-1. Usuário acessa tela de login
-2. Sistema exibe campos de e-mail e senha
-3. Usuário insere e-mail válido
-4. Usuário insere senha
-5. Usuário clica em "Entrar"
-6. Sistema valida credenciais contra banco (RN01, RN02)
-7. Sistema verifica status de aprovação do usuário
-8. Sistema gera sessão/JWT e carrega perfil de acesso
-9. Sistema redireciona para página inicial conforme perfil (RF002 — RBAC)
-10. Sessão autenticada iniciada com sucesso
-
 1. A tela de login é acessada pelo usuário
-2. As credenciais de acesso são informadas pelo usuário
-3. A entrada no sistema é confirmada pelo usuário
-4. A página inicial é acessada pelo usuário
-5. As informações sobre parceiros e fornecedores são visualizadas pelo usuário
+2. O e-mail e a senha são inseridos pelo usuário nos campos exibidos
+3. A entrada no sistema é confirmada pelo usuário ao clicar em "Entrar"
+4. As credenciais são validadas e o perfil de acesso é carregado
+5. O redirecionamento para a página inicial é realizado conforme o perfil do usuário
+6. A sessão autenticada é iniciada pelo usuário
 
 #### Fluxo Alternativo - Usuário Não Aprovado:
 1-7. [Até validação]
@@ -591,6 +581,19 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
 9. Sistema oferece opção de contatar administrador
 10. Usuário não consegue autenticar
+
+### Fluxo alternativo — senha incorreta
+1. As credenciais são inseridas e a entrada é confirmada pelo usuário
+2. A senha incorreta é identificada pelo sistema
+3. A mensagem de erro de autenticação é visualizada pelo usuário
+4. O campo de senha é corrigido e preenchido novamente pelo usuário
+5. A entrada é retentada pelo usuário
+
+### Fluxo alternativo — campos obrigatórios não preenchidos 
+1. A tentativa de entrada é realizada pelo usuário sem o preenchimento de todos os campos
+2. A mensagem de campo obrigatório não preenchido é visualizada pelo usuário
+3. Os campos ausentes são preenchidos pelo usuário
+4. A entrada é retentada pelo usuário
 
 | Critério |
 |---|
@@ -619,24 +622,13 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
 #### Fluxo Principal - Cadastrar Novo Usuário:
-1. Gerente acessa seção de gerenciamento de usuários
-2. Sistema valida perfil gerente (RN03 — RBAC)
-3. Gerente clica em "Novo Usuário"
-4. Sistema exibe formulário com campos: nome, e-mail, telefone, perfil (Coordenador Parceiros, Coordenador Fornecedores, Gerente)
-5. Gerente preenche todos os campos obrigatórios
-6. Gerente clica em "Criar"
-7. Sistema valida unicidade do e-mail
-8. Sistema cria usuário com status "pendente" (RN04) e gera senha temporária
-9. Sistema envia convite por e-mail com credenciais temporárias (RF015)
-10. Sistema exibe mensagem de sucesso
-11. Novo usuário aparece em fila de aprovação pendente
-
-1. A tela de cadastro de novos usuários é acessada pelo gerente
-2. Os dados do novo usuário são preenchidos pelo gerente
-3. O perfil de acesso do novo usuário é definido pelo gerente (Coordenador ou Gerente)
-4. O cadastro é confirmado pelo gerente
-5. O novo usuário é registrado pelo sistema
-6. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
+1. A seção de gerenciamento de usuários é acessada pelo gerente
+2. A opção "Novo Usuário" é selecionada pelo gerente
+3. O formulário com os campos obrigatórios é preenchido pelo gerente 
+4. O perfil de acesso do novo usuário é definido pelo gerente (Coordenador ou Gerente)
+5. O cadastro é confirmado pelo gerente ao clicar em "Criar"
+6. O novo usuário é registrado pelo sistema
+7. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
 #### Fluxo Alternativo - E-mail Duplicado:
 1-6. [Até validação]
@@ -669,28 +661,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
 
 #### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
-1. Coordenador acessa seção de cadastros (Parceiros ou Fornecedores)
-2. Sistema valida perfil (RN03)
-3. Coordenador clica em "Novo Parceiro" ou "Novo Fornecedor"
-4. Sistema exibe formulário com campos obrigatórios: nome, CPF/CNPJ, contato, localização, responsável ativo
-5. Coordenador preenche todos os campos obrigatórios
-6. Sistema valida formatação e unicidade de CPF/CNPJ (RN06)
-7. Coordenador seleciona responsável ativo da lista (RN07)
-8. Coordenador clica em "Salvar"
-9. Sistema inicia transação (ACID — RN10)
-10. Sistema cria registro com status "ativo"
-11. Sistema gera trilha de auditoria com usuário, data/hora e dados (RN10)
-12. Sistema confirma transação
-13. Sistema exibe mensagem: "[Tipo] cadastrado com sucesso"
-14. Novo registro aparece em listagens
+1. A seção de cadastros é acessada pelo coordenador
+2. A opção "Novo Parceiro" ou "Novo Fornecedor" é selecionada pelo coordenador
+3. O formulário com os campos obrigatórios é preenchido pelo coordenador (nome, CPF/CNPJ, contato, localização)
+4. Um responsável ativo é selecionado pelo coordenador na lista disponível (RN08)
+5. O cadastro é salvo pelo coordenador ao clicar em "Salvar"
+6. A mensagem de confirmação de cadastro bem-sucedido é visualizada pelo coordenador
+7. O novo registro é localizado pelo coordenador nas listagens do sistema
 
-1. A ficha de novo parceiro ou fornecedor é preenchida pelo usuário (Coordenador ou Gerente)
-2. Um responsável ativo é associado ao cadastro pelo usuário (RN08)
-3. O cadastro é salvo pelo usuário
-4. Todas as informações do parceiro ou fornecedor são acessadas pelo usuário
-5. A situação atual da relação entre o parceiro ou fornecedor e a empresa é acompanhada pelo usuário
 
-#### Fluxo Principal - Excluir Registro:
+#### Fluxo Alternativo - Excluir Registro:
 1. Coordenador seleciona registro
 2. Coordenador clica em "Excluir"
 3. Sistema valida permissão do perfil (RN08 — apenas Gerente ou Coordenador autorizado pode excluir)
@@ -713,7 +693,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 </div>
 ---
 
-## UC-04: Registrar alterações
+## UC-04: Registrar alterações e realizar busca
 
 | Campo | Descrição |
 |---|---|
@@ -724,25 +704,18 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
-#### Fluxo Principal - Buscar e Listar:
-1. Coordenador/Gerente acessa seção de Parceiros ou Fornecedores
-2. Sistema valida autenticação (RN01, RF001)
-3. Sistema exibe listagem padrão de registros (primeiros 20, ordenado por data)
-4. Usuário insere termo de busca (por nome ou CPF/CNPJ)
-5. Usuário clica em "Buscar" ou pressiona Enter
-6. Sistema filtra registros com termo (RN13 — apenas dados não excluídos)
-7. Sistema executa query com p95 <300ms (RNF-DES-01)
-8. Sistema exibe resultados em tabela com colunas: nome, CPF/CNPJ, responsável, status, data cadastro
-9. Sistema exibe número total de resultados
-10. Se nenhum resultado encontrado, Sistema exibe: "Nenhum resultado encontrado"
+#### Fluxo Principal - Buscar, listar e alterar:
+1. A seção de parceiros ou fornecedores é acessada pelo usuário
+2. O termo de busca é inserido pelo usuário (por nome ou CPF/CNPJ)
+3. A busca é confirmada pelo usuário ao clicar em "Buscar" ou pressionar Enter
+4. Os resultados filtrados são visualizados pelo usuário em tabela com nome, CPF/CNPJ, responsável, status e data de cadastro
+5. O número total de resultados encontrados é verificado pelo usuário
+6. A opção de alteração de informações é selecionada pelo usuário
+7. As alterações desejadas são realizadas pelo usuário
+8. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
+9. A linha temporal das alterações é visualizada pelo usuário
 
-1. Um parceiro previamente registrado é buscado pelo usuário (Gerente ou Coordenador) conforme RF010
-2. A opção de alteração de informações é selecionada pelo usuário
-3. As alterações desejadas são realizadas pelo usuário
-4. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
-5. A linha temporal das alterações é visualizada pelo usuário
-
-#### Fluxo Principal - Aplicar Filtros Avançados:
+#### Fluxo Alternativo - Aplicar Filtros Avançados:
 1. Usuário clica em "Filtros Avançados"
 2. Sistema exibe painel com opções: data cadastro, responsável, status, região
 3. Usuário seleciona filtros desejados
@@ -775,24 +748,26 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
 #### Fluxo Principal - Registrar Encontro/Interação:
-1. Coordenador visualiza registro de Parceiro/Fornecedor (UC-04)
-2. Coordenador clica em "Registrar Interação" ou "Novo Encontro"
-3. Sistema exibe formulário com campos: data do encontro, tipo (reunião, visita, telefonema, e-mail), descrição/observações, responsável autor (pré-preenchido com usuário logado)
-4. Coordenador preenche todos os campos (data, tipo, descrição)
-5. Coordenador clica em "Salvar Interação"
-6. Sistema valida obrigatoriedade de vínculo com entidade (RN09 — interação deve estar vinculada a parceiro/fornecedor válido)
-7. Sistema cria registro de interação com timestamp
-8. Sistema gera trilha de auditoria imutável (RN10)
-9. Sistema vincula automaticamente ao autor logado (RN09)
-10. Sistema atualiza histórico do parceiro/fornecedor
-11. Sistema exibe mensagem: "Interação registrada com sucesso"
-12. Coordenador pode visualizar interação imediatamente no histórico da entidade
+1. O registro do parceiro ou fornecedor desejado é acessado pelo coordenador
+2. A opção "Registrar Interação" é selecionada pelo coordenador
+3. O formulário de interação é preenchido pelo coordenador (data, tipo e descrição)
+4. A interação é salva pelo coordenador ao clicar em "Salvar Interação"
+5. A mensagem de confirmação de registro bem-sucedido é visualizada pelo coordenador
+6. A interação registrada é visualizada pelo coordenador no histórico da entidade
 
-1. A página de gráficos é acessada pelo usuário
-2. O período de análise é selecionado pelo usuário
-3. Os dados são filtrados por parceiros ou fornecedores pelo usuário
-4. Os gráficos são renderizados pelo sistema
-5. Os gráficos são analisados pelo usuário
+#### Fluxo Alternativo - Entidade Inativa:
+1-6. [Até validação]
+6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
+7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
+8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
+9. Operação bloqueada até reativação
+
+#### Fluxo Alternativo - Campos Incompletos:
+1-5. [Até validação]
+5. Coordenador tenta salvar sem preencher campos obrigatórios
+6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
+7. Operação bloqueada até correção
+8. Usuário completa campos e retenta
 
 ### Critérios de aceite
 
@@ -809,19 +784,6 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
   </sup>
 </div>
 
-#### Fluxo Alternativo - Entidade Inativa:
-1-6. [Até validação]
-6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
-7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
-8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
-9. Operação bloqueada até reativação
-
-#### Fluxo Alternativo - Campos Incompletos:
-1-5. [Até validação]
-5. Coordenador tenta salvar sem preencher campos obrigatórios
-6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
-7. Operação bloqueada até correção
-8. Usuário completa campos e retenta
 
 ## UC-06: Aprovar alterações críticas
 
@@ -835,26 +797,24 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
 #### Fluxo Principal - Aprovar Solicitação:
-1. Gerente acessa seção "Aprovações Pendentes"
-2. Sistema valida perfil Gerente (RN05, RN03)
-3. Sistema lista todas as solicitações com status "pendente" (RN11)
-4. Gerente seleciona uma solicitação (ex: mudança de responsável de parceiro)
-5. Sistema exibe detalhes: tipo de mudança, dados anterior/novo, solicitante, data da solicitação
-6. Gerente revisa comparativo versões (dados antes e depois) (RF013)
-7. Gerente clica em "Aprovar"
-8. Sistema exibe campo opcional para justificativa (RN12)
-9. Gerente (opcionalmente) insere justificativa
-10. Gerente confirma
-11. Sistema registra decisor, data/hora, justificativa e resultado (RN12)
-12. Sistema aplica a mudança no banco de dados (transação ACID — RN10)
-13. Sistema gera trilha de auditoria da aprovação (RN10)
-14. Sistema envia notificação ao solicitante (RF015, RN14)
-15. Status da solicitação muda para "aprovada"
-16. Sistema exibe mensagem de sucesso
+1. A seção de aprovações pendentes é acessada pelo gerente
+2. A solicitação desejada é selecionada pelo gerente na lista de pendências
+3. Os detalhes da solicitação são revisados pelo gerente (tipo de mudança, dados anterior e novo, solicitante e data)
+4. A aprovação é confirmada pelo gerente ao clicar em "Aprovar"
+5. A justificativa é inserida pelo gerente, caso julgada necessária
+6. A confirmação final é realizada pelo gerente
+7. A notificação de aprovação é recebida pelo solicitante
+8. A mudança aprovada é visualizada pelo gerente com status atualizado
 
-1. A página de históricos é acessada pelo usuário
-2. O parceiro ou fornecedor desejado é buscado pelo usuário
-3. A linha temporal de alterações das informações é visualizada pelo usuário
+
+### Fluxo alternativo — rejeitar solicitação 
+1. A solicitação pendente é acessada e revisada pelo gerente
+2. A opção de rejeição é selecionada pelo gerente
+3. A justificativa da rejeição é inserida pelo gerente
+4. A rejeição é confirmada pelo gerente
+5. A notificação de rejeição é recebida pelo solicitante
+6. O status da solicitação é visualizado pelo gerente como rejeitado
+
 
 ### Critérios de aceite
 
@@ -870,6 +830,46 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
   <img src="../assets/UC-06.png">
   </sup>
 </div>
+
+## UC-07: Consultar histórico
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF008 |
+| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
+| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
+
+### Fluxo principal
+1. A página de históricos é acessada pelo usuário
+2. O parceiro ou fornecedor desejado é buscado pelo usuário
+3. O registro correspondente é selecionado pelo usuário nos resultados exibidos
+4. A linha temporal de alterações das informações é visualizada pelo usuário
+5. Os detalhes de cada entrada da linha temporal são acessados pelo usuário
+
+### Fluxo alternativo — nenhum histórico encontrado
+1. O parceiro ou fornecedor desejado é buscado pelo usuário
+2. A ausência de registros históricos vinculados à entidade buscada é identificada pelo sistema
+3. A mensagem informativa de nenhum histórico encontrado é visualizada pelo usuário
+4. Uma nova busca é realizada pelo usuário com critérios ajustados
+
+### Fluxo alternativo — parceiro não localizado
+1. O termo de busca é inserido pelo usuário
+2. A ausência de registros correspondentes ao termo informado é identificada pelo sistema
+3. A mensagem de nenhum resultado encontrado é visualizada pelo usuário
+4. O termo de busca é corrigido e a busca é retentada pelo usuário
+
+### Critérios de aceite
+
+| Critério |
+|---|
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
+| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
