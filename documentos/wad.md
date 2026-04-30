@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="assets/logointeli.png">
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
@@ -47,8 +47,15 @@
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
 &emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+<div align="center">
+  <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
+  <img src="assets/Infográfico 5 Forças de Porters.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-![alt text](<../assets/Infográfico 5 Forças de Porters.png>)
+</div>
+
+
 
 #### Ameaça de novos entrantes - Intensidade Média.
 
@@ -81,9 +88,10 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/swot.png">
+  <img src="assets/swot.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
 &emsp;Na imagem, é apresentada uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. Pela matriz, é mostrado como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
@@ -118,10 +126,11 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 &emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
 <div align="center">
-  <sub>Imagem 2 - Canvas da proposta de valor- ATVOS</sub>
-  <img src="../assets/canvasValor.png">
+  <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
+  <img src="assets/ValuePropositionCanvas.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
 &emsp;Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, esses aspectos foram relacionados às funcionalidades da aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
@@ -131,10 +140,11 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 &emsp;A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Pela organização desses fatores e pelo cruzamento dessas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
 
 <div align="center">
-  <sub>Imagem 3 - Matriz de Riscos- ATVOS</sub>
-  <img src="../assets/Matriz_De_Risco.png">
+  <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
+  <img src="assets/Matriz_De_Risco.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-  </sup>
 </div>
 
 ### Ameaças (Riscos)
@@ -224,21 +234,24 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 &emsp;As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
-  <sub>Imagem 4 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Coordenador_Fornecedores.png">
-  </sup>
+  <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
+  <img src="assets/Persona_Coordenador_Fornecedores.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 5 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Coordenador_Parceiros.png">
-  </sup>
+  <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
+  <img src="assets/Persona_Coordenador_Parceiros.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 6 - Análise SWOT - ATVOS</sub>
-  <img src="../assets/Persona_Gerente.png">
-  </sup>
+  <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
+  <img src="assets/Persona_Gerente.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 &emsp;As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Por elas, são compreendidas de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, sendo direcionado o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
