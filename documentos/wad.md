@@ -47,6 +47,7 @@
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
 &emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
   <img src="assets/Infográfico 5 Forças de Porters.png">
@@ -79,10 +80,10 @@
 
 &emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
 
-Strengths (Forças): diferenciais e pontos fortes do negócio.
-Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
-Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
-Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
+- Strengths (Forças): diferenciais e pontos fortes do negócio.
+- Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
+- Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
+- Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
@@ -96,33 +97,34 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-1. Problema Identificado
+#### Problema Identificado
 
 &emsp;O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Por essa fragmentação, a tomada de decisões ágil é impedida e o risco de inconsistências nos dados de parceiros e fornecedores é aumentado.
 
-2. Dados Disponíveis
+#### Dados Disponíveis
 
 &emsp;Não se aplica.
 
-3. Solução Proposta
+#### Solução Proposta
 
 &emsp;É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. Pela plataforma, o cadastro, a edição e a consulta de registros poderão ser realizados por usuários administradores de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
 
-4. Forma de Utilização da Solução
+#### Forma de Utilização da Solução
 
 &emsp;O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, o registro de informações sobre parceiros e fornecedores poderá ser realizado pelo usuário, bem como sua visualização nos dashboards correspondentes e sua consulta por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
 
-5. Benefícios Esperados
+#### Benefícios Esperados
 
 &emsp;Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. Pela redução da dispersão de dados, contribuição direta deverá ser gerada para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
 
-6. Critérios de Sucesso e Forma de Avaliação
+#### Critérios de Sucesso e Forma de Avaliação
 
 &emsp;A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
 &emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
+
 <div align="center">
   <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
   <img src="assets/ValuePropositionCanvas.png">
@@ -145,9 +147,9 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 </div>
 
-### Ameaças (Riscos)
+#### Ameaças (Riscos)
 
-### Problema com banco de dados
+###### Problema com banco de dados
 
 - Probabilidade: 30
 - Impacto: Muito alto
@@ -156,7 +158,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Modelagem dos dados de acordo com os modelos de uso e backups regulares.
   - Mitigação/Contingência: Plano de recuperação de desastres
 
-### Erro técnico de aplicação
+##### Erro técnico de aplicação
 
 - Probabilidade: 70
 - Impacto: Alto
@@ -165,7 +167,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Implementar testes abrangentes e revisões de código.
   - Mitigação/Contingência: Manter controle de versão (Git) para rollback e processo ágil de hotfix.
 
-### Erro de design
+##### Erro de design
 
 - Probabilidade: 10
 - Impacto: Muito baixo
@@ -174,7 +176,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Basear design em princípios de UI, validar com usuários e seguir guia de estilos
   - Mitigação/Contingência: Usar variáveis de CSS de fácil alteração
 
-### Interface mal otimizada
+##### Interface mal otimizada
 
 - Probabilidade: 50
 - Impacto: Moderado
@@ -183,7 +185,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Seguir guia de estilos e realizar revisões de design.
   - Mitigação/Contingência: Auditorias de UI periódicas para identificar e corrigir inconsistências.
 
-### Problemas de desempenho
+##### Problemas de desempenho
 
 - Probabilidade: 30
 - Impacto: Baixo
@@ -192,7 +194,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Realizar testes e projetar otimização do sistema
   - Mitigação/Contingência: Priorizar correções críticas
 
-### Atraso nos entregáveis do projeto
+##### Atraso nos entregáveis do projeto
 
 - Probabilidade: 50
 - Impacto: Alto
@@ -201,27 +203,27 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   - Prevenção: Planejar sprints com tarefas realistas e manter contato constante com o parceiro de projeto
   - Mitigação/Contingência: Realizar um planejamento conciso e manter backlog flexível para ajustes e feedbacks
 
-## Oportunidades
+#### Oportunidades
 
-### Aprender segurança e integração de dados
+##### Aprender segurança e integração de dados
 
 - Probabilidade: 50
 - Impacto: Moderado
 - Justificativa: Ao compreender como proteger e integrar dados a aplicações de sistemas futuros, o projeto é melhor arquitetado e aplicável a contextos reais.
 
-### Melhorar a experiência do usuário
+##### Melhorar a experiência do usuário
 
 - Probabilidade: 50
 - Impacto: Moderado
 - Justificativa: Criar um design coeso e limpo, de forma a ser intuitivo para o usuário e facilitar sua navegação
 
-### Solução completa e alinhada às expectativas do parceiro
+##### Solução completa e alinhada às expectativas do parceiro
 
 - Probabilidade: 70
 - Impacto: Muito alto
 - Justificativa: Foco em entregar uma solução que atenda todas as dores do parceiro e alinhado às suas expectativas
 
-### Integração de Inteligência Artificial
+##### Integração de Inteligência Artificial
 
 - Probabilidade: 10
 - Impacto: Alto
@@ -229,7 +231,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 ## 2.2. Personas (sprint 1)
 
-&emsp;As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
+&emsp;As personas são representações fictícios e detalhadas , criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
   <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
@@ -260,7 +262,7 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
 
 ## 2.3. User Stories (sprints 1 a 5)
 
-# User Stories — T28 G01 | ATVOS
+### User Stories — T28 G01 | ATVOS
 
 Identificação | US01
 --- | ---
@@ -422,11 +424,9 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
-
-_Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
-
  
-&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade._
+&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
+
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
 
 <div align="center">
@@ -451,10 +451,9 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 | RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
-
-</div>
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -478,6 +477,7 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 | RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.       | RF015                    |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 &emsp;Com essa estrutura, cada RN pode ser convertido em ao menos um teste automatizado de service ou endpoint, garantindo rastreabilidade entre especificação, implementação e validação.
 
@@ -497,6 +497,7 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 | ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                                                 | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.    | Checklist de entrega do sprint               |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
+</div> 
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
