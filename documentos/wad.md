@@ -560,11 +560,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Gerente de Operações, Coordenador de Parceiros, Coordenador de Fornecedores |
-| **Atores secundários** | Serviço de autenticação |
-| **Pré-requisitos** | Usuário previamente cadastrado e aprovado; credenciais válidas |
-| **Pós-requisitos** | Sessão autenticada iniciada; perfil carregado para autorização |
-| **RF relacionados** | RF001, RF002 |
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
+| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
 #### Fluxo Principal:
 1. Usuário acessa tela de login
@@ -578,13 +579,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. Sistema redireciona para página inicial conforme perfil (RF002 — RBAC)
 10. Sessão autenticada iniciada com sucesso
 
-#### Fluxo Alternativo - Credenciais Inválidas:
-1-5. [Igual ao fluxo principal]
-6. Sistema valida credenciais e falha em validação de hash
-7. Sistema exibe mensagem genérica: "E-mail ou senha inválidos"
-8. Sistema **não** informa qual campo está errado (segurança — RN02)
-9. Usuário permanece em tela de login
-10. Usuário pode tentar novamente
+1. A tela de login é acessada pelo usuário
+2. As credenciais de acesso são informadas pelo usuário
+3. A entrada no sistema é confirmada pelo usuário
+4. A página inicial é acessada pelo usuário
+5. As informações sobre parceiros e fornecedores são visualizadas pelo usuário
 
 #### Fluxo Alternativo - Usuário Não Aprovado:
 1-7. [Até validação]
@@ -593,15 +592,31 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. Sistema oferece opção de contatar administrador
 10. Usuário não consegue autenticar
 
-## UC-02: Gerenciar usuários
+| Critério |
+|---|
+| O login deve ser realizado com sucesso quando as credenciais forem válidas |
+| O usuário deve estar previamente cadastrado no sistema |
+| Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
+| A senha deve estar armazenada de forma criptografada no banco de dados |
+
+<div align="center">
+  <sub>Imagem 7 - UC-01 - ATVOS</sub>
+  <img src="../assets/UC-01.png">
+  </sup>
+</div>
+
+---
+
+## UC-02: Gerenciar acesso
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Gerente de Operações |
-| **Atores secundários** | Serviço de usuários |
-| **Pré-requisitos** | Gerente autenticado e autorizado |
-| **Pós-requisitos** | Usuário cadastrado e/ou aprovado/reprovado com registro de decisão |
-| **RF relacionados** | RF003, RF004, RF015 |
+| **Ator principal** | Gerente |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RN02 |
+| **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
+| **Pré-condição** | O gerente deve estar autenticado no sistema |
+| **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
 #### Fluxo Principal - Cadastrar Novo Usuário:
 1. Gerente acessa seção de gerenciamento de usuários
@@ -616,19 +631,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 10. Sistema exibe mensagem de sucesso
 11. Novo usuário aparece em fila de aprovação pendente
 
-#### Fluxo Principal - Aprovar/Reprovar Usuário:
-1. Gerente acessa fila de usuários pendentes
-2. Sistema lista usuários com status "pendente" (RN04)
-3. Gerente seleciona um usuário pendente
-4. Sistema exibe perfil com dados e opções: "Aprovar" ou "Reprovar"
-5. Gerente clica em "Aprovar" (ou "Reprovar")
-6. Sistema exibe campo opcional para justificativa (RN12)
-7. Gerente (opcionalmente) insere justificativa
-8. Gerente confirma
-9. Sistema registra decisor, data/hora e justificativa (RN12)
-10. Sistema gera trilha de auditoria imutável (RN10)
-11. Sistema envia notificação ao solicitante (RF015, RN14)
-12. Status do usuário muda para "aprovado" ou "reprovado"
+1. A tela de cadastro de novos usuários é acessada pelo gerente
+2. Os dados do novo usuário são preenchidos pelo gerente
+3. O perfil de acesso do novo usuário é definido pelo gerente (Coordenador ou Gerente)
+4. O cadastro é confirmado pelo gerente
+5. O novo usuário é registrado pelo sistema
+6. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
 #### Fluxo Alternativo - E-mail Duplicado:
 1-6. [Até validação]
@@ -637,22 +645,28 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. Gerente pode editar o e-mail ou cancelar
 10. Operação interrompida até correção
 
-#### Fluxo Alternativo - Gerente sem Autorização:
-1. Usuário não gerente tenta acessar gerenciamento de usuários
-2. Sistema valida perfil (RN03)
-3. Sistema retorna 403 Forbidden
-4. Sistema exibe mensagem: "Acesso negado. Apenas Gerentes podem gerenciar usuários."
-5. Usuário redirecionado para página inicial
+| Critério |
+|---|
+| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes |
+| O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
-## UC-03: Manter cadastro de parceiros/fornecedores
+<div align="center">
+  <sub>Imagem 8 - UC-02 - ATVOS</sub>
+  <img src="../assets/UC-02.png">
+  </sup>
+</div>
+---
+
+## UC-03: Cadastro de parceiros e fornecedores
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Coordenadores, Gerente de Operações |
-| **Atores secundários** | Serviço de cadastro, serviço de validação de documentos |
-| **Pré-requisitos** | Usuário autenticado; responsável ativo disponível |
-| **Pós-requisitos** | Registro criado/alterado/excluído conforme permissão; auditoria atualizada |
-| **RF relacionados** | RF005, RF006, RF008, RF009, RF011 |
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF008, RF009 |
+| **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
+| **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
+| **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
 
 #### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
 1. Coordenador acessa seção de cadastros (Parceiros ou Fornecedores)
@@ -670,17 +684,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 13. Sistema exibe mensagem: "[Tipo] cadastrado com sucesso"
 14. Novo registro aparece em listagens
 
-#### Fluxo Principal - Editar Registro:
-1. Coordenador acessa listagem de Parceiros ou Fornecedores
-2. Coordenador seleciona registro existente
-3. Sistema exibe formulário pré-preenchido com dados atuais
-4. Coordenador altera campo(s) desejado(s)
-5. Coordenador clica em "Salvar Alterações"
-6. Sistema valida dados novos (CPF/CNPJ ainda único — RN06)
-7. **Se alteração é crítica** (ex: mudança de responsável, exclusão lógica): sistema cria solicitação de aprovação (RF013) e exibe "Aguardando aprovação gerencial"
-8. **Se alteração é não-crítica**: sistema aplica mudança imediatamente
-9. Sistema gera trilha de auditoria com antes/depois (RN10)
-10. Sistema exibe confirmação
+1. A ficha de novo parceiro ou fornecedor é preenchida pelo usuário (Coordenador ou Gerente)
+2. Um responsável ativo é associado ao cadastro pelo usuário (RN08)
+3. O cadastro é salvo pelo usuário
+4. Todas as informações do parceiro ou fornecedor são acessadas pelo usuário
+5. A situação atual da relação entre o parceiro ou fornecedor e a empresa é acompanhada pelo usuário
 
 #### Fluxo Principal - Excluir Registro:
 1. Coordenador seleciona registro
@@ -693,29 +701,28 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. Sistema oculta registro de listagens (RN13)
 9. Sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo - CPF/CNPJ Duplicado:
-1-6. [Até validação]
-6. Sistema detecta CPF/CNPJ já existente
-7. Sistema exibe alerta: "Este CPF/CNPJ já está cadastrado (Duplicidade bloqueada)"
-8. Sistema oferece opção de "Ver Registro Existente" ou "Cancelar"
-9. Operação bloqueada
+| Critério |
+|---|
+| O cadastro deve ser realizado por usuário autenticado com perfil que possua permissão de escrita |
+| Um responsável ativo deve ser identificado e associado ao cadastro (RN09) |
 
-#### Fluxo Alternativo - Responsável Ativo Não Disponível:
-1-7. [Até seleção de responsável]
-7. Coordenador tenta salvar sem responsável ativo
-8. Sistema valida e retorna erro (RN07)
-9. Sistema exibe mensagem: "Responsável ativo é obrigatório. Nenhum responsável disponível."
-10. Coordenador deve criar/aprovar responsável antes de prosseguir
+<div align="center">
+  <sub>Imagem 9 - UC-03 - ATVOS</sub>
+  <img src="../assets/UC-03.png">
+  </sup>
+</div>
+---
 
-## UC-04: Consultar base de parceiros/fornecedores
+## UC-04: Registrar alterações
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Coordenadores, Gerente de Operações |
-| **Atores secundários** | Serviço de consulta |
-| **Pré-requisitos** | Usuário autenticado |
-| **Pós-requisitos** | Lista filtrada e detalhamento exibidos conforme permissões |
-| **RF relacionados** | RF007 |
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
+| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
 #### Fluxo Principal - Buscar e Listar:
 1. Coordenador/Gerente acessa seção de Parceiros ou Fornecedores
@@ -729,12 +736,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. Sistema exibe número total de resultados
 10. Se nenhum resultado encontrado, Sistema exibe: "Nenhum resultado encontrado"
 
-#### Fluxo Principal - Visualizar Detalhes:
-1. Usuário clica em um registro na listagem
-2. Sistema exibe tela de visualização com todos os dados: cadastrais, responsável, data cadastro, histórico de interações
-3. Sistema valida permissão do usuário para visualizar este registro (RN03 — alguns dados podem ser restritos por perfil)
-4. Sistema exibe botões de ação conforme perfil: Editar, Excluir, Registrar Interação (UC-05), Ver Histórico (UC-05)
-5. Usuário pode voltar à listagem ou executar ação
+1. Um parceiro previamente registrado é buscado pelo usuário (Gerente ou Coordenador) conforme RF010
+2. A opção de alteração de informações é selecionada pelo usuário
+3. As alterações desejadas são realizadas pelo usuário
+4. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
+5. A linha temporal das alterações é visualizada pelo usuário
 
 #### Fluxo Principal - Aplicar Filtros Avançados:
 1. Usuário clica em "Filtros Avançados"
@@ -745,27 +751,28 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. Sistema executa query otimizada (RNF-DES-01 — p95 <300ms para ≤100 registros)
 7. Sistema exibe resultados filtrados
 
-#### Fluxo Alternativo - Acesso Negado:
-1. Usuário com perfil "viewer" tenta acessar dados sensíveis
-2. Sistema valida RN03 (RBAC)
-3. Sistema retorna 403 Forbidden
-4. Sistema exibe mensagem: "Seu perfil não tem permissão para este dado"
+| Critério |
+|---|
+| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006) |
+| O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
 
-#### Fluxo Alternativo - Listagem Vazia:
-1-7. [Após filtro ou busca]
-7. Sistema não encontra resultados
-9. Sistema exibe: "Nenhum parceiro/fornecedor encontrado com estes critérios"
-10. Usuário pode limpar filtros e tentar novamente
+<div align="center">
+  <sub>Imagem 10 - UC-04 - ATVOS</sub>
+  <img src="../assets/UC-04.png">
+  </sup>
+</div>
+---
 
 ## UC-05: Registrar interação
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Coordenadores, Gerente de Operações |
-| **Atores secundários** | Serviço de interações |
-| **Pré-requisitos** | Entidade parceira/fornecedora existente e ativa |
-| **Pós-requisitos** | Interação registrada e vinculada ao autor; trilha histórica atualizada |
-| **RF relacionados** | RF010, RF011 |
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF007, RF009 |
+| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
 #### Fluxo Principal - Registrar Encontro/Interação:
 1. Coordenador visualiza registro de Parceiro/Fornecedor (UC-04)
@@ -781,15 +788,26 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 11. Sistema exibe mensagem: "Interação registrada com sucesso"
 12. Coordenador pode visualizar interação imediatamente no histórico da entidade
 
-#### Fluxo Principal - Visualizar Histórico de Interações:
-1. Coordenador seleciona Parceiro/Fornecedor
-2. Sistema exibe seção "Histórico de Interações"
-3. Sistema lista todas as interações vinculadas a este registro, ordenadas por data descrescente (RF011, RN10)
-4. Para cada interação, Sistema exibe: data, tipo, descrição, autor, data de registro
-5. Usuário pode filtrar por período (data início — data fim)
-6. Usuário pode filtrar por tipo de interação
-7. Sistema executa filtro (RN13 — apenas dados não excluídos)
-8. Sistema exibe resultados filtrados
+1. A página de gráficos é acessada pelo usuário
+2. O período de análise é selecionado pelo usuário
+3. Os dados são filtrados por parceiros ou fornecedores pelo usuário
+4. Os gráficos são renderizados pelo sistema
+5. Os gráficos são analisados pelo usuário
+
+### Critérios de aceite
+
+| Critério  |
+|---|
+| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
+| A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
+| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
+
+<div align="center">
+  <sub>Imagem 11 - UC-05 - ATVOS</sub>
+  <img src="../assets/UC-05.png">
+  </sup>
+</div>
 
 #### Fluxo Alternativo - Entidade Inativa:
 1-6. [Até validação]
@@ -809,11 +827,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 | Campo | Descrição |
 |---|---|
-| **Atores** | Gerente de Operações |
-| **Atores secundários** | Serviço de aprovações, serviço de notificações |
-| **Pré-requisitos** | Solicitação pendente existente; gerente autenticado |
-| **Pós-requisitos** | Solicitação aprovada/reprovada; solicitante notificado |
-| **RF relacionados** | RF013, RF015 |
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF008 |
+| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
+| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
 #### Fluxo Principal - Aprovar Solicitação:
 1. Gerente acessa seção "Aprovações Pendentes"
@@ -833,214 +852,24 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 15. Status da solicitação muda para "aprovada"
 16. Sistema exibe mensagem de sucesso
 
-#### Fluxo Principal - Reprovar Solicitação:
-1-9. [Até decisão]
-7. Gerente clica em "Reprovar"
-8. Sistema exibe campo obrigatório para justificativa (RN12)
-9. Gerente insere motivo da rejeição
-10. Gerente confirma
-11. Sistema registra decisor, data/hora, justificativa (RN12)
-12. Sistema gera trilha de auditoria (RN10)
-13. **Sistema NÃO aplica a mudança** — registro mantém valores antigos
-14. Sistema envia notificação de rejeição ao solicitante (RF015, RN14)
-15. Status da solicitação muda para "reprovada"
-16. Sistema exibe mensagem de sucesso
+1. A página de históricos é acessada pelo usuário
+2. O parceiro ou fornecedor desejado é buscado pelo usuário
+3. A linha temporal de alterações das informações é visualizada pelo usuário
 
-#### Fluxo Alternativo - Nenhuma Solicitação Pendente:
-1-3. [Até listagem]
-3. Sistema não encontra solicitações com status "pendente"
-4. Sistema exibe mensagem: "Não há solicitações pendentes de aprovação"
-5. Gerente pode voltar ao menu principal
+### Critérios de aceite
 
-#### Fluxo Alternativo - Gerente sem Autorização:
-1. Usuário não-gerente tenta acessar "Aprovações Pendentes"
-2. Sistema valida perfil (RN03, RN05)
-3. Sistema retorna 403 Forbidden
-4. Sistema exibe mensagem: "Apenas Gerentes podem aprovar alterações"
-5. Usuário redirecionado
+| Critério  |
+|---|
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
-## UC-07: Visualizar dashboard executivo
-
-| Campo | Descrição |
-|---|---|
-| **Atores** | Gerente de Operações, Coordenadores |
-| **Atores secundários** | Serviço de indicadores |
-| **Pré-requisitos** | Usuário autenticado |
-| **Pós-requisitos** | KPIs exibidos conforme recortes e permissões |
-| **RF relacionados** | RF012 |
-
-#### Fluxo Principal - Acessar Dashboard:
-1. Usuário faz login (UC-01)
-2. Sistema detecta perfil (Gerente ou Coordenador)
-3. Sistema redireciona para página inicial com dashboard (RF012)
-4. Sistema carrega KPIs em tempo real: total de parceiros/fornecedores, volume entregue vs meta, interações últimos 30 dias, solicitações pendentes
-5. Sistema exibe KPIs em cards com cores: verde (meta atingida), amarelo (atenção), vermelho (crítico) (RNF-USAB-01 — feedback visual)
-6. Sistema executa queries otimizadas (RNF-DES-01 — p95 <600ms para base de homologação)
-7. Dashboard carrega em menos de 3 segundos (RNF-USAB-01)
-8. Usuário visualiza visão consolidada da operação
-
-#### Fluxo Principal - Aplicar Filtros no Dashboard:
-1. Usuário visualiza dashboard
-2. Usuário clica em "Filtros"
-3. Sistema exibe opções: região, gerente responsável, período, tipo (parceiros ou fornecedores)
-4. Usuário seleciona filtros (ex: região "São Paulo", período "últimos 30 dias")
-5. Usuário clica em "Aplicar"
-6. Sistema recalcula KPIs com filtros aplicados (RN13 — apenas dados válidos e não excluídos)
-7. Sistema atualiza cards com novos valores
-8. Usuário visualiza KPIs segmentados conforme seleção
-9. Usuário pode salvar este filtro como "favorito"
-
-#### Fluxo Principal - Acessar Detalhes de KPI:
-1. Usuário visualiza card de KPI (ex: "Total de Parceiros: 4,800")
-2. Usuário clica no card
-3. Sistema exibe visão detalhada com break-down: parceiros por região, por responsável, status (ativo/inativo)
-4. Usuário pode exportar dados deste detalhamento (RF014)
-5. Usuário pode voltar ao dashboard agregado
-
-#### Fluxo Alternativo - Permissão Restrita:
-1. Coordenador (não Gerente) tenta visualizar dashboard
-2. Sistema valida RN03 (RBAC)
-3. Sistema exibe versão reduzida do dashboard com apenas KPIs relevantes ao coordenador (ex: não mostra dados financeiros sensíveis)
-4. Alguns filtros podem estar bloqueados (ex: filtrar por outro gerente não permitido)
-5. Coordenador visualiza versão filtered conforme perfil
-
-#### Fluxo Alternativo - Carregamento Lento:
-1. Sistema inicia carregamento do dashboard
-2. Se carregamento ultrapassa 5 segundos (acima de RNF-DES-01)
-3. Sistema exibe mensagem: "Carregando dados... Por favor aguarde"
-4. Sistema exibe skeleton/placeholder para cards
-5. Sistema carrega dados incrementalmente conforme ficam prontos
-6. Usuário visualiza dados parciais enquanto mais dados carregam
-
-## UC-08: Gerar relatórios
-
-| Campo | Descrição |
-|---|---|
-| **Atores** | Gerente de Operações |
-| **Atores secundários** | Serviço de relatórios |
-| **Pré-requisitos** | Período e filtros informados |
-| **Pós-requisitos** | Relatório gerado e exportado em formato selecionado |
-| **RF relacionados** | RF014 |
-
-#### Fluxo Principal - Gerar Relatório Operacional:
-1. Gerente acessa seção "Relatórios"
-2. Sistema valida perfil (RN03 — apenas Gerente pode gerar relatórios)
-3. Sistema exibe lista de templates de relatório: Operacional, Contratual, Performance
-4. Gerente seleciona template "Operacional"
-5. Sistema exibe formulário com filtros: período (data início — data fim), região, gerente responsável, tipo de entidade (parceiros/fornecedores/ambos)
-6. Gerente preenche período (ex: "01/01/2026 a 30/04/2026")
-7. Gerente seleciona região (ex: "São Paulo")
-8. Gerente clica em "Gerar Relatório"
-9. Sistema executa query consolidada com filtros (RN13 — apenas dados válidos e não excluídos)
-10. Sistema calcula métricas: quantidade de registros, volume total, interações por responsável, metas vs. cumprimento
-11. Sistema formata relatório com dados, tabelas, gráficos
-12. Sistema registra geração do relatório em trilha (data/hora/usuário) (RN10, RF014)
-13. Sistema exibe preview do relatório em tela
-14. Gerente visualiza conteúdo
-
-#### Fluxo Principal - Exportar Relatório:
-1-14. [Até preview]
-14. Gerente clica em "Exportar"
-15. Sistema exibe opções de formato: PDF, Excel
-16. Gerente seleciona formato (ex: "PDF")
-17. Sistema renderiza relatório no formato selecionado
-18. Sistema gera arquivo com nome: "Relatorio_Operacional_SP_Jan2026.pdf"
-19. Sistema inicia download do arquivo para computador do gerente
-20. Sistema exibe mensagem: "Relatório exportado com sucesso"
-21. Gerente pode abrir arquivo localmente ou enviá-lo para terceiros
-
-#### Fluxo Principal - Agendar Relatório Recorrente:
-1-8. [Até filtros preenchidos]
-8. Gerente clica em "Agendar Recorrência" (antes de gerar)
-9. Sistema exibe opções: Semanal, Mensal, Trimestral
-10. Gerente seleciona "Mensal"
-11. Gerente insere e-mail de destino (pode ser diferente do gerente logado)
-12. Gerente clica em "Agendar"
-13. Sistema cria agendamento recorrente (primeiro relatório gerado imediatamente, próximos no primeiro dia do mês)
-14. Sistema envia notificação de confirmação ao e-mail informado
-
-#### Fluxo Alternativo - Período Inválido:
-1-8. [Até geração]
-8. Gerente especifica período onde data final < data inicial
-9. Sistema valida datas e retorna erro: "Data final não pode ser anterior à data inicial"
-10. Operação bloqueada
-11. Gerente corrige datas e retenta
-
-#### Fluxo Alternativo - Nenhum Dado para o Período:
-1-11. [Até cálculo de métricas]
-11. Sistema não encontra registros para combinação de filtros (ex: região X no período especificado tem 0 registros)
-12. Sistema exibe aviso: "Nenhum dado encontrado para os filtros especificados"
-13. Sistema oferece opção de modificar filtros
-14. Gerente pode expandir período ou remover filtro de região
-
-### Diagrama de casos de uso (include e extend)
-
-```mermaid
-graph TB
-  subgraph Atores["👤 Atores"]
-    A1["Coordenador de Parceiros"]
-    A2["Coordenador de Fornecedores"]
-    A3["Gerente de Operações"]
-  end
-
-  subgraph CasosDeUso["Casos de Uso do Sistema"]
-    UC1["(UC-01)<br/>Autenticar usuário"]
-    UC2["(UC-02)<br/>Gerenciar usuários"]
-    UC3["(UC-03)<br/>Manter cadastro"]
-    UC4["(UC-04)<br/>Consultar base"]
-    UC5["(UC-05)<br/>Registrar interação"]
-    UC6["(UC-06)<br/>Aprovar alterações"]
-    UC7["(UC-07)<br/>Visualizar dashboard"]
-    UC8["(UC-08)<br/>Gerar relatórios"]
-  end
-
-  subgraph Includes["&lt;&lt;include&gt;&gt;"]
-    INC1["Validar perfil<br/>RBAC"]
-    INC2["Registrar<br/>auditoria"]
-    INC3["Notificar<br/>solicitante"]
-  end
-
-  A1 -->|usa| UC1
-  A1 -->|usa| UC3
-  A1 -->|usa| UC4
-  A1 -->|usa| UC5
-  A1 -->|usa| UC7
-
-  A2 -->|usa| UC1
-  A2 -->|usa| UC3
-  A2 -->|usa| UC4
-  A2 -->|usa| UC5
-  A2 -->|usa| UC7
-
-  A3 -->|usa| UC1
-  A3 -->|usa| UC2
-  A3 -->|usa| UC3
-  A3 -->|usa| UC4
-  A3 -->|usa| UC6
-  A3 -->|usa| UC7
-  A3 -->|usa| UC8
-
-  UC2 -->|&lt;&lt;include&gt;&gt;| INC1
-  UC3 -->|&lt;&lt;include&gt;&gt;| INC1
-  UC3 -->|&lt;&lt;include&gt;&gt;| INC2
-  UC5 -->|&lt;&lt;include&gt;&gt;| INC2
-  UC6 -->|&lt;&lt;include&gt;&gt;| INC3
-  UC3 -->|&lt;&lt;extend&gt;&gt;| UC6
-
-  style UC1 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC2 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC3 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC4 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC5 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC6 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC7 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style UC8 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-  style INC1 fill:#f0f4c3,stroke:#827717,stroke-width:2px
-  style INC2 fill:#f0f4c3,stroke:#827717,stroke-width:2px
-  style INC3 fill:#f0f4c3,stroke:#827717,stroke-width:2px
-```
-
-<sub>Fonte: Elaboração própria (2026).</sub>
+<div align="center">
+  <sub>Imagem 12 - UC-06 - ATVOS</sub>
+  <img src="../assets/UC-06.png">
+  </sup>
+</div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
