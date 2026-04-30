@@ -557,61 +557,9 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 # Casos de Uso – Sistema de Parceiros e Fornecedores
 
-## UC-01: Autenticar usuário
+## UC-01: Cadastrar usuário
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
-#### Fluxo Principal:
-1. A tela de login é acessada pelo usuário
-2. O e-mail e a senha são inseridos pelo usuário nos campos exibidos
-3. A entrada no sistema é confirmada pelo usuário ao clicar em "Entrar"
-4. As credenciais são validadas e o perfil de acesso é carregado
-5. O redirecionamento para a página inicial é realizado conforme o perfil do usuário
-6. A sessão autenticada é iniciada pelo usuário
-
-#### Fluxo Alternativo - Usuário Não Aprovado:
-1-7. [Até validação]
-7. Sistema verifica status e encontra status "pendente" ou "reprovado"
-8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
-9. Sistema oferece opção de contatar administrador
-10. Usuário não consegue autenticar
-
-### Fluxo alternativo — senha incorreta
-1. As credenciais são inseridas e a entrada é confirmada pelo usuário
-2. A senha incorreta é identificada pelo sistema
-3. A mensagem de erro de autenticação é visualizada pelo usuário
-4. O campo de senha é corrigido e preenchido novamente pelo usuário
-5. A entrada é retentada pelo usuário
-
-### Fluxo alternativo — campos obrigatórios não preenchidos 
-1. A tentativa de entrada é realizada pelo usuário sem o preenchimento de todos os campos
-2. A mensagem de campo obrigatório não preenchido é visualizada pelo usuário
-3. Os campos ausentes são preenchidos pelo usuário
-4. A entrada é retentada pelo usuário
-
-| Critério |
-|---|
-| O login deve ser realizado com sucesso quando as credenciais forem válidas |
-| O usuário deve estar previamente cadastrado no sistema |
-| Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
-| A senha deve estar armazenada de forma criptografada no banco de dados |
-
-<div align="center">
-  <sub>Imagem 7 - UC-01 - ATVOS</sub>
-  <img src="../assets/UC-01.png">
-  </sup>
-</div>
-
----
-
-## UC-02: Gerenciar acesso
 
 | Campo | Descrição |
 |---|---|
@@ -622,14 +570,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O gerente deve estar autenticado no sistema |
 | **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
+
 #### Fluxo Principal - Cadastrar Novo Usuário:
 1. A seção de gerenciamento de usuários é acessada pelo gerente
 2. A opção "Novo Usuário" é selecionada pelo gerente
-3. O formulário com os campos obrigatórios é preenchido pelo gerente 
+3. O formulário com os campos obrigatórios é preenchido pelo gerente
 4. O perfil de acesso do novo usuário é definido pelo gerente (Coordenador ou Gerente)
 5. O cadastro é confirmado pelo gerente ao clicar em "Criar"
 6. O novo usuário é registrado pelo sistema
 7. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
+
 
 #### Fluxo Alternativo - E-mail Duplicado:
 1-6. [Até validação]
@@ -638,17 +588,77 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. Gerente pode editar o e-mail ou cancelar
 10. Operação interrompida até correção
 
+
 | Critério |
 |---|
 | O cadastro de novos usuários deve ser realizado exclusivamente por gerentes |
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
 <div align="center">
-  <sub>Imagem 8 - UC-02 - ATVOS</sub>
-  <img src="../assets/UC-02.png">
-  </sup>
+  <sub>Imagem 7 - UC-01 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-01.png">
+</div>
+
+---
+
+## UC-02: Realizar login
+
+
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
+| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
+
+
+#### Fluxo Principal:
+1. A tela de login é acessada pelo usuário
+2. O e-mail e a senha são inseridos pelo usuário nos campos exibidos
+3. A entrada no sistema é confirmada pelo usuário ao clicar em "Entrar"
+4. As credenciais são validadas e o perfil de acesso é carregado
+5. O redirecionamento para a página inicial é realizado conforme o perfil do usuário
+6. A sessão autenticada é iniciada pelo usuário
+
+
+#### Fluxo Alternativo - Usuário Não Aprovado:
+1-7. [Até validação]
+7. Sistema verifica status e encontra status "pendente" ou "reprovado"
+8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
+9. Sistema oferece opção de contatar administrador
+10. Usuário não consegue autenticar
+
+
+### Fluxo alternativo — senha incorreta
+1. As credenciais são inseridas e a entrada é confirmada pelo usuário
+2. A senha incorreta é identificada pelo sistema
+3. A mensagem de erro de autenticação é visualizada pelo usuário
+4. O campo de senha é corrigido e preenchido novamente pelo usuário
+5. A entrada é retentada pelo usuário
+
+
+### Fluxo alternativo — campos obrigatórios não preenchidos
+1. A tentativa de entrada é realizada pelo usuário sem o preenchimento de todos os campos
+2. A mensagem de campo obrigatório não preenchido é visualizada pelo usuário
+3. Os campos ausentes são preenchidos pelo usuário
+4. A entrada é retentada pelo usuário
+
+
+| Critério |
+|---|
+| O login deve ser realizado com sucesso quando as credenciais forem válidas |
+| O usuário deve estar previamente cadastrado no sistema |
+| Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
+| A senha deve estar armazenada de forma criptografada no banco de dados |
+
+<div align="center">
+  <sub>Imagem 8 - UC-02 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-02.png">
 </div>
 ---
+
 
 ## UC-03: Cadastro de parceiros e fornecedores
 
@@ -688,9 +698,8 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | Um responsável ativo deve ser identificado e associado ao cadastro (RN09) |
 
 <div align="center">
-  <sub>Imagem 9 - UC-03 - ATVOS</sub>
-  <img src="../assets/UC-03.png">
-  </sup>
+  <sub>Imagem 9 - UC-03 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-03.png">
 </div>
 ---
 
@@ -731,63 +740,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
 
 <div align="center">
-  <sub>Imagem 10 - UC-04 - ATVOS</sub>
-  <img src="../assets/UC-04.png">
-  </sup>
+  <sub>Imagem 10 - UC-04 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-04.png">
 </div>
 ---
 
-## UC-05: Registrar interação
-
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF007, RF009 |
-| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
-
-#### Fluxo Principal - Registrar Encontro/Interação:
-1. O registro do parceiro ou fornecedor desejado é acessado pelo coordenador
-2. A opção "Registrar Interação" é selecionada pelo coordenador
-3. O formulário de interação é preenchido pelo coordenador (data, tipo e descrição)
-4. A interação é salva pelo coordenador ao clicar em "Salvar Interação"
-5. A mensagem de confirmação de registro bem-sucedido é visualizada pelo coordenador
-6. A interação registrada é visualizada pelo coordenador no histórico da entidade
-
-#### Fluxo Alternativo - Entidade Inativa:
-1-6. [Até validação]
-6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
-7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
-8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
-9. Operação bloqueada até reativação
-
-#### Fluxo Alternativo - Campos Incompletos:
-1-5. [Até validação]
-5. Coordenador tenta salvar sem preencher campos obrigatórios
-6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
-7. Operação bloqueada até correção
-8. Usuário completa campos e retenta
-
-### Critérios de aceite
-
-| Critério  |
-|---|
-| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
-| A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
-| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
-
-<div align="center">
-  <sub>Imagem 11 - UC-05 - ATVOS</sub>
-  <img src="../assets/UC-05.png">
-  </sup>
-</div>
-
-
-## UC-06: Aprovar alterações críticas
-
+## UC-05: Aprovar alterações críticas
 | Campo | Descrição |
 |---|---|
 | **Ator principal** | Gerente / Coordenador |
@@ -797,8 +755,9 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
 | **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
+
 #### Fluxo Principal - Aprovar Solicitação:
-1. A seção de aprovações pendentes é acessada pelo gerente
+1. A seção de aprovações pendentes de edições de dados é acessada pelo gerente
 2. A solicitação desejada é selecionada pelo gerente na lista de pendências
 3. Os detalhes da solicitação são revisados pelo gerente (tipo de mudança, dados anterior e novo, solicitante e data)
 4. A aprovação é confirmada pelo gerente ao clicar em "Aprovar"
@@ -808,7 +767,9 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. A mudança aprovada é visualizada pelo gerente com status atualizado
 
 
-### Fluxo alternativo — rejeitar solicitação 
+
+
+### Fluxo alternativo — rejeitar solicitação
 1. A solicitação pendente é acessada e revisada pelo gerente
 2. A opção de rejeição é selecionada pelo gerente
 3. A justificativa da rejeição é inserida pelo gerente
@@ -826,10 +787,63 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
+
 <div align="center">
-  <sub>Imagem 12 - UC-06 - ATVOS</sub>
-  <img src="../assets/UC-06.png">
-  </sup>
+  <sub>Imagem 11 - UC-05 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-05.png">
+</div>
+
+
+## UC-06: Registrar alterações
+| Campo | Descrição |
+|---|---|
+| **Ator principal** | Gerente / Coordenador |
+| **Ator secundário** | Sistema |
+| **Requisitos associados** | RF007, RF009 |
+| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
+
+
+#### Fluxo Principal - Registrar Encontro/Interação:
+1. O registro do parceiro ou fornecedor desejado é acessado pelo coordenador
+2. A opção "Registrar Interação" é selecionada pelo coordenador
+3. O formulário de interação é preenchido pelo coordenador (data, tipo e descrição)
+4. A interação é salva pelo coordenador ao clicar em "Salvar Interação"
+5. A mensagem de confirmação de registro bem-sucedido é visualizada pelo coordenador
+6. A interação registrada é visualizada pelo coordenador no histórico da entidade
+
+
+#### Fluxo Alternativo - Entidade Inativa:
+1-6. [Até validação]
+6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
+7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
+8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
+9. Operação bloqueada até reativação
+
+
+#### Fluxo Alternativo - Campos Incompletos:
+1-5. [Até validação]
+5. Coordenador tenta salvar sem preencher campos obrigatórios
+6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
+7. Operação bloqueada até correção
+8. Usuário completa campos e retenta
+
+
+### Critérios de aceite
+
+
+| Critério  |
+|---|
+| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
+| A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
+| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
+
+
+<div align="center">
+  <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-06.png">
 </div>
 
 ## UC-07: Consultar histórico
@@ -871,6 +885,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro |
 | As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
+
+<div align="center">
+  <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-07.png">
+</div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
