@@ -496,23 +496,31 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
 | **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento de página |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
 ### Fluxo principal
 
-1. Usuário insere login e senha
-2. Usuário acessa página inicial
-3. Usuário tem acesso a informações sobre os parceiros e fornecedores
+1. A tela de login é acessada pelo usuário
+2. As credenciais de acesso são informadas pelo usuário
+3. A entrada no sistema é confirmada pelo usuário
+4. A página inicial é acessada pelo usuário
+5. As informações sobre parceiros e fornecedores são visualizadas pelo usuário
 
 ### Critérios de aceite
 
 | Critério |
 |---|
-| Login bem-sucedido |
-| Usuário cadastrado |
-| Tentativa com senha incorreta retorna erro |
-| Senha no banco de dados deve estar criptografada |
+| O login deve ser realizado com sucesso quando as credenciais forem válidas |
+| O usuário deve estar previamente cadastrado no sistema |
+| Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
+| A senha deve estar armazenada de forma criptografada no banco de dados |
+
+<div align="center">
+  <sub>Imagem 7 - UC-01 - ATVOS</sub>
+  <img src="../assets/UC-01.png">
+  </sup>
+</div>
 
 ---
 
@@ -524,26 +532,33 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RN02 |
 | **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
-| **Pré-condição** | Gerente autenticado no sistema |
-| **Pós-condição** | Status do novo usuário alterado para ativo no banco de dados; o usuário passa a ter permissão para executar o UC-01 |
+| **Pré-condição** | O gerente deve estar autenticado no sistema |
+| **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
 ### Fluxo principal
 
-1. Gerente acessa tela de "cadastro novos usuários"
-2. Gerente cadastra novo usuário (coordenador)
-3. Sistema registra novo usuário
-4. Sistema permite login de novo usuário
+1. A tela de cadastro de novos usuários é acessada pelo gerente
+2. Os dados do novo usuário são preenchidos pelo gerente
+3. O perfil de acesso do novo usuário é definido pelo gerente (Coordenador ou Gerente)
+4. O cadastro é confirmado pelo gerente
+5. O novo usuário é registrado pelo sistema
+6. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
 ### Critérios de aceite
 
 | Critério |
 |---|
-| Apenas gerentes podem cadastrar novos usuários |
-| Após aprovação, status do usuário muda no banco de dados para ativo |
+| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes |
+| O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
+<div align="center">
+  <sub>Imagem 8 - UC-02 - ATVOS</sub>
+  <img src="../assets/UC-02.png">
+  </sup>
+</div>
 ---
 
-## UC-03: Manter parceiros e fornecedores (CRUD)
+## UC-03: Cadastro de parceiros e fornecedores
 
 | Campo | Descrição |
 |---|---|
@@ -551,26 +566,32 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RF008, RF009 |
 | **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
-| **Pré-condição** | Usuário com perfil autenticado que permita realizar alterações; identificação de um responsável ativo para associação (RF009) |
-| **Pós-condição** | Novo registro inserido na tabela de dados; log de criação registrado no histórico (RF008); registro disponível para busca imediata |
+| **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
+| **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
 
 ### Fluxo principal
 
-1. Coordenador/Gerente preenche ficha de novo parceiro/fornecedor
-2. Usuário associa um responsável ao cadastro (RN08)
-3. Usuário tem acesso a todas as informações do parceiro/fornecedor
-4. Usuário consegue acompanhar a situação atual da relação entre parceiro/fornecedor e empresa
+1. A ficha de novo parceiro ou fornecedor é preenchida pelo usuário (Coordenador ou Gerente)
+2. Um responsável ativo é associado ao cadastro pelo usuário (RN08)
+3. O cadastro é salvo pelo usuário
+4. Todas as informações do parceiro ou fornecedor são acessadas pelo usuário
+5. A situação atual da relação entre o parceiro ou fornecedor e a empresa é acompanhada pelo usuário
 
 ### Critérios de aceite
 
 | Critério |
 |---|
-| Usuário autenticado com perfil que possua permissão de escrita |
-| Identificação de um responsável ativo para associação (RN09) |
+| O cadastro deve ser realizado por usuário autenticado com perfil que possua permissão de escrita |
+| Um responsável ativo deve ser identificado e associado ao cadastro (RN09) |
 
+<div align="center">
+  <sub>Imagem 9 - UC-03 - ATVOS</sub>
+  <img src="../assets/UC-03.png">
+  </sup>
+</div>
 ---
 
-## UC-04: Registrar interações / informações
+## UC-04: Registrar alterações
 
 | Campo | Descrição |
 |---|---|
@@ -578,24 +599,29 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
 | **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
 ### Fluxo principal
 
-1. Gerente/Coordenador busca por um parceiro registrado (RF010)
-2. Usuário seleciona opção de alterar informações
-3. Usuário realiza alterações desejadas
-4. Usuário vincula as informações ao ID do parceiro
-5. Usuário visualiza linha temporal das alterações
+1. Um parceiro previamente registrado é buscado pelo usuário (Gerente ou Coordenador) conforme RF010
+2. A opção de alteração de informações é selecionada pelo usuário
+3. As alterações desejadas são realizadas pelo usuário
+4. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
+5. A linha temporal das alterações é visualizada pelo usuário
 
 ### Critérios de aceite
 
 | Critério |
 |---|
-| Usuário autenticado como Coordenador ou Gerente (RF006) |
-| Parceiro previamente cadastrado e selecionado |
+| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006) |
+| O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
 
+<div align="center">
+  <sub>Imagem 10 - UC-04 - ATVOS</sub>
+  <img src="../assets/UC-04.png">
+  </sup>
+</div>
 ---
 
 ## UC-05: Visualizar gráficos
@@ -606,15 +632,31 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RF007, RF009 |
 | **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
+| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
 ### Fluxo principal
 
-1. Usuário acessa a página inicial/dashboard
-2. Sistema executa consultas ao banco de dados
-3. Sistema processa os dados de parceiros e interações
-4. Sistema renderiza gráficos de desempenho e mapas de calor de visitas
+1. A página de gráficos é acessada pelo usuário
+2. O período de análise é selecionado pelo usuário
+3. Os dados são filtrados por parceiros ou fornecedores pelo usuário
+4. Os gráficos são renderizados pelo sistema
+5. Os gráficos são analisados pelo usuário
+
+### Critérios de aceite
+
+| Critério  |
+|---|
+| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
+| A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
+| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
+
+<div align="center">
+  <sub>Imagem 11 - UC-05 - ATVOS</sub>
+  <img src="../assets/UC-05.png">
+  </sup>
+</div>
 
 ---
 
@@ -626,14 +668,29 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Ator secundário** | Sistema |
 | **Requisitos associados** | RF008 |
 | **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | Informações do parceiro/fornecedor cadastradas no banco de dados; usuário autenticado como gerente |
-| **Pós-condição** | Interação vinculada ao ID do parceiro e ao ID do usuário responsável; exibição de linha temporal das alterações |
+| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
 ### Fluxo principal
 
-1. Usuário acessa página de históricos
-2. Usuário busca por um parceiro/fornecedor
-3. Usuário visualiza linha temporal de alterações das informações
+1. A página de históricos é acessada pelo usuário
+2. O parceiro ou fornecedor desejado é buscado pelo usuário
+3. A linha temporal de alterações das informações é visualizada pelo usuário
+
+### Critérios de aceite
+
+| Critério  |
+|---|
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
+
+<div align="center">
+  <sub>Imagem 12 - UC-06 - ATVOS</sub>
+  <img src="../assets/UC-06.png">
+  </sup>
+</div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
