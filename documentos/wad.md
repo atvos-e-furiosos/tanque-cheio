@@ -32,11 +32,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-O setor agrícola enfrenta desafios críticos na gestão de relacionamentos com parceiros de terras e fornecedores de cana-de-açúcar. Atualmente, informações estratégicas encontram-se dispersas em múltiplos controles manuais e planilhas descentralizadas, resultando em perda sistemática do histórico de relacionamento, inconsistência nos dados cadastrais e ausência de governança informacional. Essa fragmentação impede visualização clara do cenário operacional, compromete decisões estratégicas e dificulta manutenção de relações comerciais de longo prazo.
-A problemática central reside na impossibilidade de stakeholders acessarem base unificada e atualizada sobre parceiros e fornecedores. Sem padronização, cada área mantém registros próprios, gerando conflitos informacionais, duplicidades e dificuldade em rastrear histórico de interações. Esse cenário impacta diretamente capacidade de análise, planejamento e continuidade negocial.
-Para endereçar essas lacunas, foi desenvolvida aplicação web de gestão de parceiros que centraliza cadastros, dados relacionais e histórico de interações em banco de dados estruturado. Sistema implementa governança através de níveis hierárquicos de acesso: coordenadores gerenciam cadastro de gerentes e possuem permissões de exclusão; gerentes realizam cadastro e atualização de parceiros e fornecedores, mantidos em dashboards segregados.
-A solução entrega valor através de três pilares essenciais: (1) centralização informacional em fonte única de verdade, eliminando redundâncias; (2) interfaces intuitivas que facilitam consulta, registro e visualização estatística para apoio decisório; (3) estrutura de permissões que garante integridade dos dados e rastreabilidade de alterações.
-O protótipo funcional visa transformar gestão reativa em estratégica, fornecendo fundamento sólido para relações sustentáveis com fornecedores e parceiros agrícolas, permitindo decisões baseadas em dados consolidados e histórico completo de relacionamento.
+&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela dispersão de dados em planilhas e controles manuais. Como consequência, foram observadas inconsistências cadastrais, duplicidades de registros e perda de histórico de interações. Também foi constatado que a ausência de uma base única dificulta a rastreabilidade das decisões e reduz a agilidade operacional das áreas responsáveis pelo relacionamento.
+
+&emsp;Concluiu-se, portanto, que o problema central está na inexistência de uma governança informacional integrada, capaz de sustentar análises confiáveis e decisões de negócio em tempo oportuno. Sem padronização, informações estratégicas passam a ser mantidas por áreas distintas, o que amplia o risco de retrabalho e compromete a continuidade das relações comerciais.
+
+&emsp;Como resposta, foi proposta uma aplicação web para centralização de dados de parceiros e fornecedores, com armazenamento estruturado, controle de acesso por perfil e registro do histórico de interações. A solução foi concebida para apoiar o ciclo completo de consulta, cadastro e atualização de informações, com visualização em dashboards específicos por tipo de relacionamento.
+
+&emsp;A criação de valor foi definida em três frentes: confiabilidade dos dados (fonte única de verdade), eficiência operacional (redução de tempo de busca e consolidação) e suporte à decisão (visão histórica e consolidada dos relacionamentos). Espera-se, com isso, que a gestão evolua de um modelo reativo para um modelo orientado por dados, com maior previsibilidade e qualidade na tomada de decisão.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -44,33 +46,33 @@ O protótipo funcional visa transformar gestão reativa em estratégica, fornece
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos que influenciam a competitividade no setor de bioenergia. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+&emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
 
 ![alt text](<../assets/Infográfico 5 Forças de Porters.png>)
 
 #### Ameaça de novos entrantes - Intensidade Média.
 
-Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora o faturamento elevado torne o mercado atraente, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que a necessidade de capital inicial significativo para viabilizar operações competitivas limita o ingresso de novos competidores
+&emsp;Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora a atratividade do mercado seja ampliada pelo faturamento elevado, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que o ingresso de novos competidores é limitado pela necessidade de capital inicial significativo para viabilizar operações competitivas.
 
 #### Poder de barganha dos fornecedores: Média.
 
-Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, um aumento de poder foi atribuído aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
+&emsp;Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, foi atribuído aumento de poder aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
 
 #### Poder de barganha dos clientes: Média/Baixa.
 
-Os principais clientes do setor incluem postos de combustível, indústrias e empresas com alta demanda energética. A expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, amplia a base de consumidores para múltiplos setores (Cruz, 2025). Porém alguns grandes clientes, como a Raízen (Basso, 2025), já possuem produção própria de matéria-prima, o que reduz sua dependência externa e, consequentemente, o poder de barganha dos fornecedores do setor.
+&emsp;Nos principais clientes do setor, são incluídos postos de combustível, indústrias e empresas com alta demanda energética. Pela expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, a base de consumidores para múltiplos setores é ampliada (Cruz, 2025). Porém, por alguns grandes clientes, como a Raízen (Basso, 2025), já possuir produção própria de matéria-prima, a dependência externa é reduzida e, consequentemente, o poder de barganha dos fornecedores do setor também é reduzido.
 
 #### Ameaça de produtos substitutos: Baixa.
 
-O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, como o conflito no Oriente Médio, que impulsionam a busca por alternativas energéticas. O desempenho do etanol brasileiro tem papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
+&emsp;O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, pelas quais a busca por alternativas energéticas é impulsionada. Ao desempenho do etanol brasileiro foi atribuído papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
 
 #### Rivalidade entre concorrentes: Alta.
 
-O crescimento do mercado atrai investimentos e aumenta a disputa entre empresas já estabelecidas. Somam-se a isso os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
+&emsp;O crescimento do mercado é acompanhado pela atração de investimentos e pelo aumento da disputa entre empresas já estabelecidas. A esse cenário, são somados os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-&emsp;A análise SWOT é uma ferramenta que ajuda a entender um negócio ou projeto por meio de quatro aspectos essenciais:
+&emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
 
 Strengths (Forças): diferenciais e pontos fortes do negócio.
 Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
@@ -84,37 +86,37 @@ Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
   </sup>
 </div>
 
-&emsp;A imagem apresenta uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. A matriz mostra como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
+&emsp;Na imagem, é apresentada uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. Pela matriz, é mostrado como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
 1. Problema Identificado
 
-O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Essa fragmentação impede a tomada de decisões ágil e aumenta o risco de inconsistências nos dados de parceiros e fornecedores.
+&emsp;O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Por essa fragmentação, a tomada de decisões ágil é impedida e o risco de inconsistências nos dados de parceiros e fornecedores é aumentado.
 
 2. Dados Disponíveis
 
-Não se aplica.
+&emsp;Não se aplica.
 
 3. Solução Proposta
 
-É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. A plataforma permitirá que os usuários administradores realizem o cadastro, a edição e a consulta de registros de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
+&emsp;É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. Pela plataforma, o cadastro, a edição e a consulta de registros poderão ser realizados por usuários administradores de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
 
 4. Forma de Utilização da Solução
 
-O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, será possível ao usuário registrar informações sobre parceiros e fornecedores, visualizá-las nos dashboards correspondentes e consultá-las por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
+&emsp;O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, o registro de informações sobre parceiros e fornecedores poderá ser realizado pelo usuário, bem como sua visualização nos dashboards correspondentes e sua consulta por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
 
 5. Benefícios Esperados
 
-Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. A redução da dispersão de dados deverá contribuir diretamente para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
+&emsp;Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. Pela redução da dispersão de dados, contribuição direta deverá ser gerada para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
 
 6. Critérios de Sucesso e Forma de Avaliação
 
-A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
+&emsp;A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.
+&emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
 <div align="center">
   <sub>Imagem 2 - Canvas da proposta de valor- ATVOS</sub>
   <img src="../assets/canvasValor.png">
@@ -122,11 +124,11 @@ O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utili
   </sup>
 </div>
 
-Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
+&emsp;Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, esses aspectos foram relacionados às funcionalidades da aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Ao organizar esses fatores e cruzar essas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+&emsp;A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Pela organização desses fatores e pelo cruzamento dessas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
 
 <div align="center">
   <sub>Imagem 3 - Matriz de Riscos- ATVOS</sub>
@@ -219,7 +221,7 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
 
 ## 2.2. Personas (sprint 1)
 
-&emsp; As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto orientou o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
+&emsp;As personas são perfis fictícios baseados em usuários reais, criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
   <sub>Imagem 4 - Análise SWOT - ATVOS</sub>
@@ -239,11 +241,11 @@ A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizad
   </sup>
 </div>
 
-&emsp; As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Elas permitem compreender de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, direcionando o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
+&emsp;As personas apresentadas na imagem foram desenvolvidas para representar os principais perfis de usuários que utilizarão a plataforma dentro da operação da Atvos. Por elas, são compreendidas de forma objetiva as rotinas, dificuldades, necessidades e expectativas de cada área envolvida no processo, sendo direcionado o desenvolvimento de funcionalidades mais aderentes à realidade do negócio.
 
-&emsp; O Coordenador de Relacionamento com Parceiros representa o usuário responsável pela gestão de proprietários rurais e contratos de arrendamento de terras, demandando organização cadastral, controle contratual e histórico de interações. O Coordenador de Relacionamento com Fornecedores reflete o profissional focado na compra de cana-de-açúcar, acompanhamento de entregas, qualidade e pagamentos, necessitando acesso rápido a dados operacionais e comparativos de desempenho. Já o Gerente de Operações simboliza o perfil estratégico, que precisa de visão consolidada, indicadores confiáveis, aprovações ágeis e suporte à tomada de decisão.
+&emsp;Pelo Coordenador de Relacionamento com Parceiros, é representado o usuário responsável pela gestão de proprietários rurais e contratos de arrendamento de terras, sendo demandados organização cadastral, controle contratual e histórico de interações. Pelo Coordenador de Relacionamento com Fornecedores, é representado o profissional focado na compra de cana-de-açúcar, no acompanhamento de entregas, na qualidade e nos pagamentos, sendo necessário acesso rápido a dados operacionais e comparativos de desempenho. Já pelo Gerente de Operações, é simbolizado o perfil estratégico, para o qual são requeridos visão consolidada, indicadores confiáveis, aprovações ágeis e suporte à tomada de decisão.
 
-&emsp; Dessa forma, a utilização dessas três personas garante uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, assegurando que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
+&emsp;Dessa forma, pela utilização dessas três personas, é garantida uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, sendo assegurado que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
 
 ## 2.3. User Stories (sprints 1 a 5)
 
@@ -435,11 +437,11 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-As regras de negócio representam as políticas, restrições e condições que definem como o negócio deve operar. Elas são independentes do sistema e refletem necessidades reais da organização, garantindo que processos e decisões sigam padrões estabelecidos.
+&emsp; As regras de negócio representam as políticas, restrições e condições que definem como o negócio deve operar. Elas são independentes do sistema e refletem necessidades reais da organização, garantindo que processos e decisões sigam padrões estabelecidos.
 
-Essas regras determinam o que é permitido ou não dentro do contexto do negócio, servindo como base para a definição dos requisitos do sistema. A partir delas, são derivados os requisitos funcionais, que especificam como o sistema deve se comportar para garantir o cumprimento dessas regras.
+&emsp; Essas regras determinam o que é permitido ou não dentro do contexto do negócio, servindo como base para a definição dos requisitos do sistema. A partir delas, são derivados os requisitos funcionais, que especificam como o sistema deve se comportar para garantir o cumprimento dessas regras.
 
-Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegurando que ele esteja alinhado com os objetivos e processos da organização.
+&emsp; Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegurando que ele esteja alinhado com os objetivos e processos da organização.
 
 | ID   | Descrição                                                                              | RF associado |
 | ---- | -------------------------------------------------------------------------------------- | ------------ |
@@ -453,7 +455,7 @@ Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegu
 | RN08 | Todo parceiro/fornecedor deve possuir um responsável associado                         | RF001        |
 | RN09 | Não deve ser possivel cadastrar parceiro sem responsável                               | RF001        |
 
-Com isso, é possível delimitar as funcionalidades do sistema, facilitando o planejamento e o desenvolvimento futuro. Além disso, as regras de negócio servem como base para a definição e complementação dos requisitos funcionais e não funcionais, garantindo maior alinhamento entre as necessidades do negócio e a solução proposta.
+&emsp; Com isso, é possível delimitar as funcionalidades do sistema, facilitando o planejamento e o desenvolvimento futuro. Além disso, as regras de negócio servem como base para a definição e complementação dos requisitos funcionais e não funcionais, garantindo maior alinhamento entre as necessidades do negócio e a solução proposta.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
