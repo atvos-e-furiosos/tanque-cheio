@@ -264,6 +264,8 @@
 
 ### User Stories — T28 G01 | ATVOS
 
+A User Storie é constituída pela declaração de uma sentença curta e simples, por meio da qual uma funcionalidade da solução é apresentada sob a perspectiva do usuário. Dessa forma, decisões acerca do design do produto são inspiradas e orientadas a partir do que é descrito pelo usuário.
+
 Identificação | US01
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
@@ -699,7 +701,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 9 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/UC-03.jpeg">
 </div>
 ---
 
@@ -790,7 +792,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 11 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/UC-05.jpeg">
 </div>
 
 
@@ -843,7 +845,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/UC-06.jpeg">
 </div>
 
 ## UC-07: Consultar histórico
@@ -888,7 +890,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/UC-07.jpeg">
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
