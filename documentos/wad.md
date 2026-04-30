@@ -115,8 +115,12 @@ A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key P
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
 O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Ele permite identificar as principais dores, necessidades e expectativas do cliente, conectando esses pontos aos benefícios e valores que o produto ou serviço oferece.
+<div align="center">
+  <sub>Imagem 2 - Canvas da proposta de valor- ATVOS</sub>
+  <img src="../assets/canvasValor.png">
 
-<img src="../assets/Value Proposition Canvas.png">
+  </sup>
+</div>
 
 Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, relacionamos esses aspectos com as funcionalidades da nossa aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
 
