@@ -55,8 +55,6 @@
 
 </div>
 
-
-
 #### Ameaça de novos entrantes - Intensidade Média.
 
 &emsp;Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora a atratividade do mercado seja ampliada pelo faturamento elevado, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que o ingresso de novos competidores é limitado pela necessidade de capital inicial significativo para viabilizar operações competitivas.
@@ -427,69 +425,119 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
-&emsp; Os requisitos do projeto descrevem as funcionalidades e características necessárias para o desenvolvimento do jogo, considerando as demandas do parceiro e as decisões do grupo. Eles orientam a implementação técnica e a experiência do usuário, devendo ser atualizados sempre que houver mudanças no projeto.
+ 
+&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade._
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+
 <div align="center">
 <sub>Tabela 1 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                 | Prioridade | Status    |
-|-------|---------------------------------------------------------------------------|------------|-----------|
-| RF001 | O sistema deve permitir autenticação de usuários via e-mail e senha       | Alta       | Planejado |
-| RF002 | O sistema deve permitir cadastro de novos usuários                        | Alta       | Planejado |
-| RF003 | O sistema deve permitir aprovação de usuários por administradores         | Alta       | Planejado |
-| RF004 | O sistema deve controlar acesso às funcionalidades conforme perfil (RBAC) | Alta       | Planejado |
-| RF005 | O sistema deve permitir cadastro de parceiros e fornecedores              | Alta       | Planejado |
-| RF006 | O sistema deve permitir edição de parceiros e fornecedores                | Alta       | Planejado |
-| RF007 | O sistema deve permitir exclusão de parceiros e fornecedores              | Alta       | Planejado |
-| RF008 | O sistema deve permitir visualização de parceiros e fornecedores          | Alta       | Planejado |
-| RF009 | O sistema deve permitir edição dos próprios dados cadastrais              | Média      | Planejado |
-| RF010 | O sistema deve associar parceiros/fornecedores a um responsável           | Alta       | Planejado |
-| RF011 | O sistema deve registrar histórico de alterações                          | Alta       | Planejado |
-| RF012 | O sistema deve permitir busca e filtro de parceiros/fornecedores          | Média      | Planejado |
-| RF013 | O sistema deve exibir dashboard com dados consolidados                    | Média      | Planejado |
+| ID    | Descrição                                                                | Prioridade | Status    |
+|-------|--------------------------------------------------------------------------|------------|-----------|
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                  | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).   | Alta       | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
+| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
+| RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
+| RF006 | O sistema deve permitir cadastro de fornecedores.                        | Alta       | Planejado |
+| RF007 | O sistema deve permitir consulta/listagem com busca e filtros.           | Alta       | Planejado |
+| RF008 | O sistema deve permitir edição de parceiros e fornecedores.              | Alta       | Planejado |
+| RF009 | O sistema deve permitir exclusão de registros conforme perfil permitido. | Média      | Planejado |
+| RF010 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.   | Alta       | Planejado |
+| RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
+| RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
+| RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
+| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).   | Média      | Planejado |
+| RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-&emsp; As regras de negócio representam as políticas, restrições e condições que definem como o negócio deve operar. Elas são independentes do sistema e refletem necessidades reais da organização, garantindo que processos e decisões sigam padrões estabelecidos.
+&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
-&emsp; Essas regras determinam o que é permitido ou não dentro do contexto do negócio, servindo como base para a definição dos requisitos do sistema. A partir delas, são derivados os requisitos funcionais, que especificam como o sistema deve se comportar para garantir o cumprimento dessas regras.
+| ID   | Descrição                                                                             | RF associado             |
+|------|----------------------------------------------------------------------------------------|--------------------------|
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
+| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                      | RF004                    |
+| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.       | RF005, RF006             |
+| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.         | RF005, RF006, RF008      |
+| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.           | RF009                    |
+| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.               | RF010                    |
+| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                   | RF011                    |
+| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                 | RF013                    |
+| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa.    | RF004, RF013             |
+| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.        | RF012, RF014             |
+| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.       | RF015                    |
 
-&emsp; Dessa forma, as regras de negócio orientam o desenvolvimento do sistema, assegurando que ele esteja alinhado com os objetivos e processos da organização.
+<sub>Fonte: Elaboração própria (2026).</sub>
 
-| ID   | Descrição                                                                              | RF associado |
-| ---- | -------------------------------------------------------------------------------------- | ------------ |
-| RN01 | Apenas usuários cadastrados podem acessar o sistema                                    | RF001, RF002 |
-| RN02 | Todo novo usuário deve ser aprovado por um administrador antes de acessar o sistema    | RF001        |
-| RN03 | Colaboradores não podem excluir parceiros/fornecedores, apenas cadastrar e atualizar   | RF001        |
-| RN04 | Parceiros/fornecedores devem possuir nome para identificação                           | RF001        |
-| RN05 | O acesso às funcionalidades do sistema deve respeitar o nível de permissão do usuário  | RF001        |
-| RN06 | Cada usuário é responsável pela manutenção dos seus próprios dados cadastrais          | RF001        |
-| RN07 | As informações dos parceiros devem estar centralizadas e disponíveis para visualização | RF001        |
-| RN08 | Todo parceiro/fornecedor deve possuir um responsável associado                         | RF001        |
-| RN09 | Não deve ser possivel cadastrar parceiro sem responsável                               | RF001        |
-
-&emsp; Com isso, é possível delimitar as funcionalidades do sistema, facilitando o planejamento e o desenvolvimento futuro. Além disso, as regras de negócio servem como base para a definição e complementação dos requisitos funcionais e não funcionais, garantindo maior alinhamento entre as necessidades do negócio e a solução proposta.
+&emsp;Com essa estrutura, cada RN pode ser convertido em ao menos um teste automatizado de service ou endpoint, garantindo rastreabilidade entre especificação, implementação e validação.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito                                                                                                                                             | Métrica / Critério                                                                                                                                                             | Como atendido                                                                                                                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| USAB — Usabilidade       | Interface operacional simples para uso diário por coordenação e campo, com navegação clara entre Busca de Parceiros/Fornecedores, Encontros e Perfil. | 90% dos usuários de teste executam 3 tarefas-chave (buscar parceiro, registrar encontro, abrir visão 360°) sem ajuda em até 3 minutos; SUS alvo ≥ 75.                          | Layout SaaS com sidebar retrátil, hierarquia visual forte, formulários objetivos, labels claras, modo claro/escuro e fluxo “buscar → abrir parceiro full screen”.                           |
-| CONF — Confiabilidade    | Dados de parceiros e encontros devem permanecer consistentes e recuperáveis após reinício da aplicação.                                               | 0 perda de registros em testes de reinício; 100% das operações críticas (cadastro/encontro) com persistência confirmada no SQLite; taxa de erro funcional < 2% em smoke tests. | Persistência em SQLite, chaves estrangeiras ativas, validações no backend, transações nos fluxos críticos (ex.: aprovação de acesso/cadastro), e consultas por relacionamento `partner_id`. |
-| DES — Desempenho         | Respostas rápidas para uso operacional e buscas e detalhamento do cliente sem travamento.                                                             | p95 `< 500 ms` para `GET /partners`, `GET /interactions`, `GET /dashboard/stats` em ambiente local de homologação (base acadêmica).                                            | Endpoints enxutos, agregações SQL diretas, índices nas tabelas principais, paginação/filtros por query e renderização frontend sem frameworks pesados.                                      |
-| SUP — Suportabilidade    | Código deve ser fácil de manter e evoluir por sprints, com separação clara de responsabilidades.                                                      | tempo médio para alterar 1 regra de tela/endpoint prioritário ≤ 4h; 0 duplicação crítica identificada em revisão técnica.                                                      | Estrutura modular (routes/db/frontend separados), convenções de nomes consistentes, CSS organizado por blocos, funções JS por responsabilidade e documentação técnica em `docs/`.           |
-| SEG — Segurança          | Garantir autenticação, autorização por perfil e proteção básica de credenciais/dados internos.                                                        | 100% das rotas sensíveis protegidas por middleware; senha nunca em texto plano; bloqueio de acesso sem token/role com HTTP 401/403.                                            | Login com JWT, hash de senha com bcrypt, RBAC (`viewer/collaborator/coordinator/admin`), aprovação administrativa de acesso e validação de payload no backend.                              |
-| CAP — Capacidade         | Suportar crescimento inicial da base sem degradação relevante para o escopo MVP.                                                                      | operação estável com até 5.000 parceiros e 50.000 encontros em ambiente local, mantendo p95 `< 800 ms` nas consultas principais.                                               | Modelo relacional normalizado, índices em campos de busca/filtro, consultas agregadas para dashboard e filtros por período/tipo/parceiro para reduzir volume processado.                    |
-| REST — Restrições Design | Respeitar stack e limites acadêmicos/parceiro: web app simples, sem integrações externas no MVP.                                                      | 100% aderência à stack mandatória (HTML/CSS/JS + Node/Express + SQLite) e 0 dependência de APIs externas fora de escopo.                                                       | Implementação no stack obrigatório, dashboard interno (sem BI externo), autenticação própria validada com parceiro, e roadmap futuro separado para integrações (INCRA/SICAR etc.).          |
-| ORG — Organizacionais    | Entrega deve cumprir critérios Inteli + ATVOS (MVP funcional + documentação + apresentação).                                                          | 100% dos entregáveis obrigatórios concluídos (MVP, modelagem, WAD, protótipo, narrativa de banca); aceite interno do grupo em checklist final.                                 | Planejamento por sprint, documentação contínua, alinhamento com dor real do parceiro (centralização e histórico), e demonstração ponta a ponta orientada a decisão estratégica.             |
+| Eixo                     | ID RNF      | Requisito                                                                                                                                    | Métrica / Critério verificável                                                                                                            | Evidência esperada                           |
+|--------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                                           | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                               | Relatório de teste de usabilidade e SUS      |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                                                        | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.           | Testes de integração e logs de transação     |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                                            | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                | Relatório de benchmark local                 |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                                                | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.      | Histórico de PR e execução de testes         |
+| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                                               | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                            | Testes automatizados de autorização          |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                                                | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.              | Teste de carga controlado                    |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro.                            | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura               |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                                                 | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.    | Checklist de entrega do sprint               |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+#### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
+
+**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
+
+**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
+
+**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
+
+**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
+
+**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
+
+**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
+
+**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
+
+**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-_Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
+&emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
-| RF    | RN associadas | Endpoint    | Método |
-| ----- | ------------- | ----------- | ------ |
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
+
+| RF    | RN associadas      | Endpoint                                                  | Método     |
+|-------|--------------------|-----------------------------------------------------------|------------|
+| RF001 | RN01, RN02         | `/auth/login`                                             | POST       |
+| RF002 | RN03               | `/auth/validate`                                          | GET        |
+| RF003 | RN04               | `/usuarios`                                               | POST       |
+| RF004 | RN01, RN05, RN12   | `/usuarios/{id}/aprovacao`                               | PATCH      |
+| RF005 | RN06, RN07         | `/parceiros`                                              | POST       |
+| RF006 | RN06, RN07         | `/fornecedores`                                           | POST       |
+| RF007 | RN03, RN13         | `/parceiros` ; `/fornecedores`                           | GET        |
+| RF008 | RN07, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | PUT        |
+| RF009 | RN08, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | DELETE     |
+| RF010 | RN09               | `/interacoes`                                             | POST       |
+| RF011 | RN10               | `/auditoria` ; `/interacoes/{entidadeId}/historico`      | GET        |
+| RF012 | RN13               | `/dashboard/kpis`                                         | GET        |
+| RF013 | RN11, RN12         | `/aprovacoes` ; `/aprovacoes/{id}`                       | GET; PATCH |
+| RF014 | RN13               | `/relatorios` ; `/relatorios/export`                     | GET; POST  |
+| RF015 | RN14               | `/notificacoes`                                           | POST       |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+&emsp;Observações importantes sobre a matriz: (1) Cada RF possui ao menos uma RN associada, garantindo que todas as funcionalidades sejam reguladas por regras de negócio explícitas. (2) Cada endpoint implementa um ou mais RFs, permitindo reutilização de rotas em operações CRUD (Create, Read, Update, Delete). (3) Métodos HTTP foram padronizados conforme convenção RESTful (POST para criação, GET para leitura, PUT/PATCH para atualização, DELETE para exclusão). (4) Esta matriz será validada durante a Sprint 3 quando a implementação dos endpoints iniciar, e mantida atualizada conforme novos RFs ou endpoints forem adicionados nas sprints subsequentes.
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -501,154 +549,491 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 # Casos de Uso – Sistema de Parceiros e Fornecedores
 
----
-
-## UC-01: Efetuar login
+## UC-01: Autenticar usuário
 
 | Campo | Descrição |
 |---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento de página |
+| **Atores** | Gerente de Operações, Coordenador de Parceiros, Coordenador de Fornecedores |
+| **Atores secundários** | Serviço de autenticação |
+| **Pré-requisitos** | Usuário previamente cadastrado e aprovado; credenciais válidas |
+| **Pós-requisitos** | Sessão autenticada iniciada; perfil carregado para autorização |
+| **RF relacionados** | RF001, RF002 |
 
-### Fluxo principal
+#### Fluxo Principal:
+1. Usuário acessa tela de login
+2. Sistema exibe campos de e-mail e senha
+3. Usuário insere e-mail válido
+4. Usuário insere senha
+5. Usuário clica em "Entrar"
+6. Sistema valida credenciais contra banco (RN01, RN02)
+7. Sistema verifica status de aprovação do usuário
+8. Sistema gera sessão/JWT e carrega perfil de acesso
+9. Sistema redireciona para página inicial conforme perfil (RF002 — RBAC)
+10. Sessão autenticada iniciada com sucesso
 
-1. Usuário insere login e senha
-2. Usuário acessa página inicial
-3. Usuário tem acesso a informações sobre os parceiros e fornecedores
+#### Fluxo Alternativo - Credenciais Inválidas:
+1-5. [Igual ao fluxo principal]
+6. Sistema valida credenciais e falha em validação de hash
+7. Sistema exibe mensagem genérica: "E-mail ou senha inválidos"
+8. Sistema **não** informa qual campo está errado (segurança — RN02)
+9. Usuário permanece em tela de login
+10. Usuário pode tentar novamente
 
-### Critérios de aceite
+#### Fluxo Alternativo - Usuário Não Aprovado:
+1-7. [Até validação]
+7. Sistema verifica status e encontra status "pendente" ou "reprovado"
+8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
+9. Sistema oferece opção de contatar administrador
+10. Usuário não consegue autenticar
 
-| Critério |
-|---|
-| Login bem-sucedido |
-| Usuário cadastrado |
-| Tentativa com senha incorreta retorna erro |
-| Senha no banco de dados deve estar criptografada |
-
----
-
-## UC-02: Gerenciar acesso
-
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RN02 |
-| **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
-| **Pré-condição** | Gerente autenticado no sistema |
-| **Pós-condição** | Status do novo usuário alterado para ativo no banco de dados; o usuário passa a ter permissão para executar o UC-01 |
-
-### Fluxo principal
-
-1. Gerente acessa tela de "cadastro novos usuários"
-2. Gerente cadastra novo usuário (coordenador)
-3. Sistema registra novo usuário
-4. Sistema permite login de novo usuário
-
-### Critérios de aceite
-
-| Critério |
-|---|
-| Apenas gerentes podem cadastrar novos usuários |
-| Após aprovação, status do usuário muda no banco de dados para ativo |
-
----
-
-## UC-03: Manter parceiros e fornecedores (CRUD)
+## UC-02: Gerenciar usuários
 
 | Campo | Descrição |
 |---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008, RF009 |
-| **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
-| **Pré-condição** | Usuário com perfil autenticado que permita realizar alterações; identificação de um responsável ativo para associação (RF009) |
-| **Pós-condição** | Novo registro inserido na tabela de dados; log de criação registrado no histórico (RF008); registro disponível para busca imediata |
+| **Atores** | Gerente de Operações |
+| **Atores secundários** | Serviço de usuários |
+| **Pré-requisitos** | Gerente autenticado e autorizado |
+| **Pós-requisitos** | Usuário cadastrado e/ou aprovado/reprovado com registro de decisão |
+| **RF relacionados** | RF003, RF004, RF015 |
 
-### Fluxo principal
+#### Fluxo Principal - Cadastrar Novo Usuário:
+1. Gerente acessa seção de gerenciamento de usuários
+2. Sistema valida perfil gerente (RN03 — RBAC)
+3. Gerente clica em "Novo Usuário"
+4. Sistema exibe formulário com campos: nome, e-mail, telefone, perfil (Coordenador Parceiros, Coordenador Fornecedores, Gerente)
+5. Gerente preenche todos os campos obrigatórios
+6. Gerente clica em "Criar"
+7. Sistema valida unicidade do e-mail
+8. Sistema cria usuário com status "pendente" (RN04) e gera senha temporária
+9. Sistema envia convite por e-mail com credenciais temporárias (RF015)
+10. Sistema exibe mensagem de sucesso
+11. Novo usuário aparece em fila de aprovação pendente
 
-1. Coordenador/Gerente preenche ficha de novo parceiro/fornecedor
-2. Usuário associa um responsável ao cadastro (RN08)
-3. Usuário tem acesso a todas as informações do parceiro/fornecedor
-4. Usuário consegue acompanhar a situação atual da relação entre parceiro/fornecedor e empresa
+#### Fluxo Principal - Aprovar/Reprovar Usuário:
+1. Gerente acessa fila de usuários pendentes
+2. Sistema lista usuários com status "pendente" (RN04)
+3. Gerente seleciona um usuário pendente
+4. Sistema exibe perfil com dados e opções: "Aprovar" ou "Reprovar"
+5. Gerente clica em "Aprovar" (ou "Reprovar")
+6. Sistema exibe campo opcional para justificativa (RN12)
+7. Gerente (opcionalmente) insere justificativa
+8. Gerente confirma
+9. Sistema registra decisor, data/hora e justificativa (RN12)
+10. Sistema gera trilha de auditoria imutável (RN10)
+11. Sistema envia notificação ao solicitante (RF015, RN14)
+12. Status do usuário muda para "aprovado" ou "reprovado"
 
-### Critérios de aceite
+#### Fluxo Alternativo - E-mail Duplicado:
+1-6. [Até validação]
+7. Sistema detecta e-mail já existente
+8. Sistema exibe aviso: "Este e-mail já está cadastrado"
+9. Gerente pode editar o e-mail ou cancelar
+10. Operação interrompida até correção
 
-| Critério |
-|---|
-| Usuário autenticado com perfil que possua permissão de escrita |
-| Identificação de um responsável ativo para associação (RN09) |
+#### Fluxo Alternativo - Gerente sem Autorização:
+1. Usuário não gerente tenta acessar gerenciamento de usuários
+2. Sistema valida perfil (RN03)
+3. Sistema retorna 403 Forbidden
+4. Sistema exibe mensagem: "Acesso negado. Apenas Gerentes podem gerenciar usuários."
+5. Usuário redirecionado para página inicial
 
----
-
-## UC-04: Registrar interações / informações
-
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
-
-### Fluxo principal
-
-1. Gerente/Coordenador busca por um parceiro registrado (RF010)
-2. Usuário seleciona opção de alterar informações
-3. Usuário realiza alterações desejadas
-4. Usuário vincula as informações ao ID do parceiro
-5. Usuário visualiza linha temporal das alterações
-
-### Critérios de aceite
-
-| Critério |
-|---|
-| Usuário autenticado como Coordenador ou Gerente (RF006) |
-| Parceiro previamente cadastrado e selecionado |
-
----
-
-## UC-05: Visualizar gráficos
+## UC-03: Manter cadastro de parceiros/fornecedores
 
 | Campo | Descrição |
 |---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF007, RF009 |
-| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | Usuário cadastrado, conexão com servidor, dispositivo com navegador compatível |
-| **Pós-condição** | Sessão ativa, acesso autorizado, redirecionamento |
+| **Atores** | Coordenadores, Gerente de Operações |
+| **Atores secundários** | Serviço de cadastro, serviço de validação de documentos |
+| **Pré-requisitos** | Usuário autenticado; responsável ativo disponível |
+| **Pós-requisitos** | Registro criado/alterado/excluído conforme permissão; auditoria atualizada |
+| **RF relacionados** | RF005, RF006, RF008, RF009, RF011 |
 
-### Fluxo principal
+#### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
+1. Coordenador acessa seção de cadastros (Parceiros ou Fornecedores)
+2. Sistema valida perfil (RN03)
+3. Coordenador clica em "Novo Parceiro" ou "Novo Fornecedor"
+4. Sistema exibe formulário com campos obrigatórios: nome, CPF/CNPJ, contato, localização, responsável ativo
+5. Coordenador preenche todos os campos obrigatórios
+6. Sistema valida formatação e unicidade de CPF/CNPJ (RN06)
+7. Coordenador seleciona responsável ativo da lista (RN07)
+8. Coordenador clica em "Salvar"
+9. Sistema inicia transação (ACID — RN10)
+10. Sistema cria registro com status "ativo"
+11. Sistema gera trilha de auditoria com usuário, data/hora e dados (RN10)
+12. Sistema confirma transação
+13. Sistema exibe mensagem: "[Tipo] cadastrado com sucesso"
+14. Novo registro aparece em listagens
 
-1. Usuário acessa a página inicial/dashboard
-2. Sistema executa consultas ao banco de dados
-3. Sistema processa os dados de parceiros e interações
-4. Sistema renderiza gráficos de desempenho e mapas de calor de visitas
+#### Fluxo Principal - Editar Registro:
+1. Coordenador acessa listagem de Parceiros ou Fornecedores
+2. Coordenador seleciona registro existente
+3. Sistema exibe formulário pré-preenchido com dados atuais
+4. Coordenador altera campo(s) desejado(s)
+5. Coordenador clica em "Salvar Alterações"
+6. Sistema valida dados novos (CPF/CNPJ ainda único — RN06)
+7. **Se alteração é crítica** (ex: mudança de responsável, exclusão lógica): sistema cria solicitação de aprovação (RF013) e exibe "Aguardando aprovação gerencial"
+8. **Se alteração é não-crítica**: sistema aplica mudança imediatamente
+9. Sistema gera trilha de auditoria com antes/depois (RN10)
+10. Sistema exibe confirmação
 
----
+#### Fluxo Principal - Excluir Registro:
+1. Coordenador seleciona registro
+2. Coordenador clica em "Excluir"
+3. Sistema valida permissão do perfil (RN08 — apenas Gerente ou Coordenador autorizado pode excluir)
+4. Sistema exibe confirmação: "Esta ação não pode ser desfeita"
+5. Coordenador confirma
+6. Sistema marca registro como deletado (soft delete) em vez de remover fisicamente
+7. Sistema gera trilha de auditoria (RN10)
+8. Sistema oculta registro de listagens (RN13)
+9. Sistema exibe mensagem de sucesso
 
-## UC-06: Consultar histórico
+#### Fluxo Alternativo - CPF/CNPJ Duplicado:
+1-6. [Até validação]
+6. Sistema detecta CPF/CNPJ já existente
+7. Sistema exibe alerta: "Este CPF/CNPJ já está cadastrado (Duplicidade bloqueada)"
+8. Sistema oferece opção de "Ver Registro Existente" ou "Cancelar"
+9. Operação bloqueada
+
+#### Fluxo Alternativo - Responsável Ativo Não Disponível:
+1-7. [Até seleção de responsável]
+7. Coordenador tenta salvar sem responsável ativo
+8. Sistema valida e retorna erro (RN07)
+9. Sistema exibe mensagem: "Responsável ativo é obrigatório. Nenhum responsável disponível."
+10. Coordenador deve criar/aprovar responsável antes de prosseguir
+
+## UC-04: Consultar base de parceiros/fornecedores
 
 | Campo | Descrição |
 |---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008 |
-| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | Informações do parceiro/fornecedor cadastradas no banco de dados; usuário autenticado como gerente |
-| **Pós-condição** | Interação vinculada ao ID do parceiro e ao ID do usuário responsável; exibição de linha temporal das alterações |
+| **Atores** | Coordenadores, Gerente de Operações |
+| **Atores secundários** | Serviço de consulta |
+| **Pré-requisitos** | Usuário autenticado |
+| **Pós-requisitos** | Lista filtrada e detalhamento exibidos conforme permissões |
+| **RF relacionados** | RF007 |
 
-### Fluxo principal
+#### Fluxo Principal - Buscar e Listar:
+1. Coordenador/Gerente acessa seção de Parceiros ou Fornecedores
+2. Sistema valida autenticação (RN01, RF001)
+3. Sistema exibe listagem padrão de registros (primeiros 20, ordenado por data)
+4. Usuário insere termo de busca (por nome ou CPF/CNPJ)
+5. Usuário clica em "Buscar" ou pressiona Enter
+6. Sistema filtra registros com termo (RN13 — apenas dados não excluídos)
+7. Sistema executa query com p95 <300ms (RNF-DES-01)
+8. Sistema exibe resultados em tabela com colunas: nome, CPF/CNPJ, responsável, status, data cadastro
+9. Sistema exibe número total de resultados
+10. Se nenhum resultado encontrado, Sistema exibe: "Nenhum resultado encontrado"
 
-1. Usuário acessa página de históricos
-2. Usuário busca por um parceiro/fornecedor
-3. Usuário visualiza linha temporal de alterações das informações
+#### Fluxo Principal - Visualizar Detalhes:
+1. Usuário clica em um registro na listagem
+2. Sistema exibe tela de visualização com todos os dados: cadastrais, responsável, data cadastro, histórico de interações
+3. Sistema valida permissão do usuário para visualizar este registro (RN03 — alguns dados podem ser restritos por perfil)
+4. Sistema exibe botões de ação conforme perfil: Editar, Excluir, Registrar Interação (UC-05), Ver Histórico (UC-05)
+5. Usuário pode voltar à listagem ou executar ação
+
+#### Fluxo Principal - Aplicar Filtros Avançados:
+1. Usuário clica em "Filtros Avançados"
+2. Sistema exibe painel com opções: data cadastro, responsável, status, região
+3. Usuário seleciona filtros desejados
+4. Usuário clica em "Aplicar"
+5. Sistema aplica todos os filtros combinados (AND logic)
+6. Sistema executa query otimizada (RNF-DES-01 — p95 <300ms para ≤100 registros)
+7. Sistema exibe resultados filtrados
+
+#### Fluxo Alternativo - Acesso Negado:
+1. Usuário com perfil "viewer" tenta acessar dados sensíveis
+2. Sistema valida RN03 (RBAC)
+3. Sistema retorna 403 Forbidden
+4. Sistema exibe mensagem: "Seu perfil não tem permissão para este dado"
+
+#### Fluxo Alternativo - Listagem Vazia:
+1-7. [Após filtro ou busca]
+7. Sistema não encontra resultados
+9. Sistema exibe: "Nenhum parceiro/fornecedor encontrado com estes critérios"
+10. Usuário pode limpar filtros e tentar novamente
+
+## UC-05: Registrar interação
+
+| Campo | Descrição |
+|---|---|
+| **Atores** | Coordenadores, Gerente de Operações |
+| **Atores secundários** | Serviço de interações |
+| **Pré-requisitos** | Entidade parceira/fornecedora existente e ativa |
+| **Pós-requisitos** | Interação registrada e vinculada ao autor; trilha histórica atualizada |
+| **RF relacionados** | RF010, RF011 |
+
+#### Fluxo Principal - Registrar Encontro/Interação:
+1. Coordenador visualiza registro de Parceiro/Fornecedor (UC-04)
+2. Coordenador clica em "Registrar Interação" ou "Novo Encontro"
+3. Sistema exibe formulário com campos: data do encontro, tipo (reunião, visita, telefonema, e-mail), descrição/observações, responsável autor (pré-preenchido com usuário logado)
+4. Coordenador preenche todos os campos (data, tipo, descrição)
+5. Coordenador clica em "Salvar Interação"
+6. Sistema valida obrigatoriedade de vínculo com entidade (RN09 — interação deve estar vinculada a parceiro/fornecedor válido)
+7. Sistema cria registro de interação com timestamp
+8. Sistema gera trilha de auditoria imutável (RN10)
+9. Sistema vincula automaticamente ao autor logado (RN09)
+10. Sistema atualiza histórico do parceiro/fornecedor
+11. Sistema exibe mensagem: "Interação registrada com sucesso"
+12. Coordenador pode visualizar interação imediatamente no histórico da entidade
+
+#### Fluxo Principal - Visualizar Histórico de Interações:
+1. Coordenador seleciona Parceiro/Fornecedor
+2. Sistema exibe seção "Histórico de Interações"
+3. Sistema lista todas as interações vinculadas a este registro, ordenadas por data descrescente (RF011, RN10)
+4. Para cada interação, Sistema exibe: data, tipo, descrição, autor, data de registro
+5. Usuário pode filtrar por período (data início — data fim)
+6. Usuário pode filtrar por tipo de interação
+7. Sistema executa filtro (RN13 — apenas dados não excluídos)
+8. Sistema exibe resultados filtrados
+
+#### Fluxo Alternativo - Entidade Inativa:
+1-6. [Até validação]
+6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
+7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
+8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
+9. Operação bloqueada até reativação
+
+#### Fluxo Alternativo - Campos Incompletos:
+1-5. [Até validação]
+5. Coordenador tenta salvar sem preencher campos obrigatórios
+6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
+7. Operação bloqueada até correção
+8. Usuário completa campos e retenta
+
+## UC-06: Aprovar alterações críticas
+
+| Campo | Descrição |
+|---|---|
+| **Atores** | Gerente de Operações |
+| **Atores secundários** | Serviço de aprovações, serviço de notificações |
+| **Pré-requisitos** | Solicitação pendente existente; gerente autenticado |
+| **Pós-requisitos** | Solicitação aprovada/reprovada; solicitante notificado |
+| **RF relacionados** | RF013, RF015 |
+
+#### Fluxo Principal - Aprovar Solicitação:
+1. Gerente acessa seção "Aprovações Pendentes"
+2. Sistema valida perfil Gerente (RN05, RN03)
+3. Sistema lista todas as solicitações com status "pendente" (RN11)
+4. Gerente seleciona uma solicitação (ex: mudança de responsável de parceiro)
+5. Sistema exibe detalhes: tipo de mudança, dados anterior/novo, solicitante, data da solicitação
+6. Gerente revisa comparativo versões (dados antes e depois) (RF013)
+7. Gerente clica em "Aprovar"
+8. Sistema exibe campo opcional para justificativa (RN12)
+9. Gerente (opcionalmente) insere justificativa
+10. Gerente confirma
+11. Sistema registra decisor, data/hora, justificativa e resultado (RN12)
+12. Sistema aplica a mudança no banco de dados (transação ACID — RN10)
+13. Sistema gera trilha de auditoria da aprovação (RN10)
+14. Sistema envia notificação ao solicitante (RF015, RN14)
+15. Status da solicitação muda para "aprovada"
+16. Sistema exibe mensagem de sucesso
+
+#### Fluxo Principal - Reprovar Solicitação:
+1-9. [Até decisão]
+7. Gerente clica em "Reprovar"
+8. Sistema exibe campo obrigatório para justificativa (RN12)
+9. Gerente insere motivo da rejeição
+10. Gerente confirma
+11. Sistema registra decisor, data/hora, justificativa (RN12)
+12. Sistema gera trilha de auditoria (RN10)
+13. **Sistema NÃO aplica a mudança** — registro mantém valores antigos
+14. Sistema envia notificação de rejeição ao solicitante (RF015, RN14)
+15. Status da solicitação muda para "reprovada"
+16. Sistema exibe mensagem de sucesso
+
+#### Fluxo Alternativo - Nenhuma Solicitação Pendente:
+1-3. [Até listagem]
+3. Sistema não encontra solicitações com status "pendente"
+4. Sistema exibe mensagem: "Não há solicitações pendentes de aprovação"
+5. Gerente pode voltar ao menu principal
+
+#### Fluxo Alternativo - Gerente sem Autorização:
+1. Usuário não-gerente tenta acessar "Aprovações Pendentes"
+2. Sistema valida perfil (RN03, RN05)
+3. Sistema retorna 403 Forbidden
+4. Sistema exibe mensagem: "Apenas Gerentes podem aprovar alterações"
+5. Usuário redirecionado
+
+## UC-07: Visualizar dashboard executivo
+
+| Campo | Descrição |
+|---|---|
+| **Atores** | Gerente de Operações, Coordenadores |
+| **Atores secundários** | Serviço de indicadores |
+| **Pré-requisitos** | Usuário autenticado |
+| **Pós-requisitos** | KPIs exibidos conforme recortes e permissões |
+| **RF relacionados** | RF012 |
+
+#### Fluxo Principal - Acessar Dashboard:
+1. Usuário faz login (UC-01)
+2. Sistema detecta perfil (Gerente ou Coordenador)
+3. Sistema redireciona para página inicial com dashboard (RF012)
+4. Sistema carrega KPIs em tempo real: total de parceiros/fornecedores, volume entregue vs meta, interações últimos 30 dias, solicitações pendentes
+5. Sistema exibe KPIs em cards com cores: verde (meta atingida), amarelo (atenção), vermelho (crítico) (RNF-USAB-01 — feedback visual)
+6. Sistema executa queries otimizadas (RNF-DES-01 — p95 <600ms para base de homologação)
+7. Dashboard carrega em menos de 3 segundos (RNF-USAB-01)
+8. Usuário visualiza visão consolidada da operação
+
+#### Fluxo Principal - Aplicar Filtros no Dashboard:
+1. Usuário visualiza dashboard
+2. Usuário clica em "Filtros"
+3. Sistema exibe opções: região, gerente responsável, período, tipo (parceiros ou fornecedores)
+4. Usuário seleciona filtros (ex: região "São Paulo", período "últimos 30 dias")
+5. Usuário clica em "Aplicar"
+6. Sistema recalcula KPIs com filtros aplicados (RN13 — apenas dados válidos e não excluídos)
+7. Sistema atualiza cards com novos valores
+8. Usuário visualiza KPIs segmentados conforme seleção
+9. Usuário pode salvar este filtro como "favorito"
+
+#### Fluxo Principal - Acessar Detalhes de KPI:
+1. Usuário visualiza card de KPI (ex: "Total de Parceiros: 4,800")
+2. Usuário clica no card
+3. Sistema exibe visão detalhada com break-down: parceiros por região, por responsável, status (ativo/inativo)
+4. Usuário pode exportar dados deste detalhamento (RF014)
+5. Usuário pode voltar ao dashboard agregado
+
+#### Fluxo Alternativo - Permissão Restrita:
+1. Coordenador (não Gerente) tenta visualizar dashboard
+2. Sistema valida RN03 (RBAC)
+3. Sistema exibe versão reduzida do dashboard com apenas KPIs relevantes ao coordenador (ex: não mostra dados financeiros sensíveis)
+4. Alguns filtros podem estar bloqueados (ex: filtrar por outro gerente não permitido)
+5. Coordenador visualiza versão filtered conforme perfil
+
+#### Fluxo Alternativo - Carregamento Lento:
+1. Sistema inicia carregamento do dashboard
+2. Se carregamento ultrapassa 5 segundos (acima de RNF-DES-01)
+3. Sistema exibe mensagem: "Carregando dados... Por favor aguarde"
+4. Sistema exibe skeleton/placeholder para cards
+5. Sistema carrega dados incrementalmente conforme ficam prontos
+6. Usuário visualiza dados parciais enquanto mais dados carregam
+
+## UC-08: Gerar relatórios
+
+| Campo | Descrição |
+|---|---|
+| **Atores** | Gerente de Operações |
+| **Atores secundários** | Serviço de relatórios |
+| **Pré-requisitos** | Período e filtros informados |
+| **Pós-requisitos** | Relatório gerado e exportado em formato selecionado |
+| **RF relacionados** | RF014 |
+
+#### Fluxo Principal - Gerar Relatório Operacional:
+1. Gerente acessa seção "Relatórios"
+2. Sistema valida perfil (RN03 — apenas Gerente pode gerar relatórios)
+3. Sistema exibe lista de templates de relatório: Operacional, Contratual, Performance
+4. Gerente seleciona template "Operacional"
+5. Sistema exibe formulário com filtros: período (data início — data fim), região, gerente responsável, tipo de entidade (parceiros/fornecedores/ambos)
+6. Gerente preenche período (ex: "01/01/2026 a 30/04/2026")
+7. Gerente seleciona região (ex: "São Paulo")
+8. Gerente clica em "Gerar Relatório"
+9. Sistema executa query consolidada com filtros (RN13 — apenas dados válidos e não excluídos)
+10. Sistema calcula métricas: quantidade de registros, volume total, interações por responsável, metas vs. cumprimento
+11. Sistema formata relatório com dados, tabelas, gráficos
+12. Sistema registra geração do relatório em trilha (data/hora/usuário) (RN10, RF014)
+13. Sistema exibe preview do relatório em tela
+14. Gerente visualiza conteúdo
+
+#### Fluxo Principal - Exportar Relatório:
+1-14. [Até preview]
+14. Gerente clica em "Exportar"
+15. Sistema exibe opções de formato: PDF, Excel
+16. Gerente seleciona formato (ex: "PDF")
+17. Sistema renderiza relatório no formato selecionado
+18. Sistema gera arquivo com nome: "Relatorio_Operacional_SP_Jan2026.pdf"
+19. Sistema inicia download do arquivo para computador do gerente
+20. Sistema exibe mensagem: "Relatório exportado com sucesso"
+21. Gerente pode abrir arquivo localmente ou enviá-lo para terceiros
+
+#### Fluxo Principal - Agendar Relatório Recorrente:
+1-8. [Até filtros preenchidos]
+8. Gerente clica em "Agendar Recorrência" (antes de gerar)
+9. Sistema exibe opções: Semanal, Mensal, Trimestral
+10. Gerente seleciona "Mensal"
+11. Gerente insere e-mail de destino (pode ser diferente do gerente logado)
+12. Gerente clica em "Agendar"
+13. Sistema cria agendamento recorrente (primeiro relatório gerado imediatamente, próximos no primeiro dia do mês)
+14. Sistema envia notificação de confirmação ao e-mail informado
+
+#### Fluxo Alternativo - Período Inválido:
+1-8. [Até geração]
+8. Gerente especifica período onde data final < data inicial
+9. Sistema valida datas e retorna erro: "Data final não pode ser anterior à data inicial"
+10. Operação bloqueada
+11. Gerente corrige datas e retenta
+
+#### Fluxo Alternativo - Nenhum Dado para o Período:
+1-11. [Até cálculo de métricas]
+11. Sistema não encontra registros para combinação de filtros (ex: região X no período especificado tem 0 registros)
+12. Sistema exibe aviso: "Nenhum dado encontrado para os filtros especificados"
+13. Sistema oferece opção de modificar filtros
+14. Gerente pode expandir período ou remover filtro de região
+
+### Diagrama de casos de uso (include e extend)
+
+```mermaid
+graph TB
+  subgraph Atores["👤 Atores"]
+    A1["Coordenador de Parceiros"]
+    A2["Coordenador de Fornecedores"]
+    A3["Gerente de Operações"]
+  end
+
+  subgraph CasosDeUso["Casos de Uso do Sistema"]
+    UC1["(UC-01)<br/>Autenticar usuário"]
+    UC2["(UC-02)<br/>Gerenciar usuários"]
+    UC3["(UC-03)<br/>Manter cadastro"]
+    UC4["(UC-04)<br/>Consultar base"]
+    UC5["(UC-05)<br/>Registrar interação"]
+    UC6["(UC-06)<br/>Aprovar alterações"]
+    UC7["(UC-07)<br/>Visualizar dashboard"]
+    UC8["(UC-08)<br/>Gerar relatórios"]
+  end
+
+  subgraph Includes["&lt;&lt;include&gt;&gt;"]
+    INC1["Validar perfil<br/>RBAC"]
+    INC2["Registrar<br/>auditoria"]
+    INC3["Notificar<br/>solicitante"]
+  end
+
+  A1 -->|usa| UC1
+  A1 -->|usa| UC3
+  A1 -->|usa| UC4
+  A1 -->|usa| UC5
+  A1 -->|usa| UC7
+
+  A2 -->|usa| UC1
+  A2 -->|usa| UC3
+  A2 -->|usa| UC4
+  A2 -->|usa| UC5
+  A2 -->|usa| UC7
+
+  A3 -->|usa| UC1
+  A3 -->|usa| UC2
+  A3 -->|usa| UC3
+  A3 -->|usa| UC4
+  A3 -->|usa| UC6
+  A3 -->|usa| UC7
+  A3 -->|usa| UC8
+
+  UC2 -->|&lt;&lt;include&gt;&gt;| INC1
+  UC3 -->|&lt;&lt;include&gt;&gt;| INC1
+  UC3 -->|&lt;&lt;include&gt;&gt;| INC2
+  UC5 -->|&lt;&lt;include&gt;&gt;| INC2
+  UC6 -->|&lt;&lt;include&gt;&gt;| INC3
+  UC3 -->|&lt;&lt;extend&gt;&gt;| UC6
+
+  style UC1 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC2 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC3 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC4 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC5 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC6 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC7 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style UC8 fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+  style INC1 fill:#f0f4c3,stroke:#827717,stroke-width:2px
+  style INC2 fill:#f0f4c3,stroke:#827717,stroke-width:2px
+  style INC3 fill:#f0f4c3,stroke:#827717,stroke-width:2px
+```
+
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -858,14 +1243,6 @@ _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futu
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
-
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
-
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
 Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
@@ -876,6 +1253,11 @@ g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 b
 
 g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
+PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
+. <br>
+
+SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira
+. <br><br>
 # <a name="c9"></a>Anexos
 
 _Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)_
