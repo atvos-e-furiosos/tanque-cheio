@@ -700,7 +700,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 9 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.jpeg">
+  <img src="../documentos/outros/UC-03.png">
 </div>
 ---
 
@@ -791,11 +791,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 11 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.jpeg">
+  <img src="../documentos/outros/UC-05.png">
 </div>
 
 
-## UC-06: Registrar alterações
+## UC-06: Registrar Interações
 | Campo | Descrição |
 |---|---|
 | **Ator principal** | Gerente / Coordenador |
@@ -844,7 +844,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.jpeg">
+  <img src="../documentos/outros/UC-06.png">
 </div>
 
 ## UC-07: Consultar histórico
@@ -889,7 +889,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.jpeg">
+  <img src="../documentos/outros/UC-07.png">
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
