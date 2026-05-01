@@ -2,11 +2,18 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
-## Nome do Grupo
+## Atvos e furiosos
 
 #### Nomes dos integrantes do grupo
+
+- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
+- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
+- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
+- <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a> 
+- <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
+- <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a> 
+- <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
+- <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
 
 ## Sumário
 
@@ -278,8 +285,6 @@ Critérios INVEST | **Independente:** não depende de outras histórias para ser
 
 ---
 
-
-
 Identificação | US02
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
@@ -291,8 +296,6 @@ Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca
 Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
 
 ---
-
-
 
 Identificação | US03
 --- | ---
@@ -308,8 +311,6 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 
 ---
 
-
-
 Identificação | US04
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
@@ -320,8 +321,6 @@ Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem 
 Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
 
 ---
-
-
 
 Identificação | US05
 --- | ---
@@ -334,8 +333,6 @@ Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro
 Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
 
 ---
-
-
 
 Identificação | US06
 --- | ---
@@ -350,8 +347,6 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 
 ---
 
-
-
 Identificação | US07
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
@@ -363,8 +358,6 @@ Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca
 Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
 
 ---
-
-
 
 Identificação | US08
 --- | ---
@@ -378,8 +371,6 @@ Critério de aceite 5 | CR5: Somente leitura, sem edição direta.
 Critérios INVEST | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA.
 
 ---
-
-
 
 Identificação | US09
 --- | ---
@@ -395,8 +386,6 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 
 ---
 
-
-
 Identificação | US10
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
@@ -409,8 +398,6 @@ Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pe
 Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
 
 ---
-
-
 
 Identificação | US11
 --- | ---
@@ -461,7 +448,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 &emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
-| ID   | Descrição                                                                             | RF associado             |
+| ID | Descrição | RF associado |
 |------|----------------------------------------------------------------------------------------|--------------------------|
 | RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
 | RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
@@ -487,7 +474,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 &emsp;Foram definidos requisitos não funcionais alinhados ao minimundo e às prioridades do parceiro, agrupados segundo os oito eixos da ISO/IEC 25010. Cada eixo contém métricas verificáveis que servirão como critérios de aceite técnico e base para os testes de validação durante as sprints.
 
-| Eixo                     | ID RNF      | Requisito                                                                                                                                    | Métrica / Critério verificável                                                                                                            | Evidência esperada                           |
+| Eixo | ID RNF | Requisito | Métrica / Critério verificável | Evidência esperada |
 |--------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
 | USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                                           | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                               | Relatório de teste de usabilidade e SUS      |
 | CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                                                        | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.           | Testes de integração e logs de transação     |
@@ -503,22 +490,22 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
-**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
+&emsp;**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
 
-**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
+&emsp;**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
 
-**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
+&emsp;**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
 
-**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
+&emsp;**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
 
-**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
+&emsp;**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
 
-**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
+&emsp;**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
 
-**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
+&emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
 
 
-**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
+&emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
 
 &emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade que orientarão o desenvolvimento, os planos de teste e os critérios de aceite do parceiro. As métricas e evidências propostas serão verificadas por meio de testes automatizados, benchmarks controlados e demonstrações de sprint, garantindo que os requisitos de qualidade sejam validados em ambiente de homologação antes do aceite final.
 
@@ -527,7 +514,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 &emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
 
-| RF    | RN associadas      | Endpoint                                                  | Método     |
+| RF | RN associadas | Endpoint | Método |
 |-------|--------------------|-----------------------------------------------------------|------------|
 | RF001 | RN01, RN02         | `/auth/login`                                             | POST       |
 | RF002 | RN03               | `/auth/validate`                                          | GET        |
@@ -557,11 +544,9 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-# Casos de Uso – Sistema de Parceiros e Fornecedores
+&emsp;Os casos documentam as interações entre usuários (atores) e o sistema, essencial para definir requisitos e na criação do sistema. No caso da Atvos eles nos permitem esquematizar a interação feitas pelos Coordenadores e Gerentes que iram utilizar nossa solução.
 
-## UC-01: Cadastrar usuário
-
-
+#### UC-01: Cadastrar usuário
 
 | Campo | Descrição |
 |---|---|
@@ -572,8 +557,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O gerente deve estar autenticado no sistema |
 | **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
-
-#### Fluxo Principal - Cadastrar Novo Usuário:
+##### Fluxo Principal - Cadastrar Novo Usuário:
 1. A seção de gerenciamento de usuários é acessada pelo gerente
 2. A opção "Novo Usuário" é selecionada pelo gerente
 3. O formulário com os campos obrigatórios é preenchido pelo gerente
@@ -582,14 +566,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. O novo usuário é registrado pelo sistema
 7. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
-
-#### Fluxo Alternativo - E-mail Duplicado:
+##### Fluxo Alternativo - E-mail Duplicado:
 1-6. [Até validação]
 7. Sistema detecta e-mail já existente
 8. Sistema exibe aviso: "Este e-mail já está cadastrado"
 9. Gerente pode editar o e-mail ou cancelar
 10. Operação interrompida até correção
-
 
 | Critério |
 |---|
@@ -603,8 +585,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ---
 
-## UC-02: Realizar login
-
+#### UC-02: Realizar login
 
 | Campo | Descrição |
 |---|---|
@@ -615,8 +596,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
 
-
-#### Fluxo Principal:
+##### Fluxo Principal:
 1. A tela de login é acessada pelo usuário
 2. O e-mail e a senha são inseridos pelo usuário nos campos exibidos
 3. A entrada no sistema é confirmada pelo usuário ao clicar em "Entrar"
@@ -624,29 +604,25 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. O redirecionamento para a página inicial é realizado conforme o perfil do usuário
 6. A sessão autenticada é iniciada pelo usuário
 
-
-#### Fluxo Alternativo - Usuário Não Aprovado:
+##### Fluxo Alternativo - Usuário Não Aprovado:
 1-7. [Até validação]
 7. Sistema verifica status e encontra status "pendente" ou "reprovado"
 8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
 9. Sistema oferece opção de contatar administrador
 10. Usuário não consegue autenticar
 
-
-### Fluxo alternativo — senha incorreta
+##### Fluxo alternativo — senha incorreta
 1. As credenciais são inseridas e a entrada é confirmada pelo usuário
 2. A senha incorreta é identificada pelo sistema
 3. A mensagem de erro de autenticação é visualizada pelo usuário
 4. O campo de senha é corrigido e preenchido novamente pelo usuário
 5. A entrada é retentada pelo usuário
 
-
-### Fluxo alternativo — campos obrigatórios não preenchidos
+##### Fluxo alternativo — campos obrigatórios não preenchidos
 1. A tentativa de entrada é realizada pelo usuário sem o preenchimento de todos os campos
 2. A mensagem de campo obrigatório não preenchido é visualizada pelo usuário
 3. Os campos ausentes são preenchidos pelo usuário
 4. A entrada é retentada pelo usuário
-
 
 | Critério |
 |---|
@@ -659,10 +635,10 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
   <sub>Imagem 8 - UC-02 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-02.png">
 </div>
+
 ---
 
-
-## UC-03: Cadastro de parceiros e fornecedores
+#### UC-03: Cadastro de parceiros e fornecedores
 
 | Campo | Descrição |
 |---|---|
@@ -673,7 +649,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
 | **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
 
-#### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
+##### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
 1. A seção de cadastros é acessada pelo coordenador
 2. A opção "Novo Parceiro" ou "Novo Fornecedor" é selecionada pelo coordenador
 3. O formulário com os campos obrigatórios é preenchido pelo coordenador (nome, CPF/CNPJ, contato, localização)
@@ -682,8 +658,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. A mensagem de confirmação de cadastro bem-sucedido é visualizada pelo coordenador
 7. O novo registro é localizado pelo coordenador nas listagens do sistema
 
-
-#### Fluxo Alternativo - Excluir Registro:
+##### Fluxo Alternativo - Excluir Registro:
 1. Coordenador seleciona registro
 2. Coordenador clica em "Excluir"
 3. Sistema valida permissão do perfil (RN08 — apenas Gerente ou Coordenador autorizado pode excluir)
@@ -705,7 +680,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 </div>
 ---
 
-## UC-04: Registrar alterações e realizar busca
+#### UC-04: Registrar alterações e realizar busca
 
 | Campo | Descrição |
 |---|---|
@@ -716,7 +691,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
-#### Fluxo Principal - Buscar, listar e alterar:
+##### Fluxo Principal - Buscar, listar e alterar:
 1. A seção de parceiros ou fornecedores é acessada pelo usuário
 2. O termo de busca é inserido pelo usuário (por nome ou CPF/CNPJ)
 3. A busca é confirmada pelo usuário ao clicar em "Buscar" ou pressionar Enter
@@ -727,7 +702,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. As informações alteradas são vinculadas ao ID do parceiro pelo usuário
 9. A linha temporal das alterações é visualizada pelo usuário
 
-#### Fluxo Alternativo - Aplicar Filtros Avançados:
+##### Fluxo Alternativo - Aplicar Filtros Avançados:
 1. Usuário clica em "Filtros Avançados"
 2. Sistema exibe painel com opções: data cadastro, responsável, status, região
 3. Usuário seleciona filtros desejados
@@ -747,7 +722,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 </div>
 ---
 
-## UC-05: Aprovar alterações críticas
+#### UC-05: Aprovar alterações críticas
 | Campo | Descrição |
 |---|---|
 | **Ator principal** | Gerente / Coordenador |
@@ -757,8 +732,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
 | **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
-
-#### Fluxo Principal - Aprovar Solicitação:
+##### Fluxo Principal - Aprovar Solicitação:
 1. A seção de aprovações pendentes de edições de dados é acessada pelo gerente
 2. A solicitação desejada é selecionada pelo gerente na lista de pendências
 3. Os detalhes da solicitação são revisados pelo gerente (tipo de mudança, dados anterior e novo, solicitante e data)
@@ -768,10 +742,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 7. A notificação de aprovação é recebida pelo solicitante
 8. A mudança aprovada é visualizada pelo gerente com status atualizado
 
-
-
-
-### Fluxo alternativo — rejeitar solicitação
+##### Fluxo alternativo — rejeitar solicitação
 1. A solicitação pendente é acessada e revisada pelo gerente
 2. A opção de rejeição é selecionada pelo gerente
 3. A justificativa da rejeição é inserida pelo gerente
@@ -779,8 +750,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. A notificação de rejeição é recebida pelo solicitante
 6. O status da solicitação é visualizado pelo gerente como rejeitado
 
-
-### Critérios de aceite
+##### Critérios de aceite
 
 | Critério  |
 |---|
@@ -789,14 +759,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
-
 <div align="center">
   <sub>Imagem 11 - UC-05 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-05.png">
 </div>
 
-
-## UC-06: Registrar Interações
+#### UC-06: Registrar Interações
 | Campo | Descrição |
 |---|---|
 | **Ator principal** | Gerente / Coordenador |
@@ -806,8 +774,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
 | **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
 
-
-#### Fluxo Principal - Registrar Encontro/Interação:
+##### Fluxo Principal - Registrar Encontro/Interação:
 1. O registro do parceiro ou fornecedor desejado é acessado pelo coordenador
 2. A opção "Registrar Interação" é selecionada pelo coordenador
 3. O formulário de interação é preenchido pelo coordenador (data, tipo e descrição)
@@ -815,25 +782,21 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. A mensagem de confirmação de registro bem-sucedido é visualizada pelo coordenador
 6. A interação registrada é visualizada pelo coordenador no histórico da entidade
 
-
-#### Fluxo Alternativo - Entidade Inativa:
+##### Fluxo Alternativo - Entidade Inativa:
 1-6. [Até validação]
 6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
 7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
 8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
 9. Operação bloqueada até reativação
 
-
-#### Fluxo Alternativo - Campos Incompletos:
+##### Fluxo Alternativo - Campos Incompletos:
 1-5. [Até validação]
 5. Coordenador tenta salvar sem preencher campos obrigatórios
 6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
 7. Operação bloqueada até correção
 8. Usuário completa campos e retenta
 
-
-### Critérios de aceite
-
+##### Critérios de aceite
 
 | Critério  |
 |---|
@@ -842,13 +805,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
 | O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
 
-
 <div align="center">
   <sub>Imagem 12 - UC-06 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-06.png">
 </div>
 
-## UC-07: Consultar histórico
+#### UC-07: Consultar histórico
 
 | Campo | Descrição |
 |---|---|
@@ -859,26 +821,26 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
 | **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
 
-### Fluxo principal
+##### Fluxo principal
 1. A página de históricos é acessada pelo usuário
 2. O parceiro ou fornecedor desejado é buscado pelo usuário
 3. O registro correspondente é selecionado pelo usuário nos resultados exibidos
 4. A linha temporal de alterações das informações é visualizada pelo usuário
 5. Os detalhes de cada entrada da linha temporal são acessados pelo usuário
 
-### Fluxo alternativo — nenhum histórico encontrado
+##### Fluxo alternativo — nenhum histórico encontrado
 1. O parceiro ou fornecedor desejado é buscado pelo usuário
 2. A ausência de registros históricos vinculados à entidade buscada é identificada pelo sistema
 3. A mensagem informativa de nenhum histórico encontrado é visualizada pelo usuário
 4. Uma nova busca é realizada pelo usuário com critérios ajustados
 
-### Fluxo alternativo — parceiro não localizado
+##### Fluxo alternativo — parceiro não localizado
 1. O termo de busca é inserido pelo usuário
 2. A ausência de registros correspondentes ao termo informado é identificada pelo sistema
 3. A mensagem de nenhum resultado encontrado é visualizada pelo usuário
 4. O termo de busca é corrigido e a busca é retentada pelo usuário
 
-### Critérios de aceite
+##### Critérios de aceite
 
 | Critério |
 |---|
