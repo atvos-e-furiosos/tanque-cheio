@@ -638,9 +638,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
  
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-01.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
@@ -695,9 +698,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
  
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-02.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
@@ -749,9 +755,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
  
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-03.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
@@ -803,9 +812,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
  
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-04.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
@@ -854,7 +866,10 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-05.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 #### UC-06: Registrar Interações
 | Campo | Descrição |
@@ -903,7 +918,10 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-06.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 #### UC-07: Consultar histórico
 
@@ -955,9 +973,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
  
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-07.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
@@ -1196,6 +1217,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
   <img src="assets/swot.png">
@@ -1203,6 +1226,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
@@ -1212,6 +1237,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
   <img src="assets/Matriz_De_Risco.png">
@@ -1219,6 +1246,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
@@ -1228,6 +1257,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
   <img src="assets/Persona_Coordenador_Parceiros.png">
@@ -1236,48 +1267,69 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
   <img src="assets/Persona_Gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-01.png">
-
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-02.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-03.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-04.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-05.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-06.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-07.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ## Tabelas
@@ -1741,6 +1793,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 | O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
 
  <sub>Fonte: Elaboração própria (2026).</sub>
+
+ ---
  
 </div>
 
