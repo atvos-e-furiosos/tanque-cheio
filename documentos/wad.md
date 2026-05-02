@@ -248,6 +248,8 @@
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
   <img src="assets/Persona_Coordenador_Parceiros.png">
@@ -255,6 +257,8 @@
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
@@ -274,12 +278,29 @@
 
 ### User Stories — T28 G01 | ATVOS
 
-A User Storie é constituída pela declaração de uma sentença curta e simples, por meio da qual uma funcionalidade da solução é apresentada sob a perspectiva do usuário. Dessa forma, decisões acerca do design do produto são inspiradas e orientadas a partir do que é descrito pelo usuário.
+&emsp;A User Storie é constituída pela declaração de uma sentença curta e simples, por meio da qual uma funcionalidade da solução é apresentada sob a perspectiva do usuário. Dessa forma, decisões acerca do design do produto são inspiradas e orientadas a partir do que é descrito pelo usuário.
 
 <div align="center">
-  <sub>Tabela 1 - User Storie 1 </sub>
+  <sub>Tabela 1 - User Story 1 </sub>
 
 Identificação | US01
+--- | ---
+Persona | Ricardo Mendes — Coordenador de Parceiros
+User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
+Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
+Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
+Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
+Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+<div align="center">
+  <sub>Tabela 2 - User Story 2</sub>
+
+Identificação | US02
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
@@ -290,12 +311,32 @@ Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com me
 Critérios INVEST | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA.
 
  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+<div align="center">
+  <sub>Tabela 3 - User Story 3 </sub>
+
+Identificação | US03
+--- | ---
+Persona | Juliana Santos — Coordenadora de Fornecedores
+User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
+Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
+Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
+Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
+Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
+Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 ---
 
-Identificação | US02
+<div align="center">
+  <sub>Tabela 4 - User Story 4 </sub>
+
+Identificação | US04
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
@@ -305,13 +346,35 @@ Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
 Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
 Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 ---
 
-Identificação | US03
+<div align="center">
+  <sub>Tabela 5 - User Story 5 </sub>
+
+Identificação | US05
+--- | ---
+Persona | Juliana Santos — Coordenadora de Fornecedores
+User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
+Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
+Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
+Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
+Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+<div align="center">
+  <sub>Tabela 6 - User Story 6 </sub>
+
+Identificação | US06
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
@@ -329,38 +392,10 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 
 ---
 
-Identificação | US04
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
-Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
-Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
-Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
-Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
+<div align="center">
+  <sub>Tabela 7 - User Story 7 </sub>
 
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
----
-
-Identificação | US05
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
-Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
-
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
----
-
-Identificação | US06
+Identificação | US07
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
 User Story | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
@@ -377,21 +412,8 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 
 ---
 
-Identificação | US07
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
-
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
----
+<div align="center">
+  <sub>Tabela 8 - User Story 8 </sub>
 
 Identificação | US08
 --- | ---
@@ -410,7 +432,30 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
 
 ---
 
+<div align="center">
+  <sub>Tabela 9 - User Story 9 </sub>
+
 Identificação | US09
+--- | ---
+Persona | Marcelo Oliveira — Gerente de Operações
+User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
+Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
+Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
+Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
+Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
+Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
+Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+ 
+</div>
+
+---
+
+<div align="center">
+  <sub>Tabela 10 - User Story 10 </sub>
+
+Identificação | US10
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
 User Story | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
@@ -428,22 +473,8 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 
 ---
 
-Identificação | US10
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
-Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
-Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
-Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
-Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
-Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
-Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
-
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
----
+<div align="center">
+  <sub>Tabela 11 - User Story 11 </sub>
 
 Identificação | US11
 --- | ---
@@ -498,9 +529,9 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 &emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
-| ID | Descrição | RF associado |
-|------|----------------------------------------------------------------------------------------|--------------------------|
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
+<div align="center">
+<sub>Tabela 13 - Regras de Negócio</sub>
+
 | RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
 | RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
 | RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
@@ -566,7 +597,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 &emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
 <div align="center">
-<sub>Tabela 15 - Matriz de Rastreabilidade</sub>
+<sub>Tabela 14 - Matriz de Rastreabilidade</sub>
 
 | RF | RN associadas | Endpoint | Método |
 |-------|--------------------|-----------------------------------------------------------|------------|
@@ -640,7 +671,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/UC-01.png" width="700">
 </div>
 
 ---
@@ -697,7 +728,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/UC-02.png" width="700">
 </div>
 
 ---
@@ -705,7 +736,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 #### UC-03: Cadastro de parceiros e fornecedores
 
 <div align="center">
-<sub>Tabela 20 - User Case</sub>
+<sub>Tabela 15 - User Case: UC-03</sub>
 
 | Campo | Descrição |
 |---|---|
@@ -738,7 +769,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 
 <div align="center">
-<sub>Tabela 21 - Criterério de aceite 3</sub>
+<sub>Tabela 16 - Critério de aceite UC-03</sub>
 
 | Critério |
 |---|
@@ -750,8 +781,8 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 </div>
 
 <div align="center">
-  <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <sub>Imagem 13 - UC-03 - ATVOS</sub><br>
+  <img src="../documentos/outros/UC-03.png" width="700">
 </div>
 
 ---
@@ -759,7 +790,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 #### UC-04: Registrar alterações e realizar busca
 
 <div align="center">
-<sub>Tabela 22 - User Case</sub> 
+<sub>Tabela 17 - User Case: UC-04</sub> 
 
 | Campo | Descrição |
 |---|---|
@@ -805,7 +836,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/UC-04.png" width="700">
 </div>
 
 ---
@@ -853,7 +884,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/UC-05.png" width="700">
 </div>
 
 #### UC-06: Registrar Interações
@@ -902,7 +933,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/UC-06.png" width="700">
 </div>
 
 #### UC-07: Consultar histórico
@@ -957,7 +988,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/UC-07.png" width="700">
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
@@ -1196,6 +1227,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
   <img src="assets/swot.png">
@@ -1203,6 +1236,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
@@ -1212,6 +1247,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
   <img src="assets/Matriz_De_Risco.png">
@@ -1219,6 +1256,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
@@ -1228,6 +1267,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
   <img src="assets/Persona_Coordenador_Parceiros.png">
@@ -1235,6 +1276,8 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
@@ -1244,48 +1287,87 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/UC-01.png" width="700">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/UC-02.png" width="700">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/UC-03.png" width="700">
+   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/UC-04.png" width="700">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+   
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/UC-05.png" width="700">
+    <sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/UC-06.png" width="700">
+    <sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/UC-07.png" width="700">
+    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ## Tabelas
-
-<div align="center">
-  <sub>Tabela 1 - User Storie 1 </sub>
+<sub>Tabela 1 - User Story 1 </sub>
 
 Identificação | US01
+--- | ---
+Persona | Ricardo Mendes — Coordenador de Parceiros
+User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
+Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
+Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
+Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
+Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+<div align="center">
+  <sub>Tabela 2 - User Story 2</sub>
+
+Identificação | US02
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
@@ -1296,13 +1378,32 @@ Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com me
 Critérios INVEST | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA.
 
  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+<div align="center">
+  <sub>Tabela 3 - User Story 3 </sub>
+
+Identificação | US03
+--- | ---
+Persona | Juliana Santos — Coordenadora de Fornecedores
+User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
+Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
+Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
+Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
+Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
+Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-<div align="center">
-  <sub>Tabela 2 - User Storie 2 </sub>
+---
 
-Identificação | US02
+<div align="center">
+  <sub>Tabela 4 - User Story 4 </sub>
+
+Identificação | US04
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
@@ -1312,14 +1413,35 @@ Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
 Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
 Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-<div align="center">
-  <sub>Tabela 3 - User Storie 3 </sub>
+---
 
-Identificação | US03
+<div align="center">
+  <sub>Tabela 5 - User Story 5 </sub>
+
+Identificação | US05
+--- | ---
+Persona | Juliana Santos — Coordenadora de Fornecedores
+User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
+Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
+Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
+Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
+Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+<div align="center">
+  <sub>Tabela 6 - User Story 6 </sub>
+
+Identificação | US06
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
 User Story | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
@@ -1335,47 +1457,12 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
  
 </div>
 
-
-<div align="center">
-  <sub>Tabela 4 - User Storie 4 </sub>
-
-Identificação | US04
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
-Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
-Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
-Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
-Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
-
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
-<div align="center">
-  <sub>Tabela 5 - User Storie 5 </sub>
-
-Identificação | US05
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
-Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
-
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
 ---
 
-
 <div align="center">
-  <sub>Tabela 6 - User Storie 6 </sub>
+  <sub>Tabela 7 - User Story 7 </sub>
 
-Identificação | US06
+Identificação | US07
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
 User Story | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
@@ -1390,26 +1477,10 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
  
 </div>
 
-<div align="center">
-  <sub>Tabela 7 - User Storie 7 </sub>
-
-Identificação | US07
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
-
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
-
+---
 
 <div align="center">
-  <sub>Tabela 8 - User Storie 8 </sub>
+  <sub>Tabela 8 - User Story 8 </sub>
 
 Identificação | US08
 --- | ---
@@ -1426,10 +1497,32 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
  
 </div>
 
+---
+
 <div align="center">
-  <sub>Tabela 9 - User Storie 9 </sub>
+  <sub>Tabela 9 - User Story 9 </sub>
 
 Identificação | US09
+--- | ---
+Persona | Marcelo Oliveira — Gerente de Operações
+User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
+Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
+Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
+Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
+Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
+Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
+Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+ 
+</div>
+
+---
+
+<div align="center">
+  <sub>Tabela 10 - User Story 10 </sub>
+
+Identificação | US10
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
 User Story | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
@@ -1445,26 +1538,10 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
  
 </div>
 
-<div align="center">
-  <sub>Tabela 10 - User Storie 10 </sub>
-
-Identificação | US10
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
-Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
-Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
-Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
-Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
-Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
-Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
-
-<sub>Fonte: Elaboração própria (2026).</sub>
- 
-</div>
+---
 
 <div align="center">
-  <sub>Tabela 11 - User Storie 11 </sub>
+  <sub>Tabela 11 - User Story 11 </sub>
 
 Identificação | US11
 --- | ---
@@ -1480,6 +1557,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <sub>Fonte: Elaboração própria (2026).</sub>
  
 </div>
+
+
 
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
