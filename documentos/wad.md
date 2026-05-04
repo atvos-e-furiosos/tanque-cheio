@@ -530,8 +530,11 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 &emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
 <div align="center">
-<sub>Tabela 13 - Regras de Negócio</sub>
+<sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
+| ID   | Descrição                                                                             | RF associado             |
+|------|----------------------------------------------------------------------------------------|--------------------------|
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
 | RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
 | RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
 | RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
