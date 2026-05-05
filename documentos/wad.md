@@ -1021,7 +1021,52 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-_Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados._
+&emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
+&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas tracejadas e chamadas assíncronas para registro de logs.
+&emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
+&emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <img src="../documentos/assets/diagramaUMLCadastro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama apresenta o fluxo de cadastro de fornecedor. O processo inicia com o envio de dados pelo usuário ao Controller, que repassa a requisição ao Service.
+&emsp;O Service realiza a validação dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam corretos, o fluxo segue para o Repository, que realiza a persistência no banco de dados.
+&emsp;Após a confirmação da operação, a resposta retorna ao usuário com status 201 Created. De forma paralela, um log é registrado de forma assíncrona para o SistemaLog, garantindo rastreabilidade das operações.
+
+---
+
+<div align="center">
+  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/diagramaUML.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama representa o fluxo de atualização de dados de produção. Inicialmente, o usuário envia uma requisição ao Controller, que a encaminha ao Service. O sistema verifica a autorização do usuário antes de qualquer processamento.
+&emsp;Caso o usuário não possua permissão, o fluxo é interrompido com retorno de erro (403 Forbidden). Caso esteja autorizado, os dados são validados e enviados ao Repository, responsável pela comunicação com o banco de dados.
+&emsp;Após a atualização, o Repository retorna o resultado ao Service, que o encaminha ao Controller, responsável por responder ao usuário com status 200 OK. Em paralelo, é realizada uma chamada assíncrona para registro de log, garantindo auditabilidade sem impactar o tempo de resposta.
+
+---
+
+<div align="center">
+  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLConsulta.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama representa o fluxo de consulta de fornecedores. O processo inicia com uma requisição do usuário ao Controller, que encaminha a solicitação ao Service. O Service delega ao Repository a recuperação dos dados no banco.
+&emsp;O fluxo principal retorna a lista de fornecedores com status 200 OK. O diagrama contempla ainda dois cenários alternativos: erro de acesso ao banco (500 Internal Server Error) e ausência de registros (204 No Content).
+&emsp;Após a obtenção do resultado, o Repository retorna os dados ao Service, que os encaminha ao Controller, responsável por responder ao usuário. De forma paralela, é realizada uma chamada assíncrona para o sistema de monitoramento, permitindo o acompanhamento das consultas sem impactar o desempenho da aplicação.
+
+---
+
+&emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF08 (auditabilidade). A separação em camadas contribui para o RNF01 (desempenho) e o RNF05 (escalabilidade). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF02 (segurança), enquanto o controle transacional presente na atualização atende ao RNF04 (confiabilidade).
+
+
+
+
+
+
+
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
