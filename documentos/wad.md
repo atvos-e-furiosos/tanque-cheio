@@ -1411,6 +1411,30 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
+---
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <img src="../documentos/assets/diagramaUMLCadastro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/diagramaUML.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLConsulta.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 ## Tabelas
 <sub>Tabela 1 - User Story 1 </sub>
 
