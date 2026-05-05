@@ -1059,8 +1059,7 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 
 ---
 
-&emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF08 (auditabilidade). A separação em camadas contribui para o RNF01 (desempenho) e o RNF05 (escalabilidade). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF02 (segurança), enquanto o controle transacional presente na atualização atende ao RNF04 (confiabilidade).
-
+&emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF-CONF-01 (confiabilidade), garantindo rastreabilidade das operações sem impacto no tempo de resposta. A separação em camadas contribui diretamente para o RNF-DES-01 (desempenho) e o RNF-CAP-01 (capacidade sob carga). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF-SEG-01 (segurança), enquanto o controle transacional presente no fluxo de atualização reforça o RNF-CONF-01.
 
 
 
@@ -1797,7 +1796,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 ---
 
 <div align="center">
-<sub>Tabela 19 - Critério de aceite 2/sub>
+<sub>Tabela 19 - Critério de aceite <sub>
 
 | Critério |
 |---|
