@@ -6,11 +6,11 @@
 
 #### Nomes dos integrantes do grupo
 
-- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
-- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a> 
+- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
+- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
+- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
 - <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a> 
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
@@ -281,12 +281,12 @@
 &emsp;A User Storie é constituída pela declaração de uma sentença curta e simples, por meio da qual uma funcionalidade da solução é apresentada sob a perspectiva do usuário. Dessa forma, decisões acerca do design do produto são inspiradas e orientadas a partir do que é descrito pelo usuário.
 
 <div align="center">
-  <sub>Tabela 1 - User Story 1 </sub>
+  <sub>Tabela 1 - User Storie 1 </sub>
 
 Identificação | US01
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
+User Storie | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
 Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
 Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
 Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
@@ -298,12 +298,12 @@ Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois a
 
 ---
 <div align="center">
-  <sub>Tabela 2 - User Story 2</sub>
+  <sub>Tabela 2 - User Storie 2</sub>
 
 Identificação | US02
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
+User Storie | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
 Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.
 Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
 Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.
@@ -315,12 +315,12 @@ Critérios INVEST | **Independente:** não depende de outras histórias para ser
 
 ---
 <div align="center">
-  <sub>Tabela 3 - User Story 3 </sub>
+  <sub>Tabela 3 - User Storie 3 </sub>
 
 Identificação | US03
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
+User Storie | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
 Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
 Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
 Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
@@ -334,12 +334,12 @@ Critérios INVEST | **Independente:** não depende de nenhuma outra história, p
 ---
 
 <div align="center">
-  <sub>Tabela 4 - User Story 4 </sub>
+  <sub>Tabela 4 - User Storie 4 </sub>
 
 Identificação | US04
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+User Storie | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
 Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.
 Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
 Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
@@ -353,12 +353,12 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 ---
 
 <div align="center">
-  <sub>Tabela 5 - User Story 5 </sub>
+  <sub>Tabela 5 - User Storie 5 </sub>
 
 Identificação | US05
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+User Storie | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
 Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
 Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
 Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
@@ -372,12 +372,12 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 ---
 
 <div align="center">
-  <sub>Tabela 6 - User Story 6 </sub>
+  <sub>Tabela 6 - User Storie 6 </sub>
 
 Identificação | US06
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
+User Storie | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
 Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.
 Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.
 Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.
@@ -393,12 +393,12 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 ---
 
 <div align="center">
-  <sub>Tabela 7 - User Story 7 </sub>
+  <sub>Tabela 7 - User Storie 7 </sub>
 
 Identificação | US07
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
+User Storie | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
 Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.
 Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.
 Critério de aceite 3 | CR3: Painel somente leitura.
@@ -413,12 +413,12 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 ---
 
 <div align="center">
-  <sub>Tabela 8 - User Story 8 </sub>
+  <sub>Tabela 8 - User Storie 8 </sub>
 
 Identificação | US08
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
+User Storie | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
 Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.
 Critério de aceite 2 | CR2: KPIs atualizados automaticamente.
 Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.
@@ -433,12 +433,12 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
 ---
 
 <div align="center">
-  <sub>Tabela 9 - User Story 9 </sub>
+  <sub>Tabela 9 - User Storie 9 </sub>
 
 Identificação | US09
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
+User Storie | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
 Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
 Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
 Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
@@ -453,12 +453,12 @@ Critérios INVEST | **Independente:** funciona como módulo transversal ao siste
 ---
 
 <div align="center">
-  <sub>Tabela 10 - User Story 10 </sub>
+  <sub>Tabela 10 - User Storie 10 </sub>
 
 Identificação | US10
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
+User Storie | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
 Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.
 Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.
 Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.
@@ -474,12 +474,12 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 ---
 
 <div align="center">
-  <sub>Tabela 11 - User Story 11 </sub>
+  <sub>Tabela 11 - User Storie 11 </sub>
 
 Identificação | US11
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
+User Storie | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
 Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.
 Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.
 Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.
@@ -835,7 +835,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 
 <div align="center">
-<sub>Tabela 23 - Criterério de aceite 4</sub>
+<sub>Tabela 23 - Critério de aceite 4</sub>
 
 | Critério |
 |---|
@@ -888,7 +888,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 
 <div align="center">
-<sub>Tabela 25 - Criterério de aceite 5</sub>
+<sub>Tabela 25 - Critério de aceite 5</sub>
 
 | Critério  |
 |---|
@@ -940,7 +940,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 27 - Criterério de aceite 6</sub>
+<sub>Tabela 27 - Critério de aceite 6</sub>
 
 | Critério  |
 |---|
@@ -993,7 +993,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 29 - Criterério de aceite 7</sub>
+<sub>Tabela 29 - Critério de aceite 7</sub>
 
 | Critério |
 |---|
@@ -1021,7 +1021,51 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-_Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados._
+&emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
+&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas tracejadas e chamadas assíncronas para registro de logs.
+&emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
+&emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <img src="../documentos/assets/diagramaUMLCadastro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama apresenta o fluxo de cadastro de fornecedor. O processo inicia com o envio de dados pelo usuário ao Controller, que repassa a requisição ao Service.
+&emsp;O Service realiza a validação dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam corretos, o fluxo segue para o Repository, que realiza a persistência no banco de dados.
+&emsp;Após a confirmação da operação, a resposta retorna ao usuário com status 201 Created. De forma paralela, um log é registrado de forma assíncrona para o SistemaLog, garantindo rastreabilidade das operações.
+
+---
+
+<div align="center">
+  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/diagramaUML.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama representa o fluxo de atualização de dados de produção. Inicialmente, o usuário envia uma requisição ao Controller, que a encaminha ao Service. O sistema verifica a autorização do usuário antes de qualquer processamento.
+&emsp;Caso o usuário não possua permissão, o fluxo é interrompido com retorno de erro (403 Forbidden). Caso esteja autorizado, os dados são validados e enviados ao Repository, responsável pela comunicação com o banco de dados.
+&emsp;Após a atualização, o Repository retorna o resultado ao Service, que o encaminha ao Controller, responsável por responder ao usuário com status 200 OK. Em paralelo, é realizada uma chamada assíncrona para registro de log, garantindo auditabilidade sem impactar o tempo de resposta.
+
+---
+
+<div align="center">
+  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLConsulta.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+&emsp;Este diagrama representa o fluxo de consulta de fornecedores. O processo inicia com uma requisição do usuário ao Controller, que encaminha a solicitação ao Service. O Service delega ao Repository a recuperação dos dados no banco.
+&emsp;O fluxo principal retorna a lista de fornecedores com status 200 OK. O diagrama contempla ainda dois cenários alternativos: erro de acesso ao banco (500 Internal Server Error) e ausência de registros (204 No Content).
+&emsp;Após a obtenção do resultado, o Repository retorna os dados ao Service, que os encaminha ao Controller, responsável por responder ao usuário. De forma paralela, é realizada uma chamada assíncrona para o sistema de monitoramento, permitindo o acompanhamento das consultas sem impactar o desempenho da aplicação.
+
+---
+
+&emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF-CONF-01 (confiabilidade), garantindo rastreabilidade das operações sem impacto no tempo de resposta. A separação em camadas contribui diretamente para o RNF-DES-01 (desempenho) e o RNF-CAP-01 (capacidade sob carga). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF-SEG-01 (segurança), enquanto o controle transacional presente no fluxo de atualização reforça o RNF-CONF-01.
+
+
+
+
+
+
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
@@ -1075,7 +1119,7 @@ _Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada r
 
 _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
 
-### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+### . Consultas SQL e lógica proposicional (sprint 2)
 
 _posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
 
@@ -1085,7 +1129,7 @@ _Template de SQL + lógica proposicional_
 **Expressão SQL** | SELECT \* FROM suppliers WHERE (state = 'California' AND supplier_id <> 900) OR (supplier_id = 100);
 **Proposições lógicas** | $A$: O estado é 'California' (state = 'California') <br> $B$: O ID do fornecedor não é 900 (supplier_id ≠ 900) <br> $C$: O ID do fornecedor é 100 (supplier_id = 100)
 **Expressão lógica proposicional** | $(A \land B) \lor C$
-**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
 
 _Dica: edite a tabela verdade fora do markdown, para ter melhor controle_
 
@@ -1366,13 +1410,37 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
+---
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <img src="../documentos/assets/diagramaUMLCadastro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/diagramaUML.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLConsulta.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 ## Tabelas
-<sub>Tabela 1 - User Story 1 </sub>
+<sub>Tabela 1 - User Storie 1 </sub>
 
 Identificação | US01
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
+User Storie | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
 Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
 Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
 Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
@@ -1384,12 +1452,12 @@ Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois a
 
 ---
 <div align="center">
-  <sub>Tabela 2 - User Story 2</sub>
+  <sub>Tabela 2 - User Storie 2</sub>
 
 Identificação | US02
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
+User Storie | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
 Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.
 Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
 Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.
@@ -1401,12 +1469,12 @@ Critérios INVEST | **Independente:** não depende de outras histórias para ser
 
 ---
 <div align="center">
-  <sub>Tabela 3 - User Story 3 </sub>
+  <sub>Tabela 3 - User Storie 3 </sub>
 
 Identificação | US03
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
+User Storie | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
 Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
 Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
 Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
@@ -1420,12 +1488,12 @@ Critérios INVEST | **Independente:** não depende de nenhuma outra história, p
 ---
 
 <div align="center">
-  <sub>Tabela 4 - User Story 4 </sub>
+  <sub>Tabela 4 - User Storie 4 </sub>
 
 Identificação | US04
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+User Storie | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
 Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.
 Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
 Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
@@ -1439,12 +1507,12 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 ---
 
 <div align="center">
-  <sub>Tabela 5 - User Story 5 </sub>
+  <sub>Tabela 5 - User Storie 5 </sub>
 
 Identificação | US05
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
+User Storie | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
 Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
 Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
 Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
@@ -1458,12 +1526,12 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 ---
 
 <div align="center">
-  <sub>Tabela 6 - User Story 6 </sub>
+  <sub>Tabela 6 - User Storie 6 </sub>
 
 Identificação | US06
 --- | ---
 Persona | Ricardo Mendes — Coordenador de Parceiros
-User Story | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
+User Storie | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
 Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.
 Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.
 Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.
@@ -1479,12 +1547,12 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 ---
 
 <div align="center">
-  <sub>Tabela 7 - User Story 7 </sub>
+  <sub>Tabela 7 - User Storie 7 </sub>
 
 Identificação | US07
 --- | ---
 Persona | Juliana Santos — Coordenadora de Fornecedores
-User Story | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
+User Storie | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
 Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.
 Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.
 Critério de aceite 3 | CR3: Painel somente leitura.
@@ -1499,12 +1567,12 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 ---
 
 <div align="center">
-  <sub>Tabela 8 - User Story 8 </sub>
+  <sub>Tabela 8 - User Storie 8 </sub>
 
 Identificação | US08
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
+User Storie | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
 Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.
 Critério de aceite 2 | CR2: KPIs atualizados automaticamente.
 Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.
@@ -1519,12 +1587,12 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
 ---
 
 <div align="center">
-  <sub>Tabela 9 - User Story 9 </sub>
+  <sub>Tabela 9 - User Storie 9 </sub>
 
 Identificação | US09
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
+User Storie | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
 Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
 Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
 Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
@@ -1539,12 +1607,12 @@ Critérios INVEST | **Independente:** funciona como módulo transversal ao siste
 ---
 
 <div align="center">
-  <sub>Tabela 10 - User Story 10 </sub>
+  <sub>Tabela 10 - User Storie 10 </sub>
 
 Identificação | US10
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
+User Storie | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
 Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.
 Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.
 Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.
@@ -1560,12 +1628,12 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 ---
 
 <div align="center">
-  <sub>Tabela 11 - User Story 11 </sub>
+  <sub>Tabela 11 - User Storie 11 </sub>
 
 Identificação | US11
 --- | ---
 Persona | Marcelo Oliveira — Gerente de Operações
-User Story | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
+User Storie | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
 Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.
 Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.
 Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.
@@ -1577,7 +1645,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
-
+---
 
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
@@ -1603,6 +1671,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
+---
+
 <div align="center">
 <sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
@@ -1627,6 +1697,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 </div>
 
+---
+
 <div align="center">
 <sub>Tabela 14 - Requisitos não Funcionais do Projeto</sub>
 
@@ -1644,6 +1716,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+---
 
 <div align="center">
 <sub>Tabela 15 - Matriz de Rastreabilidade</sub>
@@ -1670,6 +1744,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 </div>
 
+---
+
 <div align="center">
 <sub>tabela 16 - User Case</sub>
 
@@ -1686,9 +1762,11 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 
 <div align="center">
-<sub>tabela 17 - Criterério de aceite 1</sub>
+<sub>tabela 17 - Critério de aceite 1</sub>
 
 | Critério |
 |---|
@@ -1696,6 +1774,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
  <sub>Fonte: Elaboração própria (2026).</sub>
+
+ ---
 
 <div align="center">
 <sub>tabela 18 - User Case</sub>
@@ -1713,8 +1793,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 19 - Criterério de aceite 2/sub>
+<sub>Tabela 19 - Critério de aceite <sub>
 
 | Critério |
 |---|
@@ -1726,6 +1808,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  <sub>Fonte: Elaboração própria (2026).</sub>
  
 </div>
+
+---
 
 <div align="center">
 <sub>Tabela 20 - User Case</sub>
@@ -1743,8 +1827,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 21 - Criterério de aceite 3</sub>
+<sub>Tabela 21 - Critério de aceite 3</sub>
 
 | Critério |
 |---|
@@ -1754,6 +1840,9 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  <sub>Fonte: Elaboração própria (2026).</sub>
  
 </div>
+
+---
+
 <div align="center">
 <sub>Tabela 22 - User Case</sub> 
 
@@ -1770,8 +1859,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 23 - Criterério de aceite 4</sub>
+<sub>Tabela 23 - Critério de aceite 4</sub>
 
 | Critério |
 |---|
@@ -1781,6 +1872,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  <sub>Fonte: Elaboração própria (2026).</sub>
  
 </div>
+
+---
 
 <div align="center">
 <sub>Tabela 24 - User Case</sub> 
@@ -1798,8 +1891,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 25 - Criterério de aceite 5</sub>
+<sub>Tabela 25 - Critério de aceite 5</sub>
 
 | Critério  |
 |---|
@@ -1811,6 +1906,8 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  <sub>Fonte: Elaboração própria (2026).</sub>
  
 </div>
+
+---
 
 <div align="center">
 <sub>Tabela 26 - User Case</sub>
@@ -1828,8 +1925,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 27 - Criterério de aceite 6</sub>
+<sub>Tabela 27 - Critério de aceite 6</sub>
 
 | Critério  |
 |---|
@@ -1860,8 +1959,10 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
  
 </div>
 
+---
+
 <div align="center">
-<sub>Tabela 29- Criterério de aceite 7</sub>
+<sub>Tabela 29- Critério de aceite 7</sub>
 
 | Critério |
 |---|
