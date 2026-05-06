@@ -1117,6 +1117,7 @@ _Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada r
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
+MODELO LOGICO <img src="outros\modelo-logico.png">
 _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
 
 ### . Consultas SQL e lógica proposicional (sprint 2)
