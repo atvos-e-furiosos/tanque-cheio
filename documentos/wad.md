@@ -1026,8 +1026,19 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 &emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
 &emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
 
+<div align="center"> <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagramaUMLLogin.png"> <sub>Fonte: Elaboração própria (2026).</sub> </div>
+
+&emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
+&emsp;O Service realiza a validação inicial dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam válidos, o Service consulta o Repository para recuperar as informações do usuário no banco de dados.
+&emsp;Se o usuário não for encontrado ou as credenciais estiverem incorretas, o sistema retorna erro de autenticação (401 Unauthorized). Caso as credenciais sejam válidas, o Service gera um token de autenticação (como JWT) e retorna ao Controller.
+&emsp;O Controller, por sua vez, responde ao usuário com status 200 OK, incluindo o token de acesso, que será utilizado nas requisições subsequentes para controle de autorização.
+&emsp;De forma paralela, é realizada uma chamada assíncrona para o sistema de logs, registrando a tentativa de autenticação (sucesso ou falha), garantindo rastreabilidade e apoio a auditorias de segurança sem impactar o desempenho da aplicação.
+O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle de acesso por meio de validação de credenciais e emissão de token seguro, além de contribuir para o RNF-CONF-01 (confiabilidade) com o registro auditável das tentativas de login.
+
+---
+
 <div align="center">
-  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
   <img src="../documentos/assets/diagramaUMLCadastro.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1038,7 +1049,7 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
   <img src="../documentos/assets/diagramaUML.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1049,7 +1060,7 @@ _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabil
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
   <img src="../documentos/assets/diagramaUMLConsulta.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1120,19 +1131,39 @@ _Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada r
 MODELO LOGICO <img src="outros\modelo-logico.png">
 _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
 
-### . Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
-_posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
+&emsp;Esta seção apresenta consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta, são identificadas as proposições atômicas presentes nas condições da cláusula WHERE, construída a expressão lógica correspondente e elaborada a tabela verdade completa. As consultas foram selecionadas de forma a demonstrar diversidade de operações (SELECT e UPDATE) e de conectivos lógicos (∧,∨), incluindo casos com redundância semântica intencional e adoção do padrão de soft delete.
 
-_Template de SQL + lógica proposicional_
-#1 | ---
+#1 | Consulta de parceiros válidos para exibição
 --- | ---
-**Expressão SQL** | SELECT \* FROM suppliers WHERE (state = 'California' AND supplier_id <> 900) OR (supplier_id = 100);
-**Proposições lógicas** | $A$: O estado é 'California' (state = 'California') <br> $B$: O ID do fornecedor não é 900 (supplier_id ≠ 900) <br> $C$: O ID do fornecedor é 100 (supplier_id = 100)
-**Expressão lógica proposicional** | $(A \land B) \lor C$
-**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+**Descrição** | Recupera apenas parceiros que podem aparecer nas listagens do sistema, respeitando regras de negócio (ativos, não deletados e com responsável associado).
+**Expressão SQL** | SELECT * FROM parceiros WHERE ativo = true AND deletado = false AND responsavel_id IS NOT NULL;
+**Proposições lógicas** | $A$: O parceiro está ativo (ativo = true) <br> $B$: O parceiro não está deletado (deletado = false) <br> $C$: Possui responsável associado (responsavel_id IS NOT NULL)
+**Expressão lógica proposicional** | $A \land B \land C$
+**Observação técnica** | Em SQL, a verificação de valores nulos deve ser feita com IS NOT NULL, pois NULL representa ausência de valor e não pode ser comparado com operadores como = ou ≠.
+**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
 
-_Dica: edite a tabela verdade fora do markdown, para ter melhor controle_
+
+#2 | Atualização de status de usuários pendentes ou reprovados
+--- | ---
+**Descrição** | Atualiza o status de usuários para "ativo", desde que estejam pendentes ou reprovados e ainda não estejam ativos.
+**Expressão SQL** | UPDATE usuarios SET status = 'ativo' WHERE (status = 'pendente' OR status = 'reprovado') AND status <> 'ativo';
+**Proposições lógicas** | $A$: O usuário está pendente (status = 'pendente') <br> $B$: O usuário está reprovado (status = 'reprovado') <br> $C$: O usuário não está ativo (status ≠ 'ativo')
+**Expressão lógica proposicional** | $(A \lor B) \land C$
+**Observação técnica** | A condição $C$ é logicamente redundante no domínio da aplicação, pois os valores de status são mutuamente exclusivos. Assim, qualquer usuário que satisfaça $A$ ou $B$ necessariamente já satisfaz $C$. A condição foi mantida por clareza semântica e segurança defensiva, especialmente em cenários onde o domínio possa evoluir.
+**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+
+#3 | Exclusão lógica de fornecedores inativos ou sem responsável válido
+--- | ---
+**Descrição** | Realiza exclusão lógica (soft delete) de fornecedores que estão inativos ou não possuem responsável válido, preservando o histórico para auditoria.
+**Expressão SQL** | UPDATE fornecedores SET deletado = true WHERE ativo = false OR responsavel_id IS NULL;
+**Proposições lógicas** | $A$: O fornecedor está inativo (ativo = false) <br> $B$: Não possui responsável associado (responsavel_id IS NULL)
+**Expressão lógica proposicional** | $A \lor B$
+**Observação técnica** | Foi adotado o padrão de soft delete, no qual os registros não são removidos fisicamente do banco, mas marcados como deletados. Isso permite rastreabilidade, auditoria e recuperação de dados, sendo uma prática comum em sistemas corporativos.
+**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+
+&emsp;As consultas apresentadas demonstram como a lógica proposicional formal pode ser aplicada diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos lógicos (∧, ∨) e os operadores relacionais (AND, OR) evidencia que as regras de negócio implementadas no back-end da aplicação possuem fundamento matemático preciso. Além disso, a análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade das operações sobre os dados.
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
