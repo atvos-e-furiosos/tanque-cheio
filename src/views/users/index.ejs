@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários - Livraria MVC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; color: #333; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .logo { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: white; text-decoration: none; }
+    .user-info { display: flex; align-items: center; gap: 1rem; }
+    .btn { display: inline-block; padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+    .btn-primary { background-color: #667eea; color: white; }
+    .btn-success { background-color: #27ae60; color: white; }
+    .btn-danger { background-color: #e74c3c; color: white; }
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+    .container { background: white; border-radius: 10px; padding: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #333; margin-bottom: 1rem; border-bottom: 3px solid #667eea; padding-bottom: 0.5rem; }
+    .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #667eea; color: white; }
+    tr:hover { background-color: #f5f5f5; }
+    .actions { display: flex; gap: 0.5rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.75rem; font-weight: bold; }
+    .badge-admin { background-color: #667eea; color: white; }
+    .badge-customer { background-color: #27ae60; color: white; }
+    footer { background: #333; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">📚 Livraria MVC</a>
+      <ul class="nav-links">
+        <li><a href="/">Início</a></li>
+        <li><a href="/books">Livros</a></li>
+        <li><a href="/authors">Autores</a></li>
+        <li><a href="/users">Usuários</a></li>
+        <li><a href="/sales">Vendas</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+      <div class="user-info">
+        <span>Olá, <%= current_name %></span>
+        <a href="/auth/logout" class="btn btn-danger">Sair</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="header-actions">
+        <h1>👥 Usuários</h1>
+        <a href="/users/create" class="btn btn-success">Novo Usuário</a>
+      </div>
+      
+      <% if (users && users.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(function(user) { %>
+              <tr>
+                <td>#<%= user.id %></td>
+                <td><%= user.name %></td>
+                <td><%= user.email %></td>
+                <td><span class="badge badge-<%= user.role %>"><%= user.role %></span></td>
+                <td><%= user.is_active ? '✅ Ativo' : '❌ Inativo' %></td>
+                <td class="actions">
+                  <a href="/users/<%= user.id %>" class="btn btn-primary">Ver</a>
+                  <a href="/users/<%= user.id %>/edit" class="btn btn-success">Editar</a>
+                  <a href="/users/<%= user.id %>/delete" class="btn btn-danger" onclick="return confirm('Tem certeza?')">Excluir</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>Nenhum usuário cadastrado.</p>
+      <% } %>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Livraria MVC - Template Educacional</p>
+  </footer>
+</body>
+</html>
