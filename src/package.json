@@ -2,12 +2,12 @@
   "name": "atvos-e-furiosos",
   "version": "1.0.0",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node ../dist/server.js",
     "test": "jest",
     "test:watch": "jest --watch",
-    "migrate": "tsx src/migrate.ts"
+    "migrate": "tsx migrations/migrate.ts"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
