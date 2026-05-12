@@ -238,7 +238,7 @@
 
 ## 2.2. Personas (sprint 1)
 
-&emsp;As personas são representações fictícios e detalhadas , criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
+&emsp;As personas são representações fictícias e detalhadas , criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
   <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
@@ -572,7 +572,7 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
  <sub>Fonte: Elaboração própria (2026).</sub>
 
-</div> 
+
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
@@ -768,7 +768,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ##### Fluxo Alternativo - Excluir Registro:
 1. Coordenador seleciona registro
 2. Coordenador clica em "Excluir"
-3. Sistema valida permissão do perfil (RN08 — apenas Gerente ou Coordenador autorizado pode excluir)
+3. Sistema valida permissão do perfil (RN08 )
 4. Sistema exibe confirmação: "Esta ação não pode ser desfeita"
 5. Coordenador confirma
 6. Sistema marca registro como deletado (soft delete) em vez de remover fisicamente
@@ -1120,16 +1120,23 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-_Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Use notação consistente (Chen ou Crow's Foot — não misture)._
+
+O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem conceitual de dados, estruturando o domínio de negócios por meio de entidades, que representam objetos ou conceitos singulares, e seus respectivos atributos, que definem as propriedades intrínsecas e metadados desses elementos. A arquitetura é consolidada através de relacionamentos, que estabelecem as dependências lógicas e as restrições de cardinalidade entre as instâncias, servindo como o blueprint essencial para a derivação subsequente de esquemas lógicos e a implementação de bancos de dados relacionais.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+
+ <img src="outros\modelo-logico.png">
+
 
 _Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+O Modelo Físico constitui a etapa final da modelagem, na qual o modelo lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada a um SGBD ( Sistema Gerenciador de Banco de Dados) específico. Esse processo envolve a conversão de entidades e atributos em tabelas e colunas, além da configuração de índices, restrições de integridade e parâmetros de armazenamento, garantindo que os requisitos de negócio refinados sejam traduzidos em uma estrutura de dados performática e funcional.
 
-MODELO LOGICO <img src="outros\modelo-logico.png">
-_Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
+
+
+_______________________________________________________________________________
+MODELO RELACIONAL <img src="outros\ModeloRelacional.png">
 
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
@@ -1142,7 +1149,7 @@ _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresenta
 **Proposições lógicas** | $A$: O parceiro está ativo (ativo = true) <br> $B$: O parceiro não está deletado (deletado = false) <br> $C$: Possui responsável associado (responsavel_id IS NOT NULL)
 **Expressão lógica proposicional** | $A \land B \land C$
 **Observação técnica** | Em SQL, a verificação de valores nulos deve ser feita com IS NOT NULL, pois NULL representa ausência de valor e não pode ser comparado com operadores como = ou ≠.
-**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 
 #2 | Atualização de status de usuários pendentes ou reprovados
@@ -1152,7 +1159,7 @@ _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresenta
 **Proposições lógicas** | $A$: O usuário está pendente (status = 'pendente') <br> $B$: O usuário está reprovado (status = 'reprovado') <br> $C$: O usuário não está ativo (status ≠ 'ativo')
 **Expressão lógica proposicional** | $(A \lor B) \land C$
 **Observação técnica** | A condição $C$ é logicamente redundante no domínio da aplicação, pois os valores de status são mutuamente exclusivos. Assim, qualquer usuário que satisfaça $A$ ou $B$ necessariamente já satisfaz $C$. A condição foi mantida por clareza semântica e segurança defensiva, especialmente em cenários onde o domínio possa evoluir.
-**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 #3 | Exclusão lógica de fornecedores inativos ou sem responsável válido
 --- | ---
@@ -1161,7 +1168,7 @@ _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresenta
 **Proposições lógicas** | $A$: O fornecedor está inativo (ativo = false) <br> $B$: Não possui responsável associado (responsavel_id IS NULL)
 **Expressão lógica proposicional** | $A \lor B$
 **Observação técnica** | Foi adotado o padrão de soft delete, no qual os registros não são removidos fisicamente do banco, mas marcados como deletados. Isso permite rastreabilidade, auditoria e recuperação de dados, sendo uma prática comum em sistemas corporativos.
-**Tabela Verdade** | <t3.6.4able> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </t3.6.4able>
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 &emsp;As consultas apresentadas demonstram como a lógica proposicional formal pode ser aplicada diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos lógicos (∧, ∨) e os operadores relacionais (AND, OR) evidencia que as regras de negócio implementadas no back-end da aplicação possuem fundamento matemático preciso. Além disso, a análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade das operações sobre os dados.
 
