@@ -1092,7 +1092,17 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ## 3.3. Wireframes (sprint 2)
 
-_Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)_
+### Fluxo 1: Cadastro de Fornecedor 
+
+### Fluxo 2: Consulta de Dados
+
+### Fluxo 3: Cadastro de Fornecedor
+
+#### Fluxo 3.1: Vizualização do Contrato
+
+#### Fluxo 3.2: Vizualização do Histórico Completo
+
+### Fluxo 4: Vizualizar Solicitações
 
 ## 3.4. Guia de estilos (sprint 3)
 
