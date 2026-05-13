@@ -1113,8 +1113,17 @@ _Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Us
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-_Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
+A importância do DER está na sua capacidade de auxiliar analistas, desenvolvedores e empresas a planejarem corretamente o armazenamento das informações, reduzindo erros, redundâncias e inconsistências nos bancos de dados. Além disso, o diagrama melhora a comunicação entre a equipe técnica e os usuários, já que apresenta uma visão clara e simplificada do funcionamento do sistema.
+Outro ponto relevante é que o DER contribui para a criação de sistemas mais eficientes, seguros e organizados, servindo como base para a modelagem lógica e física do banco de dados. Dessa forma, ele se torna indispensável em projetos de software, garantindo maior qualidade no gerenciamento das informações e no desenvolvimento das aplicações.
 
+<div align="center">
+  <sub>Imagem 16 -diagrama entidade-ralacionamento — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/DER.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+
+ O diagrama facilita a integridade e rastreabilidade das informações, assim sendo mais didatico e ilustrativo processos como autenticação, consultas, gerenciamento e registro de atividades. 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
 MODELO LOGICO <img src="outros\modelo-logico.png">
