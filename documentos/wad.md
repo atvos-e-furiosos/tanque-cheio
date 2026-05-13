@@ -1019,13 +1019,85 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-_Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação._
+&emsp;O diagrama de classes do domínio representa a estrutura conceitual da aplicação desenvolvida para apoiar a gestão de parceiros, fornecedores, contratos e alterações cadastrais no contexto operacional da ATVOS. A modelagem foi construída com o objetivo de organizar de forma centralizada as informações relacionadas aos agentes externos da empresa, seus vínculos comerciais, responsáveis internos e contratos associados.
+&emsp;Além disso, o modelo busca reduzir problemas identificados no cenário atual, como dispersão de dados em planilhas, inconsistências cadastrais e dificuldade de rastreamento de alterações realizadas nos registros. Dessa forma, o diagrama define as principais entidades do sistema, seus atributos, responsabilidades e relacionamentos, servindo como base para a implementação das regras de negócio da aplicação.
+&emsp;A estrutura foi elaborada considerando a necessidade de controle operacional, rastreabilidade das alterações, gerenciamento de contratos e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
   <img src="../documentos/assets/Diagrama-de-Classes-Atvos.jpeg">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+# Explicação textual detalhada do diagrama
+
+&emsp;A classe central do modelo é `User`. Ela representa o usuário interno responsável por acessar e operar o sistema. Essa classe armazena informações básicas de autenticação e controle de acesso, como identificador, nome, e-mail, senha e permissões. Além disso, o usuário possui operações relacionadas à autenticação e manutenção dos próprios dados, como login, logout e alteração de informações cadastrais.
+
+&emsp;O usuário também exerce papel importante na governança do sistema, pois coordena parceiros e fornecedores, além de registrar alterações realizadas nos dados. Por isso, a classe `User` aparece relacionada diretamente às entidades `Parceiro`, `Fornecedor`, `Fornecedor-Parceiro` e `Alteracao`.
+
+&emsp;A classe `Parceiro` representa parceiros ligados ao contexto de terras e relacionamento comercial. Ela concentra informações cadastrais e operacionais relacionadas ao parceiro, como tipo de parceiro, unidade, fazenda, nome do contrato, área contratada, relevância da área, telefone, e-mail, observações e dados pessoais. Também armazena informações de potencial territorial e modalidade de contrato.
+
+&emsp;Essa classe foi modelada de forma independente porque o parceiro possui identidade própria dentro do sistema e pode possuir contratos associados. Além disso, um parceiro é coordenado por um usuário interno responsável pelo relacionamento.
+
+&emsp;A classe `Fornecedor` representa fornecedores vinculados à operação da empresa. Ela armazena dados empresariais e pessoais, como nome da empresa, sigla, nome do contrato, telefone, e-mail, código do fornecedor, CPF ou CNPJ, cidade, estado e modalidade de contrato. Também registra informações relacionadas à unidade e ao responsável interno.
+
+&emsp;O modelo considera que o fornecedor possui existência própria no domínio, pois pode possuir contratos específicos e relacionamento operacional independente.
+
+&emsp;A classe `Fornecedor-Parceiro` foi criada para representar situações híbridas em que uma entidade atua simultaneamente como fornecedor e parceiro. Essa modelagem evita duplicidade de informações e permite centralizar atributos compartilhados entre os dois papéis comerciais. A classe reúne características presentes tanto em fornecedor quanto em parceiro, mantendo dados cadastrais, contratuais e informações de relacionamento.
+
+&emsp;A classe `Contrato` representa os contratos existentes no sistema. Ela armazena informações básicas como identificador, nome do contrato e data de expiração. O contrato foi relacionado às demais entidades porque tanto parceiros quanto fornecedores dependem diretamente de contratos para formalizar o relacionamento comercial.
+
+&emsp;A modelagem indica que contratos possuem forte dependência das entidades comerciais associadas, sendo utilizados como parte essencial da estrutura de relacionamento do domínio.
+
+&emsp;A classe `Alteracao` representa o mecanismo de auditoria do sistema. Ela registra modificações realizadas nas entidades do domínio, armazenando informações como data da alteração, campo alterado, valor anterior e valor novo. Essa estrutura garante rastreabilidade das operações realizadas pelos usuários internos.
+
+&emsp;Cada alteração é realizada por um único usuário, mas um usuário pode realizar várias alterações ao longo do tempo. Além disso, alterações podem ocorrer em diferentes entidades do sistema, principalmente relacionadas a parceiros e contratos.
+
+# Tabela de classes do domínio
+
+| Classe | Tipo | Papel no domínio |
+|---|---|---|
+| `User` | Classe principal | Representa o usuário interno responsável por acessar e operar o sistema. |
+| `Parceiro` | Classe principal | Representa parceiros relacionados a terras, contratos e operações comerciais. |
+| `Fornecedor` | Classe principal | Representa fornecedores vinculados às operações comerciais da empresa. |
+| `Fornecedor-Parceiro` | Classe híbrida | Representa entidades que atuam simultaneamente como fornecedor e parceiro. |
+| `Contrato` | Classe principal | Representa contratos vinculados aos parceiros e fornecedores. |
+| `Alteracao` | Classe de auditoria | Registra alterações realizadas no sistema para garantir rastreabilidade. |
+
+# Tabela de relacionamentos principais
+
+| Relacionamento | Tipo UML | Multiplicidade | Interpretação |
+|---|---|---|---|
+| `User` — `Parceiro` | Associação | `1` para `1..*` | Um usuário pode coordenar vários parceiros. Cada parceiro possui um responsável interno. |
+| `User` — `Fornecedor` | Associação | `1` para `1..*` | Um usuário pode coordenar vários fornecedores. Cada fornecedor possui um responsável interno. |
+| `User` — `Fornecedor-Parceiro` | Associação | `1` para `1..*` | Um usuário pode coordenar vários fornecedores-parceiros simultaneamente. |
+| `User` — `Alteracao` | Associação | `1` para `1..*` | Um usuário pode realizar várias alterações no sistema. Cada alteração é realizada por um único usuário. |
+| `Parceiro` — `Contrato` | Composição | `1` para `1` | Cada parceiro possui um contrato associado dentro do sistema. |
+| `Fornecedor` — `Contrato` | Composição | `1` para `1` | Cada fornecedor possui um contrato associado. |
+| `Fornecedor-Parceiro` — `Contrato` | Composição | `1` para `1` | Cada entidade híbrida possui um contrato relacionado. |
+
+# Explicação dos tipos de relacionamento UML utilizados
+
+&emsp;No diagrama foram utilizados diferentes tipos de relacionamentos UML para representar corretamente a dependência entre as entidades do domínio.
+
+&emsp;A associação simples foi utilizada para representar relações em que uma classe se conecta à outra sem dependência total de existência. Isso ocorre entre `User` e as entidades comerciais (`Parceiro`, `Fornecedor` e `Fornecedor-Parceiro`). O usuário coordena essas entidades, mas elas continuam existindo independentemente da existência de um usuário específico.
+
+&emsp;A composição, representada pelo losango preenchido, foi utilizada nas relações entre entidades comerciais e `Contrato`. Esse relacionamento indica forte dependência lógica, pois o contrato faz parte direta do contexto comercial dessas entidades. Assim, contratos estão intimamente ligados aos parceiros e fornecedores associados.
+
+&emsp;A classe `Alteracao` representa uma relação de auditoria. Ela depende das ações realizadas pelos usuários e registra as mudanças ocorridas no sistema. Essa modelagem permite rastrear modificações importantes, aumentando a segurança e a confiabilidade das informações.
+
+&emsp;As multiplicidades indicam quantas instâncias de uma classe podem se relacionar com instâncias de outra. Por exemplo, a relação entre `User` e `Parceiro` indica que um usuário pode coordenar vários parceiros, enquanto cada parceiro possui apenas um responsável principal.
+
+# Decisão sobre herança
+
+&emsp;A herança foi analisada durante a construção do modelo, especialmente na relação entre `Fornecedor`, `Parceiro` e `Fornecedor-Parceiro`. Uma possibilidade seria transformar `Fornecedor` e `Parceiro` em subclasses de uma entidade genérica de relacionamento comercial.
+
+&emsp;No entanto, essa abordagem foi descartada porque o domínio apresenta situações em que uma mesma entidade pode exercer simultaneamente os dois papéis. Por isso, optou-se pela criação da classe `Fornecedor-Parceiro`, responsável por representar explicitamente os casos híbridos.
+
+&emsp;Essa decisão tornou o modelo mais aderente ao domínio do sistema, evitando hierarquias artificiais e permitindo maior flexibilidade para representar diferentes cenários comerciais.
+
+&emsp;Dessa forma, o modelo final prioriza composição e associação entre entidades em vez de especializações rígidas por herança, mantendo a estrutura mais próxima da realidade operacional da aplicação.
+
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
