@@ -6,12 +6,12 @@
 
 #### Nomes dos integrantes do grupo
 
-- <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a> 
+- <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a>
 - <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
-- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
+- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
-- <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a> 
+- <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a>
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
 
@@ -283,49 +283,52 @@
 <div align="center">
   <sub>Tabela 1 - User Storie 1 </sub>
 
-Identificação | US01
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
-Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
-Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
-Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
-Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
+| Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| User Storie          | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 ---
+
 <div align="center">
   <sub>Tabela 2 - User Storie 2</sub>
 
-Identificação | US02
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.
-Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA.
+| Identificação        | US02                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| User Storie          | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critérios INVEST     | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA. |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
+
 <div align="center">
   <sub>Tabela 3 - User Storie 3 </sub>
 
-Identificação | US03
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
-Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
+| Identificação        | US03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| User Storie          | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critérios INVEST     | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -336,15 +339,15 @@ Critérios INVEST | **Independente:** não depende de nenhuma outra história, p
 <div align="center">
   <sub>Tabela 4 - User Storie 4 </sub>
 
-Identificação | US04
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+| Identificação        | US04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| User Storie          | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -355,15 +358,15 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 <div align="center">
   <sub>Tabela 5 - User Storie 5 </sub>
 
-Identificação | US05
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+| Identificação        | US05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| User Storie          | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -374,20 +377,20 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 <div align="center">
   <sub>Tabela 6 - User Storie 6 </sub>
 
-Identificação | US06
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
-Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.
-Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.
-Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.
-Critério de aceite 4 | CR4: O registro aparece automaticamente no histórico do parceiro.
-Critério de aceite 5 | CR5: Filtrar encontros por período e por parceiro.
-Critério de aceite 6 | CR6: Confirmar salvamento com mensagem de sucesso.
-Critérios INVEST | **Independente:** depende apenas de que exista um parceiro cadastrado, pois a lógica de registro de encontros não interfere nem consome nenhum outro fluxo do sistema. **Negociável:** os campos do registro podem ser ajustados, pois a operação pode identificar informações mais relevantes sobre os encontros conforme o uso real. **Valorosa:** garante que nenhuma interação com parceiro se perca entre visitas, pois o histórico fica centralizado e acessível a qualquer momento. **Estimável:** formulário de registro com vínculo obrigatório e filtro é um escopo previsível, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas o registro do encontro, pois a visualização consolidada do histórico é tratada em outra história. **Testável:** salvamento, vínculo obrigatório com parceiro e exibição automática no histórico são comportamentos com resultado esperado claro, verificáveis por QA.
+| Identificação        | US06                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| User Storie          | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 4 | CR4: O registro aparece automaticamente no histórico do parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 5 | CR5: Filtrar encontros por período e por parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 6 | CR6: Confirmar salvamento com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critérios INVEST     | **Independente:** depende apenas de que exista um parceiro cadastrado, pois a lógica de registro de encontros não interfere nem consome nenhum outro fluxo do sistema. **Negociável:** os campos do registro podem ser ajustados, pois a operação pode identificar informações mais relevantes sobre os encontros conforme o uso real. **Valorosa:** garante que nenhuma interação com parceiro se perca entre visitas, pois o histórico fica centralizado e acessível a qualquer momento. **Estimável:** formulário de registro com vínculo obrigatório e filtro é um escopo previsível, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas o registro do encontro, pois a visualização consolidada do histórico é tratada em outra história. **Testável:** salvamento, vínculo obrigatório com parceiro e exibição automática no histórico são comportamentos com resultado esperado claro, verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -395,19 +398,19 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 <div align="center">
   <sub>Tabela 7 - User Storie 7 </sub>
 
-Identificação | US07
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
-Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.
-Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.
-Critério de aceite 3 | CR3: Painel somente leitura.
-Critério de aceite 4 | CR4: Filtrar fornecedores por status de meta.
-Critério de aceite 5 | CR5: Acessar o perfil completo do fornecedor direto pelo painel.
-Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois a lógica de exibição de metas não interfere nem depende de histórias ainda em desenvolvimento. **Negociável:** o percentual de alerta e os critérios de sinalização podem mudar, pois as metas operacionais da ATVOS podem ser revisadas a cada safra. **Valorosa:** a coordenadora identifica de imediato quem está abaixo da meta, pois o painel concentra a informação que hoje exige cruzar diversas planilhas manualmente. **Estimável:** cálculo de percentual e sinalização condicional são lógicas bem definidas, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas a visualização de metas, pois edição e cadastro de metas são funcionalidades tratadas em histórias separadas. **Testável:** regras de sinalização abaixo de 70%, filtros por status e cálculo de percentual têm resultado esperado verificável por QA.
+| Identificação        | US07                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| User Storie          | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 3 | CR3: Painel somente leitura.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 4 | CR4: Filtrar fornecedores por status de meta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 5 | CR5: Acessar o perfil completo do fornecedor direto pelo painel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critérios INVEST     | **Independente:** consome apenas dados já cadastrados, pois a lógica de exibição de metas não interfere nem depende de histórias ainda em desenvolvimento. **Negociável:** o percentual de alerta e os critérios de sinalização podem mudar, pois as metas operacionais da ATVOS podem ser revisadas a cada safra. **Valorosa:** a coordenadora identifica de imediato quem está abaixo da meta, pois o painel concentra a informação que hoje exige cruzar diversas planilhas manualmente. **Estimável:** cálculo de percentual e sinalização condicional são lógicas bem definidas, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas a visualização de metas, pois edição e cadastro de metas são funcionalidades tratadas em histórias separadas. **Testável:** regras de sinalização abaixo de 70%, filtros por status e cálculo de percentual têm resultado esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -415,19 +418,19 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 <div align="center">
   <sub>Tabela 8 - User Storie 8 </sub>
 
-Identificação | US08
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
-Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.
-Critério de aceite 2 | CR2: KPIs atualizados automaticamente.
-Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.
-Critério de aceite 4 | CR4: Variações críticas destacadas visualmente com alerta de cor ou ícone.
-Critério de aceite 5 | CR5: Somente leitura, sem edição direta.
-Critérios INVEST | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA.
+| Identificação        | US08                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| User Storie          | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 2 | CR2: KPIs atualizados automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 4 | CR4: Variações críticas destacadas visualmente com alerta de cor ou ícone.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 5 | CR5: Somente leitura, sem edição direta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critérios INVEST     | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -435,19 +438,19 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
 <div align="center">
   <sub>Tabela 9 - User Storie 9 </sub>
 
-Identificação | US09
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
-Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
-Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
-Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
-Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
-Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
-Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
+| Identificação        | US09                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| User Storie          | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -455,20 +458,20 @@ Critérios INVEST | **Independente:** funciona como módulo transversal ao siste
 <div align="center">
   <sub>Tabela 10 - User Storie 10 </sub>
 
-Identificação | US10
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
-Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.
-Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.
-Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.
-Critério de aceite 4 | CR4: Notificar o gerente responsável após a decisão.
-Critério de aceite 5 | CR5: Bloquear alteração de status sem aprovação do gerente.
-Critério de aceite 6 | CR6: Confirmar decisão com mensagem de sucesso.
-Critérios INVEST | **Independente:** consome solicitações já geradas por outras histórias, pois a lógica de aprovação é um fluxo à parte que não interfere no cadastro ou na edição direta. **Negociável:** os tipos de solicitação sujeitos a aprovação e as regras de notificação podem ser ajustados, pois o fluxo de validação pode mudar conforme a operação real da ATVOS. **Valorosa:** nenhuma alteração crítica entra no sistema sem passar pelo gerente, pois o bloqueio garante controle e compliance sobre todos os dados operacionais. **Estimável:** fluxo de fila com comparativo, decisão e notificação é bem delimitado, sem ambiguidades que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de aprovação, pois edição direta de registros e auditoria são funcionalidades tratadas em histórias separadas. **Testável:** bloqueio sem aprovação, notificação ao solicitante e exibição do comparativo de versões têm comportamento verificável por QA.
+| Identificação        | US10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| User Storie          | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 4 | CR4: Notificar o gerente responsável após a decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 5 | CR5: Bloquear alteração de status sem aprovação do gerente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 6 | CR6: Confirmar decisão com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critérios INVEST     | **Independente:** consome solicitações já geradas por outras histórias, pois a lógica de aprovação é um fluxo à parte que não interfere no cadastro ou na edição direta. **Negociável:** os tipos de solicitação sujeitos a aprovação e as regras de notificação podem ser ajustados, pois o fluxo de validação pode mudar conforme a operação real da ATVOS. **Valorosa:** nenhuma alteração crítica entra no sistema sem passar pelo gerente, pois o bloqueio garante controle e compliance sobre todos os dados operacionais. **Estimável:** fluxo de fila com comparativo, decisão e notificação é bem delimitado, sem ambiguidades que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de aprovação, pois edição direta de registros e auditoria são funcionalidades tratadas em histórias separadas. **Testável:** bloqueio sem aprovação, notificação ao solicitante e exibição do comparativo de versões têm comportamento verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -476,25 +479,25 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 <div align="center">
   <sub>Tabela 11 - User Storie 11 </sub>
 
-Identificação | US11
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
-Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.
-Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.
-Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.
-Critério de aceite 4 | CR4: Dados sempre sincronizados com a base em tempo real.
-Critério de aceite 5 | CR5: Registrar automaticamente data de geração e usuário responsável.
-Critérios INVEST | **Independente:** consome dados já existentes no sistema, pois não cria dependência com histórias em andamento para ser desenvolvida e entregue. **Negociável:** templates, filtros e formatos de exportação podem ser revisados, pois as exigências reais da diretoria sobre o conteúdo dos relatórios podem mudar antes da entrega. **Valorosa:** o gerente para de passar horas montando planilha antes de cada reunião executiva, pois o relatório é gerado com um clique a partir de dados sempre atualizados. **Estimável:** geração de relatório com filtros e exportação é escopo conhecido tecnicamente, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas geração e exportação de relatórios, pois dashboard e fluxo de aprovações são funcionalidades tratadas em histórias separadas. **Testável:** filtros aplicados corretamente, sincronização dos dados com a base, exportação em PDF e Excel e registro do usuário têm comportamento verificável por QA.
+| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| User Storie          | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 4 | CR4: Dados sempre sincronizados com a base em tempo real.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 5 | CR5: Registrar automaticamente data de geração e usuário responsável.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critérios INVEST     | **Independente:** consome dados já existentes no sistema, pois não cria dependência com histórias em andamento para ser desenvolvida e entregue. **Negociável:** templates, filtros e formatos de exportação podem ser revisados, pois as exigências reais da diretoria sobre o conteúdo dos relatórios podem mudar antes da entrega. **Valorosa:** o gerente para de passar horas montando planilha antes de cada reunião executiva, pois o relatório é gerado com um clique a partir de dados sempre atualizados. **Estimável:** geração de relatório com filtros e exportação é escopo conhecido tecnicamente, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas geração e exportação de relatórios, pois dashboard e fluxo de aprovações são funcionalidades tratadas em histórias separadas. **Testável:** filtros aplicados corretamente, sincronização dos dados com a base, exportação em PDF e Excel e registro do usuário têm comportamento verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
- 
+
 &emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
 
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
@@ -503,9 +506,9 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
 | ID    | Descrição                                                                | Prioridade | Status    |
-|-------|--------------------------------------------------------------------------|------------|-----------|
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                  | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).   | Alta       | Planejado |
+| ----- | ------------------------------------------------------------------------ | ---------- | --------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                   | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).    | Alta       | Planejado |
 | RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
 | RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
 | RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
@@ -517,10 +520,11 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 | RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
 | RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
 | RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
-| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).   | Média      | Planejado |
+| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).    | Média      | Planejado |
 | RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
@@ -532,24 +536,24 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                             | RF associado             |
-|------|----------------------------------------------------------------------------------------|--------------------------|
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
-| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                      | RF004                    |
-| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.       | RF005, RF006             |
-| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.         | RF005, RF006, RF008      |
-| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.           | RF009                    |
-| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.               | RF010                    |
-| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                   | RF011                    |
-| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                 | RF013                    |
-| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa.    | RF004, RF013             |
-| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.        | RF012, RF014             |
-| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.       | RF015                    |
+| ID   | Descrição                                                                          | RF associado        |
+| ---- | ---------------------------------------------------------------------------------- | ------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                    | RF001, RF004        |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.          | RF001               |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).      | RF002               |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.          | RF003, RF004        |
+| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                   | RF004               |
+| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.    | RF005, RF006        |
+| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.     | RF005, RF006, RF008 |
+| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.        | RF009               |
+| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.            | RF010               |
+| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                | RF011               |
+| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.              | RF013               |
+| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa. | RF004, RF013        |
+| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.     | RF012, RF014        |
+| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.    | RF015               |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
@@ -559,20 +563,18 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 &emsp;Foram definidos requisitos não funcionais alinhados ao minimundo e às prioridades do parceiro, agrupados segundo os oito eixos da ISO/IEC 25010. Cada eixo contém métricas verificáveis que servirão como critérios de aceite técnico e base para os testes de validação durante as sprints.
 
-| Eixo | ID RNF | Requisito | Métrica / Critério verificável | Evidência esperada |
-|--------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
-| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                                           | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                               | Relatório de teste de usabilidade e SUS      |
-| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                                                        | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.           | Testes de integração e logs de transação     |
-| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                                            | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                | Relatório de benchmark local                 |
-| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                                                | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.      | Histórico de PR e execução de testes         |
-| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                                               | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                            | Testes automatizados de autorização          |
-| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                                                | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.              | Teste de carga controlado                    |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro.                            | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura               |
-| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                                                 | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.    | Checklist de entrega do sprint               |
+| Eixo                     | ID RNF      | Requisito                                                                                                        | Métrica / Critério verificável                                                                                                          | Evidência esperada                       |
+| ------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                 | Relatório de teste de usabilidade e SUS  |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                            | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.             | Testes de integração e logs de transação |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                 | Relatório de benchmark local             |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
+| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
-
-
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
@@ -590,7 +592,6 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 
 &emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
 
-
 &emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
 
 &emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade que orientarão o desenvolvimento, os planos de teste e os critérios de aceite do parceiro. As métricas e evidências propostas serão verificadas por meio de testes automatizados, benchmarks controlados e demonstrações de sprint, garantindo que os requisitos de qualidade sejam validados em ambiente de homologação antes do aceite final.
@@ -602,25 +603,25 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 14 - Matriz de Rastreabilidade</sub>
 
-| RF | RN associadas | Endpoint | Método |
-|-------|--------------------|-----------------------------------------------------------|------------|
-| RF001 | RN01, RN02         | `/auth/login`                                             | POST       |
-| RF002 | RN03               | `/auth/validate`                                          | GET        |
-| RF003 | RN04               | `/usuarios`                                               | POST       |
-| RF004 | RN01, RN05, RN12   | `/usuarios/{id}/aprovacao`                               | PATCH      |
-| RF005 | RN06, RN07         | `/parceiros`                                              | POST       |
-| RF006 | RN06, RN07         | `/fornecedores`                                           | POST       |
-| RF007 | RN03, RN13         | `/parceiros` ; `/fornecedores`                           | GET        |
-| RF008 | RN07, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | PUT        |
-| RF009 | RN08, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | DELETE     |
-| RF010 | RN09               | `/interacoes`                                             | POST       |
-| RF011 | RN10               | `/auditoria` ; `/interacoes/{entidadeId}/historico`      | GET        |
-| RF012 | RN13               | `/dashboard/kpis`                                         | GET        |
-| RF013 | RN11, RN12         | `/aprovacoes` ; `/aprovacoes/{id}`                       | GET; PATCH |
-| RF014 | RN13               | `/relatorios` ; `/relatorios/export`                     | GET; POST  |
-| RF015 | RN14               | `/notificacoes`                                           | POST       |
+| RF    | RN associadas    | Endpoint                                            | Método     |
+| ----- | ---------------- | --------------------------------------------------- | ---------- |
+| RF001 | RN01, RN02       | `/auth/login`                                       | POST       |
+| RF002 | RN03             | `/auth/validate`                                    | GET        |
+| RF003 | RN04             | `/usuarios`                                         | POST       |
+| RF004 | RN01, RN05, RN12 | `/usuarios/{id}/aprovacao`                          | PATCH      |
+| RF005 | RN06, RN07       | `/parceiros`                                        | POST       |
+| RF006 | RN06, RN07       | `/fornecedores`                                     | POST       |
+| RF007 | RN03, RN13       | `/parceiros` ; `/fornecedores`                      | GET        |
+| RF008 | RN07, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | PUT        |
+| RF009 | RN08, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | DELETE     |
+| RF010 | RN09             | `/interacoes`                                       | POST       |
+| RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
+| RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
+| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
+| RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
+| RF015 | RN14             | `/notificacoes`                                     | POST       |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
@@ -638,16 +639,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 #### UC-01: Cadastrar usuário
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RN02 |
-| **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
-| **Pré-condição** | O gerente deve estar autenticado no sistema |
-| **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
+| Campo                     | Descrição                                                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente                                                                                                                                 |
+| **Ator secundário**       | Sistema                                                                                                                                 |
+| **Requisitos associados** | RN02                                                                                                                                    |
+| **Rastreabilidade**       | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB                                                                         |
+| **Pré-condição**          | O gerente deve estar autenticado no sistema                                                                                             |
+| **Pós-condição**          | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
 ##### Fluxo Principal - Cadastrar Novo Usuário:
+
 1. A seção de gerenciamento de usuários é acessada pelo gerente
 2. A opção "Novo Usuário" é selecionada pelo gerente
 3. O formulário com os campos obrigatórios é preenchido pelo gerente
@@ -657,19 +659,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 7. A permissão para execução do UC-01 é concedida pelo sistema ao novo usuário
 
 ##### Fluxo Alternativo - E-mail Duplicado:
-1-6. [Até validação]
-7. Sistema detecta e-mail já existente
-8. Sistema exibe aviso: "Este e-mail já está cadastrado"
-9. Gerente pode editar o e-mail ou cancelar
-10. Operação interrompida até correção
 
-| Critério |
-|---|
-| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes |
+1-6. [Até validação] 7. Sistema detecta e-mail já existente 8. Sistema exibe aviso: "Este e-mail já está cadastrado" 9. Gerente pode editar o e-mail ou cancelar 10. Operação interrompida até correção
+
+| Critério                                                                                        |
+| ----------------------------------------------------------------------------------------------- |
+| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes                     |
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -684,16 +683,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 #### UC-02: Realizar login
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
+| Campo                     | Descrição                                                                                                                                                  |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                                      |
+| **Ator secundário**       | Sistema                                                                                                                                                    |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                             |
+| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                          |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado                                                                      |
 
 ##### Fluxo Principal:
+
 1. A tela de login é acessada pelo usuário
 2. O e-mail e a senha são inseridos pelo usuário nos campos exibidos
 3. A entrada no sistema é confirmada pelo usuário ao clicar em "Entrar"
@@ -702,13 +702,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. A sessão autenticada é iniciada pelo usuário
 
 ##### Fluxo Alternativo - Usuário Não Aprovado:
-1-7. [Até validação]
-7. Sistema verifica status e encontra status "pendente" ou "reprovado"
-8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso."
-9. Sistema oferece opção de contatar administrador
-10. Usuário não consegue autenticar
+
+1-7. [Até validação] 7. Sistema verifica status e encontra status "pendente" ou "reprovado" 8. Sistema exibe mensagem: "Sua conta não foi aprovada para acesso." 9. Sistema oferece opção de contatar administrador 10. Usuário não consegue autenticar
 
 ##### Fluxo alternativo — senha incorreta
+
 1. As credenciais são inseridas e a entrada é confirmada pelo usuário
 2. A senha incorreta é identificada pelo sistema
 3. A mensagem de erro de autenticação é visualizada pelo usuário
@@ -716,20 +714,21 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. A entrada é retentada pelo usuário
 
 ##### Fluxo alternativo — campos obrigatórios não preenchidos
+
 1. A tentativa de entrada é realizada pelo usuário sem o preenchimento de todos os campos
 2. A mensagem de campo obrigatório não preenchido é visualizada pelo usuário
 3. Os campos ausentes são preenchidos pelo usuário
 4. A entrada é retentada pelo usuário
 
-| Critério |
-|---|
-| O login deve ser realizado com sucesso quando as credenciais forem válidas |
-| O usuário deve estar previamente cadastrado no sistema |
+| Critério                                                                                              |
+| ----------------------------------------------------------------------------------------------------- |
+| O login deve ser realizado com sucesso quando as credenciais forem válidas                            |
+| O usuário deve estar previamente cadastrado no sistema                                                |
 | Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
-| A senha deve estar armazenada de forma criptografada no banco de dados |
+| A senha deve estar armazenada de forma criptografada no banco de dados                                |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -747,16 +746,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 <div align="center">
 <sub>Tabela 15 - User Case: UC-03</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008, RF009 |
-| **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
-| **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
-| **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
+| Campo                     | Descrição                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                                                 |
+| **Ator secundário**       | Sistema                                                                                                                                                               |
+| **Requisitos associados** | RF008, RF009                                                                                                                                                          |
+| **Rastreabilidade**       | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES                                                                                    |
+| **Pré-condição**          | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
+| **Pós-condição**          | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata                    |
 
 ##### Fluxo Principal - Criar Novo Parceiro/Fornecedor:
+
 1. A seção de cadastros é acessada pelo coordenador
 2. A opção "Novo Parceiro" ou "Novo Fornecedor" é selecionada pelo coordenador
 3. O formulário com os campos obrigatórios é preenchido pelo coordenador (nome, CPF/CNPJ, contato, localização)
@@ -766,6 +766,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 7. O novo registro é localizado pelo coordenador nas listagens do sistema
 
 ##### Fluxo Alternativo - Excluir Registro:
+
 1. Coordenador seleciona registro
 2. Coordenador clica em "Excluir"
 3. Sistema valida permissão do perfil (RN08 )
@@ -776,17 +777,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. Sistema oculta registro de listagens (RN13)
 9. Sistema exibe mensagem de sucesso
 
-
 <div align="center">
 <sub>Tabela 16 - Critério de aceite UC-03</sub>
 
-| Critério |
-|---|
+| Critério                                                                                         |
+| ------------------------------------------------------------------------------------------------ |
 | O cadastro deve ser realizado por usuário autenticado com perfil que possua permissão de escrita |
-| Um responsável ativo deve ser identificado e associado ao cadastro (RN09) |
+| Um responsável ativo deve ser identificado e associado ao cadastro (RN09)                        |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -802,18 +802,19 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 #### UC-04: Registrar alterações e realizar busca
 
 <div align="center">
-<sub>Tabela 17 - User Case: UC-04</sub> 
+<sub>Tabela 17 - User Case: UC-04</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
+| Campo                     | Descrição                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
+| **Ator secundário**       | Sistema                                                                                                                                          |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                   |
+| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
 
 ##### Fluxo Principal - Buscar, listar e alterar:
+
 1. A seção de parceiros ou fornecedores é acessada pelo usuário
 2. O termo de busca é inserido pelo usuário (por nome ou CPF/CNPJ)
 3. A busca é confirmada pelo usuário ao clicar em "Buscar" ou pressionar Enter
@@ -825,6 +826,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 9. A linha temporal das alterações é visualizada pelo usuário
 
 ##### Fluxo Alternativo - Aplicar Filtros Avançados:
+
 1. Usuário clica em "Filtros Avançados"
 2. Sistema exibe painel com opções: data cadastro, responsável, status, região
 3. Usuário seleciona filtros desejados
@@ -833,17 +835,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. Sistema executa query otimizada (RNF-DES-01 — p95 <300ms para ≤100 registros)
 7. Sistema exibe resultados filtrados
 
-
 <div align="center">
 <sub>Tabela 23 - Critério de aceite 4</sub>
 
-| Critério |
-|---|
-| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006) |
+| Critério                                                                                             |
+| ---------------------------------------------------------------------------------------------------- |
+| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006)              |
 | O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -857,16 +858,18 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 #### UC-05: Aprovar alterações críticas
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008 |
-| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
+
+| Campo                     | Descrição                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                              |
+| **Ator secundário**       | Sistema                                                                                                                            |
+| **Requisitos associados** | RF008                                                                                                                              |
+| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
+| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
 
 ##### Fluxo Principal - Aprovar Solicitação:
+
 1. A seção de aprovações pendentes de edições de dados é acessada pelo gerente
 2. A solicitação desejada é selecionada pelo gerente na lista de pendências
 3. Os detalhes da solicitação são revisados pelo gerente (tipo de mudança, dados anterior e novo, solicitante e data)
@@ -877,6 +880,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 8. A mudança aprovada é visualizada pelo gerente com status atualizado
 
 ##### Fluxo alternativo — rejeitar solicitação
+
 1. A solicitação pendente é acessada e revisada pelo gerente
 2. A opção de rejeição é selecionada pelo gerente
 3. A justificativa da rejeição é inserida pelo gerente
@@ -886,15 +890,14 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ##### Critérios de aceite
 
-
 <div align="center">
 <sub>Tabela 25 - Critério de aceite 5</sub>
 
-| Critério  |
-|---|
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Critério                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------- |
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
 <div align="center">
@@ -906,16 +909,18 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 #### UC-06: Registrar Interações
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF007, RF009 |
-| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
+
+| Campo                     | Descrição                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
+| **Ator secundário**       | Sistema                                                                                                                                          |
+| **Requisitos associados** | RF007, RF009                                                                                                                                     |
+| **Rastreabilidade**       | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES                                                               |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
 
 ##### Fluxo Principal - Registrar Encontro/Interação:
+
 1. O registro do parceiro ou fornecedor desejado é acessado pelo coordenador
 2. A opção "Registrar Interação" é selecionada pelo coordenador
 3. O formulário de interação é preenchido pelo coordenador (data, tipo e descrição)
@@ -924,30 +929,24 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 6. A interação registrada é visualizada pelo coordenador no histórico da entidade
 
 ##### Fluxo Alternativo - Entidade Inativa:
-1-6. [Até validação]
-6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado"
-7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas."
-8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente)
-9. Operação bloqueada até reativação
+
+1-6. [Até validação] 6. Sistema detecta que parceiro/fornecedor está com status "inativo" ou "deletado" 7. Sistema exibe aviso: "Esta entidade está inativa. Interações não podem ser registradas." 8. Sistema oferece opção de reativar a entidade (se perfil permissão for Gerente) 9. Operação bloqueada até reativação
 
 ##### Fluxo Alternativo - Campos Incompletos:
-1-5. [Até validação]
-5. Coordenador tenta salvar sem preencher campos obrigatórios
-6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc.
-7. Operação bloqueada até correção
-8. Usuário completa campos e retenta
+
+1-5. [Até validação] 5. Coordenador tenta salvar sem preencher campos obrigatórios 6. Sistema valida e exibe erros por campo: "Data é obrigatória", "Tipo de interação é obrigatório", etc. 7. Operação bloqueada até correção 8. Usuário completa campos e retenta
 
 ##### Critérios de aceite
 
 <div align="center">
 <sub>Tabela 27 - Critério de aceite 6</sub>
 
-| Critério  |
-|---|
-| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
+| Critério                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------- |
+| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema          |
+| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário                                           |
 | A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
-| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
+| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES                               |
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
@@ -962,16 +961,17 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 <div align="center">
 <sub>Tabela 28 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008 |
-| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
+| Campo                     | Descrição                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                              |
+| **Ator secundário**       | Sistema                                                                                                                            |
+| **Requisitos associados** | RF008                                                                                                                              |
+| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
+| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
 
 ##### Fluxo principal
+
 1. A página de históricos é acessada pelo usuário
 2. O parceiro ou fornecedor desejado é buscado pelo usuário
 3. O registro correspondente é selecionado pelo usuário nos resultados exibidos
@@ -979,12 +979,14 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 5. Os detalhes de cada entrada da linha temporal são acessados pelo usuário
 
 ##### Fluxo alternativo — nenhum histórico encontrado
+
 1. O parceiro ou fornecedor desejado é buscado pelo usuário
 2. A ausência de registros históricos vinculados à entidade buscada é identificada pelo sistema
 3. A mensagem informativa de nenhum histórico encontrado é visualizada pelo usuário
 4. Uma nova busca é realizada pelo usuário com critérios ajustados
 
 ##### Fluxo alternativo — parceiro não localizado
+
 1. O termo de busca é inserido pelo usuário
 2. A ausência de registros correspondentes ao termo informado é identificada pelo sistema
 3. A mensagem de nenhum resultado encontrado é visualizada pelo usuário
@@ -995,16 +997,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 <div align="center">
 <sub>Tabela 29 - Critério de aceite 7</sub>
 
-| Critério |
-|---|
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
-| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Critério                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------- |
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
+| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro                         |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1018,6 +1020,12 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
 _Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação._
+
+<div align="center">
+  <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
+  <img src="../documentos/assets/Diagrama-de-Classes-Atvos.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -1072,12 +1080,6 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 &emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF-CONF-01 (confiabilidade), garantindo rastreabilidade das operações sem impacto no tempo de resposta. A separação em camadas contribui diretamente para o RNF-DES-01 (desempenho) e o RNF-CAP-01 (capacidade sob carga). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF-SEG-01 (segurança), enquanto o controle transacional presente no fluxo de atualização reforça o RNF-CONF-01.
 
-
-
-
-
-
-
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
 _Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções)._
@@ -1120,55 +1122,52 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-
 O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem conceitual de dados, estruturando o domínio de negócios por meio de entidades, que representam objetos ou conceitos singulares, e seus respectivos atributos, que definem as propriedades intrínsecas e metadados desses elementos. A arquitetura é consolidada através de relacionamentos, que estabelecem as dependências lógicas e as restrições de cardinalidade entre as instâncias, servindo como o blueprint essencial para a derivação subsequente de esquemas lógicos e a implementação de bancos de dados relacionais.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
  <img src="outros\modelo-logico.png">
 
-
 _Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+
 O Modelo Físico constitui a etapa final da modelagem, na qual o modelo lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada a um SGBD ( Sistema Gerenciador de Banco de Dados) específico. Esse processo envolve a conversão de entidades e atributos em tabelas e colunas, além da configuração de índices, restrições de integridade e parâmetros de armazenamento, garantindo que os requisitos de negócio refinados sejam traduzidos em uma estrutura de dados performática e funcional.
 
+---
 
-
-_______________________________________________________________________________
 MODELO RELACIONAL <img src="outros\ModeloRelacional.png">
 
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
 &emsp;Esta seção apresenta consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta, são identificadas as proposições atômicas presentes nas condições da cláusula WHERE, construída a expressão lógica correspondente e elaborada a tabela verdade completa. As consultas foram selecionadas de forma a demonstrar diversidade de operações (SELECT e UPDATE) e de conectivos lógicos (∧,∨), incluindo casos com redundância semântica intencional e adoção do padrão de soft delete.
 
-#1 | Consulta de parceiros válidos para exibição
---- | ---
-**Descrição** | Recupera apenas parceiros que podem aparecer nas listagens do sistema, respeitando regras de negócio (ativos, não deletados e com responsável associado).
-**Expressão SQL** | SELECT * FROM parceiros WHERE ativo = true AND deletado = false AND responsavel_id IS NOT NULL;
-**Proposições lógicas** | $A$: O parceiro está ativo (ativo = true) <br> $B$: O parceiro não está deletado (deletado = false) <br> $C$: Possui responsável associado (responsavel_id IS NOT NULL)
-**Expressão lógica proposicional** | $A \land B \land C$
-**Observação técnica** | Em SQL, a verificação de valores nulos deve ser feita com IS NOT NULL, pois NULL representa ausência de valor e não pode ser comparado com operadores como = ou ≠.
-**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+| #1                                 | Consulta de parceiros válidos para exibição                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Descrição**                      | Recupera apenas parceiros que podem aparecer nas listagens do sistema, respeitando regras de negócio (ativos, não deletados e com responsável associado).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Expressão SQL**                  | SELECT \* FROM parceiros WHERE ativo = true AND deletado = false AND responsavel_id IS NOT NULL;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Proposições lógicas**            | $A$: O parceiro está ativo (ativo = true) <br> $B$: O parceiro não está deletado (deletado = false) <br> $C$: Possui responsável associado (responsavel_id IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Expressão lógica proposicional** | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Observação técnica**             | Em SQL, a verificação de valores nulos deve ser feita com IS NOT NULL, pois NULL representa ausência de valor e não pode ser comparado com operadores como = ou ≠.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
+| #2                                 | Atualização de status de usuários pendentes ou reprovados                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Descrição**                      | Atualiza o status de usuários para "ativo", desde que estejam pendentes ou reprovados e ainda não estejam ativos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Expressão SQL**                  | UPDATE usuarios SET status = 'ativo' WHERE (status = 'pendente' OR status = 'reprovado') AND status <> 'ativo';                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Proposições lógicas**            | $A$: O usuário está pendente (status = 'pendente') <br> $B$: O usuário está reprovado (status = 'reprovado') <br> $C$: O usuário não está ativo (status ≠ 'ativo')                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Expressão lógica proposicional** | $(A \lor B) \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Observação técnica**             | A condição $C$ é logicamente redundante no domínio da aplicação, pois os valores de status são mutuamente exclusivos. Assim, qualquer usuário que satisfaça $A$ ou $B$ necessariamente já satisfaz $C$. A condição foi mantida por clareza semântica e segurança defensiva, especialmente em cenários onde o domínio possa evoluir.                                                                                                                                                                                                                                                                                                                                                                    |
+| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-#2 | Atualização de status de usuários pendentes ou reprovados
---- | ---
-**Descrição** | Atualiza o status de usuários para "ativo", desde que estejam pendentes ou reprovados e ainda não estejam ativos.
-**Expressão SQL** | UPDATE usuarios SET status = 'ativo' WHERE (status = 'pendente' OR status = 'reprovado') AND status <> 'ativo';
-**Proposições lógicas** | $A$: O usuário está pendente (status = 'pendente') <br> $B$: O usuário está reprovado (status = 'reprovado') <br> $C$: O usuário não está ativo (status ≠ 'ativo')
-**Expressão lógica proposicional** | $(A \lor B) \land C$
-**Observação técnica** | A condição $C$ é logicamente redundante no domínio da aplicação, pois os valores de status são mutuamente exclusivos. Assim, qualquer usuário que satisfaça $A$ ou $B$ necessariamente já satisfaz $C$. A condição foi mantida por clareza semântica e segurança defensiva, especialmente em cenários onde o domínio possa evoluir.
-**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
-
-#3 | Exclusão lógica de fornecedores inativos ou sem responsável válido
---- | ---
-**Descrição** | Realiza exclusão lógica (soft delete) de fornecedores que estão inativos ou não possuem responsável válido, preservando o histórico para auditoria.
-**Expressão SQL** | UPDATE fornecedores SET deletado = true WHERE ativo = false OR responsavel_id IS NULL;
-**Proposições lógicas** | $A$: O fornecedor está inativo (ativo = false) <br> $B$: Não possui responsável associado (responsavel_id IS NULL)
-**Expressão lógica proposicional** | $A \lor B$
-**Observação técnica** | Foi adotado o padrão de soft delete, no qual os registros não são removidos fisicamente do banco, mas marcados como deletados. Isso permite rastreabilidade, auditoria e recuperação de dados, sendo uma prática comum em sistemas corporativos.
-**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+| #3                                 | Exclusão lógica de fornecedores inativos ou sem responsável válido                                                                                                                                                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Descrição**                      | Realiza exclusão lógica (soft delete) de fornecedores que estão inativos ou não possuem responsável válido, preservando o histórico para auditoria.                                                                                                                                         |
+| **Expressão SQL**                  | UPDATE fornecedores SET deletado = true WHERE ativo = false OR responsavel_id IS NULL;                                                                                                                                                                                                      |
+| **Proposições lógicas**            | $A$: O fornecedor está inativo (ativo = false) <br> $B$: Não possui responsável associado (responsavel_id IS NULL)                                                                                                                                                                          |
+| **Expressão lógica proposicional** | $A \lor B$                                                                                                                                                                                                                                                                                  |
+| **Observação técnica**             | Foi adotado o padrão de soft delete, no qual os registros não são removidos fisicamente do banco, mas marcados como deletados. Isso permite rastreabilidade, auditoria e recuperação de dados, sendo uma prática comum em sistemas corporativos.                                            |
+| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 &emsp;As consultas apresentadas demonstram como a lógica proposicional formal pode ser aplicada diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos lógicos (∧, ∨) e os operadores relacionais (AND, OR) evidencia que as regras de negócio implementadas no back-end da aplicação possuem fundamento matemático preciso. Além disso, a análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade das operações sobre os dados.
 
@@ -1474,51 +1473,55 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 </div>
 
 ## Tabelas
+
 <sub>Tabela 1 - User Storie 1 </sub>
 
-Identificação | US01
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.
-Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.
-Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.
-Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.
-Critérios INVEST | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA.
+| Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| User Storie          | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 ---
+
 <div align="center">
   <sub>Tabela 2 - User Storie 2</sub>
 
-Identificação | US02
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.
-Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA.
+| Identificação        | US02                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| User Storie          | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critérios INVEST     | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA. |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
+
 <div align="center">
   <sub>Tabela 3 - User Storie 3 </sub>
 
-Identificação | US03
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.
-Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.
-Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.
-Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.
-Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.
-Critérios INVEST | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA.
+| Identificação        | US03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| User Storie          | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critérios INVEST     | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1529,15 +1532,15 @@ Critérios INVEST | **Independente:** não depende de nenhuma outra história, p
 <div align="center">
   <sub>Tabela 4 - User Storie 4 </sub>
 
-Identificação | US04
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+| Identificação        | US04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| User Storie          | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1548,15 +1551,15 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 <div align="center">
   <sub>Tabela 5 - User Storie 5 </sub>
 
-Identificação | US05
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.
-Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.
-Critério de aceite 2 | CR2: Tela somente leitura, sem edição.
-Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.
-Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.
-Critérios INVEST | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA.
+| Identificação        | US05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| User Storie          | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1567,20 +1570,20 @@ Critérios INVEST | **Independente:** a lógica de visualização não depende d
 <div align="center">
   <sub>Tabela 6 - User Storie 6 </sub>
 
-Identificação | US06
---- | ---
-Persona | Ricardo Mendes — Coordenador de Parceiros
-User Storie | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.
-Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.
-Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.
-Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.
-Critério de aceite 4 | CR4: O registro aparece automaticamente no histórico do parceiro.
-Critério de aceite 5 | CR5: Filtrar encontros por período e por parceiro.
-Critério de aceite 6 | CR6: Confirmar salvamento com mensagem de sucesso.
-Critérios INVEST | **Independente:** depende apenas de que exista um parceiro cadastrado, pois a lógica de registro de encontros não interfere nem consome nenhum outro fluxo do sistema. **Negociável:** os campos do registro podem ser ajustados, pois a operação pode identificar informações mais relevantes sobre os encontros conforme o uso real. **Valorosa:** garante que nenhuma interação com parceiro se perca entre visitas, pois o histórico fica centralizado e acessível a qualquer momento. **Estimável:** formulário de registro com vínculo obrigatório e filtro é um escopo previsível, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas o registro do encontro, pois a visualização consolidada do histórico é tratada em outra história. **Testável:** salvamento, vínculo obrigatório com parceiro e exibição automática no histórico são comportamentos com resultado esperado claro, verificáveis por QA.
+| Identificação        | US06                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| User Storie          | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 4 | CR4: O registro aparece automaticamente no histórico do parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 5 | CR5: Filtrar encontros por período e por parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 6 | CR6: Confirmar salvamento com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critérios INVEST     | **Independente:** depende apenas de que exista um parceiro cadastrado, pois a lógica de registro de encontros não interfere nem consome nenhum outro fluxo do sistema. **Negociável:** os campos do registro podem ser ajustados, pois a operação pode identificar informações mais relevantes sobre os encontros conforme o uso real. **Valorosa:** garante que nenhuma interação com parceiro se perca entre visitas, pois o histórico fica centralizado e acessível a qualquer momento. **Estimável:** formulário de registro com vínculo obrigatório e filtro é um escopo previsível, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas o registro do encontro, pois a visualização consolidada do histórico é tratada em outra história. **Testável:** salvamento, vínculo obrigatório com parceiro e exibição automática no histórico são comportamentos com resultado esperado claro, verificáveis por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1588,19 +1591,19 @@ Critérios INVEST | **Independente:** depende apenas de que exista um parceiro c
 <div align="center">
   <sub>Tabela 7 - User Storie 7 </sub>
 
-Identificação | US07
---- | ---
-Persona | Juliana Santos — Coordenadora de Fornecedores
-User Storie | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.
-Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.
-Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.
-Critério de aceite 3 | CR3: Painel somente leitura.
-Critério de aceite 4 | CR4: Filtrar fornecedores por status de meta.
-Critério de aceite 5 | CR5: Acessar o perfil completo do fornecedor direto pelo painel.
-Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois a lógica de exibição de metas não interfere nem depende de histórias ainda em desenvolvimento. **Negociável:** o percentual de alerta e os critérios de sinalização podem mudar, pois as metas operacionais da ATVOS podem ser revisadas a cada safra. **Valorosa:** a coordenadora identifica de imediato quem está abaixo da meta, pois o painel concentra a informação que hoje exige cruzar diversas planilhas manualmente. **Estimável:** cálculo de percentual e sinalização condicional são lógicas bem definidas, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas a visualização de metas, pois edição e cadastro de metas são funcionalidades tratadas em histórias separadas. **Testável:** regras de sinalização abaixo de 70%, filtros por status e cálculo de percentual têm resultado esperado verificável por QA.
+| Identificação        | US07                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| User Storie          | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 3 | CR3: Painel somente leitura.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 4 | CR4: Filtrar fornecedores por status de meta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 5 | CR5: Acessar o perfil completo do fornecedor direto pelo painel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critérios INVEST     | **Independente:** consome apenas dados já cadastrados, pois a lógica de exibição de metas não interfere nem depende de histórias ainda em desenvolvimento. **Negociável:** o percentual de alerta e os critérios de sinalização podem mudar, pois as metas operacionais da ATVOS podem ser revisadas a cada safra. **Valorosa:** a coordenadora identifica de imediato quem está abaixo da meta, pois o painel concentra a informação que hoje exige cruzar diversas planilhas manualmente. **Estimável:** cálculo de percentual e sinalização condicional são lógicas bem definidas, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas a visualização de metas, pois edição e cadastro de metas são funcionalidades tratadas em histórias separadas. **Testável:** regras de sinalização abaixo de 70%, filtros por status e cálculo de percentual têm resultado esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1608,19 +1611,19 @@ Critérios INVEST | **Independente:** consome apenas dados já cadastrados, pois
 <div align="center">
   <sub>Tabela 8 - User Storie 8 </sub>
 
-Identificação | US08
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.
-Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.
-Critério de aceite 2 | CR2: KPIs atualizados automaticamente.
-Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.
-Critério de aceite 4 | CR4: Variações críticas destacadas visualmente com alerta de cor ou ícone.
-Critério de aceite 5 | CR5: Somente leitura, sem edição direta.
-Critérios INVEST | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA.
+| Identificação        | US08                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| User Storie          | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 2 | CR2: KPIs atualizados automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 4 | CR4: Variações críticas destacadas visualmente com alerta de cor ou ícone.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 5 | CR5: Somente leitura, sem edição direta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critérios INVEST     | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1628,19 +1631,19 @@ Critérios INVEST | **Independente:** exibe dados já existentes no sistema, poi
 <div align="center">
   <sub>Tabela 9 - User Storie 9 </sub>
 
-Identificação | US09
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.
-Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.
-Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.
-Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.
-Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.
-Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.
-Critérios INVEST | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA.
+| Identificação        | US09                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| User Storie          | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1648,20 +1651,20 @@ Critérios INVEST | **Independente:** funciona como módulo transversal ao siste
 <div align="center">
   <sub>Tabela 10 - User Storie 10 </sub>
 
-Identificação | US10
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.
-Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.
-Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.
-Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.
-Critério de aceite 4 | CR4: Notificar o gerente responsável após a decisão.
-Critério de aceite 5 | CR5: Bloquear alteração de status sem aprovação do gerente.
-Critério de aceite 6 | CR6: Confirmar decisão com mensagem de sucesso.
-Critérios INVEST | **Independente:** consome solicitações já geradas por outras histórias, pois a lógica de aprovação é um fluxo à parte que não interfere no cadastro ou na edição direta. **Negociável:** os tipos de solicitação sujeitos a aprovação e as regras de notificação podem ser ajustados, pois o fluxo de validação pode mudar conforme a operação real da ATVOS. **Valorosa:** nenhuma alteração crítica entra no sistema sem passar pelo gerente, pois o bloqueio garante controle e compliance sobre todos os dados operacionais. **Estimável:** fluxo de fila com comparativo, decisão e notificação é bem delimitado, sem ambiguidades que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de aprovação, pois edição direta de registros e auditoria são funcionalidades tratadas em histórias separadas. **Testável:** bloqueio sem aprovação, notificação ao solicitante e exibição do comparativo de versões têm comportamento verificável por QA.
+| Identificação        | US10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| User Storie          | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 4 | CR4: Notificar o gerente responsável após a decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 5 | CR5: Bloquear alteração de status sem aprovação do gerente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 6 | CR6: Confirmar decisão com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critérios INVEST     | **Independente:** consome solicitações já geradas por outras histórias, pois a lógica de aprovação é um fluxo à parte que não interfere no cadastro ou na edição direta. **Negociável:** os tipos de solicitação sujeitos a aprovação e as regras de notificação podem ser ajustados, pois o fluxo de validação pode mudar conforme a operação real da ATVOS. **Valorosa:** nenhuma alteração crítica entra no sistema sem passar pelo gerente, pois o bloqueio garante controle e compliance sobre todos os dados operacionais. **Estimável:** fluxo de fila com comparativo, decisão e notificação é bem delimitado, sem ambiguidades que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de aprovação, pois edição direta de registros e auditoria são funcionalidades tratadas em histórias separadas. **Testável:** bloqueio sem aprovação, notificação ao solicitante e exibição do comparativo de versões têm comportamento verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1669,19 +1672,19 @@ Critérios INVEST | **Independente:** consome solicitações já geradas por out
 <div align="center">
   <sub>Tabela 11 - User Storie 11 </sub>
 
-Identificação | US11
---- | ---
-Persona | Marcelo Oliveira — Gerente de Operações
-User Storie | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.
-Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.
-Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.
-Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.
-Critério de aceite 4 | CR4: Dados sempre sincronizados com a base em tempo real.
-Critério de aceite 5 | CR5: Registrar automaticamente data de geração e usuário responsável.
-Critérios INVEST | **Independente:** consome dados já existentes no sistema, pois não cria dependência com histórias em andamento para ser desenvolvida e entregue. **Negociável:** templates, filtros e formatos de exportação podem ser revisados, pois as exigências reais da diretoria sobre o conteúdo dos relatórios podem mudar antes da entrega. **Valorosa:** o gerente para de passar horas montando planilha antes de cada reunião executiva, pois o relatório é gerado com um clique a partir de dados sempre atualizados. **Estimável:** geração de relatório com filtros e exportação é escopo conhecido tecnicamente, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas geração e exportação de relatórios, pois dashboard e fluxo de aprovações são funcionalidades tratadas em histórias separadas. **Testável:** filtros aplicados corretamente, sincronização dos dados com a base, exportação em PDF e Excel e registro do usuário têm comportamento verificável por QA.
+| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| User Storie          | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 4 | CR4: Dados sempre sincronizados com a base em tempo real.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 5 | CR5: Registrar automaticamente data de geração e usuário responsável.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critérios INVEST     | **Independente:** consome dados já existentes no sistema, pois não cria dependência com histórias em andamento para ser desenvolvida e entregue. **Negociável:** templates, filtros e formatos de exportação podem ser revisados, pois as exigências reais da diretoria sobre o conteúdo dos relatórios podem mudar antes da entrega. **Valorosa:** o gerente para de passar horas montando planilha antes de cada reunião executiva, pois o relatório é gerado com um clique a partir de dados sempre atualizados. **Estimável:** geração de relatório com filtros e exportação é escopo conhecido tecnicamente, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas geração e exportação de relatórios, pois dashboard e fluxo de aprovações são funcionalidades tratadas em histórias separadas. **Testável:** filtros aplicados corretamente, sincronização dos dados com a base, exportação em PDF e Excel e registro do usuário têm comportamento verificável por QA. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
- 
+
 </div>
 
 ---
@@ -1690,9 +1693,9 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
 | ID    | Descrição                                                                | Prioridade | Status    |
-|-------|--------------------------------------------------------------------------|------------|-----------|
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                  | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).   | Alta       | Planejado |
+| ----- | ------------------------------------------------------------------------ | ---------- | --------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                   | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).    | Alta       | Planejado |
 | RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
 | RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
 | RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
@@ -1704,10 +1707,11 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 | RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
 | RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
 | RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
-| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).   | Média      | Planejado |
+| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).    | Média      | Planejado |
 | RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1715,24 +1719,24 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                             | RF associado             |
-|------|----------------------------------------------------------------------------------------|--------------------------|
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                       | RF001, RF004             |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.             | RF001                    |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).         | RF002                    |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.            | RF003, RF004             |
-| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                      | RF004                    |
-| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.       | RF005, RF006             |
-| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.         | RF005, RF006, RF008      |
-| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.           | RF009                    |
-| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.               | RF010                    |
-| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                   | RF011                    |
-| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                 | RF013                    |
-| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa.    | RF004, RF013             |
-| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.        | RF012, RF014             |
-| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.       | RF015                    |
+| ID   | Descrição                                                                          | RF associado        |
+| ---- | ---------------------------------------------------------------------------------- | ------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                    | RF001, RF004        |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.          | RF001               |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).      | RF002               |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.          | RF003, RF004        |
+| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                   | RF004               |
+| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.    | RF005, RF006        |
+| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.     | RF005, RF006, RF008 |
+| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.        | RF009               |
+| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.            | RF010               |
+| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                | RF011               |
+| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.              | RF013               |
+| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa. | RF004, RF013        |
+| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.     | RF012, RF014        |
+| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.    | RF015               |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
@@ -1741,18 +1745,18 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 14 - Requisitos não Funcionais do Projeto</sub>
 
-| Eixo                     | ID RNF      | Requisito                                                                                                                                    | Métrica / Critério verificável                                                                                                            | Evidência esperada                           |
-|--------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
-| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                                           | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                               | Relatório de teste de usabilidade e SUS      |
-| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                                                        | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.           | Testes de integração e logs de transação     |
-| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                                            | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                | Relatório de benchmark local                 |
-| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                                                | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.      | Histórico de PR e execução de testes         |
-| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                                               | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                            | Testes automatizados de autorização          |
-| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                                                | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.              | Teste de carga controlado                    |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro.                            | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura               |
-| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                                                 | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.    | Checklist de entrega do sprint               |
+| Eixo                     | ID RNF      | Requisito                                                                                                        | Métrica / Critério verificável                                                                                                          | Evidência esperada                       |
+| ------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                 | Relatório de teste de usabilidade e SUS  |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                            | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.             | Testes de integração e logs de transação |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                 | Relatório de benchmark local             |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
+| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
@@ -1761,25 +1765,25 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 15 - Matriz de Rastreabilidade</sub>
 
-| RF    | RN associadas      | Endpoint                                                  | Método     |
-|-------|--------------------|-----------------------------------------------------------|------------|
-| RF001 | RN01, RN02         | `/auth/login`                                             | POST       |
-| RF002 | RN03               | `/auth/validate`                                          | GET        |
-| RF003 | RN04               | `/usuarios`                                               | POST       |
-| RF004 | RN01, RN05, RN12   | `/usuarios/{id}/aprovacao`                               | PATCH      |
-| RF005 | RN06, RN07         | `/parceiros`                                              | POST       |
-| RF006 | RN06, RN07         | `/fornecedores`                                           | POST       |
-| RF007 | RN03, RN13         | `/parceiros` ; `/fornecedores`                           | GET        |
-| RF008 | RN07, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | PUT        |
-| RF009 | RN08, RN10         | `/parceiros/{id}` ; `/fornecedores/{id}`                 | DELETE     |
-| RF010 | RN09               | `/interacoes`                                             | POST       |
-| RF011 | RN10               | `/auditoria` ; `/interacoes/{entidadeId}/historico`      | GET        |
-| RF012 | RN13               | `/dashboard/kpis`                                         | GET        |
-| RF013 | RN11, RN12         | `/aprovacoes` ; `/aprovacoes/{id}`                       | GET; PATCH |
-| RF014 | RN13               | `/relatorios` ; `/relatorios/export`                     | GET; POST  |
-| RF015 | RN14               | `/notificacoes`                                           | POST       |
+| RF    | RN associadas    | Endpoint                                            | Método     |
+| ----- | ---------------- | --------------------------------------------------- | ---------- |
+| RF001 | RN01, RN02       | `/auth/login`                                       | POST       |
+| RF002 | RN03             | `/auth/validate`                                    | GET        |
+| RF003 | RN04             | `/usuarios`                                         | POST       |
+| RF004 | RN01, RN05, RN12 | `/usuarios/{id}/aprovacao`                          | PATCH      |
+| RF005 | RN06, RN07       | `/parceiros`                                        | POST       |
+| RF006 | RN06, RN07       | `/fornecedores`                                     | POST       |
+| RF007 | RN03, RN13       | `/parceiros` ; `/fornecedores`                      | GET        |
+| RF008 | RN07, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | PUT        |
+| RF009 | RN08, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | DELETE     |
+| RF010 | RN09             | `/interacoes`                                       | POST       |
+| RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
+| RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
+| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
+| RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
+| RF015 | RN14             | `/notificacoes`                                     | POST       |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
@@ -1788,48 +1792,47 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>tabela 16 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RN02 |
-| **Rastreabilidade** | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB |
-| **Pré-condição** | O gerente deve estar autenticado no sistema |
-| **Pós-condição** | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
+| Campo                     | Descrição                                                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente                                                                                                                                 |
+| **Ator secundário**       | Sistema                                                                                                                                 |
+| **Requisitos associados** | RN02                                                                                                                                    |
+| **Rastreabilidade**       | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB                                                                         |
+| **Pré-condição**          | O gerente deve estar autenticado no sistema                                                                                             |
+| **Pós-condição**          | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
 
-
 <div align="center">
 <sub>tabela 17 - Critério de aceite 1</sub>
 
-| Critério |
-|---|
-| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes |
+| Critério                                                                                        |
+| ----------------------------------------------------------------------------------------------- |
+| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes                     |
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
- ---
+---
 
 <div align="center">
 <sub>tabela 18 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado |
+| Campo                     | Descrição                                                                                                                                                  |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                                      |
+| **Ator secundário**       | Sistema                                                                                                                                                    |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                             |
+| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                          |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado                                                                      |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1837,15 +1840,15 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 19 - Critério de aceite <sub>
 
-| Critério |
-|---|
-| O login deve ser realizado com sucesso quando as credenciais forem válidas |
-| O usuário deve estar previamente cadastrado no sistema |
+| Critério                                                                                              |
+| ----------------------------------------------------------------------------------------------------- |
+| O login deve ser realizado com sucesso quando as credenciais forem válidas                            |
+| O usuário deve estar previamente cadastrado no sistema                                                |
 | Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
-| A senha deve estar armazenada de forma criptografada no banco de dados |
+| A senha deve estar armazenada de forma criptografada no banco de dados                                |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1853,17 +1856,17 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 20 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008, RF009 |
-| **Rastreabilidade** | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES |
-| **Pré-condição** | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
-| **Pós-condição** | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata |
+| Campo                     | Descrição                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                                                 |
+| **Ator secundário**       | Sistema                                                                                                                                                               |
+| **Requisitos associados** | RF008, RF009                                                                                                                                                          |
+| **Rastreabilidade**       | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES                                                                                    |
+| **Pré-condição**          | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
+| **Pós-condição**          | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata                    |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1871,31 +1874,31 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 21 - Critério de aceite 3</sub>
 
-| Critério |
-|---|
+| Critério                                                                                         |
+| ------------------------------------------------------------------------------------------------ |
 | O cadastro deve ser realizado por usuário autenticado com perfil que possua permissão de escrita |
-| Um responsável ativo deve ser identificado e associado ao cadastro (RN09) |
+| Um responsável ativo deve ser identificado e associado ao cadastro (RN09)                        |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 22 - User Case</sub> 
+<sub>Tabela 22 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05 |
-| **Rastreabilidade** | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
+| Campo                     | Descrição                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
+| **Ator secundário**       | Sistema                                                                                                                                          |
+| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                   |
+| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1903,31 +1906,31 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 23 - Critério de aceite 4</sub>
 
-| Critério |
-|---|
-| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006) |
+| Critério                                                                                             |
+| ---------------------------------------------------------------------------------------------------- |
+| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006)              |
 | O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 24 - User Case</sub> 
+<sub>Tabela 24 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008 |
-| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
+| Campo                     | Descrição                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                              |
+| **Ator secundário**       | Sistema                                                                                                                            |
+| **Requisitos associados** | RF008                                                                                                                              |
+| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
+| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1935,15 +1938,15 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 25 - Critério de aceite 5</sub>
 
-| Critério  |
-|---|
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Critério                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------- |
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1951,17 +1954,17 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 26 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF007, RF009 |
-| **Rastreabilidade** | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES |
-| **Pré-condição** | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição** | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado |
+| Campo                     | Descrição                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
+| **Ator secundário**       | Sistema                                                                                                                                          |
+| **Requisitos associados** | RF007, RF009                                                                                                                                     |
+| **Rastreabilidade**       | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES                                                               |
+| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
+| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -1969,33 +1972,33 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 27 - Critério de aceite 6</sub>
 
-| Critério  |
-|---|
-| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário |
+| Critério                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------- |
+| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema          |
+| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário                                           |
 | A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
-| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES |
+| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES                               |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
 
- ---
- 
+---
+
 </div>
 
 <div align="center">
 <sub>Tabela 28 - User Case</sub>
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Gerente / Coordenador |
-| **Ator secundário** | Sistema |
-| **Requisitos associados** | RF008 |
-| **Rastreabilidade** | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES |
-| **Pré-condição** | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição** | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida |
+| Campo                     | Descrição                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Ator principal**        | Gerente / Coordenador                                                                                                              |
+| **Ator secundário**       | Sistema                                                                                                                            |
+| **Requisitos associados** | RF008                                                                                                                              |
+| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
+| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
+| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
 ---
@@ -2003,14 +2006,14 @@ Critérios INVEST | **Independente:** consome dados já existentes no sistema, p
 <div align="center">
 <sub>Tabela 29- Critério de aceite 7</sub>
 
-| Critério |
-|---|
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema |
-| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema |
+| Critério                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------- |
+| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
+| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
+| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro                         |
+| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
- <sub>Fonte: Elaboração própria (2026).</sub>
- 
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
