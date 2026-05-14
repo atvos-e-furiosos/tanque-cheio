@@ -1122,7 +1122,17 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem conceitual de dados, estruturando o domínio de negócios por meio de entidades, que representam objetos ou conceitos singulares, e seus respectivos atributos, que definem as propriedades intrínsecas e metadados desses elementos. A arquitetura é consolidada através de relacionamentos, que estabelecem as dependências lógicas e as restrições de cardinalidade entre as instâncias, servindo como o blueprint essencial para a derivação subsequente de esquemas lógicos e a implementação de bancos de dados relacionais.
+A importância do DER está na sua capacidade de auxiliar analistas, desenvolvedores e empresas a planejarem corretamente o armazenamento das informações, reduzindo erros, redundâncias e inconsistências nos bancos de dados. Além disso, o diagrama melhora a comunicação entre a equipe técnica e os usuários, já que apresenta uma visão clara e simplificada do funcionamento do sistema.
+Outro ponto relevante é que o DER contribui para a criação de sistemas mais eficientes, seguros e organizados, servindo como base para a modelagem lógica e física do banco de dados. Dessa forma, ele se torna indispensável em projetos de software, garantindo maior qualidade no gerenciamento das informações e no desenvolvimento das aplicações.
+
+<div align="center">
+  <sub>Imagem 16 -diagrama entidade-ralacionamento — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/DER.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ O diagrama facilita a integridade e rastreabilidade das informações, assim sendo mais didatico e ilustrativo processos como autenticação, consultas, gerenciamento e registro de atividades. 
+
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
