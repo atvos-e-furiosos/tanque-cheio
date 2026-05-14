@@ -57,7 +57,7 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-&emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+&emsp;A análise das 5 Forças de Porter permitiu compreender os principais fatores competitivos que influenciam a atuação da ATVOS no setor sucroenergético. Além da estrutura operacional e logística, observou-se que a organização e a confiabilidade das informações relacionadas a parceiros e fornecedores também impactam diretamente a eficiência da empresa e sua capacidade de resposta no mercado.
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
@@ -67,25 +67,26 @@
 
 </div>
 
-#### Ameaça de novos entrantes - Intensidade Média.
+#### Rivalidade entre concorrentes: Alta
 
-&emsp;Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora a atratividade do mercado seja ampliada pelo faturamento elevado, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que o ingresso de novos competidores é limitado pela necessidade de capital inicial significativo para viabilizar operações competitivas.
+&emsp;A concorrência no setor é elevada, principalmente pela disputa por áreas agrícolas, fornecedores e eficiência logística. Além disso, os altos custos operacionais aumentam a necessidade de processos mais organizados e decisões rápidas. Nesse contexto, a centralização das informações pode contribuir para maior agilidade nas negociações, redução de retrabalho e melhor acompanhamento dos relacionamentos comerciais, evitando perda de oportunidades para concorrentes.
 
-#### Poder de barganha dos fornecedores: Média.
+#### Poder de barganha dos fornecedores: Média
 
-&emsp;Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, foi atribuído aumento de poder aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
+&emsp;A expansão para áreas de pastagem degradada amplia as possibilidades de cultivo e reduz parte da dependência de regiões tradicionalmente disputadas. Por outro lado, cresce a importância de fornecedores ligados à tecnologia e à gestão agrícola. Dessa forma, manter um histórico estruturado de contratos, interações e desempenho dos parceiros pode auxiliar a ATVOS na construção de relações mais previsíveis e organizadas ao longo das safras.
 
-#### Poder de barganha dos clientes: Média/Baixa.
+#### Ameaça de novos entrantes: Média
 
-&emsp;Nos principais clientes do setor, são incluídos postos de combustível, indústrias e empresas com alta demanda energética. Pela expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, a base de consumidores para múltiplos setores é ampliada (Cruz, 2025). Porém, por alguns grandes clientes, como a Raízen (Basso, 2025), já possuir produção própria de matéria-prima, a dependência externa é reduzida e, consequentemente, o poder de barganha dos fornecedores do setor também é reduzido.
+&emsp;O setor sucroenergético exige alto investimento financeiro, grande capacidade operacional e estrutura logística complexa, fatores que dificultam a entrada de novos concorrentes. Além disso, empresas que possuem processos organizados e gestão eficiente das informações tendem a operar com maior controle e capacidade de escala. Nesse cenário, sistemas voltados à governança de dados podem representar um apoio importante para eficiência operacional e competitividade.
 
-#### Ameaça de produtos substitutos: Baixa.
+#### Poder de barganha dos clientes: Média/Baixa
 
-&emsp;O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, pelas quais a busca por alternativas energéticas é impulsionada. Ao desempenho do etanol brasileiro foi atribuído papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
+&emsp;Grandes compradores possuem elevado poder de negociação devido ao volume de consumo e à capacidade de buscar diferentes fornecedores no mercado. Por isso, manter informações atualizadas sobre contratos, disponibilidade e histórico de relacionamento torna-se relevante para garantir maior confiabilidade nas operações e apoiar decisões comerciais mais rápidas e seguras.
 
-#### Rivalidade entre concorrentes: Alta.
+#### Ameaça de produtos substitutos: Baixa
 
-&emsp;O crescimento do mercado é acompanhado pela atração de investimentos e pelo aumento da disputa entre empresas já estabelecidas. A esse cenário, são somados os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
+&emsp;O etanol e outras fontes de bioenergia possuem relevância estratégica diante das discussões sobre transição energética e redução da dependência de combustíveis fósseis. Nesse contexto, a rastreabilidade das informações e a organização dos dados relacionados aos parceiros e fornecedores podem fortalecer a governança operacional da empresa e contribuir para maior confiabilidade dos processos ao longo da cadeia produtiva.
+
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
