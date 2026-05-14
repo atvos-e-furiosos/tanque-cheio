@@ -1025,11 +1025,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/assets/Diagrama-de-Classes-Atvos.jpeg">
+  <img src="../documentos/assets/diagramaClasses.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-# Explicação textual detalhada do diagrama
+#### Explicação textual detalhada do diagrama
 
 &emsp;A classe central do modelo é `User`. Ela representa o usuário interno responsável por acessar e operar o sistema. Essa classe armazena informações básicas de autenticação e controle de acesso, como identificador, nome, e-mail, senha e permissões. Além disso, o usuário possui operações relacionadas à autenticação e manutenção dos próprios dados, como login, logout e alteração de informações cadastrais.
 
@@ -1053,7 +1053,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 &emsp;Cada alteração é realizada por um único usuário, mas um usuário pode realizar várias alterações ao longo do tempo. Além disso, alterações podem ocorrer em diferentes entidades do sistema, principalmente relacionadas a parceiros e contratos.
 
-# Tabela de classes do domínio
+<sub>Tabela 30 - Tabela de classes do domínio</sub>
 
 | Classe | Tipo | Papel no domínio |
 |---|---|---|
@@ -1064,8 +1064,13 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | `Contrato` | Classe principal | Representa contratos vinculados aos parceiros e fornecedores. |
 | `Alteracao` | Classe de auditoria | Registra alterações realizadas no sistema para garantir rastreabilidade. |
 
-# Tabela de relacionamentos principais
+<sub>Fonte: Elaboração própria (2026).</sub>
 
+</div>
+
+---
+
+<sub>Tabela 31 - Tabela de relacionamentos principais</sub>
 | Relacionamento | Tipo UML | Multiplicidade | Interpretação |
 |---|---|---|---|
 | `User` — `Parceiro` | Associação | `1` para `1..*` | Um usuário pode coordenar vários parceiros. Cada parceiro possui um responsável interno. |
@@ -1076,7 +1081,13 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | `Fornecedor` — `Contrato` | Composição | `1` para `1` | Cada fornecedor possui um contrato associado. |
 | `Fornecedor-Parceiro` — `Contrato` | Composição | `1` para `1` | Cada entidade híbrida possui um contrato relacionado. |
 
-# Explicação dos tipos de relacionamento UML utilizados
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+#### Explicação dos tipos de relacionamento UML utilizados
 
 &emsp;No diagrama foram utilizados diferentes tipos de relacionamentos UML para representar corretamente a dependência entre as entidades do domínio.
 
@@ -1086,9 +1097,9 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 &emsp;A classe `Alteracao` representa uma relação de auditoria. Ela depende das ações realizadas pelos usuários e registra as mudanças ocorridas no sistema. Essa modelagem permite rastrear modificações importantes, aumentando a segurança e a confiabilidade das informações.
 
-&emsp;As multiplicidades indicam quantas instâncias de uma classe podem se relacionar com instâncias de outra. Por exemplo, a relação entre `User` e `Parceiro` indica que um usuário pode coordenar vários parceiros, enquanto cada parceiro possui apenas um responsável principal.
+&emsp;As multiplicidades indicam quantas instâncias de uma classe podem se relacionar com instâncias de outra. Na relação entre `User` e `Parceiro`, por exemplo, um usuário pode coordenar múltiplos parceiros simultaneamente, enquanto cada parceiro permanece associado a um responsável principal dentro do fluxo operacional da aplicação. Embora exista essa vinculação administrativa, os parceiros mantêm ciclo de vida independente, característica coerente com o uso de agregação compartilhada no modelo.
 
-# Decisão sobre herança
+#### Decisão sobre herança
 
 &emsp;A herança foi analisada durante a construção do modelo, especialmente na relação entre `Fornecedor`, `Parceiro` e `Fornecedor-Parceiro`. Uma possibilidade seria transformar `Fornecedor` e `Parceiro` em subclasses de uma entidade genérica de relacionamento comercial.
 
