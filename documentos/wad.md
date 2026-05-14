@@ -39,13 +39,17 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela dispersão de dados em planilhas e controles manuais. Como consequência, foram observadas inconsistências cadastrais, duplicidades de registros e perda de histórico de interações. Também foi constatado que a ausência de uma base única dificulta a rastreabilidade das decisões e reduz a agilidade operacional das áreas responsáveis pelo relacionamento.
+&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela utilização de planilhas descentralizadas, controles manuais e informações distribuídas entre diferentes áreas da empresa. Como consequência, ocorrem inconsistências cadastrais, duplicidade de registros e dificuldades no acompanhamento do histórico de interações realizadas ao longo das safras.
 
-&emsp;Concluiu-se, portanto, que o problema central está na inexistência de uma governança informacional integrada, capaz de sustentar análises confiáveis e decisões de negócio em tempo oportuno. Sem padronização, informações estratégicas passam a ser mantidas por áreas distintas, o que amplia o risco de retrabalho e compromete a continuidade das relações comerciais.
+&emsp;Além disso, observou-se que parte relevante do relacionamento comercial permanece dependente do conhecimento individual de analistas e coordenadores responsáveis pelos parceiros. Esse cenário reduz a continuidade operacional em casos de mudanças de equipe, aumenta o retrabalho na consolidação de informações e dificulta a rastreabilidade das decisões tomadas durante o relacionamento comercial.
 
-&emsp;Como resposta, foi proposta uma aplicação web para centralização de dados de parceiros e fornecedores, com armazenamento estruturado, controle de acesso por perfil e registro do histórico de interações. A solução foi concebida para apoiar o ciclo completo de consulta, cadastro e atualização de informações, com visualização em dashboards específicos por tipo de relacionamento.
+&emsp;Também foi constatada a ausência de uma base única e estruturada para armazenamento e consulta das informações estratégicas da operação. Dados relacionados a contratos, contatos, áreas e interações comerciais encontram-se dispersos em múltiplos arquivos e controles paralelos, limitando a agilidade operacional e reduzindo a confiabilidade das análises utilizadas na tomada de decisão.
 
-&emsp;A criação de valor foi definida em três frentes: confiabilidade dos dados (fonte única de verdade), eficiência operacional (redução de tempo de busca e consolidação) e suporte à decisão (visão histórica e consolidada dos relacionamentos). Espera-se, com isso, que a gestão evolua de um modelo reativo para um modelo orientado por dados, com maior previsibilidade e qualidade na tomada de decisão.
+&emsp;Como resposta a esse cenário, foi proposta uma aplicação web voltada à centralização das informações de parceiros e fornecedores da Atvos. A solução foi concebida para oferecer cadastro estruturado de dados, controle de acesso por perfil de usuário, rastreabilidade de alterações e armazenamento histórico das interações realizadas na plataforma.
+
+&emsp;A aplicação busca apoiar o ciclo de consulta, cadastro e atualização de informações de forma integrada, reduzindo a dependência de controles externos e permitindo maior padronização dos processos relacionados à gestão de parceiros comerciais.
+
+&emsp;Com a implementação da solução, espera-se aumentar a confiabilidade das informações, reduzir o tempo gasto na consolidação de dados e oferecer uma visão mais integrada dos relacionamentos comerciais da empresa, contribuindo para decisões mais rápidas, rastreáveis e orientadas por dados.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
