@@ -1,20 +1,11 @@
 import { query, pool } from '../config/database';
 
-// Migration do banco "Atvos e Furiosos". Cria as 12 tabelas, os índices e os
-// triggers de uma vez. Pode rodar quantas vezes precisar: nada é recriado nem
-// apagado se já existir, então roda 1x ou 500x dá no mesmo.
+// arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
 
 const runMigrations = async () => {
   try {
-    // -------------------------------------------------------------------------
-    // TABELAS
-    // A ordem importa: várias FK apontam pra "usuario", então ela vai primeiro.
-    // Depois disso o resto pode entrar na ordem que for, desde que toda FK
-    // encontre a tabela referenciada já criada.
-    // -------------------------------------------------------------------------
-
-    // Quem usa o sistema. "perfil" guarda coordenador ou gerente. "aprovado_por"
-    // é auto-referência porque um usuário aprova o cadastro do outro.
+    // 01 - usuario
+    // quem usa o sistema. usuario novo entra como pendente ate um admin aprovar.
     await query(`
       CREATE TABLE IF NOT EXISTS usuario (
         id            SERIAL PRIMARY KEY,
@@ -29,11 +20,10 @@ const runMigrations = async () => {
         atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela usuario');
+    console.log('01 usuario');
 
-    // Produtores rurais com contrato. Soft delete pelas três colunas
-    // "deletado / deletado_em / deletado_por": o registro nunca some de
-    // verdade, fica marcado como removido.
+    // 02 - parceiro
+    // os produtor rural. nao apaga de verdade, so marca como deletado pra nao perder o historico.
     await query(`
       CREATE TABLE IF NOT EXISTS parceiro (
         id                  SERIAL PRIMARY KEY,
@@ -65,10 +55,10 @@ const runMigrations = async () => {
         deletado_por        INTEGER REFERENCES usuario(id) ON DELETE SET NULL
       )
     `);
-    console.log('✅ Tabela parceiro');
+    console.log('02 parceiro');
 
-    // Empresas que abastecem a operação. Mesma lógica de soft delete do
-    // parceiro, mais campos próprios de fornecedor (BP, código, sigla, etc).
+    // 03 - fornecedor
+    // as empresas que fornecem. delete tambem eh soh flag, igual o parceiro.
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor (
         id                  SERIAL PRIMARY KEY,
@@ -100,10 +90,10 @@ const runMigrations = async () => {
         deletado_por        INTEGER REFERENCES usuario(id) ON DELETE SET NULL
       )
     `);
-    console.log('✅ Tabela fornecedor');
+    console.log('03 fornecedor');
 
-    // Sessão de login ativa. ON DELETE CASCADE no usuario_id: se o usuário for
-    // removido, as sessões dele somem junto (não faz sentido manter).
+    // 04 - sessao
+    // guarda o login. se apagar o usuario, a sessao some junto (CASCADE).
     await query(`
       CREATE TABLE IF NOT EXISTS sessao (
         id            SERIAL PRIMARY KEY,
@@ -115,11 +105,10 @@ const runMigrations = async () => {
         ip_origem     VARCHAR(45)
       )
     `);
-    console.log('✅ Tabela sessao');
+    console.log('04 sessao');
 
-    // Log cru de toda mudança em qualquer tabela. Guarda valor antes e depois
-    // pra rastrear quem mexeu no quê. ON DELETE SET NULL no usuario porque o
-    // log precisa sobreviver mesmo se a conta for deletada.
+    // 05 - auditoria
+    // salva tudo que muda: quem mexeu, em qual tabela, o que era antes e o que virou.
     await query(`
       CREATE TABLE IF NOT EXISTS auditoria (
         id              SERIAL PRIMARY KEY,
@@ -133,10 +122,10 @@ const runMigrations = async () => {
         criado_em       TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela auditoria');
+    console.log('05 auditoria');
 
-    // A auditoria já mastigada pra UI: texto curto pronto pra renderizar na
-    // timeline da tela do usuário, sem precisar interpretar campo a campo.
+    // 06 - historico_alteracao
+    // parecido com auditoria mas ja com texto pronto pra mostrar na tela.
     await query(`
       CREATE TABLE IF NOT EXISTS historico_alteracao (
         id                 SERIAL PRIMARY KEY,
@@ -147,11 +136,10 @@ const runMigrations = async () => {
         criado_em          TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela historico_alteracao');
+    console.log('06 historico_alteracao');
 
-    // Vínculo formal com parceiro ou fornecedor. entidade_tipo + entidade_id
-    // formam uma FK polimórfica: como aponta pra duas tabelas diferentes, não
-    // dá pra usar FK real do Postgres, a aplicação que garante a consistência.
+    // 07 - contrato
+    // serve pra parceiro e pra fornecedor. o campo entidade_tipo diz qual dos dois.
     await query(`
       CREATE TABLE IF NOT EXISTS contrato (
         id            SERIAL PRIMARY KEY,
@@ -167,10 +155,10 @@ const runMigrations = async () => {
         atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela contrato');
+    console.log('07 contrato');
 
-    // Pedido de alteração feito por um usuário. campos_alterados guarda o diff
-    // em JSON (chave: valor novo) pra mostrar exatamente o que mudou.
+    // 08 - alteracao
+    // quando alguem pede pra mudar um cadastro cai aqui. os campos novos vao em json.
     await query(`
       CREATE TABLE IF NOT EXISTS alteracao (
         id               SERIAL PRIMARY KEY,
@@ -182,11 +170,10 @@ const runMigrations = async () => {
         criado_em        TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela alteracao');
+    console.log('08 alteracao');
 
-    // Workflow pra coordenador autorizar (ou negar) uma mudança. Os dois
-    // snapshots em JSON, dados_anteriores e dados_novos, deixam a tela de
-    // revisão exibir o lado-a-lado sem precisar consultar a auditoria.
+    // 09 - aprovacao
+    // o coordenador aprova ou recusa. salvo os dados antigos e os novos pra dar pra comparar.
     await query(`
       CREATE TABLE IF NOT EXISTS aprovacao (
         id                SERIAL PRIMARY KEY,
@@ -203,11 +190,10 @@ const runMigrations = async () => {
         decidido_em       TIMESTAMP
       )
     `);
-    console.log('✅ Tabela aprovacao');
+    console.log('09 aprovacao');
 
-    // Caixa de avisos dos usuários. aprovacao_id é nullable porque nem toda
-    // notificação vem de um pedido de aprovação. lida_em fica null até o
-    // usuário abrir a notificação.
+    // 10 - notificacao
+    // aviso pro usuario. enquanto ele nao abre, lida_em fica null.
     await query(`
       CREATE TABLE IF NOT EXISTS notificacao (
         id              SERIAL PRIMARY KEY,
@@ -219,11 +205,10 @@ const runMigrations = async () => {
         lida_em         TIMESTAMP
       )
     `);
-    console.log('✅ Tabela notificacao');
+    console.log('10 notificacao');
 
-    // Histórico de contatos: visitas, ligações, reuniões, e-mails. Como
-    // serve tanto pra parceiro quanto pra fornecedor, usa o mesmo padrão
-    // polimórfico do contrato.
+    // 11 - interacao
+    // anota visita, ligacao, reuniao, etc. usa entidade_tipo igual o contrato.
     await query(`
       CREATE TABLE IF NOT EXISTS interacao (
         id             SERIAL PRIMARY KEY,
@@ -236,10 +221,10 @@ const runMigrations = async () => {
         criado_em      TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('✅ Tabela interacao');
+    console.log('11 interacao');
 
-    // Tabela de junção do relacionamento N:N entre fornecedor e parceiro.
-    // O UNIQUE impede cadastrar o mesmo par duas vezes.
+    // 12 - fornecedor_parceiro
+    // tabela do meio pra ligar fornecedor com parceiro (N pra N). o UNIQUE eh pra nao duplicar par.
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor_parceiro (
         id            SERIAL PRIMARY KEY,
@@ -249,93 +234,11 @@ const runMigrations = async () => {
         UNIQUE (fornecedor_id, parceiro_id)
       )
     `);
-    console.log('✅ Tabela fornecedor_parceiro');
+    console.log('12 fornecedor_parceiro');
 
-    // -------------------------------------------------------------------------
-    // ÍNDICES
-    // Cobrem os campos que mais aparecem em WHERE: status, FKs e
-    // identificadores (CPF, CNPJ, email, token). Os dois GIN servem pra
-    // busca textual em português nos nomes (bem mais rápido que LIKE '%x%'
-    // pra esse caso).
-    // -------------------------------------------------------------------------
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_status        ON parceiro(status)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_responsavel   ON parceiro(responsavel_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_cpf           ON parceiro(cpf)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_cnpj          ON parceiro(cnpj)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_email         ON parceiro(email)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_parceiro_nome_gin      ON parceiro USING GIN (to_tsvector('portuguese', nome))`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_status      ON fornecedor(status)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_responsavel ON fornecedor(responsavel_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_cpf         ON fornecedor(cpf)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_cnpj        ON fornecedor(cnpj)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_email       ON fornecedor(email)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_codigo      ON fornecedor(codigo_fornecedor)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_fornecedor_nome_gin    ON fornecedor USING GIN (to_tsvector('portuguese', nome_empresa))`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_sessao_usuario         ON sessao(usuario_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_sessao_token           ON sessao(session_token)`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_auditoria_usuario      ON auditoria(usuario_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_auditoria_tabela       ON auditoria(tabela_afetada, registro_id)`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_aprovacao_status       ON aprovacao(status)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_aprovacao_solicitante  ON aprovacao(solicitante_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_aprovacao_decisor      ON aprovacao(decisor_id)`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_notificacao_dest       ON notificacao(destinatario_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_notificacao_lida       ON notificacao(lida)`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_interacao_entidade     ON interacao(entidade_tipo, entidade_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_interacao_autor        ON interacao(autor_id)`);
-
-    await query(`CREATE INDEX IF NOT EXISTS idx_contrato_entidade      ON contrato(entidade_tipo, entidade_id)`);
-    await query(`CREATE INDEX IF NOT EXISTS idx_contrato_status        ON contrato(status)`);
-
-    console.log('✅ Índices criados/verificados');
-
-    // -------------------------------------------------------------------------
-    // FUNÇÃO + TRIGGERS de atualizado_em
-    // A função abaixo escreve NOW() na coluna atualizado_em sempre que o
-    // registro sofrer UPDATE. Cada uma das 4 tabelas que tem essa coluna
-    // ganha um trigger que chama a função no BEFORE UPDATE. Assim a
-    // aplicação nunca precisa lembrar de setar essa data na mão.
-    // -------------------------------------------------------------------------
-
-    await query(`
-      CREATE OR REPLACE FUNCTION fn_set_updated_at()
-      RETURNS TRIGGER AS $$
-      BEGIN
-        NEW.atualizado_em = NOW();
-        RETURN NEW;
-      END;
-      $$ LANGUAGE plpgsql
-    `);
-
-    // Postgres < 14 não tem CREATE OR REPLACE TRIGGER, então pra ser
-    // idempotente o jeito é dropar antes e recriar.
-    const triggers = [
-      { name: 'trg_usuario_updated_at',    table: 'usuario' },
-      { name: 'trg_parceiro_updated_at',   table: 'parceiro' },
-      { name: 'trg_fornecedor_updated_at', table: 'fornecedor' },
-      { name: 'trg_contrato_updated_at',   table: 'contrato' },
-    ];
-
-    for (const t of triggers) {
-      await query(`DROP TRIGGER IF EXISTS ${t.name} ON ${t.table}`);
-      await query(`
-        CREATE TRIGGER ${t.name}
-        BEFORE UPDATE ON ${t.table}
-        FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()
-      `);
-    }
-
-    console.log('✅ Função fn_set_updated_at e 4 triggers configurados');
-
-    console.log('\n🎉 Migrações concluídas com sucesso!');
+    console.log('\n ok!');
   } catch (error) {
-    console.error('❌ Erro nas migrações:', error);
+    console.error(' erro:', error);
     process.exitCode = 1;
   } finally {
     await pool.end();
