@@ -1,6 +1,7 @@
 import { query, pool } from '../config/database';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
+/* eslint-disable @typescript-eslint/no-require-imports */
 
 const runMigrations = async () => {
   try {
