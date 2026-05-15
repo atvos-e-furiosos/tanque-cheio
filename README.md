@@ -6,7 +6,7 @@
 
 # Nome do projeto
 
-## Nome do grupo
+## Atvos e furiosos
 
 ## :student: Integrantes: 
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
@@ -20,13 +20,13 @@
 
 ## :teacher: Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/">Nome do professor 1</a>
+- <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fabio Cassio Souza</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/">Nome do professor 2</a>
-- <a href="https://www.linkedin.com/">Nome do professor 3</a> 
-- <a href="https://www.linkedin.com/">Nome do professor 4</a> 
-- <a href="https://www.linkedin.com/">Nome do professor 5</a>
-- <a href="https://www.linkedin.com/">Nome do professor 6</a>
+- <a href="https://www.linkedin.com/in/marcelodesterro/">Marcelo de Paula do Desterro</a>
+- <a href="https://www.linkedin.com/in/marcelo-gon%C3%A7alves-phd/">Marcelo Gonçalves</a> 
+- <a href="https://www.linkedin.com/in/afonsolelis/">Afonso Cesar Lelis Brandão</a> 
+- <a href="https://www.linkedin.com/in/cristinagramani/">Cristina Gramani</a>
+- <a href="https://www.linkedin.com/in/bruna-mayer/">Bruna Mayer</a>
 
 ## 📝 Descrição
 
