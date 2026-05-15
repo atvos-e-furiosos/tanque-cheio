@@ -1122,17 +1122,42 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-A importância do DER está na sua capacidade de auxiliar analistas, desenvolvedores e empresas a planejarem corretamente o armazenamento das informações, reduzindo erros, redundâncias e inconsistências nos bancos de dados. Além disso, o diagrama melhora a comunicação entre a equipe técnica e os usuários, já que apresenta uma visão clara e simplificada do funcionamento do sistema.
-Outro ponto relevante é que o DER contribui para a criação de sistemas mais eficientes, seguros e organizados, servindo como base para a modelagem lógica e física do banco de dados. Dessa forma, ele se torna indispensável em projetos de software, garantindo maior qualidade no gerenciamento das informações e no desenvolvimento das aplicações.
+### Introdução
 
-<div align="center">
-  <sub>Imagem 16 -diagrama entidade-ralacionamento — Atualizar Produção</sub><br>
-  <img src="../documentos/assets/DER.jpeg">
-   <sub>Fonte: Elaboração própria (2026).</sub>
-</div>
+O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades,  e suas propriedades intrínsecas, os atributos. Esta camada conceitual é essencial para estabelecer a semântica dos dados e os 
+  metadados que irão conduzir  a persistência das informações. 
 
- O diagrama facilita a integridade e rastreabilidade das informações, assim sendo mais didatico e ilustrativo processos como autenticação, consultas, gerenciamento e registro de atividades. 
+O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações. 
 
+ A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio. 
+
+ ### Estrutura conceitual das entidades e relacionamentos
+
+ A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos.
+
+A entidade Usuário representa os colaboradores internos da plataforma, responsáveis pela autenticação, gerenciamento e execução das operações. As entidades Parceiro e Fornecedor representam os agentes externos cadastrados no sistema, concentrando informações cadastrais e operacionais relacionadas ao relacionamento institucional. Já as entidades Interação, Histórico_Alterações, Aprovação e Meta registram os eventos transacionais do domínio, permitindo acompanhar interações realizadas, alterações cadastrais, fluxos de aprovação e indicadores de desempenho associados às operações.
+
+Cada uma dessas entidades possui atributos próprios de identificação e controle. Entre os principais atributos estão dados cadastrais, status operacional, data de criação, responsáveis, registros históricos e métricas de desempenho, permitindo representar de forma estruturada o ciclo completo de relacionamento e monitoramento da empresa.
+
+ ### Decisões estruturais
+
+ Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
+
+### Categorização das Entidades e Perfis de Acesso:
+ O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
+
+### Arquitetura de Relacionamentos e Cardinalidade:
+ A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
+### Mecanismos de Auditoria e Rastreabilidade: 
+A presença de entidades como HISTORICO_ALTERACOES e INTERACOES demonstra uma preocupação central com a transparência e o monitoramento contínuo das atividades realizadas. Através desses registros, a empresa consegue reconstruir fluxos de trabalho e identificar os autores de cada modificação, fortalecendo as políticas de compliance institucional.
+### Gestão de Desempenho e Fluxos Transacionais:
+ O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
+
+### Considerações finais
+
+O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
+
+Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
