@@ -1,5 +1,3 @@
-<img src="assets/logointeli.png">
-
 # WAD - Web Application Document - Módulo 2 - Inteli
 
 ## Atvos e furiosos
@@ -1243,11 +1241,124 @@ O propósito desta seção é delinear as entidades e os respectivos relacioname
 
  ### Estrutura conceitual das entidades e relacionamentos
 
- A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos.
+ A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
 
-A entidade Usuário representa os colaboradores internos da plataforma, responsáveis pela autenticação, gerenciamento e execução das operações. As entidades Parceiro e Fornecedor representam os agentes externos cadastrados no sistema, concentrando informações cadastrais e operacionais relacionadas ao relacionamento institucional. Já as entidades Interação, Histórico_Alterações, Aprovação e Meta registram os eventos transacionais do domínio, permitindo acompanhar interações realizadas, alterações cadastrais, fluxos de aprovação e indicadores de desempenho associados às operações.
+### Entidade Usuário
+A entidade Usuário representa os colaboradores internos da plataforma responsáveis pelo acesso e operação do sistema. Essa entidade é utilizada para autenticação, controle de permissões e rastreabilidade das ações executadas.
+Os principais atributos associados à entidade são:
 
-Cada uma dessas entidades possui atributos próprios de identificação e controle. Entre os principais atributos estão dados cadastrais, status operacional, data de criação, responsáveis, registros históricos e métricas de desempenho, permitindo representar de forma estruturada o ciclo completo de relacionamento e monitoramento da empresa.
+| Atributo               |
+|:----------------------|
+| id_usuario            |
+| nome                  |
+| email                 |
+| senha                 |
+| perfil_acesso         |
+| status                |
+| data_criacao          |
+Com base nos requisitos RF001, RF002, RF003 e RF004, cada usuário possui um perfil de acesso associado (Gerente ou Coordenador), permitindo controle RBAC (Role-Based Access Control) sobre as funcionalidades disponíveis na plataforma.
+Além disso, as regras RN01, RN03 e RN05 determinam que apenas usuários ativos e aprovados podem acessar o sistema e executar operações críticas.
+
+### Entidade Parceiro
+A entidade Parceiro representa os proprietários rurais vinculados às operações de arrendamento de terras da Atvos.
+Essa entidade concentra informações cadastrais, operacionais e históricas utilizadas pelos Coordenadores de Parceiros durante o acompanhamento contratual e operacional.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_parceiro           |
+| nome_razao_social     |
+| cpf_cnpj              |
+| contato               |
+| localizacao           |
+| area_arrendada        |
+| status                |
+| data_cadastro         |
+As user stories US02, US04 e US06 definem que cada parceiro deve possuir cadastro único, visualização consolidada e histórico completo de interações.
+A regra de negócio RN06 estabelece unicidade do CPF/CNPJ, enquanto a RN07 determina que todo parceiro deve possuir um responsável ativo associado.
+
+### Entidade Fornecedor
+A entidade Fornecedor representa os fornecedores de cana-de-açúcar cadastrados no sistema.
+Seu objetivo é centralizar dados relacionados ao fornecimento operacional, desempenho e acompanhamento de metas.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_fornecedor         |
+| nome_razao_social     |
+| cpf_cnpj              |
+| contato               |
+| localizacao           |
+| volume_fornecimento   |
+| status                |
+| data_cadastro         |
+As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
+Da mesma forma que ocorre com parceiros, a RN06 garante unicidade cadastral e a RN07 exige associação obrigatória de responsável ativo.
+
+### Entidade Interação
+A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
+Essa entidade foi modelada a partir da user story US06 e do requisito funcional RF010, permitindo rastreabilidade completa das ações executadas.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_interacao          |
+| data_interacao        |
+| tipo_interacao        |
+| observacoes           |
+| responsavel           |
+| data_registro         |
+A regra RN09 determina que toda interação deve estar obrigatoriamente vinculada a uma entidade válida (parceiro ou fornecedor) e ao usuário responsável pelo registro.
+
+### Entidade Histórico_Alterações
+A entidade Histórico_Alterações representa a trilha de auditoria do sistema.
+Seu objetivo é registrar todas as alterações realizadas em cadastros e operações críticas, garantindo integridade histórica e conformidade com os requisitos de rastreabilidade definidos pela Atvos.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_historico          |
+| entidade_alterada     |
+| campo_alterado        |
+| valor_anterior        |
+| valor_novo            |
+| data_alteracao        |
+| usuario_responsavel   |
+Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011.
+A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria.
+
+### Entidade Aprovação
+A entidade Aprovação representa o fluxo de validação gerencial aplicado às alterações críticas realizadas no sistema.
+Seu objetivo é garantir que mudanças sensíveis passem obrigatoriamente por validação antes de serem efetivadas.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_aprovacao          |
+| tipo_solicitacao      |
+| status_aprovacao      |
+| justificativa         |
+| data_solicitacao      |
+| data_decisao          |
+| decisor               |
+A modelagem dessa entidade foi derivada da user story US10 e do requisito RF013.
+A regra RN11 estabelece que alterações críticas só podem ser efetivadas após aprovação gerencial, enquanto a RN12 determina o registro obrigatório do decisor, data/hora e justificativa da decisão.
+
+### Entidade Meta
+A entidade Meta representa os indicadores de desempenho associados aos fornecedores.
+Seu propósito é permitir acompanhamento operacional do cumprimento de metas de fornecimento, produtividade e entregas.
+Os principais atributos associados são:
+
+| Atributo               |
+|:----------------------|
+| id_meta               |
+| meta_acordada         |
+| volume_entregue       |
+| percentual_cumprimento|
+| status_meta           |
+| periodo_referencia    |
+A entidade foi fundamentada principalmente na user story US07, responsável pelo acompanhamento de metas e indicadores operacionais.
+
 
  ### Decisões estruturais
 
@@ -1271,18 +1382,125 @@ Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e 
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
- <img src="outros\modelo-logico.png">
+O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
 
-_Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
+**Figura 19.** Diagrama Entidade-Relacionamento (DER).  
+![Diagrama Entidade-Relacionamento (DER)](../documentos/assets/DiagramaDERAtvos.png)  
+Fonte. Elaboração própria (2026).
+
+### Descrição de estrutura
+
+A estrutura do diagrama apresentado  é composta pelas entidades centrais USUARIOS, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, APROVACOES e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais e mecanismos de auditoria necessários para o CRM corporativo da Atvos. Cada entidade possui atributos específicos de identificação, controle e operação, permitindo que os dados sejam armazenados de maneira organizada e consistente dentro da base relacional.
+
+A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
+
+As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
+
+A entidade INTERACOES foi modelada para registrar todas as comunicações, atendimentos e acompanhamentos realizados entre os usuários internos e os parceiros cadastrados no sistema. Sua presença é fundamental para garantir rastreabilidade operacional, permitindo que a empresa mantenha histórico completo das ações executadas, contatos realizados e ocorrências associadas ao relacionamento com parceiros e fornecedores.
+
+Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
+
+A entidade APROVACOES complementa esse processo ao representar os fluxos de validação gerencial do sistema. Alterações críticas e operações sensíveis passam por processos de solicitação e aprovação antes de serem efetivadas, garantindo maior segurança operacional e conformidade com as regras internas da organização. Essa modelagem demonstra preocupação não apenas com armazenamento de dados, mas também com o controle transacional e a validação das operações realizadas pelos usuários.
+
+Já a entidade METAS foi estruturada para permitir o acompanhamento de indicadores de desempenho associados aos fornecedores. Por meio dela, torna-se possível monitorar volume de fornecimento, percentual de cumprimento e períodos de referência, fornecendo suporte à análise gerencial e à tomada de decisão operacional dentro da empresa.
+Os relacionamentos definidos no diagrama seguem predominantemente cardinalidades do tipo 1:N (um-para-muitos), refletindo o modelo operacional da Atvos, onde um único usuário pode gerenciar diversos parceiros, fornecedores, interações, aprovações e registros históricos simultaneamente. Essa estrutura simplifica a integridade referencial do banco de dados e favorece a implementação lógica no modelo relacional.
+
+Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
+
+### Conclusão
+
+Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
+
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-O Modelo Físico constitui a etapa final da modelagem, na qual o modelo lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada a um SGBD ( Sistema Gerenciador de Banco de Dados) específico. Esse processo envolve a conversão de entidades e atributos em tabelas e colunas, além da configuração de índices, restrições de integridade e parâmetros de armazenamento, garantindo que os requisitos de negócio refinados sejam traduzidos em uma estrutura de dados performática e funcional.
+### Modelo Relacional
+
+O modelo relacional fundamenta-se na teoria dos conjuntos e na lógica de predicados de primeira ordem para representar dados como relações. Estruturalmente, estas relações são representadas como tabelas compostas por tuplas (linhas) e atributos (colunas), onde cada atributo é restrito por um domínio específico.
+
+No contexto do projeto desenvolvido para a Atvos, o modelo relacional é incorporado para estruturar e organizar os dados operacionais relacionados à gestão de parceiros, fornecedores, usuários, interações, aprovações e registros de auditoria. A partir da modelagem conceitual previamente definida no MER e no DER, cada entidade do domínio foi convertida em tabelas relacionais interligadas por chaves primárias e estrangeiras, permitindo representar de forma consistente os vínculos existentes entre os diferentes elementos do sistema.
+
+Essa abordagem possibilita garantir integridade referencial, controle de redundância e rastreabilidade das operações realizadas na plataforma, além de assegurar maior confiabilidade no armazenamento e recuperação das informações. Dessa forma, o modelo relacional sustenta a centralização dos dados da organização em uma única base estruturada, substituindo o cenário anterior baseado em planilhas dispersas e controles manuais, contribuindo diretamente para a eficiência operacional, auditoria das alterações e suporte à tomada de decisão gerencial.
+
+Abaixo temos o modelo com todas as descrições citadas:
+
+**Figura 20.** Modelo Relacional.  
+![Modelo Relacional](../documentos/assets/ModeloRelacional.png)  
+Fonte. Elaboração própria (2026).
+
+### Modelo Físico
+
+O Modelo Físico constitui a etapa final da modelagem, na qual o esquema lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada ao SGBD SQLite, permitindo a conversão de entidades e atributos em tabelas e colunas operacionais que sustentam os requisitos de negócio da Atvos.
+
+Esse processo envolve a configuração de restrições de integridade, como o uso de chaves primárias e estrangeiras para garantir a rastreabilidade e o vínculo obrigatório entre usuários e registros, além de parâmetros de armazenamento que asseguram uma estrutura performática alinhada às métricas de latência do projeto. A aplicação prática desta camada traduz os requisitos de segurança e governança ao persistir credenciais por meio de hashes criptográficos e adotar o padrão de soft delete para auditoria imutável, transformando as definições acadêmicas em uma infraestrutura de dados funcional e segura para a gestão de parceiros e fornecedores.
+
+**Figura 21.** Modelo Físico Usuário.  
+![Modelo Físico Usuário](../documentos/assets/modeloFisicoUsuario.png)  
+Fonte. Elaboração própria (2026).
+
+Representa os operadores e administradores do sistema. Ela controla o acesso através de credenciais (e-mail e senha) e gerencia o ciclo de vida da conta, que exige aprovação de um administrador para passar do status "pendente" para ativo.
+
+**Figura 22.** Modelo Físico Parceiro.  
+![Modelo Físico Parceiro](../documentos/assets/modeloFisicoParceiro.png)  
+Fonte. Elaboração própria (2026).
+
+Armazena os dados dos produtores rurais atendidos, incluindo informações cadastrais (CPF/CNPJ), localização e detalhes operacionais como área de fazenda e modalidades de contrato. Utiliza um sistema de "soft delete" (campo deletado) para preservar o histórico sem excluir os dados fisicamente.
+
+**Figura 23.** Modelo Físico Fornecedor.  
+![Modelo Físico Fornecedor](../documentos/assets/modeloFisicoFornecedor.png)  
+Fonte. Elaboração própria (2026).
+
+Registra as empresas que fornecem insumos ou serviços, contendo dados corporativos, metas acordadas e volumes de fornecimento. Assim como a entidade Parceiro, mantém vínculos com usuários responsáveis e utiliza sinalizadores para exclusão lógica.
+
+**Figura 24.** Modelo Físico Auditoria.  
+![Modelo Físico Auditoria](../documentos/assets/modeloFisicoAuditoria.png)  
+Fonte. Elaboração própria (2026).
+
+Funciona como um log técnico detalhado que registra todas as mudanças granulares nos dados do banco. Ela captura exatamente qual campo foi alterado, o valor anterior e o novo valor, permitindo o rastreamento total de quem realizou cada operação.
+
+**Figura 25.** Modelo Físico Histórico Alteração.  
+![Modelo Físico Histórico Alteração](../documentos/assets/modeloFisicoHistoricoAlteracao.png)  
+Fonte. Elaboração própria (2026).
+
+Atua como uma camada de visualização simplificada da auditoria para o usuário final. Enquanto a tabela de auditoria é técnica, esta entidade armazena descrições resumidas em texto legível sobre o que foi modificado em cada registro.
+
+**Figura 26.** Modelo Físico Contrato.  
+![Modelo Físico Contrato](../documentos/assets/modeloFisicoContrato.png)  
+Fonte. Elaboração própria (2026).
+
+Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
+
+**Figura 27.** Modelo Físico Alteração.  
+![Modelo Físico Alteracao](../documentos/assets/modeloFisicoAlteracao.png)  
+Fonte. Elaboração própria (2026).
+
+Serve como uma área de "rascunho" ou solicitação para modificações cadastrais. Quando um usuário propõe uma mudança, os novos dados são armazenados aqui em formato JSON até que o processo de aprovação seja concluído.
+
+**Figura 28.** Modelo Físico Aprovação.  
+![Modelo Físico Aprovação](../documentos/assets/modeloFisicoAprovacao.png)  
+Fonte. Elaboração própria (2026).
+
+Gerencia o fluxo de governança do sistema, registrando solicitações de mudanças, a decisão tomada (aprovado/recusado) por um coordenador e a justificativa. Ela armazena o "antes" e "depois" dos dados para permitir a comparação antes da decisão.
+
+**Figura 29.** Modelo Físico Interação.  
+![Modelo Físico Interação](../documentos/assets/modeloFisicoInteracao.png)  
+Fonte. Elaboração própria (2026).
+
+Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
+
+---
+<div align="center">
+  <sub>Imagem 30 - Modelo Físico Fornecedor-Parceiro </sub><br>
+  <img src="../documentos/assets/modeloFisicoFornecedorParceiro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+<br>
 
 ---
 
-MODELO RELACIONAL <img src="outros\ModeloRelacional.png">
+Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
 
+---
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
 &emsp;Esta seção apresenta consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta, são identificadas as proposições atômicas presentes nas condições da cláusula WHERE, construída a expressão lógica correspondente e elaborada a tabela verdade completa. As consultas foram selecionadas de forma a demonstrar diversidade de operações (SELECT e UPDATE) e de conectivos lógicos (∧,∨), incluindo casos com redundância semântica intencional e adoção do padrão de soft delete.
