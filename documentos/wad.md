@@ -39,13 +39,17 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela dispersão de dados em planilhas e controles manuais. Como consequência, foram observadas inconsistências cadastrais, duplicidades de registros e perda de histórico de interações. Também foi constatado que a ausência de uma base única dificulta a rastreabilidade das decisões e reduz a agilidade operacional das áreas responsáveis pelo relacionamento.
+&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela utilização de planilhas descentralizadas, controles manuais e informações distribuídas entre diferentes áreas da empresa. Como consequência, ocorrem inconsistências cadastrais, duplicidade de registros e dificuldades no acompanhamento do histórico de interações realizadas ao longo das safras.
 
-&emsp;Concluiu-se, portanto, que o problema central está na inexistência de uma governança informacional integrada, capaz de sustentar análises confiáveis e decisões de negócio em tempo oportuno. Sem padronização, informações estratégicas passam a ser mantidas por áreas distintas, o que amplia o risco de retrabalho e compromete a continuidade das relações comerciais.
+&emsp;Além disso, observou-se que parte relevante do relacionamento comercial permanece dependente do conhecimento individual de analistas e coordenadores responsáveis pelos parceiros. Esse cenário reduz a continuidade operacional em casos de mudanças de equipe, aumenta o retrabalho na consolidação de informações e dificulta a rastreabilidade das decisões tomadas durante o relacionamento comercial.
 
-&emsp;Como resposta, foi proposta uma aplicação web para centralização de dados de parceiros e fornecedores, com armazenamento estruturado, controle de acesso por perfil e registro do histórico de interações. A solução foi concebida para apoiar o ciclo completo de consulta, cadastro e atualização de informações, com visualização em dashboards específicos por tipo de relacionamento.
+&emsp;Também foi constatada a ausência de uma base única e estruturada para armazenamento e consulta das informações estratégicas da operação. Dados relacionados a contratos, contatos, áreas e interações comerciais encontram-se dispersos em múltiplos arquivos e controles paralelos, limitando a agilidade operacional e reduzindo a confiabilidade das análises utilizadas na tomada de decisão.
 
-&emsp;A criação de valor foi definida em três frentes: confiabilidade dos dados (fonte única de verdade), eficiência operacional (redução de tempo de busca e consolidação) e suporte à decisão (visão histórica e consolidada dos relacionamentos). Espera-se, com isso, que a gestão evolua de um modelo reativo para um modelo orientado por dados, com maior previsibilidade e qualidade na tomada de decisão.
+&emsp;Como resposta a esse cenário, foi proposta uma aplicação web voltada à centralização das informações de parceiros e fornecedores da Atvos. A solução foi concebida para oferecer cadastro estruturado de dados, controle de acesso por perfil de usuário, rastreabilidade de alterações e armazenamento histórico das interações realizadas na plataforma.
+
+&emsp;A aplicação busca apoiar o ciclo de consulta, cadastro e atualização de informações de forma integrada, reduzindo a dependência de controles externos e permitindo maior padronização dos processos relacionados à gestão de parceiros comerciais.
+
+&emsp;Com a implementação da solução, espera-se aumentar a confiabilidade das informações, reduzir o tempo gasto na consolidação de dados e oferecer uma visão mais integrada dos relacionamentos comerciais da empresa, contribuindo para decisões mais rápidas, rastreáveis e orientadas por dados.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -53,7 +57,7 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-&emsp;O modelo das 5 Forças de Porter foi utilizado para analisar os fatores externos pelos quais a competitividade no setor de bioenergia é influenciada. A aplicação dessa ferramenta à Atvos é considerada relevante para fundamentar decisões estratégicas voltadas ao crescimento e à sustentabilidade do negócio.
+&emsp;A análise das 5 Forças de Porter permitiu compreender os principais fatores competitivos que influenciam a atuação da ATVOS no setor sucroenergético. Além da estrutura operacional e logística, observou-se que a organização e a confiabilidade das informações relacionadas a parceiros e fornecedores também impactam diretamente a eficiência da empresa e sua capacidade de resposta no mercado.
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
@@ -63,25 +67,26 @@
 
 </div>
 
-#### Ameaça de novos entrantes - Intensidade Média.
+#### Rivalidade entre concorrentes: Alta
 
-&emsp;Observou-se que o setor de bioenergia faturou R$ 37,1 bilhões em 2024. No entanto, embora a atratividade do mercado seja ampliada pelo faturamento elevado, barreiras relevantes foram identificadas, como o alto custo da folha salarial, que totalizou R$ 4,1 bilhões no interior de São Paulo (G1, 2025). Dessa forma, concluiu-se que o ingresso de novos competidores é limitado pela necessidade de capital inicial significativo para viabilizar operações competitivas.
+&emsp;A concorrência no setor é elevada, principalmente pela disputa por áreas agrícolas, fornecedores e eficiência logística. Além disso, os altos custos operacionais aumentam a necessidade de processos mais organizados e decisões rápidas. Nesse contexto, a centralização das informações pode contribuir para maior agilidade nas negociações, redução de retrabalho e melhor acompanhamento dos relacionamentos comerciais, evitando perda de oportunidades para concorrentes.
 
-#### Poder de barganha dos fornecedores: Média.
+#### Poder de barganha dos fornecedores: Média
 
-&emsp;Constatou-se um vasto potencial territorial para a expansão do cultivo de insumos. A produção nacional de bioenergia poderia ser dobrada mediante a utilização de áreas de pastagem degradada (Alisson, 2025). Nesse cenário, o poder de barganha dos proprietários de terras de alta qualidade é reduzido à medida que novas áreas se tornam disponíveis para cultivo próprio das indústrias. Em contrapartida, foi atribuído aumento de poder aos fornecedores de tecnologia agrícola, dada a crescente demanda por soluções que permitam a incorporação desses novos territórios produtivos.
+&emsp;A expansão para áreas de pastagem degradada amplia as possibilidades de cultivo e reduz parte da dependência de regiões tradicionalmente disputadas. Por outro lado, cresce a importância de fornecedores ligados à tecnologia e à gestão agrícola. Dessa forma, manter um histórico estruturado de contratos, interações e desempenho dos parceiros pode auxiliar a ATVOS na construção de relações mais previsíveis e organizadas ao longo das safras.
 
-#### Poder de barganha dos clientes: Média/Baixa.
+#### Ameaça de novos entrantes: Média
 
-&emsp;Nos principais clientes do setor, são incluídos postos de combustível, indústrias e empresas com alta demanda energética. Pela expansão do alcance da bioenergia, principalmente dos derivados da cana-de-açúcar, a base de consumidores para múltiplos setores é ampliada (Cruz, 2025). Porém, por alguns grandes clientes, como a Raízen (Basso, 2025), já possuir produção própria de matéria-prima, a dependência externa é reduzida e, consequentemente, o poder de barganha dos fornecedores do setor também é reduzido.
+&emsp;O setor sucroenergético exige alto investimento financeiro, grande capacidade operacional e estrutura logística complexa, fatores que dificultam a entrada de novos concorrentes. Além disso, empresas que possuem processos organizados e gestão eficiente das informações tendem a operar com maior controle e capacidade de escala. Nesse cenário, sistemas voltados à governança de dados podem representar um apoio importante para eficiência operacional e competitividade.
 
-#### Ameaça de produtos substitutos: Baixa.
+#### Poder de barganha dos clientes: Média/Baixa
 
-&emsp;O biocombustível é consolidado como principal substituto dos combustíveis fósseis. Atualmente, o mercado de fósseis é impactado por instabilidades geopolíticas, como conflitos no Oriente Médio, pelas quais a busca por alternativas energéticas é impulsionada. Ao desempenho do etanol brasileiro foi atribuído papel relevante na contenção dos efeitos da crise energética (Savarese, 2026), o que reduz a ameaça de substituição ao setor de bioenergia.
+&emsp;Grandes compradores possuem elevado poder de negociação devido ao volume de consumo e à capacidade de buscar diferentes fornecedores no mercado. Por isso, manter informações atualizadas sobre contratos, disponibilidade e histórico de relacionamento torna-se relevante para garantir maior confiabilidade nas operações e apoiar decisões comerciais mais rápidas e seguras.
 
-#### Rivalidade entre concorrentes: Alta.
+#### Ameaça de produtos substitutos: Baixa
 
-&emsp;O crescimento do mercado é acompanhado pela atração de investimentos e pelo aumento da disputa entre empresas já estabelecidas. A esse cenário, são somados os altos custos operacionais e a busca constante por ganhos de escala, produtividade e eficiência logística (Savarese, 2026; Basso, 2025). Portanto, previu-se a manutenção de uma forte concorrência pautada por altos custos operacionais.
+&emsp;O etanol e outras fontes de bioenergia possuem relevância estratégica diante das discussões sobre transição energética e redução da dependência de combustíveis fósseis. Nesse contexto, a rastreabilidade das informações e a organização dos dados relacionados aos parceiros e fornecedores podem fortalecer a governança operacional da empresa e contribuir para maior confiabilidade dos processos ao longo da cadeia produtiva.
+
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -1019,13 +1024,117 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-_Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação._
+&emsp;O diagrama de classes do domínio representa a estrutura conceitual da aplicação desenvolvida para apoiar a gestão de parceiros, fornecedores, contratos e alterações cadastrais no contexto operacional da ATVOS. A modelagem foi construída com o objetivo de centralizar e estruturar as informações relacionadas aos agentes externos da empresa, seus vínculos comerciais, contratos associados, responsáveis internos e registros de auditoria.
+
+&emsp;Além disso, o modelo busca solucionar problemas identificados no cenário atual da organização, como dispersão de dados em planilhas, inconsistências cadastrais, duplicidade de registros e ausência de rastreabilidade das alterações realizadas ao longo do tempo. Dessa forma, o diagrama define as principais entidades do sistema, seus atributos, responsabilidades e relacionamentos, servindo como base para implementação das regras de negócio da aplicação.
+
+&emsp;A estrutura foi elaborada considerando requisitos de governança informacional, controle operacional, auditoria de modificações, gerenciamento contratual e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
-  <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/assets/Diagrama-de-Classes-Atvos.jpeg">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub><br>
+  <img src="../documentos/assets/diagramaClasses.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
+
+#### Explicação textual detalhada do diagrama
+
+&emsp;A estrutura do modelo foi organizada a partir da classe abstrata `EntidadeBase`, responsável por concentrar atributos comuns compartilhados entre as entidades do domínio. Essa classe define os campos `id`, `createdAt` e `updatedAt`, garantindo padronização estrutural e suporte ao mecanismo de auditoria temporal do sistema. O campo `createdAt` registra o momento de criação do dado, enquanto `updatedAt` armazena a data da última modificação realizada no registro.
+
+&emsp;As classes `User`, `Parceiro`, `Fornecedor`, `FornecedorParceiro`, `Contrato` e `Alteracao` herdam esses atributos por meio de generalização UML, reduzindo redundância estrutural e mantendo consistência entre as entidades persistidas no sistema.
+
+&emsp;A classe `User` representa o usuário interno responsável por acessar e operar a aplicação. Ela armazena informações relacionadas à autenticação e controle de acesso, como nome, e-mail, senha e permissões de uso. Além disso, a entidade possui responsabilidade administrativa dentro do domínio, coordenando parceiros e fornecedores, aprovando alterações e registrando ações realizadas na plataforma.
+
+&emsp;No modelo, `User` atua como entidade coordenadora das relações operacionais. Por isso, relaciona-se diretamente com `Parceiro`, `Fornecedor`, `FornecedorParceiro` e `Alteracao`. A agregação compartilhada utilizada nessas associações indica que os usuários administram essas entidades sem controlar seu ciclo de vida. Assim, parceiros e fornecedores continuam existindo independentemente da permanência de um usuário específico no sistema.
+
+&emsp;A classe `Parceiro` representa entidades ligadas ao contexto territorial e contratual da ATVOS. Ela concentra dados cadastrais e operacionais relacionados ao parceiro, incluindo informações pessoais, contatos, área contratada, área potencial, relevância territorial, modalidade contratual, unidade vinculada, fazenda associada e observações de negócio.
+
+&emsp;Essa entidade foi modelada de forma independente porque parceiros possuem identidade própria dentro do domínio e podem participar de múltiplos processos operacionais da empresa. Além disso, cada parceiro permanece vinculado a um responsável interno encarregado do relacionamento comercial.
+
+&emsp;A classe `Fornecedor` representa fornecedores vinculados às operações da companhia. A entidade armazena informações empresariais e operacionais como nome da empresa, sigla, CPF, CNPJ, telefone, e-mail, cidade, estado, instância, modalidade de contrato, BP, código do fornecedor, embaixador da unidade e dados de relacionamento comercial.
+
+&emsp;O modelo considera que fornecedores possuem existência própria no domínio, podendo estabelecer contratos específicos e manter relacionamento operacional independente dentro da estrutura organizacional da ATVOS.
+
+&emsp;A classe `FornecedorParceiro` foi criada para representar cenários híbridos em que uma mesma entidade atua simultaneamente como fornecedor e parceiro comercial. Essa modelagem evita duplicidade de informações e permite centralizar atributos compartilhados entre os dois papéis exercidos pela entidade no contexto de negócio.
+
+&emsp;A adoção dessa classe específica tornou o modelo mais aderente à realidade operacional observada na empresa, já que determinadas entidades podem desempenhar múltiplas funções comerciais simultaneamente.
+
+&emsp;A classe `Contrato` representa os contratos vinculados às entidades comerciais do sistema. Ela armazena informações como identificador, tipo contratual, modalidade, datas de vigência e status do contrato. Os contratos foram modelados com forte dependência lógica em relação às entidades comerciais associadas, uma vez que formalizam os vínculos operacionais mantidos pela empresa.
+
+&emsp;A composição utilizada entre `Contrato` e as entidades comerciais indica exatamente essa dependência estrutural. Dessa forma, o contrato existe apenas enquanto houver uma entidade comercial associada a ele dentro do domínio da aplicação.
+
+&emsp;A classe `Alteracao` representa o mecanismo de auditoria do sistema. Sua função é registrar todas as modificações relevantes realizadas nas entidades do domínio, armazenando informações como campo alterado, valor anterior, valor novo, data da alteração e usuário responsável pela ação executada.
+
+&emsp;Essa modelagem garante rastreabilidade das operações realizadas pelos usuários internos, aumentando a confiabilidade dos dados e permitindo acompanhamento histórico completo das alterações realizadas no sistema.
+
+&emsp;Cada alteração é registrada por um único usuário, embora um usuário possa gerar diversas alterações ao longo do tempo. Além disso, os registros de auditoria podem estar associados a diferentes entidades do domínio, principalmente parceiros, fornecedores e contratos.
+
+---
+
+<sub>Tabela 30 - Tabela de classes do domínio</sub>
+
+| Classe | Tipo | Papel no domínio |
+|---|---|---|
+| `EntidadeBase` | Classe abstrata | Centraliza atributos comuns de persistência e auditoria temporal. |
+| `User` | Classe principal | Representa usuários internos responsáveis pela operação e governança do sistema. |
+| `Parceiro` | Classe principal | Representa parceiros relacionados ao contexto territorial e contratual. |
+| `Fornecedor` | Classe principal | Representa fornecedores vinculados às operações comerciais da empresa. |
+| `FornecedorParceiro` | Classe híbrida | Representa entidades que atuam simultaneamente como fornecedor e parceiro. |
+| `Contrato` | Classe principal | Representa contratos associados às entidades comerciais do sistema. |
+| `Alteracao` | Classe de auditoria | Registra alterações realizadas no sistema para garantir rastreabilidade. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+---
+
+<sub>Tabela 31 - Tabela de relacionamentos principais</sub>
+
+| Relacionamento | Tipo UML | Multiplicidade | Interpretação |
+|---|---|---|---|
+| `User` — `Parceiro` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos parceiros. Cada parceiro possui um responsável principal. |
+| `User` — `Fornecedor` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos fornecedores simultaneamente. |
+| `User` — `FornecedorParceiro` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplas entidades híbridas. |
+| `User` — `Alteracao` | Associação | `1` para `1..*` | Um usuário pode registrar várias alterações no sistema. |
+| `Parceiro` — `Contrato` | Composição | `1` para `1..*` | Um parceiro pode possuir múltiplos contratos associados ao longo do tempo. |
+| `Fornecedor` — `Contrato` | Composição | `1` para `1..*` | Um fornecedor pode possuir múltiplos contratos vinculados. |
+| `FornecedorParceiro` — `Contrato` | Composição | `1` para `1..*` | Uma entidade híbrida pode possuir múltiplos contratos associados. |
+| `EntidadeBase` — demais classes | Generalização | Herança | As entidades especializadas herdam atributos comuns de persistência e auditoria. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+---
+
+#### Explicação dos tipos de relacionamento UML utilizados
+
+&emsp;O diagrama utiliza diferentes tipos de relacionamentos UML para representar corretamente as dependências existentes entre as entidades do domínio da aplicação.
+
+&emsp;A generalização foi utilizada para representar herança estrutural entre `EntidadeBase` e as demais entidades do sistema. Esse relacionamento permite reutilização de atributos comuns e reduz redundância de modelagem, garantindo padronização entre os registros persistidos.
+
+&emsp;A agregação compartilhada, representada pelo losango vazio posicionado ao lado da classe `User`, foi utilizada para indicar relações administrativas entre usuários internos e entidades comerciais. Nesse cenário, usuários coordenam parceiros e fornecedores sem controlar diretamente sua existência no sistema.
+
+&emsp;A composição, representada pelo losango preenchido, foi utilizada nas relações entre entidades comerciais e `Contrato`. Esse relacionamento indica forte dependência lógica e estrutural, já que contratos fazem parte direta do contexto operacional dessas entidades.
+
+&emsp;A associação simples foi aplicada na relação entre `User` e `Alteracao`, representando que usuários realizam alterações registradas pelo sistema de auditoria.
+
+&emsp;As multiplicidades definem quantas instâncias de uma entidade podem se relacionar com instâncias de outra. Na relação entre `User` e `Parceiro`, por exemplo, um usuário pode coordenar múltiplos parceiros simultaneamente, enquanto cada parceiro permanece associado a apenas um responsável principal dentro do fluxo operacional da aplicação.
+
+---
+
+#### Decisão sobre herança
+
+&emsp;A utilização de herança foi analisada durante a construção do modelo com o objetivo de reduzir redundâncias estruturais e padronizar atributos compartilhados entre as entidades persistidas.
+
+&emsp;Como resultado, optou-se pela criação da classe abstrata `EntidadeBase`, responsável por centralizar atributos genéricos de persistência e auditoria temporal, como identificador único e datas de criação e atualização dos registros.
+
+&emsp;Por outro lado, a herança entre `Fornecedor` e `Parceiro` foi propositalmente descartada. Embora inicialmente tenha sido considerada a criação de uma superclasse genérica de relacionamento comercial, essa abordagem não representava adequadamente a realidade operacional observada no domínio da ATVOS.
+
+&emsp;O principal fator para essa decisão foi a existência de cenários híbridos, nos quais uma mesma entidade pode atuar simultaneamente como fornecedora e parceira comercial. Para representar corretamente essa situação, optou-se pela criação explícita da classe `FornecedorParceiro`.
+
+&emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
+
+&emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -1078,7 +1187,8 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ---
 
-&emsp;As chamadas assíncronas de log e monitoramento atendem ao RNF-CONF-01 (confiabilidade), garantindo rastreabilidade das operações sem impacto no tempo de resposta. A separação em camadas contribui diretamente para o RNF-DES-01 (desempenho) e o RNF-CAP-01 (capacidade sob carga). O uso de queries parametrizadas nos fluxos de escrita atende ao RNF-SEG-01 (segurança), enquanto o controle transacional presente no fluxo de atualização reforça o RNF-CONF-01.
+&emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
+
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
