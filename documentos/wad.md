@@ -1360,7 +1360,7 @@ Fonte. Elaboração própria (2026).
 
 Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
 
-**Figura 27.** Modelo Físico Alteracao.  
+**Figura 27.** Modelo Físico Alteração.  
 ![Modelo Físico Alteracao](../documentos/assets/modeloFisicoAlteracao.png)  
 Fonte. Elaboração própria (2026).
 
