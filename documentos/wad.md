@@ -1094,15 +1094,47 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ### Fluxo 1: Cadastro de Fornecedor 
 
+---
+
+<div align="center">
+  <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/fluxo-1.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
 ### Fluxo 2: Consulta de Dados
 
-### Fluxo 3: Cadastro de Fornecedor
+---
 
-#### Fluxo 3.1: Vizualização do Contrato
+<div align="center">
+  <sub>Imagem 20 - Fluxo de consulta de cadastros</sub>
+  <img src="assets/wireframes/fluxo-2.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-#### Fluxo 3.2: Vizualização do Histórico Completo
+</div>
 
-### Fluxo 4: Vizualizar Solicitações
+---
+
+### Fluxo 3: Alteração de Cadastro
+
+---
+
+<div align="center">
+  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/fluxo-3.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+
 
 ## 3.4. Guia de estilos (sprint 3)
 
