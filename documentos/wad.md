@@ -1202,7 +1202,59 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ## 3.3. Wireframes (sprint 2)
 
-_Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)_
+Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
+
+Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
+
+### Fluxo 1: Cadastro de Fornecedor 
+
+---
+
+<div align="center">
+  <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/fluxo-1.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um *pop-up* aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído. 
+
+### Fluxo 2: Consulta de Dados
+
+---
+
+<div align="center">
+  <sub>Imagem 20 - Fluxo de consulta de cadastros</sub>
+  <img src="assets/wireframes/fluxo-2.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de consultar os dados presentes no banco da plataforma. Esta também é uma funcionalidade universal, sendo de livre acesso à todos os usuários independentemente do seu tipo. O fluxo é composto por três telas diferentes, sendo elas: tela inicial (tela 01), tela de busca e resultados (tela 03) e a tela de dados cadastrais (4). O usuário inicialmente deve clicar no campo "Consultar" posicionado ao lado do campo "Cadastrar", assim carregará a tela de busca onde poderá inserir o nome ou o CPF/CNPJ do parceiro/fornecedor que deseja consultar. Ao localizá-lo, a tela com suas informações será carregada após ser clicado, ela possui informações essenciais do contrato, havendo a possibilidade de carregar informações adicionais por meio do botão "Expandir".
+
+### Fluxo 3: Alteração de Cadastro
+
+---
+
+<div align="center">
+  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/fluxo-3.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um *pop-up* indicando que a solicitação foi criada efetivamente, se for o caso. 
+
+Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
 ## 3.4. Guia de estilos (sprint 3)
 
