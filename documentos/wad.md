@@ -1092,6 +1092,8 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ## 3.3. Wireframes (sprint 2)
 
+
+
 ### Fluxo 1: Cadastro de Fornecedor 
 
 ---
