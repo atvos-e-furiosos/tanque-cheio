@@ -37,17 +37,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela utilização de planilhas descentralizadas, controles manuais e informações distribuídas entre diferentes áreas da empresa. Como consequência, ocorrem inconsistências cadastrais, duplicidade de registros e dificuldades no acompanhamento do histórico de interações realizadas ao longo das safras.
+&emsp;A Atvos, uma das maiores produtoras de etanol e bioenergia do Brasil, enfrenta desafios estruturais relacionados à gestão das informações de seus parceiros de terras e fornecedores de cana-de-açúcar. O modelo operacional vigente apoia-se em planilhas descentralizadas, controles manuais e dados distribuídos entre diferentes áreas da empresa, comprometendo a integridade e a rastreabilidade das informações ao longo das safras.
 
-&emsp;Além disso, observou-se que parte relevante do relacionamento comercial permanece dependente do conhecimento individual de analistas e coordenadores responsáveis pelos parceiros. Esse cenário reduz a continuidade operacional em casos de mudanças de equipe, aumenta o retrabalho na consolidação de informações e dificulta a rastreabilidade das decisões tomadas durante o relacionamento comercial.
+&emsp;Para além da fragmentação técnica, identificou-se uma dependência crítica do conhecimento individual de analistas e coordenadores responsáveis pelos relacionamentos comerciais. Essa concentração de conhecimento em pessoas representa um risco operacional relevante: em situações de rotatividade de equipe, o histórico de negociações, contratos e interações pode ser perdido de forma irreversível, comprometendo a continuidade dos processos e gerando retrabalho expressivo na reconstrução dessas bases.
 
-&emsp;Também foi constatada a ausência de uma base única e estruturada para armazenamento e consulta das informações estratégicas da operação. Dados relacionados a contratos, contatos, áreas e interações comerciais encontram-se dispersos em múltiplos arquivos e controles paralelos, limitando a agilidade operacional e reduzindo a confiabilidade das análises utilizadas na tomada de decisão.
+&emsp;A ausência de uma fonte única de informações para dados estratégicos — como contratos, contatos, áreas agrícolas e interações comerciais — limita a agilidade das decisões e reduz a confiabilidade das análises disponíveis para os gestores. O custo operacional dessa fragmentação manifesta-se em inconsistências cadastrais, duplicidade de registros e perda de oportunidades no relacionamento com parceiros ao longo do ciclo produtivo.
 
-&emsp;Como resposta a esse cenário, foi proposta uma aplicação web voltada à centralização das informações de parceiros e fornecedores da Atvos. A solução foi concebida para oferecer cadastro estruturado de dados, controle de acesso por perfil de usuário, rastreabilidade de alterações e armazenamento histórico das interações realizadas na plataforma.
-
-&emsp;A aplicação busca apoiar o ciclo de consulta, cadastro e atualização de informações de forma integrada, reduzindo a dependência de controles externos e permitindo maior padronização dos processos relacionados à gestão de parceiros comerciais.
-
-&emsp;Com a implementação da solução, espera-se aumentar a confiabilidade das informações, reduzir o tempo gasto na consolidação de dados e oferecer uma visão mais integrada dos relacionamentos comerciais da empresa, contribuindo para decisões mais rápidas, rastreáveis e orientadas por dados.
+&emsp;Como resposta a esse cenário, propõe-se o desenvolvimento de uma aplicação web voltada à centralização e governança das informações de parceiros e fornecedores. A solução contempla cadastro estruturado de dados, controle de acesso por perfil de usuário, rastreabilidade de alterações e armazenamento histórico de interações comerciais. Com sua implementação, espera-se mitigar o risco de perda de conhecimento organizacional, reduzir a dependência de controles paralelos e aumentar a velocidade e a confiabilidade das decisões comerciais da Atvos.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -55,7 +51,7 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-&emsp;A análise das 5 Forças de Porter permitiu compreender os principais fatores competitivos que influenciam a atuação da ATVOS no setor sucroenergético. Além da estrutura operacional e logística, observou-se que a organização e a confiabilidade das informações relacionadas a parceiros e fornecedores também impactam diretamente a eficiência da empresa e sua capacidade de resposta no mercado.
+&emsp;A análise das 5 Forças de Porter foi conduzida com o objetivo de compreender o ambiente competitivo em que a Atvos opera e identificar de que forma a gestão eficiente das informações contribui para o posicionamento estratégico da empresa no setor sucroenergético.
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
@@ -67,33 +63,28 @@
 
 #### Rivalidade entre concorrentes: Alta
 
-&emsp;A concorrência no setor é elevada, principalmente pela disputa por áreas agrícolas, fornecedores e eficiência logística. Além disso, os altos custos operacionais aumentam a necessidade de processos mais organizados e decisões rápidas. Nesse contexto, a centralização das informações pode contribuir para maior agilidade nas negociações, redução de retrabalho e melhor acompanhamento dos relacionamentos comerciais, evitando perda de oportunidades para concorrentes.
+&emsp;O setor sucroenergético brasileiro é altamente concentrado: os 15 maiores grupos respondem por 49% da moagem total de cana-de-açúcar, com Raízen, BP Bunge, Atvos e São Martinho entre os quatro primeiros da safra 2024/25 (UNICA, 2025). Nesse ambiente de alta competitividade, a velocidade de resposta nas negociações com parceiros e a capacidade de manter relacionamentos comerciais estáveis tornam-se diferenciais críticos. Empresas que operam com informações fragmentadas perdem agilidade nas tratativas, abrindo espaço para concorrentes mais bem estruturados avançarem sobre os mesmos parceiros e fornecedores.
 
 #### Poder de barganha dos fornecedores: Média
 
-&emsp;A expansão para áreas de pastagem degradada amplia as possibilidades de cultivo e reduz parte da dependência de regiões tradicionalmente disputadas. Por outro lado, cresce a importância de fornecedores ligados à tecnologia e à gestão agrícola. Dessa forma, manter um histórico estruturado de contratos, interações e desempenho dos parceiros pode auxiliar a ATVOS na construção de relações mais previsíveis e organizadas ao longo das safras.
+&emsp;Os fornecedores da Atvos podem ser segmentados em duas categorias: parceiros de terras e fornecedores de cana-de-açúcar, com oferta geograficamente restrita, e fornecedores de insumos agrícolas e tecnologia, cujos preços seguem em elevação — os fertilizantes agrícolas apresentaram expectativa de alta de 27% em 2025 (CNA, 2025). A ausência de um histórico estruturado de desempenho e contratações dificulta a avaliação precisa de fornecedores, reduzindo o poder de barganha da empresa em renegociações e aumentando o risco de dependência de parceiros específicos sem base histórica que sustente a negociação.
 
-#### Ameaça de novos entrantes: Média
+#### Ameaça de novos entrantes: Média/Baixa
 
-&emsp;O setor sucroenergético exige alto investimento financeiro, grande capacidade operacional e estrutura logística complexa, fatores que dificultam a entrada de novos concorrentes. Além disso, empresas que possuem processos organizados e gestão eficiente das informações tendem a operar com maior controle e capacidade de escala. Nesse cenário, sistemas voltados à governança de dados podem representar um apoio importante para eficiência operacional e competitividade.
+&emsp;A entrada de novos competidores no setor é dificultada pelos elevados investimentos em infraestrutura industrial, aquisição de terras e capacidade logística necessária para operar em escala competitiva (UNICA, 2025). Contudo, movimentos de fusão e aquisição podem reconfigurar o mercado com rapidez. Nesse contexto, empresas com governança de dados mais madura e processos operacionais mais eficientes tendem a escalar operações com maior controle, estabelecendo uma barreira competitiva adicional frente a qualquer novo entrante no segmento.
 
-#### Poder de barganha dos clientes: Média/Baixa
+#### Poder de barganha dos clientes: Média
 
-&emsp;Grandes compradores possuem elevado poder de negociação devido ao volume de consumo e à capacidade de buscar diferentes fornecedores no mercado. Por isso, manter informações atualizadas sobre contratos, disponibilidade e histórico de relacionamento torna-se relevante para garantir maior confiabilidade nas operações e apoiar decisões comerciais mais rápidas e seguras.
+&emsp;Os principais compradores da Atvos são distribuidoras de combustíveis e indústrias do setor alimentício, que concentram elevado poder de negociação em função do volume contratado e da possibilidade de diversificação de fornecedores. Em 2024, o etanol foi responsável por mais de 45% de toda a energia consumida pela frota brasileira de veículos leves (UNICA, 2025), ampliando a disputa por clientes estratégicos. Dispor de informações atualizadas e rastreáveis sobre disponibilidade e histórico contratual fortalece a posição da empresa nas negociações com esses compradores.
 
 #### Ameaça de produtos substitutos: Baixa
 
-&emsp;O etanol e outras fontes de bioenergia possuem relevância estratégica diante das discussões sobre transição energética e redução da dependência de combustíveis fósseis. Nesse contexto, a rastreabilidade das informações e a organização dos dados relacionados aos parceiros e fornecedores podem fortalecer a governança operacional da empresa e contribuir para maior confiabilidade dos processos ao longo da cadeia produtiva.
+&emsp;O etanol hidratado mantém competitividade estrutural em relação à gasolina no mercado brasileiro, reforçada pela Política Nacional de Biocombustíveis — RenovaBio — e pela predominância de veículos flex-fuel na frota nacional (MME, 2024). A Lei do Combustível do Futuro (Lei nº 14.993/2024) amplia a participação dos biocombustíveis na matriz energética, elevando progressivamente os percentuais de mistura de etanol à gasolina (BRASIL, 2024). No horizonte atual, a rastreabilidade dos dados operacionais converte-se em ativo estratégico para demonstrar conformidade ambiental e sustentabilidade da cadeia produtiva frente a compradores e reguladores.
 
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-&emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
-
-- Strengths (Forças): diferenciais e pontos fortes do negócio.
-- Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
-- Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
-- Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
+&emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças).
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
@@ -103,13 +94,13 @@
 
 </div>
 
-&emsp;Na imagem, é apresentada uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. Pela matriz, é mostrado como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
+&emsp;A análise SWOT da Atvos evidencia uma empresa com vantagens competitivas sólidas em escala operacional, capacidade de processamento integrada e posicionamento estratégico no crescente mercado de bioenergia renovável. Internamente, porém, a gestão descentralizada de informações e a concentração do conhecimento operacional em pessoas-chave representam fragilidades que expõem a empresa a riscos de continuidade e retrabalho. No plano externo, a expansão sobre pastagens degradadas e o fortalecimento regulatório dos biocombustíveis — via RenovaBio e Lei do Combustível do Futuro — configuram oportunidades relevantes de crescimento, enquanto a consolidação de grandes concorrentes como Raízen e BP Bunge e a volatilidade de preços do setor reforçam a necessidade de maior eficiência operacional e governança de dados como fatores decisivos de competitividade.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
 #### Problema Identificado
 
-&emsp;O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Por essa fragmentação, a tomada de decisões ágil é impedida e o risco de inconsistências nos dados de parceiros e fornecedores é aumentado.
+&emsp;A Atvos não dispõe de um sistema centralizado para gestão das informações de parceiros de terras e fornecedores de cana-de-açúcar. O modelo atual, baseado em planilhas descentralizadas e controles individuais, gera inconsistências cadastrais, duplicidade de registros e perda de histórico em casos de rotatividade de equipe, comprometendo a continuidade operacional e a confiabilidade das informações utilizadas nas decisões comerciais.
 
 #### Dados Disponíveis
 
@@ -117,23 +108,23 @@
 
 #### Solução Proposta
 
-&emsp;É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. Pela plataforma, o cadastro, a edição e a consulta de registros poderão ser realizados por usuários administradores de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
+&emsp;Será desenvolvida uma aplicação web com dois dashboards principais para visualização de informações de parceiros e fornecedores. A plataforma permitirá cadastro, edição e consulta estruturada de registros, com controle de acesso diferenciado por perfil de usuário, rastreabilidade de alterações realizadas e mecanismo de busca integrado para navegação eficiente entre as informações armazenadas.
 
 #### Forma de Utilização da Solução
 
-&emsp;O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, o registro de informações sobre parceiros e fornecedores poderá ser realizado pelo usuário, bem como sua visualização nos dashboards correspondentes e sua consulta por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
+&emsp;O acesso será realizado mediante autenticação com credenciais previamente cadastradas. Após o login, usuários administradores poderão registrar, editar e visualizar informações de parceiros e fornecedores nos dashboards disponíveis, consultar o histórico de interações e realizar buscas por registros específicos. O sistema diferenciará permissões por perfil, garantindo controle sobre as operações executadas na plataforma.
 
 #### Benefícios Esperados
 
-&emsp;Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. Pela redução da dispersão de dados, contribuição direta deverá ser gerada para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
+&emsp;Espera-se reduzir o tempo de consolidação de dados, eliminar inconsistências cadastrais e preservar o histórico de relacionamentos independentemente de mudanças na equipe. A centralização das informações deverá aumentar a confiabilidade das análises comerciais, acelerar o processo decisório e reduzir a dependência de controles paralelos, contribuindo para maior eficiência operacional da empresa.
 
 #### Critérios de Sucesso e Forma de Avaliação
 
-&emsp;A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
+&emsp;O sucesso será avaliado pelo funcionamento integral das funcionalidades entregues, pela aderência aos requisitos levantados com o parceiro e pelo alcance dos KPIs e OKRs definidos para o projeto. Critérios de usabilidade, desempenho do sistema e qualidade e integridade dos dados cadastrados também integrarão a avaliação da solução ao final do módulo.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-&emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
+&emsp;O Value Proposition Canvas é uma ferramenta que estrutura a relação entre o perfil do cliente e a proposta de valor da solução, permitindo verificar se o produto desenvolvido endereça com precisão as dores e necessidades identificadas. No contexto deste projeto, o perfil do cliente foi construído a partir das principais tarefas realizadas pelos usuários da Atvos — como gestão de cadastros de parceiros, consulta de históricos comerciais e geração de análises por safra —, de suas dores operacionais — fragmentação de dados, perda de histórico por rotatividade e retrabalho na consolidação de informações — e dos ganhos esperados — centralização, rastreabilidade e maior agilidade na tomada de decisão.
 
 <div align="center">
   <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
@@ -143,11 +134,11 @@
 
 </div>
 
-&emsp;Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, esses aspectos foram relacionados às funcionalidades da aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
+&emsp;A correspondência entre o perfil do cliente e a proposta de valor da solução demonstra o alinhamento da plataforma às necessidades identificadas. Os criadores de ganho — dashboards integrados, cadastro centralizado e mecanismo de busca — respondem diretamente aos ganhos esperados pela Atvos. Os aliviadores de dor — rastreabilidade de alterações, controle de acesso por perfil e armazenamento histórico de interações — endereçam as principais fricções operacionais levantadas. Esse alinhamento valida a proposta de solução como aderente ao problema e orientada à geração de valor concreto para o parceiro.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-&emsp;A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Pela organização desses fatores e pelo cruzamento dessas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+&emsp;A Matriz de Risco é uma ferramenta de gestão visual utilizada para identificar e priorizar ameaças e oportunidades com base na probabilidade de ocorrência e no impacto potencial sobre o projeto. O cruzamento dessas dimensões permite definir quais riscos exigem ação imediata e quais podem ser monitorados com menor urgência, orientando uma tomada de decisão estratégica e preventiva.
 
 <div align="center">
   <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
@@ -161,83 +152,83 @@
 
 ###### Problema com banco de dados
 
-- Probabilidade: 30
+- Probabilidade: 30%
 - Impacto: Muito alto
-- Justificativa: A aplicação depende do banco de dados para armazenamento de informações e centralização dos dados, bem como para a geração de dashboards e metadados para análise por parte da empresa.
-- **Plano de ação**:
-  - Prevenção: Modelagem dos dados de acordo com os modelos de uso e backups regulares.
-  - Mitigação/Contingência: Plano de recuperação de desastres
+- Justificativa: A aplicação depende integralmente do banco de dados para armazenamento, centralização e disponibilização das informações de parceiros e fornecedores. Falhas nessa camada comprometem todas as funcionalidades da plataforma e inviabilizam os dashboards de análise.
+- **Plano de ação:**
+  - Prevenção: Realizar modelagem de dados orientada aos casos de uso reais da Atvos, com revisão por pares; implementar rotinas de backup automatizado com frequência mínima diária e versionamento de esquemas.
+  - Mitigação/Contingência: Elaborar e testar plano de recuperação de desastres com procedimento documentado de restauração, garantindo RTO (Recovery Time Objective) compatível com a operação.
 
 ##### Erro técnico de aplicação
 
-- Probabilidade: 70
+- Probabilidade: 70%
 - Impacto: Alto
-- Justificativa: Bugs e falhas graves que podem comprometer toda estrutura e funcionamento do projeto
+- Justificativa: Bugs e falhas graves podem comprometer o funcionamento da plataforma, impactar a integridade dos dados cadastrados e gerar inconsistências nos registros de parceiros e fornecedores.
 - **Plano de ação**:
-  - Prevenção: Implementar testes abrangentes e revisões de código.
-  - Mitigação/Contingência: Manter controle de versão (Git) para rollback e processo ágil de hotfix.
+  - Prevenção: Implementar testes unitários e de integração em funcionalidades críticas; realizar revisões de código obrigatórias antes de merges na branch principal.
+  - Mitigação/Contingência: Manter controle de versão com Git, adotando política de branches protegidas para produção e processo ágil de hotfix com rollback documentado para versões estáveis anteriores.
 
 ##### Erro de design
 
-- Probabilidade: 10
+- Probabilidade: 10%
 - Impacto: Muito baixo
-- Justificativa: UI mal desenvolvido que pode prejudicar a interação do usuário com o produto.
+- Justificativa: Interface mal construída pode dificultar a navegação e reduzir a adesão dos usuários à plataforma, prejudicando a adoção da solução pelo parceiro.
 - **Plano de ação**:
-  - Prevenção: Basear design em princípios de UI, validar com usuários e seguir guia de estilos
-  - Mitigação/Contingência: Usar variáveis de CSS de fácil alteração
+  - Prevenção: Basear o design em princípios de UI/UX consolidados, seguindo guia de estilos definido no início do projeto e validando protótipos com usuários representativos antes da implementação.
+  - Mitigação/Contingência: Estruturar o CSS com variáveis globais de fácil alteração, permitindo ajustes de estilo rápidos sem impacto na lógica da aplicação.
 
 ##### Interface mal otimizada
 
-- Probabilidade: 50
+- Probabilidade: 50%
 - Impacto: Moderado
-- Justificativa: Poderia ocorrer uma má otimização da interface para o usuário, impactando a experiência de usuário
+- Justificativa: Uma interface pouco otimizada pode gerar experiência de uso insatisfatória, dificultando a realização das tarefas pelos usuários e reduzindo a eficiência que a plataforma se propõe a entregar.
 - **Plano de ação**:
-  - Prevenção: Seguir guia de estilos e realizar revisões de design.
-  - Mitigação/Contingência: Auditorias de UI periódicas para identificar e corrigir inconsistências.
+  - Prevenção: Seguir guia de estilos definido e realizar revisões periódicas de design com base em critérios de usabilidade; conduzir testes com usuários ao final de cada sprint de desenvolvimento de interface.
+  - Mitigação/Contingência: Realizar auditorias de UI ao final de cada sprint para identificar e priorizar correções de inconsistências antes da entrega final.
 
 ##### Problemas de desempenho
 
-- Probabilidade: 30
+- Probabilidade: 30%
 - Impacto: Baixo
-- Justificativa: Problemas em relação ao desempenho da aplicação, no caso, a lentidão do sistema iria atrapalhar o trabalho do cliente.
+- Justificativa: Lentidão no carregamento de dashboards ou no retorno de buscas pode prejudicar a produtividade dos usuários e reduzir a percepção de valor da solução, especialmente em operações com grande volume de registros.
 - **Plano de ação**:
-  - Prevenção: Realizar testes e projetar otimização do sistema
-  - Mitigação/Contingência: Priorizar correções críticas
+  - Prevenção: Realizar testes de carga durante o desenvolvimento; aplicar boas práticas de otimização de queries e carregamento de dados nos dashboards desde as fases iniciais.
+  - Mitigação/Contingência: Monitorar métricas de desempenho ao longo do projeto e priorizar correções de gargalos críticos identificados nas revisões de sprint.
 
 ##### Atraso nos entregáveis do projeto
 
-- Probabilidade: 50
+- Probabilidade: 50%
 - Impacto: Alto
-- Justificativa: Atrasos podem comprometer o cronograma do módulo e prejudicar a entrega do produto final
+- Justificativa: Atrasos podem comprometer o cronograma do módulo, prejudicar a qualidade das entregas e impactar a avaliação final do projeto perante o parceiro e os professores.
 - **Plano de ação**:
-  - Prevenção: Planejar sprints com tarefas realistas e manter contato constante com o parceiro de projeto
-  - Mitigação/Contingência: Realizar um planejamento conciso e manter backlog flexível para ajustes e feedbacks
+  - Prevenção: Planejar sprints com tarefas dimensionadas de forma realista, mantendo comunicação constante com o parceiro de projeto para alinhamento de expectativas e escopo.
+  - Mitigação/Contingência: Manter backlog flexível e priorizado, com critérios de corte definidos para funcionalidades secundárias em caso de restrição de tempo; realizar retrospectivas ao final de cada sprint para ajuste de ritmo.
 
 #### Oportunidades
 
 ##### Aprender segurança e integração de dados
 
-- Probabilidade: 50
+- Probabilidade: 50%
 - Impacto: Moderado
-- Justificativa: Ao compreender como proteger e integrar dados a aplicações de sistemas futuros, o projeto é melhor arquitetado e aplicável a contextos reais.
+- Justificativa: O desenvolvimento da plataforma representa oportunidade concreta de aprofundamento em boas práticas de segurança da informação e integração de sistemas, habilidades diretamente aplicáveis em contextos profissionais reais e que agregam valor ao portfólio do grupo.
 
 ##### Melhorar a experiência do usuário
 
-- Probabilidade: 50
+- Probabilidade: 50%
 - Impacto: Moderado
-- Justificativa: Criar um design coeso e limpo, de forma a ser intuitivo para o usuário e facilitar sua navegação
+- Justificativa: A entrega de uma interface coesa, intuitiva e responsiva pode superar as expectativas funcionais do parceiro, aumentando a adoção da plataforma e demonstrando maturidade no desenvolvimento de produtos digitais.
 
 ##### Solução completa e alinhada às expectativas do parceiro
 
-- Probabilidade: 70
+- Probabilidade: 70%
 - Impacto: Muito alto
-- Justificativa: Foco em entregar uma solução que atenda todas as dores do parceiro e alinhado às suas expectativas
+- Justificativa: O foco em entregar uma solução que endereça todas as dores levantadas pela Atvos e permanece alinhada ao escopo acordado representa a principal oportunidade de sucesso do projeto, com impacto direto na avaliação e na credibilidade do grupo perante o parceiro.
 
 ##### Integração de Inteligência Artificial
 
-- Probabilidade: 10
+- Probabilidade: 10%
 - Impacto: Alto
-- Justificativa: Entregar uma solução integrada com Inteligência Artificial superaria as expectativas do parceiro e aumentaria a credibilidade do projeto.
+- Justificativa: A incorporação de funcionalidades baseadas em IA — como sugestões automáticas de cadastro ou análise preditiva de relacionamentos — superaria as expectativas iniciais do parceiro, aumentando significativamente a percepção de valor e a inovação da solução entregue.
 
 ## 2.2. Personas (sprint 1)
 
@@ -1719,6 +1710,14 @@ _Relacione os pontos de melhorias evidenciados nos testes com planos de ações 
 _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
+
+BRASIL. *Lei nº 14.993, de 8 de outubro de 2024*. Institui normas para a produção e uso de combustíveis sustentáveis — Lei do Combustível do Futuro. Brasília: Presidência da República, 2024.
+
+CNA. *Análise de mercado e perspectivas para o setor sucroenergético – Safra 2025/26*. Brasília: Confederação da Agricultura e Pecuária do Brasil, 2025. Disponível em: https://www.cnabrasil.org.br/publicacoes/analise-de-mercado-e-perspectivas-para-o-setor-sucroenergetico-safra-2025-26. Acesso em: mai. 2026.
+
+MME. *RenovaBio: Política Nacional de Biocombustíveis*. Brasília: Ministério de Minas e Energia, 2024. Disponível em: https://antigo.mme.gov.br/web/guest/secretarias/petroleo-gas-natural-e-biocombustiveis/acoes-e-programas/programas/renovabio. Acesso em: mai. 2026.
+
+UNICA. *Fotografia do Setor Sucroenergético e de Bioenergia 2025*. São Paulo: União da Indústria de Cana-de-Açúcar e Bioenergia, 2025. Disponível em: https://unica.com.br/wp-content/uploads/2025/08/2025_O-SETOR-SUCROENERGETICO.pdf. Acesso em: mai. 2026.
 
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
