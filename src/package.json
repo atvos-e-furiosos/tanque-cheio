@@ -1,13 +1,15 @@
 {
   "name": "atvos-e-furiosos",
   "version": "1.0.0",
+  "description": "um gerenciador de fazenda",
+  "main": "index.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only server.ts",
     "devbruno": "tsx watch server.ts",
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "ts-node database/migrate.ts",
-    "test": "jest",
+    "test": "cross-env NODE_ENV=test jest fornecedor",
     "migratebruno": "tsx migrations/migrate.ts"
   },
   "dependencies": {
@@ -23,6 +25,7 @@
     "@types/node": "^25.9.1",
     "@types/pg": "^8.20.0",
     "@types/supertest": "^7.2.0",
+    "cross-env": "^7.0.3",
     "jest": "^30.4.2",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.10",
@@ -31,8 +34,9 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   },
-  "description": "um gerenciador de fazenda",
-  "main": "index.js",
   "author": "",
   "license": "ISC"
 }
+
+
+

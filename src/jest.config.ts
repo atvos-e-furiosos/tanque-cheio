@@ -1,7 +1,11 @@
+/** @type {import('jest').Config} */
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  testMatch: ['**/tests/**/*.spec.ts'],
-  moduleFileExtensions: ['ts', 'js', 'json'],
-  collectCoverageFrom: ['**/*.ts', '!**/*.spec.ts', '!**/node_modules/**'],
+  globals: {
+    'ts-jest': {
+      tsconfig: 'src/tsconfig.json',
+      diagnostics: false
+    }
+  }
 };

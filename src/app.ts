@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import fazendaRoutes from './routes/fazenda.routes';
+import fornecedorRoutes from './routes/FornecedorRoutes';
 
 export const app = express();
 
@@ -17,4 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (_req, res) => res.redirect('/fazendas/novo'));
+// Mount routes
 app.use(fazendaRoutes);
+// Mount fornecedores under '/fornecedores' so POST /fornecedores is handled
+app.use('/fornecedores', fornecedorRoutes);
