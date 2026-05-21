@@ -7,7 +7,7 @@
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "ts-node database/migrate.ts",
-    "test": "jest",
+    "test": "jest --verbose",
     "migratebruno": "tsx migrations/migrate.ts"
   },
   "dependencies": {
