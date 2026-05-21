@@ -1,48 +1,40 @@
-
-import request from 'supertest';
-import app from '../../app';
+import { FornecedorService } from '../../services/FornecedorService';
+import { FornecedorRepository } from '../../repositories/FornecedorRepository';
+import { resetDatabase } from '../helpers/testDb';
 import { pool } from '../../database/connection';
 
+describe('Testando as Regras de Negócio direto no Service', () => {
+  let fornecedorService: FornecedorService;
 
-describe('Suite de Testes com Erros Humanos de Desenvolvimento', () => {
+  beforeEach(async () => {
+    await resetDatabase();
+    
+    fornecedorService = new FornecedorService(new FornecedorRepository());
+  });
 
   afterAll(async () => {
     await pool.end();
   });
 
-  it('√ ✅ OK: Sucesso — fluxo executa de ponta a ponta e persiste', async () => {
-    const payloadValido = {
-      nome: "Fornecedor Humano LTDA",
-      cnpj: "99999999000199",
-      email: "humano@teste.com",
-      telefone: "11988888888",
-      endereco: "Av Paulista, 1000",
-      usuarioId: "user-123"
+  it('✕ Deve disparar throw new Error quando tentar cadastrar CNPJ duplicado', async () => {
+    const dadosFornecedor = {
+      nome: "Fornecedor Original",
+      cnpj: "12345678000100",
+      email: "teste@teste.com"
     };
 
-    const response = await request(app)
-      .post('/fornecedores')
-      .send(payloadValido);
 
-    expect(response.status).toBe(201);
-  });
+    await fornecedorService.cadastrarFornecedor(dadosFornecedor);
 
-  it('✕ ⛔ RN: Regra de negócio violada — service rejeita CNPJ duplicado', async () => {
-    const payloadDuplicado = {
-      nome: "Outro Fornecedor",
-      cnpj: "99999999000199", // Mesmo CNPJ do teste de cima
-      email: "outro@teste.com",
-      telefone: "11988888888",
-      endereco: "Av Paulista, 1000",
-      usuarioId: "user-123"
+    const acaoInvalida = async () => {
+      await fornecedorService.cadastrarFornecedor({
+        nome: "Fornecedor Pirata",
+        cnpj: "12345678000100", // Duplicado!
+        email: "outro@teste.com"
+      });
     };
 
     
-    const response = await request(app)
-      .post('/fornecedores')
-      .send(payloadDuplicado);
-
-    
-    expect(response.status).toBe(201); 
+    await expect(acaoInvalida()).rejects.toThrow(Error);
   });
 });
