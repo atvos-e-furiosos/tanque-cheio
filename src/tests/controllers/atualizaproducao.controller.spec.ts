@@ -118,7 +118,7 @@ describe('Atualizar producao - PUT /producao/:id', () => {
 
     await controller.atualizar(req, res);
 
-    expect(res.statusCodeCapturado).toBe(201);
+    expect(res.statusCodeCapturado).toBe(200);
     expect(res.jsonCapturado).toMatchObject({
       sucesso: true,
       data: {
