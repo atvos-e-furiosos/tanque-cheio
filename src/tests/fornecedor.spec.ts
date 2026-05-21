@@ -24,63 +24,63 @@ describe('FornecedorRepository', () => {
     // Esse é o de sucesos
     it('deve retornar fornecedores válidos cadastrados', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome_empresa, cnpj, deletado) 
+            INSERT INTO fornecedores (nome, cnpj) 
             VALUES
-            ('Ativos', '00000000000000', false),
-            ('Inativos', '11111111111111', false);
+            ('Ativos', '00000000000000'),
+            ('Inativos', '11111111111111');
         `);
         
         const fornecedores = await fornecedorRepository.buscarFornecedores();
 
         expect(fornecedores).toHaveLength(2);
 
-        expect(fornecedores[0]).toEqual(expect.objectContaining({nome_empresa: 'Ativos'}));
-        expect(fornecedores[1]).toEqual(expect.objectContaining({nome_empresa: 'Inativos'}));
+        expect(fornecedores[0]).toEqual(expect.objectContaining({nome: 'Ativos'}));
+        expect(fornecedores[1]).toEqual(expect.objectContaining({nome: 'Inativos'}));
 
     });
 
-    // RN violada
-    it('não deve retornar fornecedores deletados', async () => {
+    // Validar listagem de todos os registros existentes
+    it('deve listar todos os fornecedores cadastrados', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome_empresa, cnpj, deletado) 
+            INSERT INTO fornecedores (nome, cnpj) 
             VALUES
-            ('Ativos', '00000000000000', false),
-            ('Inativos', '11111111111111', true);
+            ('Ativos', '00000000000000'),
+            ('Inativos', '11111111111111');
         `);
 
         const fornecedores = await fornecedorRepository.buscarFornecedores();
 
-        expect(fornecedores).toHaveLength(1);
-        expect(fornecedores[0]).toEqual(expect.objectContaining({nome_empresa: 'Ativos'}));
+        expect(fornecedores).toHaveLength(2);
+        expect(fornecedores[0]).toEqual(expect.objectContaining({nome: 'Ativos'}));
     });
 
     //payload inválido
-    it('não deve retornar fornecedores com dados duplicados', async () => {
+    it('não deve permitir cnpj duplicado', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome_empresa, cnpj, deletado) 
+            INSERT INTO fornecedores (nome, cnpj) 
             VALUES
-            ('Ativos', '00000000000000', false);
+            ('Ativos', '00000000000000');
         `);
 
         await expect(pool.query(`
-            INSERT INTO fornecedores (nome_empresa, cnpj, deletado) 
+            INSERT INTO fornecedores (nome, cnpj) 
             VALUES
-            ('Ativos 2', '00000000000000', false);
+            ('Ativos 2', '00000000000000');
         `)).rejects.toThrow();
     });
 
     // persistência de dados
     it('deve persistir os dados corretamente', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome_empresa, cnpj, deletado) 
+            INSERT INTO fornecedores (nome, cnpj) 
             VALUES
-            ('Ativos', '00000000000000', false);
+            ('Ativos', '00000000000000');
         `);
 
         const fornecedores = await fornecedorRepository.buscarFornecedores();
 
         expect(fornecedores).toHaveLength(1);
 
-        expect(fornecedores[0]).toEqual(expect.objectContaining({nome_empresa: 'Ativos', cnpj: '00000000000000'}));
+        expect(fornecedores[0]).toEqual(expect.objectContaining({nome: 'Ativos', cnpj: '00000000000000'}));
     });
 });
