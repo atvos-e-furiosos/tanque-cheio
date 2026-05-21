@@ -7,7 +7,7 @@
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "ts-node database/migrate.ts",
-    "test": "jest tests/controllers/login.integration.spec.ts --runInBand",
+    "test": "set \"NODE_ENV=test\" && jest tests/controllers/login.integration.spec.ts --runInBand",
     "migratebruno": "tsx migrations/migrate.ts"
   },
   "dependencies": {
