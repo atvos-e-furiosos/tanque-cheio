@@ -1,7 +1,7 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  testMatch: ['**/tests/**/*.spec.ts'],
+  testMatch: ['**/__tests__/**/*.spec.ts', '**/tests/**/*.spec.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
   collectCoverageFrom: ['**/*.ts', '!**/*.spec.ts', '!**/node_modules/**'],
 };
