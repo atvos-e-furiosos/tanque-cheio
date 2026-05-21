@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import fazendaRoutes from './routes/fazenda.routes';
+import fornecedorRoutes from './routes/fornecedor.routes';
 
 export const app = express();
 
@@ -18,3 +19,4 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (_req, res) => res.redirect('/fazendas/novo'));
 app.use(fazendaRoutes);
+app.use(fornecedorRoutes);
