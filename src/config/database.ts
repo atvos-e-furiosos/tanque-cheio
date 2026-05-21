@@ -4,14 +4,19 @@ import path from 'path';
 
 // arquivo que abre a conexao com o banco. quem precisa rodar query, importa daqui.
 
-// pega o .env la em src/.env independente de onde o script foi chamado. assim nao depende do cwd.
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+// Carrega .env tanto na raiz do repo quanto em src/.env. O segundo nao sobrescreve o primeiro.
+dotenv.config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
+dotenv.config({ path: path.resolve(__dirname, '../.env'), quiet: true });
 
-const poolConfig: PoolConfig = process.env.DATABASE_URL
+const databaseUrl = process.env.DATABASE_URL;
+const isLocalDatabaseUrl =
+  databaseUrl?.includes('localhost') || databaseUrl?.includes('127.0.0.1');
+
+const poolConfig: PoolConfig = databaseUrl
   ? {
       // jeito supabase. a connection string ja vem com tudo dentro e o SSL precisa estar ligado.
-      connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
+      connectionString: databaseUrl,
+      ssl: isLocalDatabaseUrl ? false : { rejectUnauthorized: false },
       max: 20,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
@@ -30,6 +35,10 @@ const poolConfig: PoolConfig = process.env.DATABASE_URL
 
 // pool unico pra reaproveitar conexao em vez de abrir uma toda hora.
 export const pool = new Pool(poolConfig);
+
+export const databaseConfigSummary = databaseUrl
+  ? 'DATABASE_URL'
+  : `${poolConfig.host}:${poolConfig.port}/${poolConfig.database} usuario=${poolConfig.user}`;
 
 // atalho pra nao escrever pool.query toda hora la no migrate.
 export const query = (text: string, params?: unknown[]) => pool.query(text, params);
