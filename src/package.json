@@ -1,23 +1,20 @@
 {
-  "name": "atvos-e-furiosos",
+  "name": "gerenciamento-contrato",
   "version": "1.0.0",
+  "description": "Backend de gerenciamento de contratos vinculados a fornecedores",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only server.ts",
-    "devbruno": "tsx watch server.ts",
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "ts-node database/migrate.ts",
-    "test": "jest",
-    "migratebruno": "tsx migrations/migrate.ts"
+    "test": "jest"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "ejs": "^5.0.2",
     "express": "^5.2.1",
     "pg": "^8.21.0"
   },
   "devDependencies": {
-    "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.1",
@@ -28,11 +25,8 @@
     "ts-jest": "^29.4.10",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3"
+    "typescript": "^5.5.4"
   },
-  "description": "um gerenciador de fazenda",
-  "main": "index.js",
   "author": "",
   "license": "ISC"
 }
