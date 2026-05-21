@@ -6,6 +6,7 @@ export class FornecedorService {
     constructor(private fornecedorRepository: FornecedorRepository) {}
 
     async listarFornecedores(): Promise<Fornecedor[]> {
-        throw new Error('Não implementado');
+        const result = await this.fornecedorRepository.buscarFornecedores();
+        return result;
     }
 }

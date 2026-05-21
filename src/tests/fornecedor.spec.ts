@@ -24,10 +24,10 @@ describe('FornecedorRepository', () => {
     // Esse é o de sucesos
     it('deve retornar fornecedores válidos cadastrados', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome, cnpj) 
+            INSERT INTO fornecedores (nome, cnpj, email) 
             VALUES
-            ('Ativos', '00000000000000'),
-            ('Inativos', '11111111111111');
+            ('Ativos', '00000000000000', 'atvos@example.com'),
+            ('Inativos', '11111111111111', 'inativos@example.com');
         `);
         
         const fornecedores = await fornecedorRepository.buscarFornecedores();
@@ -42,10 +42,10 @@ describe('FornecedorRepository', () => {
     // Validar listagem de todos os registros existentes
     it('deve listar todos os fornecedores cadastrados', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome, cnpj) 
+            INSERT INTO fornecedores (nome, cnpj, email) 
             VALUES
-            ('Ativos', '00000000000000'),
-            ('Inativos', '11111111111111');
+            ('Ativos', '00000000000000', 'atvos@example.com'),
+            ('Inativos', '11111111111111', 'inativos@example.com');
         `);
 
         const fornecedores = await fornecedorRepository.buscarFornecedores();
@@ -57,24 +57,24 @@ describe('FornecedorRepository', () => {
     //payload inválido
     it('não deve permitir cnpj duplicado', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome, cnpj) 
+            INSERT INTO fornecedores (nome, cnpj, email) 
             VALUES
-            ('Ativos', '00000000000000');
+            ('Ativos', '00000000000000', 'atvos@example.com');
         `);
 
         await expect(pool.query(`
-            INSERT INTO fornecedores (nome, cnpj) 
+            INSERT INTO fornecedores (nome, cnpj, email) 
             VALUES
-            ('Ativos 2', '00000000000000');
+            ('Ativos 2', '00000000000000', 'atvos2@example.com');
         `)).rejects.toThrow();
     });
 
     // persistência de dados
     it('deve persistir os dados corretamente', async () => {
         await pool.query(`
-            INSERT INTO fornecedores (nome, cnpj) 
+            INSERT INTO fornecedores (nome, cnpj, email) 
             VALUES
-            ('Ativos', '00000000000000');
+            ('Ativos', '00000000000000', 'atvos@example.com');
         `);
 
         const fornecedores = await fornecedorRepository.buscarFornecedores();
