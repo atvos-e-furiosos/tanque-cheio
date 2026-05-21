@@ -9,7 +9,7 @@
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "ts-node database/migrate.ts",
-    "test": "cross-env NODE_ENV=test jest fornecedor",
+    "test": "cross-env NODE_ENV=test jest --preset ts-jest --runInBand",
     "migratebruno": "tsx migrations/migrate.ts"
   },
   "dependencies": {

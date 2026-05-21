@@ -1,6 +1,5 @@
 # Cadastro de Fornecedores — MVC + Service + Repository
 
-
 Esse é um projeto acadêmico/profissional em Node.js, TypeScript, Express, PostgreSQL, EJS, Jest e Supertest, implementado a partir de um diagrama de sequência do fluxo de cadastro de fornecedor do grupo 1.
 
 
@@ -15,8 +14,6 @@ Esse é um projeto acadêmico/profissional em Node.js, TypeScript, Express, Post
 - Jest
 - Supertest
 - pg
-
-
 
 
 ## 2. Arquitetura
@@ -191,8 +188,6 @@ Nos testes de integração, `SistemaLogService` é mockado com `jest.mock()` par
 npx ts-node src/database/migrate.ts && npx jest src/tests/controllers/fornecedor.integration.spec.ts --preset ts-jest --runInBand
 ```
 ![alt text](image-1.png)
-
-
 
 
 ## 13. Auditoria de segurança básica
