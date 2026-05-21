@@ -185,7 +185,7 @@ Nos testes de integração, `SistemaLogService` é mockado com `jest.mock()` par
 
 ```bash
 # Comando utilizado para rodar as migrações e a suíte de testes de ponta a ponta:
-npx ts-node src/database/migrate.ts && npx jest src/tests/controllers/fornecedor.integration.spec.ts --preset ts-jest --runInBand
+npm test
 ```
 ![alt text](image-1.png)
 
