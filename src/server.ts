@@ -1,8 +1,8 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
-// .env fica na raiz do projeto, um nível acima de src/
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+// .env fica em src/.env (mesma pasta deste arquivo)
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 import { app } from './app';
 
