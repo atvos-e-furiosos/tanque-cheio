@@ -6,7 +6,8 @@
     "build": "tsc",
     "start": "node ../dist/server.js",
     "migrate": "tsx migrations/migrate.ts",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand --testMatch **/tests/**/*.unit.test.ts",
+    "test:integration": "jest --runInBand --runTestsByPath tests/aprovacao.integration.test.ts"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
