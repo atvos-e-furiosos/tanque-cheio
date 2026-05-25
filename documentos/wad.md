@@ -1185,6 +1185,19 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ---
 
+<div align="center">
+  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;Este diagrama representa o fluxo de gerenciamento de contrato. De início, o usuário envia uma requisição para obter o contrato de um fornecedor específico, o Controller a encaminha para o Service que requisitará uma busca por parte do Service. O Service encaminhará a busca ao banco, que retornará o contrato específico se não estiver excluido. Ao chegar no Service, o mesmo verificará a condição de existência do contrato. Caso exista, será retornado sucetivamente (200 OK). Caso contrário, um erro de não encontrado será retornado ao usuário (404 Not Found). 
+&emsp;Ao cadastrar um novo contrato, o usuário envia uma requisição ao Controller com o método POST, especificando o usuário pelo seu ID. O Controller envia uma requisição ao Service com o ID do usuário e os dados do seu contrato para que ele possa validá-los. No caso de dados inválidos, será retornado um erro de validação ao usuário (`400 Bad Request`). O fluxo seguirá para o Repository, que requisitará ao banco salvar os dados do contrato do fornecedor especificado. O banco inserirá os dados na tabela de contratos (`INSERT INTO contratos VALUES (...)`) e retornará sucesso, a ação será logada e o sistema indicará sucesso ao usuário (`201 Created`).` 
+&emsp;Na ação de atualizar informações, o usuário envia uma requisição para alterar as informações de um contrato de um usuário específico (PATCH /usuarios/{id}/contrato) ao Controller, que a envia para o service. O Service será responsável de validar os dados da alteração, se forem incompatíveis será retornado um erro de validação (400) e se forem inexistentes será retornado um erro de não encontrado (404). O fluxo segue para o Repository, que envia a requisição ao banco de dados, que atualizará as informações especificadas utilizando o método `UPDATE contratos SET ... WHERE fornecedor_id = ?`. O banco retornará sucesso e a ação será logada, sendo indicado ao usuário que tudo ocorreu sucetivamente (200 OK).
+&emsp; Por fim, na ação de excluir um contrato, o usuário envia uma requisição ao Controller (`DELETE /fornecedor/{id}/contrato`). O Controller enviará uma requisição ao Service que procederá se o contrato existir, caso contrário um erro de não encontrado (`404: Not Found`) será retornado ao usuário. A requisição será encaminhada ao banco, que alterará a variável `excluido` para `true` no contrato especificado. O sistema indicará sucesso (`200 OK`) e a exclusão será logada assincronamente.
+
+---
+
 &emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
 
 
