@@ -228,16 +228,16 @@ const createTestPool = (): PoolLike => {
 const connectionString = process.env.DATABASE_URL;
 const isLocalDb = connectionString ? /localhost|127\.0\.0\.1/.test(connectionString) : false;
 
-export const pool: Pool | PoolLike = connectionString
-  ? new Pool({
+export const pool: PoolLike = connectionString
+  ? (new Pool({
       connectionString,
       ssl: isLocalDb ? false : { rejectUnauthorized: false },
-    })
+    }) as unknown as PoolLike)
   : process.env.NODE_ENV === 'test'
-  ? createTestPool()
-  : (() => {
-      throw new Error('DATABASE_URL is not defined in the environment variables');
-    })();
+    ? createTestPool()
+    : (() => {
+        throw new Error('DATABASE_URL is not defined in the environment variables');
+      })();
 
 export const query = <T = any>(text: string, params?: any[]): Promise<QueryResult<T>> =>
   pool.query(text, params) as Promise<QueryResult<T>>;

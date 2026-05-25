@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import { UserRepository } from '../repositories/userRepository';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const JWT_SECRET = process.env.JWT_SECRET ?? 'jwt-secret-123';
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '1h';
+const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN ?? '1h') as SignOptions['expiresIn'];
 
 class ServiceError extends Error {
   statusCode: number;

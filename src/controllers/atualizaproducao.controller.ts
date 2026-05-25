@@ -4,6 +4,25 @@ import { AtualizaproducaoService, AuthorizationError, ValidationError, Usuario }
 export class AtualizaproducaoController {
   constructor(private readonly service: AtualizaproducaoService) {}
 
+  listar = async (_req: Request, res: Response): Promise<void> => {
+    const registros = await this.service.listar();
+    res.status(200).json(registros);
+  };
+
+  exibirForm = (_req: Request, res: Response): void => {
+    res.status(200).json({ form: 'atualizaproducao' });
+  };
+
+  criar = async (req: Request, res: Response): Promise<void> => {
+    try {
+      const resultado = await this.service.cadastrar(req.body);
+      res.status(201).json({ sucesso: true, data: resultado });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erro inesperado';
+      res.status(400).json({ erro: message });
+    }
+  };
+
   atualizar = async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
     const usuario = (req as any).user as Usuario | undefined;
