@@ -1,4 +1,4 @@
-import { query, pool } from '../config/database';
+import { query, pool } from '../database/connection';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
 /* eslint-disable @typescript-eslint/no-require-imports */
