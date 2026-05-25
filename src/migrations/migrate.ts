@@ -1,14 +1,3 @@
-
-
-
-
-
-////////////////////////////////////// transferir tudo isso pro migrations dentro de database
-
-
-
-
-
 import { query, pool } from '../config/database';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.

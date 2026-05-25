@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
@@ -5,3 +6,5 @@ module.exports = {
   moduleFileExtensions: ['ts', 'js', 'json'],
   collectCoverageFrom: ['**/*.ts', '!**/*.spec.ts', '!**/node_modules/**'],
 };
+=======
+>>>>>>> parent of 04d4d10 (Merge branch 'feat/testes-automatizados-ponderada' into 'main')

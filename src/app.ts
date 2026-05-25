@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import express from 'express';
 import path from 'path';
 import fazendaRoutes from './routes/fazenda.routes';
@@ -20,3 +21,5 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (_req, res) => res.redirect('/fazendas/novo'));
 app.use(fazendaRoutes);
 app.use(loginRoutes);
+=======
+>>>>>>> parent of 04d4d10 (Merge branch 'feat/testes-automatizados-ponderada' into 'main')
