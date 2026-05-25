@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import { aprovacaoRoutes } from './routes/aprovacaoRoutes';
 import atualizaproducaoRoutes from './routes/atualizaproducao.routes';
 import contratoRoutes from './routes/contrato.routes';
 import dashboardRoutes from './routes/dashboard.routes';
@@ -8,7 +9,7 @@ import fornecedorConsultaRoutes from './routes/fornecedor.routes';
 import loginRoutes from './routes/login.routes';
 import { errorHandler } from './middlewares/errorHandler';
 
-export const app = express();
+const app = express();
 
 app.use((req, _res, next) => {
   console.log(`[SERVER] ${req.method} ${req.path} - Requisicao recebida`);
@@ -22,9 +23,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (_req, res) => {
-  res.json({ ok: true, service: 'gerenciamento-contrato' });
+  res.json({ ok: true, service: 'g01-backend' });
 });
 
+app.use(aprovacaoRoutes);
 app.use(contratoRoutes);
 app.use(loginRoutes);
 app.use(atualizaproducaoRoutes);
@@ -33,3 +35,5 @@ app.use('/fornecedores', fornecedorRoutes);
 app.use(fornecedorConsultaRoutes);
 
 app.use(errorHandler);
+
+export { app };

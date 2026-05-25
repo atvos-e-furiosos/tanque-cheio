@@ -1,15 +1,17 @@
 {
   "name": "gerenciamento-contrato",
   "version": "1.0.0",
-  "description": "Backend de gerenciamento de contratos e fornecedores",
+  "description": "Backend integrado do sistema G01",
   "main": "server.ts",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only server.ts",
     "build": "tsc",
     "start": "node ../dist/server.js",
-    "migrate": "ts-node database/migrate.ts",
-    "migratebruno": "tsx migrations/migrate.ts",
-    "test": "cross-env NODE_ENV=test jest --preset ts-jest --runInBand"
+    "migrate": "tsx migrations/migrate.ts",
+    "migrate:legacy": "ts-node database/migrate.ts",
+    "test": "cross-env NODE_ENV=test jest --preset ts-jest --runInBand",
+    "test:unit": "jest --runInBand --testMatch **/tests/**/*.unit.test.ts",
+    "test:integration": "jest --runInBand --runTestsByPath tests/aprovacao.integration.test.ts"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

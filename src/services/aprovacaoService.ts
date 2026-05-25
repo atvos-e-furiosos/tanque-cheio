@@ -1,0 +1,39 @@
+import { AppError } from '../errors/AppError';
+import { AprovacaoRepository } from '../repositories/aprovacaoRepository';
+import { ProcessarAprovacaoInput, Solicitacao } from '../models/solicitacao';
+
+const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR']);
+
+export class AprovacaoService {
+  constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
+
+  async processar(id: number, input: ProcessarAprovacaoInput): Promise<Solicitacao> {
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError('Id da solicitacao invalido', 400);
+    }
+
+    if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase())) {
+      throw new AppError('Usuario nao autorizado a processar aprovacoes', 403);
+    }
+
+    return this.aprovacaoRepository.withTransaction(async (client) => {
+      const solicitacao = await this.aprovacaoRepository.findById(id, client);
+
+      if (!solicitacao) {
+        throw new AppError('Solicitacao nao encontrada', 404);
+      }
+
+      if (solicitacao.status !== 'PENDENTE') {
+        throw new AppError('Solicitacao ja processada', 409);
+      }
+
+      return this.aprovacaoRepository.processar(
+        id,
+        input.decisao,
+        input.aprovadorId,
+        input.justificativa,
+        client,
+      );
+    });
+  }
+}

@@ -12,17 +12,24 @@ export type QueryResult<T> = {
 
 export type PoolLike = {
   query: <T = any>(text: string, params?: any[]) => Promise<QueryResult<T>>;
+  connect: () => Promise<{
+    query: <T = any>(text: string, params?: any[]) => Promise<QueryResult<T>>;
+    release: () => void;
+  }>;
   end: () => Promise<void>;
+  ended: boolean;
 };
 
 const createTestPool = (): PoolLike => {
   let fornecedorId = 1;
   let contratoId = 1;
   let atualizaId = 1;
+  let solicitacaoId = 1;
   let fornecedores: any[] = [];
   let contratos: any[] = [];
   let usuarios: any[] = [];
   let atualizadados: any[] = [];
+  let solicitacoes: any[] = [];
 
   const createContrato = (params: any[]) => ({
     id: contratoId++,
@@ -35,9 +42,13 @@ const createTestPool = (): PoolLike => {
     created_at: new Date(),
   });
 
-  return {
+  const pool: PoolLike = {
     query: async <T = any>(text: string, params: any[] = []) => {
       const normalizedSql = text.trim().replace(/\s+/g, ' ').toUpperCase();
+
+      if (['BEGIN', 'COMMIT', 'ROLLBACK'].includes(normalizedSql)) {
+        return { rows: [] as T[], rowCount: 0 };
+      }
 
       if (normalizedSql.startsWith('DELETE FROM USUARIOS')) {
         usuarios = [];
@@ -166,6 +177,56 @@ const createTestPool = (): PoolLike => {
         return { rows: [...atualizadados] as T[], rowCount: atualizadados.length };
       }
 
+      if (normalizedSql.startsWith('CREATE TABLE IF NOT EXISTS SOLICITACOES')) {
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('TRUNCATE TABLE SOLICITACOES')) {
+        solicitacoes = [];
+        solicitacaoId = 1;
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO SOLICITACOES')) {
+        const now = new Date();
+        const row = {
+          id: solicitacaoId++,
+          titulo: params[0],
+          descricao: params[1],
+          status: params[2],
+          dados_alteracao: normalizedSql.includes('DADOS_ALTERACAO') ? params[3] : null,
+          alteracoes_aplicadas: null,
+          justificativa: normalizedSql.includes('JUSTIFICATIVA') ? params[3] : null,
+          aprovador_id: null,
+          decidido_em: null,
+          criado_em: now,
+          atualizado_em: now,
+        };
+        solicitacoes.push(row);
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.startsWith('UPDATE SOLICITACOES SET')) {
+        const id = Number(params[3]);
+        const row = solicitacoes.find((item) => item.id === id);
+        if (!row) {
+          return { rows: [] as T[], rowCount: 0 };
+        }
+
+        row.status = params[0];
+        row.aprovador_id = Number(params[1]);
+        row.justificativa = params[2];
+        row.alteracoes_aplicadas = row.status === 'APROVADA' ? row.dados_alteracao : row.alteracoes_aplicadas;
+        row.decidido_em = new Date();
+        row.atualizado_em = new Date();
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('FROM SOLICITACOES') && normalizedSql.includes('WHERE ID = $1')) {
+        const row = solicitacoes.find((item) => item.id === Number(params[0]));
+        return { rows: (row ? [row] : []) as T[], rowCount: row ? 1 : 0 };
+      }
+
       if (normalizedSql.startsWith('TRUNCATE TABLE FORNECEDORES')) {
         fornecedores = [];
         fornecedorId = 1;
@@ -221,8 +282,17 @@ const createTestPool = (): PoolLike => {
 
       return { rows: [] as T[], rowCount: 0 };
     },
-    end: async () => {},
+    connect: async () => ({
+      query: <T = any>(text: string, params?: any[]) => pool.query<T>(text, params),
+      release: () => {},
+    }),
+    end: async () => {
+      pool.ended = true;
+    },
+    ended: false,
   };
+
+  return pool;
 };
 
 const connectionString = process.env.DATABASE_URL;
