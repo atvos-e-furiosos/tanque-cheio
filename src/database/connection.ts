@@ -2,6 +2,7 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import { Pool } from 'pg';
 
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 export type QueryResult<T> = {
@@ -17,9 +18,11 @@ export type PoolLike = {
 const createTestPool = (): PoolLike => {
   let fornecedorId = 1;
   let contratoId = 1;
+  let atualizaId = 1;
   let fornecedores: any[] = [];
   let contratos: any[] = [];
   let usuarios: any[] = [];
+  let atualizadados: any[] = [];
 
   const createContrato = (params: any[]) => ({
     id: contratoId++,
@@ -107,6 +110,62 @@ const createTestPool = (): PoolLike => {
         return { rows: [contrato] as T[], rowCount: 1 };
       }
 
+      if (normalizedSql.startsWith('CREATE TABLE IF NOT EXISTS ATUALIZADADOS')) {
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('DELETE FROM ATUALIZADADOS')) {
+        const ids = params[0] as number[] | undefined;
+        atualizadados = ids ? atualizadados.filter((item) => !ids.includes(item.id)) : [];
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO ATUALIZADADOS') && normalizedSql.includes('VALUES ($1, 80')) {
+        const rows = [
+          { id: Number(params[0]), quantidade: 80, status: 'pendente', observacao: 'registro base' },
+          { id: Number(params[1]), quantidade: 120, status: 'em_andamento', observacao: 'registro para persistencia' },
+        ].map((item) => ({ ...item, created_at: new Date(), updated_at: null }));
+        atualizadados.push(...rows);
+        return { rows: [] as T[], rowCount: rows.length };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO ATUALIZADADOS')) {
+        const row = {
+          id: atualizaId++,
+          quantidade: Number(params[0]),
+          status: params[1],
+          observacao: params[2],
+          created_at: new Date(),
+          updated_at: null,
+        };
+        atualizadados.push(row);
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.startsWith('UPDATE ATUALIZADADOS')) {
+        const id = Number(params[params.length - 1]);
+        const row = atualizadados.find((item) => item.id === id);
+        if (!row) {
+          return { rows: [] as T[], rowCount: 0 };
+        }
+
+        const assignments = text.match(/SET\s+([\s\S]+?)\s+WHERE/i)?.[1].split(',') ?? [];
+        assignments.forEach((assignment, index) => {
+          const field = assignment.split('=')[0].trim();
+          row[field] = params[index];
+        });
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('FROM ATUALIZADADOS') && normalizedSql.includes('WHERE ID = $1')) {
+        const row = atualizadados.find((item) => item.id === Number(params[0]));
+        return { rows: (row ? [row] : []) as T[], rowCount: row ? 1 : 0 };
+      }
+
+      if (normalizedSql.includes('FROM ATUALIZADADOS')) {
+        return { rows: [...atualizadados] as T[], rowCount: atualizadados.length };
+      }
+
       if (normalizedSql.startsWith('TRUNCATE TABLE FORNECEDORES')) {
         fornecedores = [];
         fornecedorId = 1;
@@ -118,7 +177,31 @@ const createTestPool = (): PoolLike => {
         return { rows: (fornecedor ? [fornecedor] : []) as T[], rowCount: fornecedor ? 1 : 0 };
       }
 
+      if (normalizedSql.startsWith('INSERT INTO FORNECEDORES') && params.length === 0) {
+        const matches = [...text.matchAll(/\('([^']*)',\s*'([^']*)',\s*'([^']*)'\)/g)];
+        const rows = matches.map((match) => {
+          if (fornecedores.some((item) => item.cnpj === match[2])) {
+            throw new Error('duplicate key value violates unique constraint');
+          }
+          const fornecedor = {
+            id: fornecedorId++,
+            nome: match[1],
+            cnpj: match[2],
+            email: match[3],
+            telefone: null,
+            endereco: null,
+            created_at: new Date(),
+          };
+          fornecedores.push(fornecedor);
+          return fornecedor;
+        });
+        return { rows: rows as T[], rowCount: rows.length };
+      }
+
       if (normalizedSql.startsWith('INSERT INTO FORNECEDORES')) {
+        if (fornecedores.some((item) => item.cnpj === params[1])) {
+          throw new Error('duplicate key value violates unique constraint');
+        }
         const fornecedor = {
           id: fornecedorId++,
           nome: params[0],
