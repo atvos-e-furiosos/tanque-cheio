@@ -1,5 +1,9 @@
-import 'dotenv/config';
+import path from 'node:path';
+import dotenv from 'dotenv';
 import { Pool } from 'pg';
+
+// .env fica em src/.env (conforme especificação do projeto)
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 export type PoolLike = {
   query: (text: string, params?: any[]) => Promise<{ rows: any[]; rowCount?: number }>;
@@ -17,16 +21,16 @@ const createTestPool = (): PoolLike => ({
 });
 
 const connectionString = process.env.DATABASE_URL;
+const isLocalDb = connectionString ? /localhost|127\.0\.0\.1/.test(connectionString) : false;
 
 export const pool: Pool | PoolLike = connectionString
   ? new Pool({
       connectionString,
-      ssl: {
-        rejectUnauthorized: false,
-      },
+      ssl: isLocalDb ? false : { rejectUnauthorized: false },
     })
   : process.env.NODE_ENV === 'test'
   ? createTestPool()
   : (() => {
-      throw new Error('DATABASE_URL is not defined in the enviroment variables');
+      throw new Error('DATABASE_URL is not defined in the environment variables');
     })();
+
