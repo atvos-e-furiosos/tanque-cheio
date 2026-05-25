@@ -1,0 +1,29 @@
+{
+  "name": "atvos-e-furiosos",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "build": "tsc",
+    "start": "node ../dist/server.js",
+    "migrate": "tsx migrations/migrate.ts",
+    "test": "jest --runInBand --testMatch **/tests/**/*.unit.test.ts",
+    "test:integration": "jest --runInBand --runTestsByPath tests/aprovacao.integration.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.2",
+    "@types/pg": "^8.20.0",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.5",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}
