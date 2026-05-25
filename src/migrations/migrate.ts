@@ -1,4 +1,4 @@
-import { query, pool } from '../config/database';
+import { query, pool } from '../database/connection';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -61,12 +61,12 @@ const runMigrations = async () => {
     // 03 - fornecedor
     // as empresas que fornecem. delete tambem eh soh flag, igual o parceiro.
     await query(`
-      CREATE TABLE IF NOT EXISTS fornecedor (
+      CREATE TABLE IF NOT EXISTS fornecedores (
         id                  SERIAL PRIMARY KEY,
         nome_empresa        VARCHAR(255),
         sigla_empresa       VARCHAR(50),
         cpf                 VARCHAR(14),
-        cnpj                VARCHAR(18),
+        cnpj                VARCHAR(18) UNIQUE,
         telefone            VARCHAR(20),
         email               VARCHAR(255),
         cidade              VARCHAR(100),
