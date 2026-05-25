@@ -4,8 +4,13 @@ import { Pool } from 'pg';
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
+export type QueryResult<T> = {
+  rows: T[];
+  rowCount: number;
+};
+
 export type PoolLike = {
-  query: (text: string, params?: any[]) => Promise<{ rows: any[]; rowCount?: number }>;
+  query: <T = any>(text: string, params?: any[]) => Promise<QueryResult<T>>;
   end: () => Promise<void>;
 };
 
@@ -28,42 +33,44 @@ const createTestPool = (): PoolLike => {
   });
 
   return {
-    query: async (text: string, params: any[] = []) => {
+    query: async <T = any>(text: string, params: any[] = []) => {
       const normalizedSql = text.trim().replace(/\s+/g, ' ').toUpperCase();
 
       if (normalizedSql.startsWith('DELETE FROM USUARIOS')) {
         usuarios = [];
-        return { rows: [], rowCount: 0 };
+        return { rows: [] as T[], rowCount: 0 };
       }
 
       if (normalizedSql.startsWith('INSERT INTO USUARIOS')) {
-        usuarios.push({
-          name: params[0],
-          email: params[1],
-          senha_hash: params[2],
-          permissoes: params[3],
-        });
-        return { rows: [], rowCount: 1 };
+        const [name, email, senha_hash, permissoes] = params;
+        const id = usuarios.length + 1;
+        usuarios.push({ id, name, email, senha_hash, permissoes });
+        return { rows: [] as T[], rowCount: 1 };
       }
 
       if (normalizedSql.startsWith('SELECT COUNT(*) FROM USUARIOS')) {
-        return { rows: [{ count: String(Math.max(usuarios.length, 2)) }], rowCount: 1 };
+        return { rows: [{ count: String(usuarios.length) }] as T[], rowCount: usuarios.length };
+      }
+
+      if (normalizedSql.includes('FROM USUARIOS') && normalizedSql.includes('WHERE EMAIL = $1')) {
+        const user = usuarios.find((record) => record.email === params[0]);
+        return { rows: (user ? [user] : []) as T[], rowCount: user ? 1 : 0 };
       }
 
       if (normalizedSql.startsWith('CREATE TABLE IF NOT EXISTS CONTRATOS')) {
-        return { rows: [], rowCount: 0 };
+        return { rows: [] as T[], rowCount: 0 };
       }
 
       if (normalizedSql.startsWith('TRUNCATE TABLE CONTRATOS')) {
         contratos = [];
         contratoId = 1;
-        return { rows: [], rowCount: 0 };
+        return { rows: [] as T[], rowCount: 0 };
       }
 
       if (normalizedSql.startsWith('INSERT INTO CONTRATOS')) {
         const contrato = createContrato(params);
         contratos.push(contrato);
-        return { rows: [contrato], rowCount: 1 };
+        return { rows: [contrato] as T[], rowCount: 1 };
       }
 
       if (normalizedSql.includes('FROM CONTRATOS') && normalizedSql.includes('WHERE FORNECEDOR_ID = $1')) {
@@ -71,7 +78,10 @@ const createTestPool = (): PoolLike => {
         const filtered = normalizedSql.includes('EXCLUIDO = FALSE')
           ? matches.filter((item) => item.excluido === false)
           : matches;
-        return { rows: filtered.slice(0, normalizedSql.includes('LIMIT 1') ? 1 : filtered.length), rowCount: filtered.length };
+        return {
+          rows: filtered.slice(0, normalizedSql.includes('LIMIT 1') ? 1 : filtered.length) as T[],
+          rowCount: filtered.length,
+        };
       }
 
       if (normalizedSql.startsWith('UPDATE CONTRATOS SET EXCLUIDO = TRUE')) {
@@ -79,14 +89,14 @@ const createTestPool = (): PoolLike => {
         if (contrato) {
           contrato.excluido = true;
         }
-        return { rows: contrato ? [contrato] : [], rowCount: contrato ? 1 : 0 };
+        return { rows: (contrato ? [contrato] : []) as T[], rowCount: contrato ? 1 : 0 };
       }
 
       if (normalizedSql.startsWith('UPDATE CONTRATOS SET')) {
         const id = Number(params[params.length - 1]);
         const contrato = contratos.find((item) => item.id === id && item.excluido === false);
         if (!contrato) {
-          return { rows: [], rowCount: 0 };
+          return { rows: [] as T[], rowCount: 0 };
         }
 
         const assignments = text.match(/SET\s+([\s\S]+?)\s+WHERE/i)?.[1].split(',') ?? [];
@@ -94,18 +104,18 @@ const createTestPool = (): PoolLike => {
           const field = assignment.split('=')[0].trim();
           contrato[field] = params[index];
         });
-        return { rows: [contrato], rowCount: 1 };
+        return { rows: [contrato] as T[], rowCount: 1 };
       }
 
       if (normalizedSql.startsWith('TRUNCATE TABLE FORNECEDORES')) {
         fornecedores = [];
         fornecedorId = 1;
-        return { rows: [], rowCount: 0 };
+        return { rows: [] as T[], rowCount: 0 };
       }
 
       if (normalizedSql.includes('FROM FORNECEDORES') && normalizedSql.includes('WHERE CNPJ = $1')) {
         const fornecedor = fornecedores.find((item) => item.cnpj === params[0]);
-        return { rows: fornecedor ? [fornecedor] : [], rowCount: fornecedor ? 1 : 0 };
+        return { rows: (fornecedor ? [fornecedor] : []) as T[], rowCount: fornecedor ? 1 : 0 };
       }
 
       if (normalizedSql.startsWith('INSERT INTO FORNECEDORES')) {
@@ -119,14 +129,14 @@ const createTestPool = (): PoolLike => {
           created_at: new Date(),
         };
         fornecedores.push(fornecedor);
-        return { rows: [fornecedor], rowCount: 1 };
+        return { rows: [fornecedor] as T[], rowCount: 1 };
       }
 
       if (normalizedSql.includes('FROM FORNECEDORES')) {
-        return { rows: [...fornecedores], rowCount: fornecedores.length };
+        return { rows: [...fornecedores] as T[], rowCount: fornecedores.length };
       }
 
-      return { rows: [], rowCount: 0 };
+      return { rows: [] as T[], rowCount: 0 };
     },
     end: async () => {},
   };
@@ -146,9 +156,7 @@ export const pool: Pool | PoolLike = connectionString
       throw new Error('DATABASE_URL is not defined in the environment variables');
     })();
 
-export const query = <T = any>(
-  text: string,
-  params?: any[],
-): Promise<{ rows: T[]; rowCount?: number }> => pool.query(text, params) as Promise<{ rows: T[]; rowCount?: number }>;
+export const query = <T = any>(text: string, params?: any[]): Promise<QueryResult<T>> =>
+  pool.query(text, params) as Promise<QueryResult<T>>;
 
 export default pool;

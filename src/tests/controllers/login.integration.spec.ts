@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import { app } from '../../app';
 import { pool } from '../../database/connection';
@@ -8,15 +9,16 @@ describe('Login Integration - Fase Red', () => {
   const seededUser = {
     name: 'Usuário de Teste',
     email: 'teste@teste.com',
-    senha_hash: '$2b$10$abcdefghijklmnopqrstuv1234567890abcdefghi',
     permissoes: 'user',
   };
+  const validPassword = 'senha123';
 
   beforeEach(async () => {
     await pool.query('DELETE FROM usuarios');
+    const senha_hash = await bcrypt.hash(validPassword, 10);
     await pool.query(
       'INSERT INTO usuarios (name, email, senha_hash, permissoes) VALUES ($1, $2, $3, $4)',
-      [seededUser.name, seededUser.email, seededUser.senha_hash, seededUser.permissoes]
+      [seededUser.name, seededUser.email, senha_hash, seededUser.permissoes]
     );
   });
 
@@ -27,7 +29,7 @@ describe('Login Integration - Fase Red', () => {
   it('deve retornar 200 OK quando login for bem-sucedido', async () => {
     const response = await request(app)
       .post('/login')
-      .send({ email: seededUser.email, senha: 'senha123' });
+      .send({ email: seededUser.email, senha: validPassword });
 
     expect(response.status).toBe(200);
     expect(response.body).toHaveProperty('token');
@@ -53,6 +55,6 @@ describe('Login Integration - Fase Red', () => {
 
   it('deve validar persistência no banco de dados antes do login', async () => {
     const result = await pool.query('SELECT COUNT(*) FROM usuarios');
-    expect(result.rows[0].count).toBe('2');
+    expect(result.rows[0].count).toBe('1');
   });
 });
