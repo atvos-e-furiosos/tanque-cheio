@@ -1,0 +1,89 @@
+<%- include('../partials/header', { title: 'Contratos' }) %>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="eyebrow">Contratos</p>
+    <h1>Consultar contrato por fornecedor</h1>
+    <p>Informe o ID do fornecedor para localizar o contrato ativo mais recente.</p>
+  </section>
+
+  <section class="panel">
+    <form class="search-form" action="/contratos" method="GET">
+      <label for="fornecedorId">ID do fornecedor</label>
+      <div class="inline-fields">
+        <input
+          id="fornecedorId"
+          name="fornecedorId"
+          type="number"
+          min="1"
+          value="<%= fornecedorId || '' %>"
+          placeholder="Ex.: 1"
+          required
+        >
+        <button class="button button-primary" type="submit">Buscar</button>
+      </div>
+    </form>
+  </section>
+
+  <% if (typeof success !== 'undefined' && success) { %>
+    <p class="alert alert-success">Operação realizada com sucesso.</p>
+  <% } %>
+
+  <% if (error) { %>
+    <p class="alert alert-error"><%= error %></p>
+    <% if (fornecedorId) { %>
+      <a class="button button-secondary" href="/contratos/fornecedor/<%= fornecedorId %>/novo">
+        Cadastrar contrato para este fornecedor
+      </a>
+    <% } %>
+  <% } %>
+
+  <% if (contrato) { %>
+    <section class="contract-card">
+      <div>
+        <p class="eyebrow">Fornecedor #<%= contrato.fornecedor_id %></p>
+        <h2><%= contrato.descricao %></h2>
+      </div>
+
+      <dl class="details-grid">
+        <div>
+          <dt>ID do contrato</dt>
+          <dd><%= contrato.id %></dd>
+        </div>
+        <div>
+          <dt>Valor</dt>
+          <dd>R$ <%= Number(contrato.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %></dd>
+        </div>
+        <div>
+          <dt>Data de início</dt>
+          <dd><%= contrato.data_inicio %></dd>
+        </div>
+        <div>
+          <dt>Data de fim</dt>
+          <dd><%= contrato.data_fim %></dd>
+        </div>
+      </dl>
+
+      <div class="actions-row">
+        <a class="button button-secondary" href="/contratos/fornecedor/<%= contrato.fornecedor_id %>/editar">
+          Editar contrato
+        </a>
+        <form action="/contratos/fornecedor/<%= contrato.fornecedor_id %>/excluir" method="POST">
+          <button class="button button-danger" type="submit">
+            Excluir contrato
+          </button>
+        </form>
+      </div>
+    </section>
+  <% } else if (!error && fornecedorId) { %>
+    <section class="empty-state">
+      <h2>Nenhum contrato encontrado</h2>
+      <p>Cadastre um novo contrato para o fornecedor informado.</p>
+      <a class="button button-primary" href="/contratos/fornecedor/<%= fornecedorId %>/novo">
+        Novo contrato
+      </a>
+    </section>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>
