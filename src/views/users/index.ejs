@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<main>
+  <h1>Contratos</h1>
+  <ul>
+    <% users.forEach(u => { %>
+      <li><%= u.nome %></li>
+    <% }) %>
+  </ul>
+</main>
+
+<%- include('../partials/footer') %>
