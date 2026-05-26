@@ -6,6 +6,7 @@ import contratoRoutes from './routes/contrato.routes';
 import dashboardRoutes from './routes/dashboard.routes';
 import fornecedorRoutes from './routes/FornecedorRoutes';
 import fornecedorConsultaRoutes from './routes/fornecedor.routes';
+import parceiroRoutes from './routes/parceiro.routes';
 import loginRoutes from './routes/login.routes';
 import { errorHandler } from './middlewares/errorHandler';
 
@@ -33,7 +34,7 @@ app.use(atualizaproducaoRoutes);
 app.use(dashboardRoutes);
 app.use('/fornecedores', fornecedorRoutes);
 app.use(fornecedorConsultaRoutes);
-
+app.use(parceiroRoutes);
 app.use(errorHandler);
 
 export { app };
