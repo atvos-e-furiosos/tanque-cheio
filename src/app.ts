@@ -23,7 +23,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (_req, res) => {
-  res.json({ ok: true, service: 'g01-backend' });
+  res.redirect('/fornecedores');
 });
 
 app.use(aprovacaoRoutes);

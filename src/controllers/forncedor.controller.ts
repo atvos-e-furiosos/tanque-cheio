@@ -8,7 +8,8 @@ export class FornecedorController {
 
         try{
             const fornecedores = await this.fornecedorService.listarFornecedores();
-            res.json(fornecedores);
+            res.render('fornecedores/index', { fornecedores });
+            console.log('Fornecedores listados com sucesso: \n' + fornecedores);
         }
         catch(error){
             console.error('Erro ao listar fornecedores:', error);
