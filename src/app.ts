@@ -10,7 +10,7 @@ import notificacaoRoutes from './routes/notificacao.routes';
 import relatorioRoutes from './routes/relatorio.routes';
 import { errorHandler } from './middlewares/errorHandler';
 
-export const app = express();
+const app = express();
 
 // 1. Diz ao Express qual engine usar para qualquer res.render(...)
 app.set('view engine', 'ejs');
@@ -29,6 +29,7 @@ app.get('/', (_req, res) => {
   res.render('home');
 });
 
+app.use(aprovacaoRoutes);
 app.use(contratoRoutes);
 app.use(entidadeRoutes);
 app.use(interacaoRoutes);
@@ -39,3 +40,5 @@ app.use(relatorioRoutes);
 app.use(notificacaoRoutes);
 
 app.use(errorHandler);
+
+export { app };

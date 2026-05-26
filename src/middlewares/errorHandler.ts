@@ -1,23 +1,31 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { AppError } from '../errors/AppError';
 
 export function errorHandler(
-  err: Error,
-  _req: Request,
-  res: Response,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _next: NextFunction
+  error: Error,
+  _request: Request,
+  response: Response,
+  _next: NextFunction,
 ): void {
-  if (err instanceof AppError) {
-    res.status(err.statusCode).json({
-      error: err.name,
-      message: err.message,
+  if (error instanceof AppError) {
+    if (error.code === 'APP_ERROR') {
+      response.status(error.statusCode).json({
+        error: error.message,
+      });
+      return;
+    }
+
+    response.status(error.statusCode).json({
+      error: error.name,
+      message: error.message,
+      code: error.code,
     });
     return;
   }
 
-  console.error('[Erro não tratado]', err);
-  res.status(500).json({
+  console.error('[Erro nao tratado]', error);
+
+  response.status(500).json({
     error: 'InternalServerError',
     message: 'Erro interno do servidor',
   });
