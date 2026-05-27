@@ -1,6 +1,6 @@
 import { atualizaproducaoRepository } from '../repositories/atualizaproducao.repository';
 import { atualizaproducao, NovaAtualizadados, AtualizadadosAtualizar } from '../models/atualizaproducao.model';
-import { registrarAtualizacao } from './sistemalog.service';
+import { registrarAtualizacao } from './SistemaLog.service';
 
 export class AuthorizationError extends Error {
   message: string;
