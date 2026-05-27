@@ -1209,7 +1209,39 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-_Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto._
+
+#### padrões de projeto aplicados 
+O desenvolvimento do backend adotou padrões de projeto consolidados, selecionados com base em necessidades concretas do sistema de gestão de parceiros e fornecedores da Atvos. Cada padrão é descrito abaixo com sua definição, a necessidade que o motivou e a forma como foi implementado na aplicação.
+
+Repository (padrão estrutural)
+ O padrão Repository cria uma camada de abstração entre a lógica de negócio e o mecanismo de persistência, expondo uma interface orientada ao domínio em vez de instruções SQL brutas.
+ No sistema, todos os acessos ao banco de dados SQLite são realizados exclusivamente por meio de classes Repository (ParceirosRepository, FornecedoresRepository, UsuárioRepository, AuditoriaRepository). Nenhuma query SQL é escrita fora dessas classes. Isso foi adotado porque o projeto exige múltiplas operações de busca filtrada (por nome, CPF/CNPJ, responsável, status), que precisariam ser replicadas em diferentes pontos da aplicação caso não houvesse centralização. Com o Repository, o ParceirosService chama parceirosRepository.findByFiltros(filtros) sem conhecer nenhum detalhe do SQLite. A troca futura do banco de dados, caso necessária, exigiria alteração apenas nessa camada.
+
+Middleware chain (padrão comportamental)
+ O padrão Middleware Chain organiza o processamento de uma requisição como uma sequência de funções independentes, cada uma podendo interromper o fluxo ou passá-lo adiante.
+ O Express.js aplica nativamente esse padrão. No sistema, toda requisição a uma rota protegida passa obrigatoriamente por dois middlewares antes de atingir o controller: autenticarToken (verifica o JWT e rejeita com 401 se ausente ou inválido) e verificarPerfil (valida se o perfil do usuário tem permissão para aquela rota, retornando 403 caso contrário). Esse encadeamento foi escolhido para implementar o controle de acesso baseado em perfil (RBAC) exigido pela RN03 sem duplicar a lógica de autorização dentro de cada controller. Qualquer nova rota protegida reutiliza os mesmos middlewares sem modificação.
+
+Strategy (padrão comportamental)
+ O padrão Strategy define uma família de algoritmos intercambiáveis, encapsulando cada um em uma classe separada, de forma que possam ser substituídos sem alterar o código que os utiliza.
+ O sistema gerencia dois tipos de entidade distintos com regras de validação próprias: parceiros (pessoa física ou jurídica vinculados por contrato de arrendamento) e fornecedores (pessoa física ou jurídica que fornecem cana-de-açúcar). Ambos exigem validação de CPF/CNPJ único (RN06), associação a responsável ativo (RN07) e geração de trilha de auditoria (RN10), mas com campos e regras específicas que diferem entre si. O padrão Strategy foi aplicado ao isolar essas regras em ParceirosValidationStrategy e FornecedoresValidationStrategy, ambas implementando a mesma interface IValidationStrategy. O AprovaçãoService, ao processar uma solicitação, seleciona a estratégia adequada com base no tipo de entidade sem precisar de blocos if/else espalhados.
+
+Singleton (padrão criacional)
+ O padrão Singleton garante que uma classe tenha apenas uma instância durante todo o ciclo de vida da aplicação, fornecendo um ponto de acesso global a esse objeto.
+ A conexão com o banco de dados SQLite é um recurso que deve ser compartilhado por todos os Repositories sem ser recriado a cada operação. A criação de múltiplas conexões simultâneas no SQLite pode causar erros de lock de arquivo, comprometendo diretamente o RNF-CONF-01 (confiabilidade, zero perda de dados). O módulo database.js exporta uma única instância da conexão, criada na inicialização do servidor e reutilizada em toda a aplicação. O Node.js, por seu sistema de cache de módulos (require), garante naturalmente o comportamento Singleton: o módulo é executado apenas uma vez, independentemente de quantas vezes for importado.
+
+Observer (padrão comportamental)
+ O padrão Observer define uma dependência de um-para-muitos entre objetos, de forma que quando um objeto muda de estado, todos os seus dependentes são notificados e atualizados automaticamente.
+ O sistema exige rastreabilidade total de alterações (RN10: toda alteração de cadastro deve gerar trilha de auditoria imutável) e notificação ao solicitante após decisões no fluxo de aprovação (RN14). Acionar essas responsabilidades diretamente dentro do ParceirosService ou do AprovaçãoService os tornaria excessivamente acoplados ao módulo de auditoria e ao módulo de notificações. Com o Observer, os services publicam eventos (parceiro.atualizado, aprovacao.concluida) por meio de um EventEmitter. O AuditoriaService e o NotificacaoService são os observadores registrados para esses eventos, executando seus registros de forma independente. Isso garante que a lógica de negócio principal permaneça coesa e que novos observadores (como um futuro módulo de e-mail ou webhook) possam ser adicionados sem modificar os services existentes.
+
+
+
+  <sub> padroes de projeto aplicados no beckend </sub>
+  <img img src="assets/padroes_projeto_visao_geral.svg">
+  <br>
+  <sub>Fonte: claude (2026).</sub>
+
+</div>
+
 
 ## 3.3. Wireframes (sprint 2)
 
