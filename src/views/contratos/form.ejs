@@ -1,0 +1,79 @@
+<%- include('../partials/header', { title: mode === 'edit' ? 'Editar contrato' : 'Novo contrato' }) %>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="eyebrow">Fornecedor #<%= fornecedorId %></p>
+    <h1><%= mode === 'edit' ? 'Editar contrato' : 'Cadastrar contrato' %></h1>
+    <p>
+      Preencha os dados do contrato. A data final deve ser posterior à data inicial.
+    </p>
+  </section>
+
+  <% if (error) { %>
+    <p class="alert alert-error"><%= error %></p>
+  <% } %>
+
+  <section class="panel">
+    <form
+      class="contract-form"
+      action="<%= mode === 'edit' ? `/contratos/fornecedor/${fornecedorId}/atualizar` : `/contratos/fornecedor/${fornecedorId}` %>"
+      method="POST"
+    >
+      <label for="descricao">Descrição</label>
+      <input
+        id="descricao"
+        name="descricao"
+        type="text"
+        value="<%= contrato && contrato.descricao ? contrato.descricao : '' %>"
+        placeholder="Contrato de prestação de serviço"
+        required
+      >
+
+      <label for="valor">Valor</label>
+      <input
+        id="valor"
+        name="valor"
+        type="number"
+        min="0.01"
+        step="0.01"
+        value="<%= contrato && contrato.valor ? contrato.valor : '' %>"
+        placeholder="1000.00"
+        required
+      >
+
+      <div class="form-grid">
+        <div>
+          <label for="data_inicio">Data de início</label>
+          <input
+            id="data_inicio"
+            name="data_inicio"
+            type="date"
+            value="<%= contrato && contrato.data_inicio ? String(contrato.data_inicio).slice(0, 10) : '' %>"
+            required
+          >
+        </div>
+        <div>
+          <label for="data_fim">Data de fim</label>
+          <input
+            id="data_fim"
+            name="data_fim"
+            type="date"
+            value="<%= contrato && contrato.data_fim ? String(contrato.data_fim).slice(0, 10) : '' %>"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="button button-primary" type="submit">
+          <%= mode === 'edit' ? 'Salvar alterações' : 'Cadastrar contrato' %>
+        </button>
+        <a class="button button-secondary" href="/contratos?fornecedorId=<%= fornecedorId %>">
+          Voltar
+        </a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

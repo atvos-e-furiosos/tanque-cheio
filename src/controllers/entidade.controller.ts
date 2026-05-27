@@ -1,0 +1,36 @@
+import { Request, Response, NextFunction } from 'express';
+import { EntidadeTipo } from '../repositories/entidade.repository';
+import { EntidadeService } from '../services/entidade.service';
+
+function usuarioId(req: Request): number | null {
+  const id = Number(req.header('x-usuario-id'));
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+function controllerFor(tipo: EntidadeTipo) {
+  return {
+    async atualizar(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body);
+        res.status(200).json({ data });
+      } catch (error) {
+        next(error);
+      }
+    },
+
+    async excluir(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const data = await EntidadeService.excluir(tipo, Number(req.params.id), usuarioId(req));
+        res.status(200).json({
+          mensagem: 'Registro excluído logicamente',
+          data,
+        });
+      } catch (error) {
+        next(error);
+      }
+    },
+  };
+}
+
+export const ParceiroController = controllerFor('parceiro');
+export const FornecedorCrudController = controllerFor('fornecedores');

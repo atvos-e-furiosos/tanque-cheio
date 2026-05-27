@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { AppError } from '../errors/AppError';
-import { FornecedorService } from '../services/FornecedorService';
+import { FornecedorService } from '../services/fornecedor.service';
 
 
 export class FornecedorController {
