@@ -549,22 +549,33 @@
 <div align="center">
 <sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                          | RF associado        |
-| ---- | ---------------------------------------------------------------------------------- | ------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                    | RF001, RF004        |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.          | RF001               |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).      | RF002               |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.          | RF003, RF004        |
-| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                   | RF004               |
-| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.    | RF005, RF006        |
-| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.     | RF005, RF006, RF008 |
-| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.        | RF009               |
-| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.            | RF010               |
-| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                | RF011               |
-| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.              | RF013               |
-| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa. | RF004, RF013        |
-| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.     | RF012, RF014        |
-| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.    | RF015               |
+| ID   | Descrição                                                                                 | RF associado              |
+| ---- | ----------------------------------------------------------------------------------------- | ------------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                           | RF001, RF004             |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                 | RF001                    |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).             | RF002                    |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                 | RF003, RF004             |
+| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                     | RF004                    |
+| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.          | RF005, RF006             |
+| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.     | RF007, RF008, RF015      |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.          | RF007, RF008, RF013      |
+| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                     | RF016                    |
+| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.      | RF014                    |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.        | RF009, RF014             |
+| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.           | RF017, RF018             |
+| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                       | RF019                    |
+| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.           | RF020                    |
+| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.         | RF009, RF021, RF024      |
+| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.             | RF010                    |
+| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                     | RF022                    |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.               | RF023                    |
+| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022      |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                   | RF018, RF022             |
+| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.            | RF021, RF024             |
+| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                  | RF024                    |
+| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                   | RF019                    |
+| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.              | RF006                    |
+| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.      | RF025                    |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
