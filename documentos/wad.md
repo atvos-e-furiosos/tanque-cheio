@@ -508,23 +508,33 @@
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                | Prioridade | Status    |
-| ----- | ------------------------------------------------------------------------ | ---------- | --------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                   | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).    | Alta       | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
-| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
-| RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
-| RF006 | O sistema deve permitir cadastro de fornecedores.                        | Alta       | Planejado |
-| RF007 | O sistema deve permitir consulta/listagem com busca e filtros.           | Alta       | Planejado |
-| RF008 | O sistema deve permitir edição de parceiros e fornecedores.              | Alta       | Planejado |
-| RF009 | O sistema deve permitir exclusão de registros conforme perfil permitido. | Média      | Planejado |
-| RF010 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.   | Alta       | Planejado |
-| RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
-| RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
-| RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
-| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).    | Média      | Planejado |
-| RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
+| ID    | Descrição                                                                 | Prioridade | Status    |
+| ----- | ------------------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                    | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).     | Alta       | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.              | Alta       | Planejado |
+| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.       | Alta       | Planejado |
+| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado.        | Média      | Planejado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout).                  | Média      | Planejado |
+| RF007 | O sistema deve permitir cadastro de parceiros.                            | Alta       | Planejado |
+| RF008 | O sistema deve permitir cadastro de fornecedores.                         | Alta       | Planejado |
+| RF009 | O sistema deve permitir consulta/listagem com busca textual e filtros.    | Alta       | Planejado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens.              | Média      | Planejado |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros.              | Alta       | Planejado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores.           | Alta       | Planejado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores.               | Alta       | Planejado |
+| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil permitido. | Média | Planejado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.       | Alta       | Planejado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência.         | Alta       | Planejado |
+| RF017 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.    | Alta       | Planejado |
+| RF018 | O sistema deve exibir histórico de interações por entidade.               | Média      | Planejado |
+| RF019 | O sistema deve exibir histórico/auditoria de alterações por registro.     | Alta       | Planejado |
+| RF020 | O sistema deve registrar logs de autenticação e acessos inválidos.        | Média      | Planejado |
+| RF021 | O sistema deve apresentar dashboard executivo com KPIs operacionais.      | Média      | Planejado |
+| RF022 | O sistema deve suportar fluxo de aprovação de alterações críticas.        | Média      | Planejado |
+| RF023 | O sistema deve permitir visualização de solicitações pendentes de aprovação. | Média   | Planejado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).     | Média      | Planejado |
+| RF025 | O sistema deve notificar o solicitante após decisão de aprovação.         | Baixa      | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
