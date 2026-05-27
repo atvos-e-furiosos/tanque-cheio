@@ -1,28 +1,91 @@
-import { pool } from '../database/connection';
+import { Pool, PoolClient } from 'pg';
+import { pool } from '../config/database';
+import { DecisaoAprovacao, Solicitacao } from '../models/solicitacao';
 
-export const AprovacaoRepository = {
-  async listar() {
-    const { rows } = await pool.query(
-      `SELECT *
-       FROM aprovacao
-       ORDER BY solicitado_em DESC`,
+export class AprovacaoRepository {
+  constructor(private readonly connectionPool: Pool = pool) {}
+
+  async findById(id: number, client?: PoolClient): Promise<Solicitacao | null> {
+    const database = client ?? this.connectionPool;
+    const result = await database.query<Solicitacao>(
+      `
+        SELECT
+          id,
+          titulo,
+          descricao,
+          status,
+          dados_alteracao,
+          alteracoes_aplicadas,
+          justificativa,
+          aprovador_id,
+          decidido_em,
+          criado_em,
+          atualizado_em
+        FROM solicitacoes
+        WHERE id = $1
+      `,
+      [id],
     );
-    return rows;
-  },
 
-  async buscarPorId(id: number) {
-    const { rows } = await pool.query('SELECT * FROM aprovacao WHERE id = $1', [id]);
-    return rows[0] ?? { id, status: 'nao_encontrado' };
-  },
+    return result.rows[0] ?? null;
+  }
 
-  async decidir(id: number, dados: { status: string; justificativa?: string; decisor_id: number | null }) {
-    const { rows } = await pool.query(
-      `UPDATE aprovacao
-       SET status = $1, justificativa = $2, decisor_id = $3, decidido_em = NOW()
-       WHERE id = $4
-       RETURNING *`,
-      [dados.status, dados.justificativa ?? null, dados.decisor_id, id],
+  async processar(
+    id: number,
+    decisao: DecisaoAprovacao,
+    aprovadorId: number,
+    justificativa?: string,
+    client?: PoolClient,
+  ): Promise<Solicitacao> {
+    const database = client ?? this.connectionPool;
+    const status = decisao === 'APROVAR' ? 'APROVADA' : 'REJEITADA';
+
+    const result = await database.query<Solicitacao>(
+      `
+        UPDATE solicitacoes
+        SET
+          status = $1,
+          aprovador_id = $2,
+          justificativa = $3,
+          alteracoes_aplicadas = CASE
+            WHEN $1 = 'APROVADA' THEN dados_alteracao
+            ELSE alteracoes_aplicadas
+          END,
+          decidido_em = NOW(),
+          atualizado_em = NOW()
+        WHERE id = $4
+        RETURNING
+          id,
+          titulo,
+          descricao,
+          status,
+          dados_alteracao,
+          alteracoes_aplicadas,
+          justificativa,
+          aprovador_id,
+          decidido_em,
+          criado_em,
+          atualizado_em
+      `,
+      [status, aprovadorId, justificativa ?? null, id],
     );
-    return rows[0] ?? { id, ...dados, decidido_em: new Date() };
-  },
-};
+
+    return result.rows[0];
+  }
+
+  async withTransaction<T>(callback: (client: PoolClient) => Promise<T>): Promise<T> {
+    const client = await this.connectionPool.connect();
+
+    try {
+      await client.query('BEGIN');
+      const result = await callback(client);
+      await client.query('COMMIT');
+      return result;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+}

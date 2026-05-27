@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 
-jest.mock('../../services/SistemaLog.service', () => ({
+jest.mock('../../services/sistemalog.service', () => ({
   registrarAtualizacao: jest.fn().mockResolvedValue(undefined),
 }));
 
@@ -11,7 +11,7 @@ import {
   AtualizaproducaoService,
   Usuario,
 } from '../../services/atualizaproducao.service';
-import { registrarAtualizacao } from '../../services/SistemaLog.service';
+import { registrarAtualizacao } from '../../services/sistemalog.service';
 
 type RespostaCapturada = Response & {
   statusCodeCapturado?: number;

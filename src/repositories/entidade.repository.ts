@@ -31,6 +31,7 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
     'responsavel_id',
   ],
   fornecedores: [
+    'nome',
     'nome_empresa',
     'sigla_empresa',
     'cpf',
@@ -55,12 +56,49 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
 };
 
 export const EntidadeRepository = {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+    const table = allowedTables[tipo];
+    const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
+    
+    if (fields.length === 0) {
+      throw new Error('Nenhum dado válido fornecido para cadastro');
+    }
+
+    const placeholders = fields.map((_, index) => `$${index + 1}`);
+    const values = fields.map((field) => dados[field]);
+
+    const { rows } = await pool.query<Record<string, unknown>>(
+      `INSERT INTO ${table} (${fields.join(', ')})
+       VALUES (${placeholders.join(', ')})
+       RETURNING *`,
+      values,
+    );
+
+    return rows[0];
+  },
+
+  async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}) {
+    const table = allowedTables[tipo];
+    let query = `SELECT * FROM ${table} WHERE deletado = false`;
+    const values: unknown[] = [];
+    
+    // Filtros básicos
+    const filterKeys = Object.keys(filtros).filter(k => allowedFields[tipo].includes(k));
+    filterKeys.forEach((key, index) => {
+      values.push(filtros[key]);
+      query += ` AND ${key} = $${index + 1}`;
+    });
+
+    const { rows } = await pool.query<Record<string, unknown>>(query, values);
+    return rows;
+  },
+
   async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
 
     if (fields.length === 0) {
-      const { rows } = await pool.query(
+      const { rows } = await pool.query<Record<string, unknown>>(
         `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
         [id],
       );
@@ -71,7 +109,7 @@ export const EntidadeRepository = {
     const values = fields.map((field) => dados[field]);
     values.push(id);
 
-    const { rows } = await pool.query(
+    const { rows } = await pool.query<Record<string, unknown>>(
       `UPDATE ${table}
        SET ${assignments.join(', ')}, atualizado_em = NOW()
        WHERE id = $${values.length} AND deletado = false
@@ -84,7 +122,7 @@ export const EntidadeRepository = {
 
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {
     const table = allowedTables[tipo];
-    const { rows } = await pool.query(
+    const { rows } = await pool.query<Record<string, unknown>>(
       `UPDATE ${table}
        SET deletado = true, deletado_em = NOW(), deletado_por = $1, atualizado_em = NOW()
        WHERE id = $2 AND deletado = false

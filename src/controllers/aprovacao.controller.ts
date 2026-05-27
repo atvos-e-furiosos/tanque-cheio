@@ -1,36 +1,48 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { AppError } from '../errors/AppError';
 import { AprovacaoService } from '../services/aprovacao.service';
+import { DecisaoAprovacao } from '../models/solicitacao';
 
-function usuarioId(req: Request): number | null {
-  const id = Number(req.header('x-usuario-id'));
-  return Number.isInteger(id) && id > 0 ? id : null;
+export class AprovacaoController {
+  constructor(private readonly aprovacaoService = new AprovacaoService()) {}
+
+  processar = async (request: Request, response: Response, next: NextFunction) => {
+    try {
+      const id = Number(request.params.id);
+      const decisao = request.body?.decisao as DecisaoAprovacao | undefined;
+      const justificativa = request.body?.justificativa;
+      const aprovadorId = Number(request.header('x-usuario-id'));
+      const perfilUsuario = request.header('x-usuario-perfil') ?? '';
+
+      if (!decisao || !['APROVAR', 'REJEITAR'].includes(decisao)) {
+        throw new AppError('Campo decisao deve ser APROVAR ou REJEITAR', 400);
+      }
+
+      if (!Number.isInteger(aprovadorId) || aprovadorId <= 0) {
+        throw new AppError('Cabecalho x-usuario-id e obrigatorio', 400);
+      }
+
+      if (!perfilUsuario.trim()) {
+        throw new AppError('Cabecalho x-usuario-perfil e obrigatorio', 400);
+      }
+
+      if (
+        decisao === 'REJEITAR' &&
+        (typeof justificativa !== 'string' || justificativa.trim().length === 0)
+      ) {
+        throw new AppError('Justificativa e obrigatoria para rejeicao', 400);
+      }
+
+      const solicitacao = await this.aprovacaoService.processar(id, {
+        decisao,
+        justificativa: typeof justificativa === 'string' ? justificativa.trim() : undefined,
+        aprovadorId,
+        perfilUsuario,
+      });
+
+      return response.status(200).json({ data: solicitacao });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
-
-export const AprovacaoController = {
-  async listar(_req: Request, res: Response, next: NextFunction): Promise<void> {
-    try {
-      const data = await AprovacaoService.listar();
-      res.status(200).json({ data });
-    } catch (error) {
-      next(error);
-    }
-  },
-
-  async buscar(req: Request, res: Response, next: NextFunction): Promise<void> {
-    try {
-      const data = await AprovacaoService.buscarPorId(Number(req.params.id));
-      res.status(200).json({ data });
-    } catch (error) {
-      next(error);
-    }
-  },
-
-  async decidir(req: Request, res: Response, next: NextFunction): Promise<void> {
-    try {
-      const data = await AprovacaoService.decidir(Number(req.params.id), req.body, usuarioId(req));
-      res.status(200).json({ data });
-    } catch (error) {
-      next(error);
-    }
-  },
-};

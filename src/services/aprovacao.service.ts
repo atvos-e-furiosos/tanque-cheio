@@ -1,43 +1,39 @@
-import { NotFoundError, ValidationError } from '../errors/AppError';
+import { AppError } from '../errors/AppError';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
+import { ProcessarAprovacaoInput, Solicitacao } from '../models/solicitacao';
 
-const statuses = new Set(['pendente', 'aprovado', 'recusado']);
+const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR']);
 
-function validarId(id: number): void {
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new ValidationError('id inválido');
+export class AprovacaoService {
+  constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
+
+  async processar(id: number, input: ProcessarAprovacaoInput): Promise<Solicitacao> {
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError('Id da solicitacao invalido', 400);
+    }
+
+    if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase())) {
+      throw new AppError('Usuario nao autorizado a processar aprovacoes', 403);
+    }
+
+    return this.aprovacaoRepository.withTransaction(async (client) => {
+      const solicitacao = await this.aprovacaoRepository.findById(id, client);
+
+      if (!solicitacao) {
+        throw new AppError('Solicitacao nao encontrada', 404);
+      }
+
+      if (solicitacao.status !== 'PENDENTE') {
+        throw new AppError('Solicitacao ja processada', 409);
+      }
+
+      return this.aprovacaoRepository.processar(
+        id,
+        input.decisao,
+        input.aprovadorId,
+        input.justificativa,
+        client,
+      );
+    });
   }
 }
-
-export const AprovacaoService = {
-  listar() {
-    return AprovacaoRepository.listar();
-  },
-
-  async buscarPorId(id: number) {
-    validarId(id);
-    const aprovacao = await AprovacaoRepository.buscarPorId(id);
-    if (!aprovacao) {
-      throw new NotFoundError('Aprovação não encontrada');
-    }
-    return aprovacao;
-  },
-
-  async decidir(id: number, body: Record<string, unknown>, decisorId: number | null) {
-    validarId(id);
-    const status = String(body.status ?? '').trim().toLowerCase();
-    if (!statuses.has(status) || status === 'pendente') {
-      throw new ValidationError('status deve ser aprovado ou recusado');
-    }
-
-    return AprovacaoRepository.decidir(id, {
-      status,
-      justificativa: body.justificativa
-        ? String(body.justificativa)
-        : body.observacao
-          ? String(body.observacao)
-          : undefined,
-      decisor_id: decisorId,
-    });
-  },
-};
