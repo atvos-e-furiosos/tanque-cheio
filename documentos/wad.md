@@ -626,6 +626,7 @@
 
 <div align="center">
 <sub>Tabela 14 - Matriz de Rastreabilidade</sub>
+
 | RF    | RN associadas           | Endpoint                                                          | Método        |
 | ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
 | RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
@@ -972,7 +973,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 27 - Critério de aceite 6</sub>
+<sub>Tabela 28 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -992,7 +993,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 #### UC-07: Consultar histórico
 
 <div align="center">
-<sub>Tabela 28 - User Case</sub>
+<sub>Tabela 29 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1678,10 +1679,10 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 
 **Expressão SQL:**
 ```sql
-SELECT id, nome, preco
-FROM produtos
-WHERE categoria IN ('eletronico', 'informatica', 'acessorio')
-  AND nome LIKE '%USB%';
+SELECT id, nome_fantasia, municipio
+FROM fornecedores
+WHERE tipo_fornecedor IN ('cana', 'insumo', 'logistica')
+  AND nome_fantasia LIKE '%AGRO%';
 ```
 
 **Proposições lógicas:**
@@ -1804,13 +1805,50 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-_A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais._
+&emsp;A RTM (Requirements Traceability Matrix) consolida a rastreabilidade completa entre personas, requisitos funcionais, regras de negócio, endpoints, interfaces do sistema e critérios de validação. Sua principal finalidade é garantir que todos os fluxos centrais do sistema possuam cobertura consistente entre especificação, implementação, testes e evidências de validação.
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência                          |
-| ------- | ----- | ---- | ----------- | -------- | ----- | ---------------------------------- |
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+&emsp;Cada linha da matriz representa um fluxo rastreável do sistema, permitindo verificar quais personas executam determinadas funcionalidades, quais regras regulam essas operações, quais endpoints implementam os comportamentos esperados e quais testes e evidências validam sua conformidade. A partir da Sprint 3, não devem existir lacunas entre RFs, RNs, endpoints e testes associados.
 
-# <a name="c4"></a>4. Desenvolvimento da Aplicação Web
+<div align="center">
+
+<sub>Tabela 1 - Matriz de Rastreabilidade (RTM)</sub>
+
+| Persona | RF | RN | Endpoint | Tela | Teste | Evidência |
+|---|---|---|---|---|---|---|
+| Gerente de Operações | RF001 | RN01, RN02 | POST `/auth/login` | Login | CT01 | Print do login e resposta HTTP |
+| Gerente de Operações | RF002 | RN03 | GET `/auth/me` | Dashboard | CT02 | Teste de autorização |
+| Gerente de Operações | RF003 | RN04 | POST `/usuarios` | Cadastro de Usuário | CT03 | Registro persistido |
+| Gerente de Operações | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao` | Gestão de Usuários | CT04 | Log de aprovação |
+| Gerente de Operações | RF005 | RN06, RN24 | POST `/auth/logout` | Menu do Usuário | CT05 | Sessão encerrada |
+| Gerente de Operações | RF021 | RN21 | GET `/dashboard/kpis` | Dashboard Executivo | CT06 | Print do dashboard |
+| Gerente de Operações | RF022 | RN17, RN19 | GET `/aprovacoes` | Aprovações Pendentes | CT07 | Lista de aprovações |
+| Gerente de Operações | RF024 | RN21, RN22 | POST `/relatorios/export/pdf` | Relatórios | CT08 | Arquivo PDF exportado |
+| Coordenador de Parceiros | RF007 | RN07, RN08 | POST `/parceiros` | Cadastro de Parceiro | CT09 | Cadastro persistido |
+| Coordenador de Parceiros | RF009 | RN11, RN15 | GET `/parceiros` | Listagem de Parceiros | CT10 | Consulta filtrada |
+| Coordenador de Parceiros | RF010 | RN16 | GET `/parceiros?pagina=1` | Listagem de Parceiros | CT11 | Paginação funcionando |
+| Coordenador de Parceiros | RF011 | RN15 | GET `/parceiros/{id}` | Perfil do Parceiro | CT12 | Visualização detalhada |
+| Coordenador de Parceiros | RF013 | RN08, RN13 | PUT `/parceiros/{id}` | Edição de Parceiro | CT13 | Histórico atualizado |
+| Coordenador de Parceiros | RF014 | RN10, RN11 | DELETE `/parceiros/{id}` | Gestão de Parceiros | CT14 | Exclusão lógica registrada |
+| Coordenador de Parceiros | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT15 | Interação vinculada |
+| Coordenador de Parceiros | RF018 | RN12 | GET `/interacoes/{entidadeId}/historico` | Histórico de Interações | CT16 | Histórico retornado |
+| Coordenador de Parceiros | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}` | Auditoria | CT17 | Log de auditoria |
+| Coordenador de Parceiros | RF023 | RN18 | GET `/aprovacoes/pendentes` | Aprovações | CT18 | Solicitações exibidas |
+| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores` | Cadastro de Fornecedor | CT19 | Cadastro persistido |
+| Coordenador de Fornecedores | RF009 | RN15 | GET `/fornecedores` | Listagem de Fornecedores | CT20 | Busca e filtros |
+| Coordenador de Fornecedores | RF012 | RN15 | GET `/fornecedores/{id}` | Perfil do Fornecedor | CT21 | Visualização detalhada |
+| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}` | Edição de Fornecedor | CT22 | Auditoria gerada |
+| Coordenador de Fornecedores | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT23 | Interação registrada |
+| Coordenador de Fornecedores | RF024 | RN22 | POST `/relatorios/export/excel` | Relatórios | CT24 | Arquivo Excel exportado |
+| Todos | RF015 | RN07 | POST `/parceiros`; POST `/fornecedores` | Cadastro | CT25 | Validação de unicidade |
+| Todos | RF016 | RN09 | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição | CT26 | Validação de campos |
+| Todos | RF020 | RN14 | GET `/logs/autenticacao` | Segurança | CT27 | Registro de acessos |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+&emsp;A RTM será continuamente refinada ao longo das sprints conforme evolução do backlog, implementação dos endpoints e definição dos testes automatizados. Sua manutenção garante rastreabilidade completa entre requisitos, regras de negócio, arquitetura da API, fluxos de interface e critérios de validação, reduzindo inconsistências entre especificação e implementação do sistema.
+
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
@@ -2559,7 +2597,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 26 - User Case</sub>
+<sub>Tabela 27 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -2577,7 +2615,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 27 - Critério de aceite 6</sub>
+<sub>Tabela 28 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
