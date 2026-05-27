@@ -11,6 +11,8 @@ import entidadeRoutes from './routes/entidade.routes';
 import interacaoRoutes from './routes/interacao.routes';
 import notificacaoRoutes from './routes/notificacao.routes';
 import relatorioRoutes from './routes/relatorio.routes';
+import userRoutes from './routes/userRoutes';
+import loginRoutes from './routes/login.routes';
 import { errorHandler } from './middlewares/errorHandler';
 
 const app = express();
@@ -43,6 +45,9 @@ app.use(parceiroRoutes);
 app.use(loginRoutes);
 app.use(relatorioRoutes);
 app.use(notificacaoRoutes);
+app.use(userRoutes);
+app.use(loginRoutes);
+
 app.use(errorHandler);
 
 export { app };

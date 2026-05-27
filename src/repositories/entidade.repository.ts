@@ -55,6 +55,43 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
 };
 
 export const EntidadeRepository = {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+    const table = allowedTables[tipo];
+    const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
+    
+    if (fields.length === 0) {
+      throw new Error('Nenhum dado válido fornecido para cadastro');
+    }
+
+    const placeholders = fields.map((_, index) => `$${index + 1}`);
+    const values = fields.map((field) => dados[field]);
+
+    const { rows } = await pool.query(
+      `INSERT INTO ${table} (${fields.join(', ')})
+       VALUES (${placeholders.join(', ')})
+       RETURNING *`,
+      values,
+    );
+
+    return rows[0];
+  },
+
+  async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}) {
+    const table = allowedTables[tipo];
+    let query = `SELECT * FROM ${table} WHERE deletado = false`;
+    const values: unknown[] = [];
+    
+    // Filtros básicos
+    const filterKeys = Object.keys(filtros).filter(k => allowedFields[tipo].includes(k));
+    filterKeys.forEach((key, index) => {
+      values.push(filtros[key]);
+      query += ` AND ${key} = $${index + 1}`;
+    });
+
+    const { rows } = await pool.query(query, values);
+    return rows;
+  },
+
   async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
