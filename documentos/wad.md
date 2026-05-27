@@ -626,24 +626,33 @@
 
 <div align="center">
 <sub>Tabela 14 - Matriz de Rastreabilidade</sub>
-
-| RF    | RN associadas    | Endpoint                                            | Método     |
-| ----- | ---------------- | --------------------------------------------------- | ---------- |
-| RF001 | RN01, RN02       | `/auth/login`                                       | POST       |
-| RF002 | RN03             | `/auth/validate`                                    | GET        |
-| RF003 | RN04             | `/usuarios`                                         | POST       |
-| RF004 | RN01, RN05, RN12 | `/usuarios/{id}/aprovacao`                          | PATCH      |
-| RF005 | RN06, RN07       | `/parceiros`                                        | POST       |
-| RF006 | RN06, RN07       | `/fornecedores`                                     | POST       |
-| RF007 | RN03, RN13       | `/parceiros` ; `/fornecedores`                      | GET        |
-| RF008 | RN07, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | PUT        |
-| RF009 | RN08, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | DELETE     |
-| RF010 | RN09             | `/interacoes`                                       | POST       |
-| RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
-| RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
-| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
-| RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
-| RF015 | RN14             | `/notificacoes`                                     | POST       |
+| RF    | RN associadas           | Endpoint                                                          | Método        |
+| ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
+| RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
+| RF002 | RN03                   | `/auth/me`                                                         | GET            |
+| RF003 | RN04                   | `/usuarios`                                                        | POST           |
+| RF004 | RN01, RN05, RN19       | `/usuarios/{id}/aprovacao`                                         | PATCH          |
+| RF005 | RN06, RN24             | `/auth/logout`                                                     | POST           |
+| RF006 | RN06, RN24             | `/auth/logout` ; `/auth/session`                                   | POST ; GET     |
+| RF007 | RN07, RN08             | `/parceiros`                                                       | POST           |
+| RF008 | RN07, RN08             | `/fornecedores`                                                    | POST           |
+| RF009 | RN11, RN15             | `/parceiros` ; `/fornecedores`                                     | GET            |
+| RF010 | RN16                   | `/parceiros` ; `/fornecedores`                                     | GET            |
+| RF011 | RN15                   | `/parceiros/{id}`                                                  | GET            |
+| RF012 | RN15                   | `/fornecedores/{id}`                                               | GET            |
+| RF013 | RN08, RN13             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | PUT            |
+| RF014 | RN10, RN11             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | DELETE         |
+| RF015 | RN07                   | `/parceiros` ; `/fornecedores`                                     | POST           |
+| RF016 | RN09                   | `/parceiros` ; `/fornecedores`                                     | POST ; PUT     |
+| RF017 | RN12                   | `/interacoes`                                                      | POST           |
+| RF018 | RN12                   | `/interacoes/{entidadeId}/historico`                               | GET            |
+| RF019 | RN13, RN23             | `/auditoria` ; `/auditoria/{entidade}/{id}`                        | GET            |
+| RF020 | RN14                   | `/logs/autenticacao`                                               | GET            |
+| RF021 | RN21                   | `/dashboard/kpis`                                                  | GET            |
+| RF022 | RN17, RN19, RN20       | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
+| RF023 | RN18                   | `/aprovacoes/pendentes`                                            | GET            |
+| RF024 | RN21, RN22             | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET ; POST |
+| RF025 | RN25                   | `/notificacoes`                                                    | POST           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
