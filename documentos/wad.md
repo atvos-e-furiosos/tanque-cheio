@@ -1131,7 +1131,6 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 &emsp;O principal fator para essa decisão foi a existência de cenários híbridos, nos quais uma mesma entidade pode atuar simultaneamente como fornecedora e parceira comercial. Para representar corretamente essa situação, optou-se pela criação explícita da classe `FornecedorParceiro`.
 
 &emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
-
 &emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
@@ -1566,36 +1565,188 @@ Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fo
 ---
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
-&emsp;Esta seção apresenta consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta, são identificadas as proposições atômicas presentes nas condições da cláusula WHERE, construída a expressão lógica correspondente e elaborada a tabela verdade completa. As consultas foram selecionadas de forma a demonstrar diversidade de operações (SELECT e UPDATE) e de conectivos lógicos (∧,∨), incluindo casos com redundância semântica intencional e adoção do padrão de soft delete.
+&emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
 
-| #1                                 | Consulta de parceiros válidos para exibição                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Descrição**                      | Recupera apenas parceiros que podem aparecer nas listagens do sistema, respeitando regras de negócio (ativos, não deletados e com responsável associado).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Expressão SQL**                  | SELECT \* FROM parceiros WHERE ativo = true AND deletado = false AND responsavel_id IS NOT NULL;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Proposições lógicas**            | $A$: O parceiro está ativo (ativo = true) <br> $B$: O parceiro não está deletado (deletado = false) <br> $C$: Possui responsável associado (responsavel_id IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Expressão lógica proposicional** | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Observação técnica**             | Em SQL, a verificação de valores nulos deve ser feita com IS NOT NULL, pois NULL representa ausência de valor e não pode ser comparado com operadores como = ou ≠.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B$</th> <th>$(A \land B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+---
 
-| #2                                 | Atualização de status de usuários pendentes ou reprovados                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Descrição**                      | Atualiza o status de usuários para "ativo", desde que estejam pendentes ou reprovados e ainda não estejam ativos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Expressão SQL**                  | UPDATE usuarios SET status = 'ativo' WHERE (status = 'pendente' OR status = 'reprovado') AND status <> 'ativo';                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Proposições lógicas**            | $A$: O usuário está pendente (status = 'pendente') <br> $B$: O usuário está reprovado (status = 'reprovado') <br> $C$: O usuário não está ativo (status ≠ 'ativo')                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Expressão lógica proposicional** | $(A \lor B) \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **Observação técnica**             | A condição $C$ é logicamente redundante no domínio da aplicação, pois os valores de status são mutuamente exclusivos. Assim, qualquer usuário que satisfaça $A$ ou $B$ necessariamente já satisfaz $C$. A condição foi mantida por clareza semântica e segurança defensiva, especialmente em cenários onde o domínio possa evoluir.                                                                                                                                                                                                                                                                                                                                                                    |
-| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+### Consulta #1 — Busca de parceiros válidos para exibição
 
-| #3                                 | Exclusão lógica de fornecedores inativos ou sem responsável válido                                                                                                                                                                                                                          |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Descrição**                      | Realiza exclusão lógica (soft delete) de fornecedores que estão inativos ou não possuem responsável válido, preservando o histórico para auditoria.                                                                                                                                         |
-| **Expressão SQL**                  | UPDATE fornecedores SET deletado = true WHERE ativo = false OR responsavel_id IS NULL;                                                                                                                                                                                                      |
-| **Proposições lógicas**            | $A$: O fornecedor está inativo (ativo = false) <br> $B$: Não possui responsável associado (responsavel_id IS NULL)                                                                                                                                                                          |
-| **Expressão lógica proposicional** | $A \lor B$                                                                                                                                                                                                                                                                                  |
-| **Observação técnica**             | Foi adotado o padrão de soft delete, no qual os registros não são removidos fisicamente do banco, mas marcados como deletados. Isso permite rastreabilidade, auditoria e recuperação de dados, sendo uma prática comum em sistemas corporativos.                                            |
-| **Tabela Verdade**                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+**Descrição:** Recupera apenas parceiros que podem aparecer nas listagens públicas do sistema, respeitando regras de negócio: devem estar ativos, não deletados e possuir um responsável associado. Utiliza três condições unidas por `AND`.
 
-&emsp;As consultas apresentadas demonstram como a lógica proposicional formal pode ser aplicada diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos lógicos (∧, ∨) e os operadores relacionais (AND, OR) evidencia que as regras de negócio implementadas no back-end da aplicação possuem fundamento matemático preciso. Além disso, a análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade das operações sobre os dados.
+**Expressão SQL:**
+```sql
+SELECT *
+FROM parceiros
+WHERE ativo = true
+  AND deletado = false
+  AND responsavel_id IS NOT NULL;
+```
+
+**Proposições lógicas:**
+- $A$: O parceiro está ativo `(ativo = true)`
+- $B$: O parceiro não está deletado `(deletado = false)` → equivalente a $\lnot D$, onde $D$: "está deletado"
+- $C$: Possui responsável associado `(responsavel_id IS NOT NULL)`
+
+**Expressão lógica proposicional:** $A \land \lnot D \land C$ (simplificado: $A \land B \land C$, onde $B = \lnot D$)
+
+**Observação técnica:** Em SQL, comparações com NULL devem usar `IS NOT NULL`, pois NULL representa ausência de valor e não é igual a nenhum valor, nem a si mesmo. A proposição $B$ é formalmente uma negação ($\lnot D$), explicitada aqui para evidenciar o uso do conectivo NOT.
+
+**Tabela Verdade:**
+
+| $A$ | $B\ (\lnot D)$ | $C$ | $A \land B$ | $(A \land B) \land C$ |
+|:---:|:---:|:---:|:---:|:---:|
+| F | F | F | F | **F** |
+| F | F | V | F | **F** |
+| F | V | F | F | **F** |
+| F | V | V | F | **F** |
+| V | F | F | F | **F** |
+| V | F | V | F | **F** |
+| V | V | F | V | **F** |
+| V | V | V | V | **V** |
+
+---
+
+### Consulta #2 — Ativação de usuários pendentes ou reprovados
+
+**Descrição:** Atualiza para `'ativo'` todos os usuários cujo status seja `'pendente'` ou `'reprovado'`, desde que não estejam já ativos. Combina `OR` e `AND`, evidenciando precedência de operadores e redundância semântica intencional.
+
+**Expressão SQL:**
+```sql
+UPDATE usuarios
+SET status = 'ativo'
+WHERE (status = 'pendente' OR status = 'reprovado')
+  AND status <> 'ativo';
+```
+
+**Proposições lógicas:**
+- $A$: Usuário está pendente `(status = 'pendente')`
+- $B$: Usuário está reprovado `(status = 'reprovado')`
+- $C$: Usuário não está ativo `(status <> 'ativo')`
+
+**Expressão lógica proposicional:** $(A \lor B) \land C$
+
+**Observação técnica:** $C$ é semanticamente redundante, pois os valores de status são mutuamente exclusivos: se $A \lor B$ é verdadeiro, $C$ é necessariamente verdadeiro, portanto $(A \lor B) \land C \equiv A \lor B$ neste domínio. A condição foi mantida por segurança defensiva. As linhas onde $A = V$ e $B = V$ simultaneamente são impossíveis no domínio real (um usuário não pode ter dois status ao mesmo tempo) e estão marcadas com (\*).
+
+**Tabela Verdade:**
+
+| $A$ | $B$ | $C$ | $A \lor B$ | $(A \lor B) \land C$ |
+|:---:|:---:|:---:|:---:|:---:|
+| F | F | F | F | **F** |
+| F | F | V | F | **F** |
+| F | V | F | V | **F** |
+| F | V | V | V | **V** |
+| V | F | F | V | **F** |
+| V | F | V | V | **V** |
+| V | V | F (\*) | V | **F (\*)** |
+| V | V | V (\*) | V | **V (\*)** |
+
+---
+
+### Consulta #3 — Busca de produtos por categoria e padrão de nome
+
+**Descrição:** Seleciona produtos cuja categoria pertença a um conjunto pré-definido (`IN`) e cujo nome contenha determinado padrão textual (`LIKE`). Demonstra o operador `IN` como abreviação de múltiplos `OR` e o operador `LIKE` para correspondência de padrão.
+
+**Expressão SQL:**
+```sql
+SELECT id, nome, preco
+FROM produtos
+WHERE categoria IN ('eletronico', 'informatica', 'acessorio')
+  AND nome LIKE '%USB%';
+```
+
+**Proposições lógicas:**
+- $A$: Categoria pertence ao conjunto `(categoria IN ('eletronico','informatica','acessorio'))` → equivalente a $A_1 \lor A_2 \lor A_3$
+- $B$: Nome contém o padrão `'USB'` `(nome LIKE '%USB%')`
+
+**Expressão lógica proposicional:** $A \land B$, onde $A \equiv (A_1 \lor A_2 \lor A_3)$
+
+**Observação técnica:** O operador `IN` é açúcar sintático para múltiplos `OR`: `categoria = 'eletronico' OR categoria = 'informatica' OR categoria = 'acessorio'`. O operador `LIKE` com `%` como curinga representa uma proposição de correspondência de padrão, sem equivalente direto em lógica clássica, mas tratada aqui como proposição atômica $B$.
+
+**Tabela Verdade:**
+
+| $A\ (IN \equiv A_1 \lor A_2 \lor A_3)$ | $B\ (LIKE)$ | $A \land B$ |
+|:---:|:---:|:---:|
+| F | F | **F** |
+| F | V | **F** |
+| V | F | **F** |
+| V | V | **V** |
+
+---
+
+### Consulta #4 — Exclusão lógica (soft delete) de fornecedores inativos ou sem responsável
+
+**Descrição:** Realiza exclusão lógica de fornecedores que estejam inativos ou sem responsável válido, preservando histórico para auditoria. Demonstra `OR` como conectivo principal e o padrão soft delete.
+
+**Expressão SQL:**
+```sql
+UPDATE fornecedores
+SET deletado = true, deletado_em = NOW()
+WHERE ativo = false
+   OR responsavel_id IS NULL;
+```
+
+**Proposições lógicas:**
+- $A$: Fornecedor está inativo `(ativo = false)` → equivalente a $\lnot E$, onde $E$: "está ativo"
+- $B$: Não possui responsável `(responsavel_id IS NULL)`
+
+**Expressão lógica proposicional:** $\lnot E \lor B$ (simplificado: $A \lor B$)
+
+**Observação técnica:** Padrão soft delete: registros não são removidos fisicamente, mas marcados como deletados com timestamp, o que preserva rastreabilidade, auditoria e permite recuperação de dados. A proposição $A$ é formalmente $\lnot E$ (negação de "está ativo"), reforçando o uso implícito do conectivo NOT no próprio valor `false`.
+
+**Tabela Verdade:**
+
+| $A\ (\lnot E)$ | $B$ | $A \lor B$ |
+|:---:|:---:|:---:|
+| F | F | **F** |
+| F | V | **V** |
+| V | F | **V** |
+| V | V | **V** |
+
+---
+
+### Consulta #5 — Remoção física de logs antigos sem vínculo ativo
+
+**Descrição:** Remove definitivamente (DELETE físico) registros de log criados há mais de 365 dias e que não estejam vinculados a nenhum usuário ativo. Demonstra `NOT IN` com subconsulta e `AND` com condição temporal.
+
+**Expressão SQL:**
+```sql
+DELETE FROM logs
+WHERE criado_em < NOW() - INTERVAL '365 days'
+  AND usuario_id NOT IN (
+    SELECT id FROM usuarios WHERE status = 'ativo'
+  );
+```
+
+**Proposições lógicas:**
+- $A$: Log foi criado há mais de 365 dias `(criado_em < NOW() - INTERVAL '365 days')`
+- $B$: Usuário vinculado ao log está ativo `(usuario_id IN (SELECT id FROM usuarios WHERE status = 'ativo'))`
+
+**Expressão lógica proposicional:** $A \land \lnot B$
+
+**Observação técnica:** `NOT IN` é a negação lógica do operador `IN`: $\lnot B$. A expressão final é $A \land \lnot B$ — o log só é removido se for antigo E o usuário vinculado não estiver ativo. Atenção: `NOT IN` retorna `FALSE` (não remove) se a subconsulta contiver NULLs, pois `NULL IN (...)` é indeterminado em SQL. Em produção recomenda-se usar `NOT EXISTS` para maior segurança.
+
+**Tabela Verdade:**
+
+| $A$ | $B$ | $\lnot B$ | $A \land \lnot B$ |
+|:---:|:---:|:---:|:---:|
+| F | F | V | **F** |
+| F | V | F | **F** |
+| V | F | V | **V** |
+| V | V | F | **F** |
+
+---
+
+### Síntese Comparativa
+
+| # | Comando | Conectivos usados | Operadores SQL especiais | Expressão lógica |
+|:---:|---|---|---|---|
+| 1 | `SELECT` | AND, NOT (¬D) | `IS NOT NULL` | $A \land \lnot D \land C$ |
+| 2 | `UPDATE` | OR, AND | — | $(A \lor B) \land C$ |
+| 3 | `SELECT` | AND, OR (implícito em IN) | `IN`, `LIKE` | $A \land B\ (A \equiv A_1 \lor A_2 \lor A_3)$ |
+| 4 | `UPDATE` | OR, NOT (¬E) | `IS NULL` | $\lnot E \lor B$ |
+| 5 | `DELETE` | AND, NOT | `NOT IN`, subconsulta | $A \land \lnot B$ |
+
+As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
