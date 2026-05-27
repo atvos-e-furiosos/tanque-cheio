@@ -8,6 +8,14 @@ function validarId(id: number): void {
 }
 
 export const EntidadeService = {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+    return EntidadeRepository.cadastrar(tipo, dados);
+  },
+
+  async listar(tipo: EntidadeTipo, filtros?: Record<string, unknown>) {
+    return EntidadeRepository.listar(tipo, filtros);
+  },
+
   async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
     validarId(id);
     return EntidadeRepository.atualizar(tipo, id, dados);
