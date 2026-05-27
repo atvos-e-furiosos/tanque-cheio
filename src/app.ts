@@ -4,6 +4,9 @@ import aprovacaoRoutes from './routes/aprovacao.routes';
 import auditoriaRoutes from './routes/auditoria.routes';
 import contratoRoutes from './routes/contrato.routes';
 import dashboardRoutes from './routes/dashboard.routes';
+import fornecedorConsultaRoutes from './routes/fornecedor.routes';
+import parceiroRoutes from './routes/parceiro.routes';
+import loginRoutes from './routes/login.routes';
 import entidadeRoutes from './routes/entidade.routes';
 import interacaoRoutes from './routes/interacao.routes';
 import notificacaoRoutes from './routes/notificacao.routes';
@@ -35,10 +38,11 @@ app.use(entidadeRoutes);
 app.use(interacaoRoutes);
 app.use(auditoriaRoutes);
 app.use(dashboardRoutes);
-app.use(aprovacaoRoutes);
+app.use(fornecedorConsultaRoutes);
+app.use(parceiroRoutes);
+app.use(loginRoutes);
 app.use(relatorioRoutes);
 app.use(notificacaoRoutes);
-
 app.use(errorHandler);
 
 export { app };
