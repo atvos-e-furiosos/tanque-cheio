@@ -1371,9 +1371,6 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 &emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
 
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
-
-_Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções)._
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
@@ -1679,26 +1676,45 @@ Fonte. Elaboração própria (2026).
 
 ### Descrição de estrutura
 
-A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, APROVACOES e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais e mecanismos de auditoria necessários para o CRM corporativo da Atvos. Cada entidade possui atributos específicos de identificação, controle e operação, permitindo que os dados sejam armazenados de maneira organizada e consistente dentro da base relacional.
+A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
+
+Cada entidade possui atributos específicos de identificação, governança, controle operacional e rastreabilidade, permitindo que os dados sejam armazenados de maneira organizada, consistente e aderente às funcionalidades implementadas ao longo das sprints do projeto.
 
 A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
 
 As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
 
-A entidade INTERACOES foi modelada para registrar todas as comunicações, atendimentos e acompanhamentos realizados entre os usuários internos e os parceiros cadastrados no sistema. Sua presença é fundamental para garantir rastreabilidade operacional, permitindo que a empresa mantenha histórico completo das ações executadas, contatos realizados e ocorrências associadas ao relacionamento com parceiros e fornecedores.
+A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
+
+A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
+
+Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
+
 
 Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
 
-A entidade APROVACOES complementa esse processo ao representar os fluxos de validação gerencial do sistema. Alterações críticas e operações sensíveis passam por processos de solicitação e aprovação antes de serem efetivadas, garantindo maior segurança operacional e conformidade com as regras internas da organização. Essa modelagem demonstra preocupação não apenas com armazenamento de dados, mas também com o controle transacional e a validação das operações realizadas pelos usuários.
+Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
+
+Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
+
+A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
+
+Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
+
 
 Já a entidade METAS foi estruturada para permitir o acompanhamento de indicadores de desempenho associados aos fornecedores. Por meio dela, torna-se possível monitorar volume de fornecimento, percentual de cumprimento e períodos de referência, fornecendo suporte à análise gerencial e à tomada de decisão operacional dentro da empresa.
 Os relacionamentos definidos no diagrama seguem predominantemente cardinalidades do tipo 1:N (um-para-muitos), refletindo o modelo operacional da Atvos, onde um único usuário pode gerenciar diversos parceiros, fornecedores, interações, aprovações e registros históricos simultaneamente. Essa estrutura simplifica a integridade referencial do banco de dados e favorece a implementação lógica no modelo relacional.
 
 Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
 
+Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
+
+
 ### Conclusão
 
 Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
+
+Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
