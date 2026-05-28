@@ -508,23 +508,33 @@
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                | Prioridade | Status    |
-| ----- | ------------------------------------------------------------------------ | ---------- | --------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                   | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).    | Alta       | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
-| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
-| RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
-| RF006 | O sistema deve permitir cadastro de fornecedores.                        | Alta       | Planejado |
-| RF007 | O sistema deve permitir consulta/listagem com busca e filtros.           | Alta       | Planejado |
-| RF008 | O sistema deve permitir edição de parceiros e fornecedores.              | Alta       | Planejado |
-| RF009 | O sistema deve permitir exclusão de registros conforme perfil permitido. | Média      | Planejado |
-| RF010 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.   | Alta       | Planejado |
-| RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
-| RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
-| RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
-| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).    | Média      | Planejado |
-| RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
+| ID    | Descrição                                                                 | Prioridade | Status    |
+| ----- | ------------------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                    | Alta       | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).     | Alta       | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.              | Alta       | Planejado |
+| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.       | Alta       | Planejado |
+| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado.        | Média      | Planejado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout).                  | Média      | Planejado |
+| RF007 | O sistema deve permitir cadastro de parceiros.                            | Alta       | Planejado |
+| RF008 | O sistema deve permitir cadastro de fornecedores.                         | Alta       | Planejado |
+| RF009 | O sistema deve permitir consulta/listagem com busca textual e filtros.    | Alta       | Planejado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens.              | Média      | Planejado |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros.              | Alta       | Planejado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores.           | Alta       | Planejado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores.               | Alta       | Planejado |
+| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil permitido. | Média | Planejado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.       | Alta       | Planejado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência.         | Alta       | Planejado |
+| RF017 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.    | Alta       | Planejado |
+| RF018 | O sistema deve exibir histórico de interações por entidade.               | Média      | Planejado |
+| RF019 | O sistema deve exibir histórico/auditoria de alterações por registro.     | Alta       | Planejado |
+| RF020 | O sistema deve registrar logs de autenticação e acessos inválidos.        | Média      | Planejado |
+| RF021 | O sistema deve apresentar dashboard executivo com KPIs operacionais.      | Média      | Planejado |
+| RF022 | O sistema deve suportar fluxo de aprovação de alterações críticas.        | Média      | Planejado |
+| RF023 | O sistema deve permitir visualização de solicitações pendentes de aprovação. | Média   | Planejado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).     | Média      | Planejado |
+| RF025 | O sistema deve notificar o solicitante após decisão de aprovação.         | Baixa      | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -539,22 +549,33 @@
 <div align="center">
 <sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                          | RF associado        |
-| ---- | ---------------------------------------------------------------------------------- | ------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                    | RF001, RF004        |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.          | RF001               |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).      | RF002               |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.          | RF003, RF004        |
-| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                   | RF004               |
-| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.    | RF005, RF006        |
-| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.     | RF005, RF006, RF008 |
-| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.        | RF009               |
-| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.            | RF010               |
-| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                | RF011               |
-| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.              | RF013               |
-| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa. | RF004, RF013        |
-| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.     | RF012, RF014        |
-| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.    | RF015               |
+| ID   | Descrição                                                                                 | RF associado              |
+| ---- | ----------------------------------------------------------------------------------------- | ------------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                           | RF001, RF004             |
+| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                 | RF001                    |
+| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).             | RF002                    |
+| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                 | RF003, RF004             |
+| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                     | RF004                    |
+| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.          | RF005, RF006             |
+| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.     | RF007, RF008, RF015      |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.          | RF007, RF008, RF013      |
+| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                     | RF016                    |
+| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.      | RF014                    |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.        | RF009, RF014             |
+| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.           | RF017, RF018             |
+| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                       | RF019                    |
+| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.           | RF020                    |
+| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.         | RF009, RF021, RF024      |
+| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.             | RF010                    |
+| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                     | RF022                    |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.               | RF023                    |
+| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022      |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                   | RF018, RF022             |
+| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.            | RF021, RF024             |
+| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                  | RF024                    |
+| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                   | RF019                    |
+| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.              | RF006                    |
+| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.      | RF025                    |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -606,23 +627,33 @@
 <div align="center">
 <sub>Tabela 14 - Matriz de Rastreabilidade</sub>
 
-| RF    | RN associadas    | Endpoint                                            | Método     |
-| ----- | ---------------- | --------------------------------------------------- | ---------- |
-| RF001 | RN01, RN02       | `/auth/login`                                       | POST       |
-| RF002 | RN03             | `/auth/validate`                                    | GET        |
-| RF003 | RN04             | `/usuarios`                                         | POST       |
-| RF004 | RN01, RN05, RN12 | `/usuarios/{id}/aprovacao`                          | PATCH      |
-| RF005 | RN06, RN07       | `/parceiros`                                        | POST       |
-| RF006 | RN06, RN07       | `/fornecedores`                                     | POST       |
-| RF007 | RN03, RN13       | `/parceiros` ; `/fornecedores`                      | GET        |
-| RF008 | RN07, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | PUT        |
-| RF009 | RN08, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | DELETE     |
-| RF010 | RN09             | `/interacoes`                                       | POST       |
-| RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
-| RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
-| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
-| RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
-| RF015 | RN14             | `/notificacoes`                                     | POST       |
+| RF    | RN associadas           | Endpoint                                                          | Método        |
+| ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
+| RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
+| RF002 | RN03                   | `/auth/me`                                                         | GET            |
+| RF003 | RN04                   | `/usuarios`                                                        | POST           |
+| RF004 | RN01, RN05, RN19       | `/usuarios/{id}/aprovacao`                                         | PATCH          |
+| RF005 | RN06, RN24             | `/auth/logout`                                                     | POST           |
+| RF006 | RN06, RN24             | `/auth/logout` ; `/auth/session`                                   | POST ; GET     |
+| RF007 | RN07, RN08             | `/parceiros`                                                       | POST           |
+| RF008 | RN07, RN08             | `/fornecedores`                                                    | POST           |
+| RF009 | RN11, RN15             | `/parceiros` ; `/fornecedores`                                     | GET            |
+| RF010 | RN16                   | `/parceiros` ; `/fornecedores`                                     | GET            |
+| RF011 | RN15                   | `/parceiros/{id}`                                                  | GET            |
+| RF012 | RN15                   | `/fornecedores/{id}`                                               | GET            |
+| RF013 | RN08, RN13             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | PUT            |
+| RF014 | RN10, RN11             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | DELETE         |
+| RF015 | RN07                   | `/parceiros` ; `/fornecedores`                                     | POST           |
+| RF016 | RN09                   | `/parceiros` ; `/fornecedores`                                     | POST ; PUT     |
+| RF017 | RN12                   | `/interacoes`                                                      | POST           |
+| RF018 | RN12                   | `/interacoes/{entidadeId}/historico`                               | GET            |
+| RF019 | RN13, RN23             | `/auditoria` ; `/auditoria/{entidade}/{id}`                        | GET            |
+| RF020 | RN14                   | `/logs/autenticacao`                                               | GET            |
+| RF021 | RN21                   | `/dashboard/kpis`                                                  | GET            |
+| RF022 | RN17, RN19, RN20       | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
+| RF023 | RN18                   | `/aprovacoes/pendentes`                                            | GET            |
+| RF024 | RN21, RN22             | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET ; POST |
+| RF025 | RN25                   | `/notificacoes`                                                    | POST           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -942,7 +973,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 27 - Critério de aceite 6</sub>
+<sub>Tabela 28 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -962,7 +993,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 #### UC-07: Consultar histórico
 
 <div align="center">
-<sub>Tabela 28 - User Case</sub>
+<sub>Tabela 29 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1669,10 +1700,10 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 
 **Expressão SQL:**
 ```sql
-SELECT id, nome, preco
-FROM produtos
-WHERE categoria IN ('eletronico', 'informatica', 'acessorio')
-  AND nome LIKE '%USB%';
+SELECT id, nome_fantasia, municipio
+FROM fornecedores
+WHERE tipo_fornecedor IN ('cana', 'insumo', 'logistica')
+  AND nome_fantasia LIKE '%AGRO%';
 ```
 
 **Proposições lógicas:**
@@ -1795,13 +1826,50 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-_A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais._
+&emsp;A RTM (Requirements Traceability Matrix) consolida a rastreabilidade completa entre personas, requisitos funcionais, regras de negócio, endpoints, interfaces do sistema e critérios de validação. Sua principal finalidade é garantir que todos os fluxos centrais do sistema possuam cobertura consistente entre especificação, implementação, testes e evidências de validação.
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência                          |
-| ------- | ----- | ---- | ----------- | -------- | ----- | ---------------------------------- |
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+&emsp;Cada linha da matriz representa um fluxo rastreável do sistema, permitindo verificar quais personas executam determinadas funcionalidades, quais regras regulam essas operações, quais endpoints implementam os comportamentos esperados e quais testes e evidências validam sua conformidade. A partir da Sprint 3, não devem existir lacunas entre RFs, RNs, endpoints e testes associados.
 
-# <a name="c4"></a>4. Desenvolvimento da Aplicação Web
+<div align="center">
+
+<sub>Tabela 1 - Matriz de Rastreabilidade (RTM)</sub>
+
+| Persona | RF | RN | Endpoint | Tela | Teste | Evidência |
+|---|---|---|---|---|---|---|
+| Gerente de Operações | RF001 | RN01, RN02 | POST `/auth/login` | Login | CT01 | Print do login e resposta HTTP |
+| Gerente de Operações | RF002 | RN03 | GET `/auth/me` | Dashboard | CT02 | Teste de autorização |
+| Gerente de Operações | RF003 | RN04 | POST `/usuarios` | Cadastro de Usuário | CT03 | Registro persistido |
+| Gerente de Operações | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao` | Gestão de Usuários | CT04 | Log de aprovação |
+| Gerente de Operações | RF005 | RN06, RN24 | POST `/auth/logout` | Menu do Usuário | CT05 | Sessão encerrada |
+| Gerente de Operações | RF021 | RN21 | GET `/dashboard/kpis` | Dashboard Executivo | CT06 | Print do dashboard |
+| Gerente de Operações | RF022 | RN17, RN19 | GET `/aprovacoes` | Aprovações Pendentes | CT07 | Lista de aprovações |
+| Gerente de Operações | RF024 | RN21, RN22 | POST `/relatorios/export/pdf` | Relatórios | CT08 | Arquivo PDF exportado |
+| Coordenador de Parceiros | RF007 | RN07, RN08 | POST `/parceiros` | Cadastro de Parceiro | CT09 | Cadastro persistido |
+| Coordenador de Parceiros | RF009 | RN11, RN15 | GET `/parceiros` | Listagem de Parceiros | CT10 | Consulta filtrada |
+| Coordenador de Parceiros | RF010 | RN16 | GET `/parceiros?pagina=1` | Listagem de Parceiros | CT11 | Paginação funcionando |
+| Coordenador de Parceiros | RF011 | RN15 | GET `/parceiros/{id}` | Perfil do Parceiro | CT12 | Visualização detalhada |
+| Coordenador de Parceiros | RF013 | RN08, RN13 | PUT `/parceiros/{id}` | Edição de Parceiro | CT13 | Histórico atualizado |
+| Coordenador de Parceiros | RF014 | RN10, RN11 | DELETE `/parceiros/{id}` | Gestão de Parceiros | CT14 | Exclusão lógica registrada |
+| Coordenador de Parceiros | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT15 | Interação vinculada |
+| Coordenador de Parceiros | RF018 | RN12 | GET `/interacoes/{entidadeId}/historico` | Histórico de Interações | CT16 | Histórico retornado |
+| Coordenador de Parceiros | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}` | Auditoria | CT17 | Log de auditoria |
+| Coordenador de Parceiros | RF023 | RN18 | GET `/aprovacoes/pendentes` | Aprovações | CT18 | Solicitações exibidas |
+| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores` | Cadastro de Fornecedor | CT19 | Cadastro persistido |
+| Coordenador de Fornecedores | RF009 | RN15 | GET `/fornecedores` | Listagem de Fornecedores | CT20 | Busca e filtros |
+| Coordenador de Fornecedores | RF012 | RN15 | GET `/fornecedores/{id}` | Perfil do Fornecedor | CT21 | Visualização detalhada |
+| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}` | Edição de Fornecedor | CT22 | Auditoria gerada |
+| Coordenador de Fornecedores | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT23 | Interação registrada |
+| Coordenador de Fornecedores | RF024 | RN22 | POST `/relatorios/export/excel` | Relatórios | CT24 | Arquivo Excel exportado |
+| Todos | RF015 | RN07 | POST `/parceiros`; POST `/fornecedores` | Cadastro | CT25 | Validação de unicidade |
+| Todos | RF016 | RN09 | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição | CT26 | Validação de campos |
+| Todos | RF020 | RN14 | GET `/logs/autenticacao` | Segurança | CT27 | Registro de acessos |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+&emsp;A RTM será continuamente refinada ao longo das sprints conforme evolução do backlog, implementação dos endpoints e definição dos testes automatizados. Sua manutenção garante rastreabilidade completa entre requisitos, regras de negócio, arquitetura da API, fluxos de interface e critérios de validação, reduzindo inconsistências entre especificação e implementação do sistema.
+
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
@@ -2550,7 +2618,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 26 - User Case</sub>
+<sub>Tabela 27 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -2568,7 +2636,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 27 - Critério de aceite 6</sub>
+<sub>Tabela 28 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
