@@ -5,7 +5,7 @@ import { closeDatabase, findFornecedorByCnpj, resetDatabase } from '../helpers/t
 
 
 // Critério 4: Isolar integrações externas (SistemaLogService) com jest.mock()
-jest.mock('../../services/sistema.log.service', () => {
+jest.mock('../../../src/services/sistema.log.service', () => {
   return {
     SistemaLogService: jest.fn().mockImplementation(() => {
       return {
@@ -103,12 +103,6 @@ describe('Suite de Testes de Integração - Fluxo de Fornecedores', () => {
 
 
     const fornecedorNoBanco = await findFornecedorByCnpj(payload.cnpj);
-
-// ADICIONE ESSES LOGS LOGO ANTES DA LINHA 108:
-console.log("CONTEÚDO DO FORNECEDOR BUSCADO NO BANCO:", fornecedorNoBanco);
-
-expect(fornecedorNoBanco).toBeDefined();
-expect(fornecedorNoBanco).not.toBeNull();
 
     expect(fornecedorNoBanco).toBeDefined();
     expect(fornecedorNoBanco).not.toBeNull();

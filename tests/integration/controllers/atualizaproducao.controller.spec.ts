@@ -4,13 +4,13 @@ jest.mock('../../../src/services/sistema.log.service', () => ({
   registrarAtualizacao: jest.fn().mockResolvedValue(undefined),
 }));
 
-import { AtualizaproducaoController } from '../../controllers/atualizaproducao.controller';
+import { AtualizaproducaoController } from '../../../src/controllers/atualizaproducao.controller';
 import { pool } from '../../../src/config/connection';
-import { atualizaproducaoRepository } from '../../repositories/atualizaproducao.repository';
+import { atualizaproducaoRepository } from '../../../src/repositories/atualizaproducao.repository';
 import {
   AtualizaproducaoService,
   Usuario,
-} from '../../services/atualizaproducao.service';
+} from '../../../src/services/atualizaproducao.service';
 import { registrarAtualizacao } from '../../../src/services/sistema.log.service';
 
 type RespostaCapturada = Response & {
