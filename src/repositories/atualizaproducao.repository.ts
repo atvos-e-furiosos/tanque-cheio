@@ -1,5 +1,5 @@
-import { pool } from '../database/connection';
-import { atualizaproducao, NovaAtualizadados, AtualizadadosAtualizar } from '../models/atualizaproducao.model';
+import { pool } from '../config/connection';
+import { atualizaproducao, NovaAtualizadados, AtualizadadosAtualizar } from './models/atualizaproducao.model';
 
 export class atualizaproducaoRepository {
   async findAll(): Promise<atualizaproducao[]> {

@@ -1,5 +1,5 @@
-import { pool } from '../database/connection';
-import { FornecedorDashboardRaw } from '../models/dashboard.model';
+import { pool } from '../config/connection';
+import { FornecedorDashboardRaw } from './models/dashboard.model';
 
 export class DashboardRepository {
   async buscarFornecedoresAtivos(): Promise<FornecedorDashboardRaw[]> {

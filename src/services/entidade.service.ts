@@ -1,5 +1,5 @@
 import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
-import { ValidationError } from '../errors/AppError';
+import { ValidationError } from '../helpers/app.error';
 
 function validarId(id: number): void {
   if (!Number.isInteger(id) || id <= 0) {

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { logSystemEvent } from '../helpers/systemLog';
+import { logSystemEvent } from '../helpers/system.log';
 import { LoginService } from '../services/login.service';
 
 export class LoginController {

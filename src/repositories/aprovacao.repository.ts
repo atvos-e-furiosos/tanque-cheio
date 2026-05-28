@@ -1,12 +1,14 @@
-import { Pool, PoolClient } from 'pg';
-import { pool } from '../config/database';
-import { DecisaoAprovacao, Solicitacao } from '../models/solicitacao';
+import { PoolLike, pool } from '../config/connection';
+import { DecisaoAprovacao, Solicitacao } from './models/solicitacao';
+
+type DatabaseClient = Awaited<ReturnType<PoolLike['connect']>>;
+type Queryable = Pick<PoolLike, 'query'> | DatabaseClient;
 
 export class AprovacaoRepository {
-  constructor(private readonly connectionPool: Pool = pool) {}
+  constructor(private readonly connectionPool: PoolLike = pool) {}
 
-  async findById(id: number, client?: PoolClient): Promise<Solicitacao | null> {
-    const database = client ?? this.connectionPool;
+  async findById(id: number, client?: DatabaseClient): Promise<Solicitacao | null> {
+    const database = (client ?? this.connectionPool) as Queryable;
     const result = await database.query<Solicitacao>(
       `
         SELECT
@@ -35,9 +37,9 @@ export class AprovacaoRepository {
     decisao: DecisaoAprovacao,
     aprovadorId: number,
     justificativa?: string,
-    client?: PoolClient,
+    client?: DatabaseClient,
   ): Promise<Solicitacao> {
-    const database = client ?? this.connectionPool;
+    const database = (client ?? this.connectionPool) as Queryable;
     const status = decisao === 'APROVAR' ? 'APROVADA' : 'REJEITADA';
 
     const result = await database.query<Solicitacao>(
@@ -73,7 +75,7 @@ export class AprovacaoRepository {
     return result.rows[0];
   }
 
-  async withTransaction<T>(callback: (client: PoolClient) => Promise<T>): Promise<T> {
+  async withTransaction<T>(callback: (client: DatabaseClient) => Promise<T>): Promise<T> {
     const client = await this.connectionPool.connect();
 
     try {

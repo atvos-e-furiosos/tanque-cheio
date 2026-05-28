@@ -1,6 +1,6 @@
-import { AppError } from '../errors/AppError';
+import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
-import { ProcessarAprovacaoInput, Solicitacao } from '../models/solicitacao';
+import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
 const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR']);
 
