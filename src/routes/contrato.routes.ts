@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { ContratoController } from '../controllers/contrato.controller';
 import { ContratoService } from '../services/contrato.service';
-import { AppError } from '../errors/AppError';
+import { AppError } from '../helpers/app.error';
 
 const router = Router();
 

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { DashboardUsuario } from '../models/dashboard.model';
+import { DashboardUsuario } from '../repositories/models/dashboard.model';
 import { DashboardService, PermissionError } from '../services/dashboard.service';
 
 export class DashboardController {
