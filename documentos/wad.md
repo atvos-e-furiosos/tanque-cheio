@@ -669,7 +669,7 @@
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-    <sub>Imagem 14 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
 
 <pre>
 ┌─────────────────────────────────────────────┐
@@ -787,7 +787,7 @@
 ---
 
 <div align="center">
-  <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
+  <sub>Imagem 9 - UC-01 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -847,7 +847,7 @@
 ---
 
 <div align="center">
-  <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
+  <sub>Imagem 10 - UC-02 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -905,7 +905,7 @@
 ---
 
 <div align="center">
-  <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
+  <sub>Imagem 11 - UC-03 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -963,7 +963,7 @@
 ---
 
 <div align="center">
-  <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
+  <sub>Imagem 12 - UC-04 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1014,7 +1014,7 @@
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
 <div align="center">
-  <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
+  <sub>Imagem 13 - UC-05 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1062,7 +1062,7 @@
 | O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES                               |
 
 <div align="center">
-  <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
+  <sub>Imagem 14 - UC-06 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1125,7 +1125,7 @@
 ---
 
 <div align="center">
-  <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
+  <sub>Imagem 15 - UC-07 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1139,7 +1139,7 @@
 &emsp;A estrutura foi elaborada considerando requisitos de governança informacional, controle operacional, auditoria de modificações, gerenciamento contratual e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
-  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub><br>
+  <sub>Imagem 16 - Diagrama de Classes do Domínio - ATVOS</sub><br>
   <img src="../documentos/assets/diagramaClasses.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1255,7 +1255,7 @@ tracejadas e chamadas assíncronas para registro de logs.
 &emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
 
 <div align="center"> 
-<sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagramaUMLLogin.png"> 
+<sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagramaUMLLogin.png"> 
 <sub>Fonte: Elaboração própria (2026).</sub> 
 </div>
 &emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
@@ -1272,7 +1272,7 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
   <img src="../documentos/assets/diagramaUMLCadastro.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1285,7 +1285,7 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
   <img src="../documentos/assets/diagramaUML.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1298,7 +1298,7 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
   <img src="../documentos/assets/diagramaUMLConsulta.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1311,7 +1311,7 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 ---
 
 <div align="center">
-    <sub>Imagem 19 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
+    <sub>Imagem 21 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
         <img src="../documentos/assets/diagramaUMLSolicitacao.png">
     <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
