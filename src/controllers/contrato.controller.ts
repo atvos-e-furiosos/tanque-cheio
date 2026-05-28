@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ContratoService } from '../services/contrato.service';
-import { ValidationError } from '../errors/AppError';
+import { ValidationError } from '../helpers/app.error';
 
 function parseFornecedorId(req: Request): number {
   const id = Number(req.params.id);

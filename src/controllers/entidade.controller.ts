@@ -9,6 +9,24 @@ function usuarioId(req: Request): number | null {
 
 function controllerFor(tipo: EntidadeTipo) {
   return {
+    async cadastrar(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const data = await EntidadeService.cadastrar(tipo, req.body);
+        res.status(201).json({ data });
+      } catch (error) {
+        next(error);
+      }
+    },
+
+    async listar(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const data = await EntidadeService.listar(tipo, req.query);
+        res.status(200).json({ data });
+      } catch (error) {
+        next(error);
+      }
+    },
+
     async atualizar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
         const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body);
