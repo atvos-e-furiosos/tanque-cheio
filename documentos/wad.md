@@ -501,12 +501,13 @@
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
 ### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
+### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
 
 O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
 
 A aplicação tem como objetivo centralizar os cadastros de parceiros e fornecedores, registrar interações realizadas pela equipe interna, controlar alterações em dados sensíveis, apoiar fluxos de aprovação gerencial e permitir consultas estruturadas sobre os registros armazenados. Dessa forma, o sistema transforma informações antes fragmentadas em uma base única, organizada, rastreável e consultável.
 
-O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e observadores possuam diferentes níveis de atuação sobre os dados.
+O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e aprovadores possuam diferentes níveis de atuação sobre os dados.
 
 As entidades principais consideradas no minimundo são: usuários internos, perfis de acesso, parceiros agrícolas, fornecedores de cana, contratos, interações, solicitações, aprovações, metas e histórico de alterações. Entre essas entidades, estabelecem-se relações voltadas tanto ao domínio de negócio quanto à governança da informação. Usuários internos podem cadastrar e atualizar parceiros e fornecedores, registrar interações e abrir solicitações de alteração. Solicitações podem ser avaliadas por usuários com permissão adequada, gerando registros de aprovação ou reprovação. Alterações relevantes ficam associadas ao histórico de alterações, preservando a rastreabilidade das ações executadas no sistema.
 
@@ -526,7 +527,6 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 |---|---|---|
 | Administrador do Sistema | Gerenciar usuários internos, definir perfis de acesso, inativar contas e supervisionar a governança geral da aplicação. | Criar, editar, visualizar e inativar usuários; atribuir perfis de acesso; consultar registros administrativos; acompanhar ações críticas do sistema. |
 | Editor | Cadastrar e atualizar informações de parceiros agrícolas e fornecedores de cana; registrar interações; abrir solicitações de alteração quando necessário. | Criar e editar registros permitidos; registrar interações; consultar cadastros; enviar solicitações para validação; acompanhar status de solicitações próprias. |
-| Observador | Consultar informações consolidadas sobre parceiros, fornecedores, contratos, metas e histórico de relacionamento para apoiar a tomada de decisão. | Visualizar listas e perfis detalhados; aplicar filtros; consultar histórico; exportar listas quando permitido; acompanhar indicadores e metas. |
 | Aprovador / Coordenador | Avaliar solicitações pendentes, aprovar ou reprovar alterações críticas e justificar decisões tomadas no fluxo de validação. | Visualizar solicitações pendentes; aprovar ou reprovar solicitações; registrar justificativas; consultar histórico de decisões; acompanhar dados consolidados. |
 | Parceiro Agrícola | Representa proprietários de terra e demais agentes externos relacionados à estratégia de terras da ATVOS. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados são cadastrados, atualizados e consultados por usuários internos autorizados. |
 | Fornecedor de Cana | Representa fornecedores vinculados ao fornecimento operacional de cana-de-açúcar, contratos e metas de desempenho. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados operacionais, contratos, metas e interações são gerenciados por usuários internos autorizados. |
@@ -537,30 +537,60 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 </div>
 
-&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
+### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
 
-```md id="t3vql2"
+<div align="center">
+<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
+
+```md id="n4j6sd"
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
+
 <div align="center">
 
-<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| Ator | Responsabilidades principais | Permissões principais |
-|---|---|---|
-| Administrador do Sistema | Gerenciar usuários internos, definir perfis de acesso, inativar contas e supervisionar a governança geral da aplicação. | Criar, editar, visualizar e inativar usuários; atribuir perfis de acesso; consultar registros administrativos; acompanhar ações críticas do sistema. |
-| Editor | Cadastrar e atualizar informações de parceiros agrícolas e fornecedores de cana; registrar interações; abrir solicitações de alteração quando necessário. | Criar e editar registros permitidos; registrar interações; consultar cadastros; enviar solicitações para validação; acompanhar status de solicitações próprias. |
-| Observador | Consultar informações consolidadas sobre parceiros, fornecedores, contratos, metas e histórico de relacionamento para apoiar a tomada de decisão. | Visualizar listas e perfis detalhados; aplicar filtros; consultar histórico; exportar listas quando permitido; acompanhar indicadores e metas. |
-| Aprovador / Coordenador | Avaliar solicitações pendentes, aprovar ou reprovar alterações críticas e justificar decisões tomadas no fluxo de validação. | Visualizar solicitações pendentes; aprovar ou reprovar solicitações; registrar justificativas; consultar histórico de decisões; acompanhar dados consolidados. |
-| Parceiro Agrícola | Representa proprietários de terra e demais agentes externos relacionados à estratégia de terras da ATVOS. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados são cadastrados, atualizados e consultados por usuários internos autorizados. |
-| Fornecedor de Cana | Representa fornecedores vinculados ao fornecimento operacional de cana-de-açúcar, contratos e metas de desempenho. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados operacionais, contratos, metas e interações são gerenciados por usuários internos autorizados. |
-| Sistema Web | Processar requisições, validar regras de negócio, controlar permissões, registrar alterações, executar fluxos de solicitação e aprovação e persistir dados conforme a arquitetura da aplicação. | Executar validações, aplicar regras de acesso, registrar auditoria, manter histórico de alterações, controlar status dos registros e disponibilizar consultas conforme o perfil do usuário. |
-| Banco de Dados | Armazenar usuários, perfis, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas e histórico de alterações. | Persistir e recuperar dados; manter integridade referencial; aplicar restrições de unicidade; preservar registros históricos e suportar exclusão lógica. |
+| ID    | Descrição | Prioridade | Status |
+| ----- | ---------- | ---------- | ------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
+| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
+| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
+| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
+| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
+| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
+| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
+| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
+| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
+| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
+| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
+| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
+| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
+| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
+| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
+| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
+| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
+| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
+| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
+| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
+| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
+| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 ```
+
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
 
@@ -569,35 +599,36 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 &emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
 <div align="center">
-<sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                                | RF associado        |
-| ---- | ---------------------------------------------------------------------------------------- | ------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                          | RF001, RF004        |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                | RF001               |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).            | RF002               |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                | RF003, RF004        |
-| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                    | RF004               |
-| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.         | RF005, RF006        |
-| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.    | RF007, RF008, RF015 |
-| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.        | RF007, RF008, RF013 |
-| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                    | RF016               |
-| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.     | RF014               |
-| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.      | RF009, RF014        |
-| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.          | RF017, RF018        |
-| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                      | RF019               |
-| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.          | RF020               |
-| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.        | RF009, RF021, RF024 |
-| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.            | RF010               |
-| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                    | RF022               |
-| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.              | RF023               |
-| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022 |
-| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                  | RF018, RF022        |
-| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.           | RF021, RF024        |
-| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                 | RF024               |
-| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                  | RF019               |
-| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.             | RF006               |
-| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.     | RF025               |
+<sub>Tabela X — Regras de Negócio do Projeto</sub>
+
+| ID   | Descrição | RF associado |
+| ---- | ---------- | ------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema. | RF001, RF004 |
+| RN02 | A senha informada no login deve corresponder ao hash persistido do usuário. | RF001 |
+| RN03 | Cada ação protegida deve validar o perfil de acesso do usuário antes da execução (RBAC obrigatório). | RF002 |
+| RN04 | Novos usuários devem iniciar com status "pendente" até decisão de aprovação administrativa. | RF003, RF004 |
+| RN05 | Apenas usuários autorizados podem aprovar ou reprovar usuários pendentes. | RF004 |
+| RN06 | Usuários autenticados devem possuir autenticação válida para acessar funcionalidades protegidas da aplicação. | RF005, RF006 |
+| RN07 | Cadastros de parceiros e fornecedores devem possuir CPF/CNPJ único entre registros ativos. | RF007, RF008, RF015 |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável interno associado ao cadastro. | RF007, RF008, RF013 |
+| RN09 | Campos obrigatórios não podem ser persistidos com valores nulos. | RF016 |
+| RN10 | Exclusões de parceiros, fornecedores e contratos devem ocorrer por exclusão lógica e apenas para usuários autorizados. | RF014, RF026 |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema. | RF009, RF014 |
+| RN12 | Toda interação registrada deve estar vinculada a uma entidade válida e ao usuário responsável pela ação. | RF017, RF018 |
+| RN13 | Toda alteração crítica realizada no sistema deve gerar trilha de auditoria imutável. | RF019 |
+| RN14 | Eventos relevantes de autenticação e operações críticas devem ser registrados para auditoria e rastreabilidade. | RF020 |
+| RN15 | Consultas, dashboards e relatórios devem considerar apenas registros válidos e não excluídos logicamente. | RF009, RF021, RF024 |
+| RN16 | Paginação e ordenação devem preservar consistência e integridade dos resultados retornados. | RF010 |
+| RN17 | Alterações críticas em registros operacionais somente podem ser efetivadas após aprovação de usuários autorizados. | RF022, RF030 |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários com permissão de aprovação. | RF023, RF030 |
+| RN19 | Aprovações e reprovações devem registrar usuário decisor, data, horário e justificativa associada. | RF022, RF030, RF031 |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória. | RF030, RF031 |
+| RN21 | Contratos devem estar obrigatoriamente vinculados a fornecedores válidos e ativos. | RF026, RF027 |
+| RN22 | Metas operacionais devem estar associadas a fornecedores válidos cadastrados no sistema. | RF028 |
+| RN23 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário na consulta original. | RF024 |
+| RN24 | O sistema deve preservar histórico completo de alterações, solicitações e aprovações realizadas nas entidades críticas. | RF019, RF032 |
+| RN25 | O resultado das solicitações de aprovação deve permanecer disponível para consulta pelos usuários envolvidos. | RF025, RF032 |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -647,35 +678,43 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 &emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
 <div align="center">
-<sub>Tabela 14 - Matriz de Rastreabilidade</sub>
 
-| RF    | RN associadas    | Endpoint                                                                 | Método      |
-| ----- | ---------------- | ------------------------------------------------------------------------ | ----------- |
-| RF001 | RN01, RN02       | `/auth/login`                                                            | POST        |
-| RF002 | RN03             | `/auth/me`                                                               | GET         |
-| RF003 | RN04             | `/usuarios`                                                              | POST        |
-| RF004 | RN01, RN05, RN19 | `/usuarios/{id}/aprovacao`                                               | PATCH       |
-| RF005 | RN06, RN24       | `/auth/logout`                                                           | POST        |
-| RF006 | RN06, RN24       | `/auth/logout` ; `/auth/session`                                         | POST ; GET  |
-| RF007 | RN07, RN08       | `/parceiros`                                                             | POST        |
-| RF008 | RN07, RN08       | `/fornecedores`                                                          | POST        |
-| RF009 | RN11, RN15       | `/parceiros` ; `/fornecedores`                                           | GET         |
-| RF010 | RN16             | `/parceiros` ; `/fornecedores`                                           | GET         |
-| RF011 | RN15             | `/parceiros/{id}`                                                        | GET         |
-| RF012 | RN15             | `/fornecedores/{id}`                                                     | GET         |
-| RF013 | RN08, RN13       | `/parceiros/{id}` ; `/fornecedores/{id}`                                 | PUT         |
-| RF014 | RN10, RN11       | `/parceiros/{id}` ; `/fornecedores/{id}`                                 | DELETE      |
-| RF015 | RN07             | `/parceiros` ; `/fornecedores`                                           | POST        |
-| RF016 | RN09             | `/parceiros` ; `/fornecedores`                                           | POST ; PUT  |
-| RF017 | RN12             | `/interacoes`                                                            | POST        |
-| RF018 | RN12             | `/interacoes/{entidadeId}/historico`                                     | GET         |
-| RF019 | RN13, RN23       | `/auditoria` ; `/auditoria/{entidade}/{id}`                              | GET         |
-| RF020 | RN14             | `/logs/autenticacao`                                                     | GET         |
-| RF021 | RN21             | `/dashboard/kpis`                                                        | GET         |
-| RF022 | RN17, RN19, RN20 | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
-| RF023 | RN18             | `/aprovacoes/pendentes`                                                  | GET         |
-| RF024 | RN21, RN22       | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel`    | GET ; POST  |
-| RF025 | RN25             | `/notificacoes`                                                          | POST        |
+<sub>Tabela X — Matriz de Rastreabilidade RF → RN → Endpoint</sub>
+
+| RF | RN associadas | Endpoint | Método |
+|----|----------------|-----------|---------|
+| RF001 | RN01, RN02 | `/auth/login` | POST |
+| RF002 | RN03 | `/auth/me` | GET |
+| RF003 | RN04 | `/usuarios` | POST |
+| RF004 | RN01, RN05 | `/usuarios/{id}/aprovacao` | PATCH |
+| RF005 | RN06 | `/auth/me` | GET |
+| RF006 | RN06 | `/auth/logout` | POST |
+| RF007 | RN07, RN08, RN09 | `/parceiros` | POST |
+| RF008 | RN07, RN08, RN09 | `/fornecedores` | POST |
+| RF009 | RN11, RN15, RN16 | `/parceiros` ; `/fornecedores` | GET |
+| RF010 | RN16 | `/parceiros` ; `/fornecedores` | GET |
+| RF011 | RN15 | `/parceiros/{id}` | GET |
+| RF012 | RN15 | `/fornecedores/{id}` | GET |
+| RF013 | RN08, RN13 | `/parceiros/{id}` ; `/fornecedores/{id}` | PUT |
+| RF014 | RN10, RN11 | `/parceiros/{id}` ; `/fornecedores/{id}` | DELETE |
+| RF015 | RN07 | `/parceiros` ; `/fornecedores` | POST |
+| RF016 | RN09 | `/parceiros` ; `/fornecedores` | POST ; PUT |
+| RF017 | RN12 | `/interacoes` | POST |
+| RF018 | RN12 | `/interacoes/{entidadeId}/historico` | GET |
+| RF019 | RN13, RN24 | `/auditoria` ; `/auditoria/{entidade}/{id}` | GET |
+| RF020 | RN14 | `/auditoria` | GET |
+| RF021 | RN15 | `/dashboard/kpis` | GET |
+| RF022 | RN17, RN19, RN20 | `/solicitacoes/{id}/aprovar` ; `/solicitacoes/{id}/reprovar` | PATCH |
+| RF023 | RN18 | `/solicitacoes/pendentes` | GET |
+| RF024 | RN15, RN23 | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET |
+| RF025 | RN25 | `/solicitacoes/{id}` | GET |
+| RF026 | RN10, RN21 | `/contratos` ; `/contratos/{id}` | POST ; PUT |
+| RF027 | RN21 | `/contratos` ; `/contratos/{id}` | GET |
+| RF028 | RN22 | `/metas` ; `/metas/{id}` | POST ; GET |
+| RF029 | RN17 | `/solicitacoes` | POST |
+| RF030 | RN17, RN18, RN19, RN20 | `/solicitacoes/{id}/aprovar` ; `/solicitacoes/{id}/reprovar` | PATCH |
+| RF031 | RN19, RN20 | `/solicitacoes/{id}/reprovar` | PATCH |
+| RF032 | RN24, RN25 | `/solicitacoes/historico` ; `/aprovacoes/historico` | GET |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
