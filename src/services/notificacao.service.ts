@@ -1,4 +1,4 @@
-import { ValidationError } from '../errors/AppError';
+import { ValidationError } from '../helpers/app.error';
 import { NotificacaoRepository } from '../repositories/notificacao.repository';
 
 export const NotificacaoService = {

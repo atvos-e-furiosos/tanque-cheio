@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/AppError';
+import { AppError } from '../helpers/app.error';
 import { AprovacaoService } from '../services/aprovacao.service';
-import { DecisaoAprovacao } from '../models/solicitacao';
+import { DecisaoAprovacao } from '../repositories/models/solicitacao';
 
 export class AprovacaoController {
   constructor(private readonly aprovacaoService = new AprovacaoService()) {}

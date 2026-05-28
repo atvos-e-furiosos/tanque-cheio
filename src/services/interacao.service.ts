@@ -1,5 +1,5 @@
-import { ValidationError } from '../errors/AppError';
-import { InteracaoRepository } from '../repositories/interacao.repository';
+import { ValidationError } from '../helpers/app.error';
+import { InteracaoRepository } from '../repositories/alteracao.repository';
 
 export const InteracaoService = {
   async criar(dados: Record<string, unknown>, autorId: number | null) {

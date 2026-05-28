@@ -1,11 +1,11 @@
 import { ContratoRepository } from '../repositories/contrato.repository';
-import { Contrato, AtualizarContrato } from '../models/contrato.model';
-import { NotFoundError, ValidationError } from '../errors/AppError';
+import { Contrato, AtualizarContrato } from '../repositories/models/contrato.model';
+import { NotFoundError, ValidationError } from '../helpers/app.error';
 import {
   registrarCadastro,
   registrarAtualizacao,
   registrarExclusao,
-} from '../helpers/sistemaLog';
+} from '../helpers/sistema.log';
 
 interface DadosCadastro {
   descricao?: unknown;
