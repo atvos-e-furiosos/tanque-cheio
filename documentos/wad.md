@@ -1968,7 +1968,67 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-_Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+&emsp;Esta seção registra o estado da aplicação ao final da Sprint 3, com foco na entrega da primeira versão funcional do backend e das interfaces iniciais do sistema de gestão de contratos e entidades da ATVOS.
+
+### (a) O que foi implementado
+
+&emsp;A Sprint 3 concentrou esforços na construção da estrutura central do backend e na integração com o banco de dados Supabase (PostgreSQL). A arquitetura foi organizada em camadas — controllers, services, repositories e routes — com separação clara de responsabilidades.
+
+**Autenticação e usuários:**
+- Endpoint de login com validação de credenciais por e-mail e senha, geração de token JWT e hash de senha via bcrypt (RF001).
+- Endpoint de cadastro de novos usuários internos com status inicial "pendente" (RF003, RN04).
+- Endpoint de aprovação e reprovação de usuários pendentes, restrito ao perfil gerente (RF004, RN05).
+
+**Gestão de entidades (parceiros e fornecedores):**
+- CRUD completo de parceiros e fornecedores via endpoints REST (RF007, RF008, RF013).
+- Validação de unicidade de CPF/CNPJ entre registros ativos (RF015, RN07).
+- Exclusão lógica de registros (RF014, RN10, RN11).
+- Views EJS para listagem de fornecedores e parceiros.
+
+**Contratos:**
+- CRUD completo de contratos vinculados a fornecedores, com busca por fornecedor, cadastro, edição e exclusão (RF009).
+- Views EJS de listagem e formulário de contratos com feedback de sucesso/erro.
+
+**Dashboard e KPIs:**
+- Endpoint `/dashboard/kpis` para exposição de indicadores operacionais (RF021).
+- Service de log de acesso ao dashboard (RF020).
+
+**Histórico, auditoria e interações:**
+- Endpoint de registro e consulta de interações vinculadas a entidades (RF017, RF018).
+- Endpoint de listagem de auditoria de alterações (RF019).
+- Endpoint de notificações pós-decisão de aprovação (RF025).
+
+**Atualização de produção:**
+- Endpoints para leitura e registro de atualizações de produção ponderada.
+
+**Infraestrutura e testes:**
+- Migração completa das tabelas para Supabase com scripts SQL de setup e seed.
+- Testes de integração com Jest + Supertest cobrindo fluxos de aprovação, contratos, login, fornecedor e dashboard.
+- Estrutura de configuração via variáveis de ambiente (`.env`).
+
+---
+
+### (b) O que não foi concluído
+
+&emsp;Ao fim da Sprint 3, os seguintes itens planejados não foram entregues:
+
+- **RF002 — Autorização por perfil (RBAC):** os endpoints existentes não possuem middleware de verificação de perfil ativo; o controle de acesso por role não foi implementado nas rotas.
+- **RF006 — Logout:** não há endpoint de encerramento de sessão com invalidação de token.
+- **RF009/RF010 — Busca textual, filtros, paginação e ordenação:** as listagens de entidades não suportam filtros por texto livre, nem paginação ou ordenação parametrizável.
+- **RF024 — Relatórios exportáveis:** o endpoint de relatório existe como estrutura, mas a exportação em PDF ou Excel não foi implementada.
+- **Frontend integrado:** as views EJS cobrem apenas fluxos de contratos, fornecedores, parceiros e usuários de forma parcial; não há interface para aprovações, dashboard, auditoria ou notificações.
+
+---
+
+### (c) Dificuldades técnicas enfrentadas
+
+_A ser preenchido._
+
+---
+
+### (d) Próximos passos
+
+_A ser preenchido._
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
