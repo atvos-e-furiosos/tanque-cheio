@@ -4,12 +4,12 @@ import { pool } from '../../src/config/connection';
 
 // SistemaLog é integração externa assíncrona — mockamos para não bater no console
 // real e poder validar que as funções foram chamadas pelo service.
-jest.mock('../helpers/sistema.log');
+jest.mock('../../src/helpers/sistema.log');
 
 import {
   registrarCadastro,
   registrarExclusao,
-} from '../helpers/sistema.log';
+} from '../../src/helpers/sistema.log';
 
 const FORNECEDOR_ID = 1;
 

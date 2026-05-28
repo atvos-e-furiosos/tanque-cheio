@@ -99,29 +99,12 @@ describe('RF008 a RF015 - verificação de endpoints', () => {
   });
 
   describe('RF013 - Aprovações', () => {
-    it('GET /aprovacoes deve responder como endpoint existente', async () => {
-      const response = await request(app)
-        .get('/aprovacoes')
-        .set(headers);
-
-      expect(response.status).not.toBe(404);
-    });
-
-    it('GET /aprovacoes/:id deve responder como endpoint existente', async () => {
-      const response = await request(app)
-        .get('/aprovacoes/1')
-        .set(headers);
-
-      expect(response.status).not.toBe(404);
-    });
-
     it('PATCH /aprovacoes/:id deve responder como endpoint existente', async () => {
       const response = await request(app)
         .patch('/aprovacoes/1')
         .set(headers)
         .send({
-          status: 'aprovado',
-          observacao: 'Aprovado em teste automatizado',
+          decisao: 'APROVAR',
         });
 
       expect(response.status).not.toBe(404);

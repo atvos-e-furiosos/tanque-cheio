@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { InteracaoService } from '../services/interacao.service';
+import { InteracaoService } from '../services/alteracao.service';
 
 function usuarioId(req: Request): number | null {
   const id = Number(req.header('x-usuario-id'));

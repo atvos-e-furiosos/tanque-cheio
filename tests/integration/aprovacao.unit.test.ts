@@ -1,5 +1,5 @@
 import { AppError } from '../../src/helpers/app.error';
-import { AprovacaoService } from '../services/aprovacaoService';
+import { AprovacaoService } from '../../src/services/aprovacao.service';
 
 describe('AprovacaoService', () => {
   const repository = {

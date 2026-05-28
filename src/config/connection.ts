@@ -49,23 +49,27 @@ const createTestPool = (): PoolLike => {
         return { rows: [] as T[], rowCount: 0 };
       }
 
-      if (normalizedSql.startsWith('DELETE FROM USUARIOS')) {
+      if (normalizedSql.startsWith('DELETE FROM USUARIOS') || normalizedSql.startsWith('DELETE FROM USUARIO')) {
         usuarios = [];
         return { rows: [] as T[], rowCount: 0 };
       }
 
-      if (normalizedSql.startsWith('INSERT INTO USUARIOS')) {
-        const [name, email, senha_hash, permissoes] = params;
+      if (normalizedSql.startsWith('INSERT INTO USUARIOS') || normalizedSql.startsWith('INSERT INTO USUARIO')) {
+        const [nome, email, senha_hash, perfil, status] = params;
         const id = usuarios.length + 1;
-        usuarios.push({ id, name, email, senha_hash, permissoes });
-        return { rows: [] as T[], rowCount: 1 };
+        const user = { id, nome, email, senha_hash, perfil, status };
+        usuarios.push(user);
+        return { rows: [user] as T[], rowCount: 1 };
       }
 
-      if (normalizedSql.startsWith('SELECT COUNT(*) FROM USUARIOS')) {
+      if (normalizedSql.startsWith('SELECT COUNT(*) FROM USUARIOS') || normalizedSql.startsWith('SELECT COUNT(*) FROM USUARIO')) {
         return { rows: [{ count: String(usuarios.length) }] as T[], rowCount: usuarios.length };
       }
 
-      if (normalizedSql.includes('FROM USUARIOS') && normalizedSql.includes('WHERE EMAIL = $1')) {
+      if (
+        (normalizedSql.includes('FROM USUARIOS') || normalizedSql.includes('FROM USUARIO')) &&
+        normalizedSql.includes('WHERE EMAIL = $1')
+      ) {
         const user = usuarios.find((record) => record.email === params[0]);
         return { rows: (user ? [user] : []) as T[], rowCount: user ? 1 : 0 };
       }
