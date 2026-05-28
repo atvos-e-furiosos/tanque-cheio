@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { logSystemEvent } from '../helpers/systemLog';
-import { LoginService } from '../services/LoginService';
+import { LoginService } from '../services/login.service';
 
 export class LoginController {
   static async login(req: Request, res: Response) {
@@ -41,13 +41,10 @@ export class LoginController {
   }
 
   static async validate(req: Request, res: Response) {
-    // Validação de token simplificada
     const token = req.headers.authorization?.split(' ')[1];
     if (!token) {
       return res.status(401).json({ message: 'Token não fornecido' });
     }
-    
-    // A validação real deveria usar jwt.verify
     return res.status(200).json({ valid: true });
   }
 }

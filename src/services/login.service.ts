@@ -51,9 +51,9 @@ export class LoginService {
     return jwt.sign(
       {
         sub: user.id,
-        name: user.name,
+        name: user.nome,
         email: user.email,
-        permissoes: user.permissoes,
+        permissoes: user.perfil,
       },
       JWT_SECRET,
       {

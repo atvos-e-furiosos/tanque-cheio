@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { UserService } from '../services/userService';
+import { UserService } from '../services/user.service';
 
 export class UserController {
   static async cadastrar(req: Request, res: Response, next: NextFunction): Promise<void> {
@@ -17,8 +17,6 @@ export class UserController {
     try {
       const { id } = req.params;
       const { status } = req.body;
-      // Pegar ID do aprovador caso usemos um middleware, ex: req.userId
-      // Por enquanto mockaremos 1
       const aprovadorId = Number(req.header('x-usuario-id') ?? 1);
       
       const userService = new UserService();

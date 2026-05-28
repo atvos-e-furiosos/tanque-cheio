@@ -4,15 +4,12 @@ import aprovacaoRoutes from './routes/aprovacao.routes';
 import auditoriaRoutes from './routes/auditoria.routes';
 import contratoRoutes from './routes/contrato.routes';
 import dashboardRoutes from './routes/dashboard.routes';
-import fornecedorConsultaRoutes from './routes/fornecedor.routes';
-import parceiroRoutes from './routes/parceiro.routes';
 import loginRoutes from './routes/login.routes';
 import entidadeRoutes from './routes/entidade.routes';
 import interacaoRoutes from './routes/interacao.routes';
 import notificacaoRoutes from './routes/notificacao.routes';
 import relatorioRoutes from './routes/relatorio.routes';
-import userRoutes from './routes/userRoutes';
-import loginRoutes from './routes/login.routes';
+import userRoutes from './routes/user.routes';
 import { errorHandler } from './middlewares/errorHandler';
 
 const app = express();
@@ -40,14 +37,10 @@ app.use(entidadeRoutes);
 app.use(interacaoRoutes);
 app.use(auditoriaRoutes);
 app.use(dashboardRoutes);
-app.use(fornecedorConsultaRoutes);
-app.use(parceiroRoutes);
 app.use(loginRoutes);
+app.use(userRoutes);
 app.use(relatorioRoutes);
 app.use(notificacaoRoutes);
-app.use(userRoutes);
-app.use(loginRoutes);
-
 app.use(errorHandler);
 
 export { app };
