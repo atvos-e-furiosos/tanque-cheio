@@ -1536,6 +1536,28 @@ Os principais atributos associados são:
 As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
 Da mesma forma que ocorre com parceiros, a RN06 garante unicidade cadastral e a RN07 exige associação obrigatória de responsável ativo.
 
+### Entidade Contrato
+
+A entidade Contrato representa os vínculos contratuais estabelecidos entre a organização e os fornecedores cadastrados no sistema. Seu objetivo é centralizar informações relacionadas à vigência contratual, situação operacional, valores associados e controle de alterações realizadas ao longo do ciclo de vida do contrato.
+
+Os principais atributos associados são:
+
+| Atributo       |
+| :------------- |
+| id_contrato    |
+| fornecedor_id  |
+| data_inicio    |
+| data_fim       |
+| status         |
+| valor_contrato |
+| observacoes    |
+| excluido       |
+| data_criacao   |
+
+A modelagem dessa entidade tornou-se necessária após a implementação dos fluxos de gerenciamento contratual desenvolvidos nas sprints posteriores do projeto, permitindo representar operações de cadastro, consulta, atualização e exclusão lógica de contratos realizadas pela aplicação.
+
+Além disso, a entidade possibilita rastreabilidade contratual e maior controle operacional sobre fornecedores vinculados ao ecossistema da Atvos, contribuindo para requisitos de confiabilidade, auditoria e governança de dados.
+
 ### Entidade Interação
 
 A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
@@ -1562,34 +1584,41 @@ Os principais atributos associados são:
 | Atributo            |
 | :------------------ |
 | id_historico        |
-| entidade_alterada   |
-| campo_alterado      |
+| entidade            |
+| entidade_id         |
+| operacao            |
 | valor_anterior      |
 | valor_novo          |
 | data_alteracao      |
 | usuario_responsavel |
 
-Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011.
-A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria.
 
-### Entidade Aprovação
+ Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011. Durante a evolução da aplicação, sua estrutura foi refinada para suportar mecanismos mais robustos de auditoria operacional, rastreabilidade de alterações e monitoramento das operações executadas na plataforma.
 
-A entidade Aprovação representa o fluxo de validação gerencial aplicado às alterações críticas realizadas no sistema.
-Seu objetivo é garantir que mudanças sensíveis passem obrigatoriamente por validação antes de serem efetivadas.
+A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria, permitindo identificar a entidade modificada, a operação executada, os valores alterados e o responsável pela ação.
+
+
+### Entidade Solicitação
+
+A entidade Solicitação representa os fluxos transacionais de alterações críticas submetidas para validação gerencial dentro do sistema. Seu objetivo é garantir que operações sensíveis passem obrigatoriamente por processos de aprovação ou reprovação antes de serem efetivadas na base de dados.
+
 Os principais atributos associados são:
 
-| Atributo         |
-| :--------------- |
-| id_aprovacao     |
-| tipo_solicitacao |
-| status_aprovacao |
-| justificativa    |
-| data_solicitacao |
-| data_decisao     |
-| decisor          |
+| Atributo            |
+| :------------------ |
+| id_solicitacao      |
+| tipo_solicitacao    |
+| status              |
+| justificativa       |
+| usuario_solicitante |
+| usuario_decisor     |
+| data_solicitacao    |
+| data_decisao        |
 
-A modelagem dessa entidade foi derivada da user story US10 e do requisito RF013.
-A regra RN11 estabelece que alterações críticas só podem ser efetivadas após aprovação gerencial, enquanto a RN12 determina o registro obrigatório do decisor, data/hora e justificativa da decisão.
+A modelagem dessa entidade foi refinada durante as etapas de implementação do sistema para representar de maneira mais consistente os fluxos operacionais de aprovação, rastreabilidade das decisões gerenciais e controle transacional das alterações realizadas na plataforma.
+
+As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
+
 
 ### Entidade Meta
 
@@ -1633,6 +1662,12 @@ O projeto integra o acompanhamento de resultados através da entidade METAS, que
 O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
 
 Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
+
+Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
+
+Durante as etapas posteriores de implementação, a modelagem passou por evoluções estruturais para acompanhar a consolidação das funcionalidades efetivamente desenvolvidas na aplicação, garantindo alinhamento entre os requisitos de negócio, os fluxos operacionais implementados e a arquitetura do sistema.
+
+
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
