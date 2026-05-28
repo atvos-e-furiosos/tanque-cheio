@@ -500,44 +500,67 @@
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
-&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
+### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
+
+A aplicação tem como objetivo centralizar os cadastros de parceiros e fornecedores, registrar interações realizadas pela equipe interna, controlar alterações em dados sensíveis, apoiar fluxos de aprovação gerencial e permitir consultas estruturadas sobre os registros armazenados. Dessa forma, o sistema transforma informações antes fragmentadas em uma base única, organizada, rastreável e consultável.
+
+O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e observadores possuam diferentes níveis de atuação sobre os dados.
+
+As entidades principais consideradas no minimundo são: usuários internos, perfis de acesso, parceiros agrícolas, fornecedores de cana, contratos, interações, solicitações, aprovações, metas e histórico de alterações. Entre essas entidades, estabelecem-se relações voltadas tanto ao domínio de negócio quanto à governança da informação. Usuários internos podem cadastrar e atualizar parceiros e fornecedores, registrar interações e abrir solicitações de alteração. Solicitações podem ser avaliadas por usuários com permissão adequada, gerando registros de aprovação ou reprovação. Alterações relevantes ficam associadas ao histórico de alterações, preservando a rastreabilidade das ações executadas no sistema.
+
+Os parceiros e fornecedores representam entidades externas relevantes para a operação agrícola da ATVOS. Os parceiros agrícolas estão relacionados principalmente ao contexto de terras e relacionamento institucional, enquanto os fornecedores de cana estão ligados ao fornecimento operacional, contratos e metas de desempenho. As interações registram contatos, visitas, reuniões, observações e demais eventos de relacionamento, garantindo que o histórico com cada agente externo permaneça acessível mesmo em caso de troca de equipe.
+
+A modelagem também considera mecanismos de governança, como exclusão lógica, auditoria de alterações e controle de solicitações. Assim, registros críticos não são removidos fisicamente da base, mas marcados como excluídos quando necessário, preservando o histórico e garantindo maior segurança sobre os dados. O fluxo de solicitações e aprovações permite que alterações sensíveis sejam avaliadas antes de sua consolidação definitiva, fortalecendo a confiabilidade e a governança operacional da aplicação.
+
+A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza integrações automáticas com SharePoint, ERP ou ferramentas financeiras nesta versão do MVP. O objetivo central do sistema é fornecer uma base interna única, padronizada, segura, rastreável e consultável para apoiar a continuidade dos relacionamentos agrícolas, a governança dos dados e a tomada de decisão da empresa.
+
+### 3.1.0.2 Atores e Responsabilidades Principais
 
 <div align="center">
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                       | Prioridade | Status    |
-| ----- | ------------------------------------------------------------------------------- | ---------- | --------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                          | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).           | Alta       | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.                    | Alta       | Planejado |
-| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.             | Alta       | Planejado |
-| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado.              | Média      | Planejado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout).                        | Média      | Planejado |
-| RF007 | O sistema deve permitir cadastro de parceiros.                                  | Alta       | Planejado |
-| RF008 | O sistema deve permitir cadastro de fornecedores.                               | Alta       | Planejado |
-| RF009 | O sistema deve permitir consulta/listagem com busca textual e filtros.          | Alta       | Planejado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens.                    | Média      | Planejado |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros.                    | Alta       | Planejado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores.                 | Alta       | Planejado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores.                     | Alta       | Planejado |
-| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil permitido. | Média      | Planejado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.             | Alta       | Planejado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência.               | Alta       | Planejado |
-| RF017 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.          | Alta       | Planejado |
-| RF018 | O sistema deve exibir histórico de interações por entidade.                     | Média      | Planejado |
-| RF019 | O sistema deve exibir histórico/auditoria de alterações por registro.           | Alta       | Planejado |
-| RF020 | O sistema deve registrar logs de autenticação e acessos inválidos.              | Média      | Planejado |
-| RF021 | O sistema deve apresentar dashboard executivo com KPIs operacionais.            | Média      | Planejado |
-| RF022 | O sistema deve suportar fluxo de aprovação de alterações críticas.              | Média      | Planejado |
-| RF023 | O sistema deve permitir visualização de solicitações pendentes de aprovação.    | Média      | Planejado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).           | Média      | Planejado |
-| RF025 | O sistema deve notificar o solicitante após decisão de aprovação.               | Baixa      | Planejado |
+<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+
+| Ator | Responsabilidades principais | Permissões principais |
+|---|---|---|
+| Administrador do Sistema | Gerenciar usuários internos, definir perfis de acesso, inativar contas e supervisionar a governança geral da aplicação. | Criar, editar, visualizar e inativar usuários; atribuir perfis de acesso; consultar registros administrativos; acompanhar ações críticas do sistema. |
+| Editor | Cadastrar e atualizar informações de parceiros agrícolas e fornecedores de cana; registrar interações; abrir solicitações de alteração quando necessário. | Criar e editar registros permitidos; registrar interações; consultar cadastros; enviar solicitações para validação; acompanhar status de solicitações próprias. |
+| Observador | Consultar informações consolidadas sobre parceiros, fornecedores, contratos, metas e histórico de relacionamento para apoiar a tomada de decisão. | Visualizar listas e perfis detalhados; aplicar filtros; consultar histórico; exportar listas quando permitido; acompanhar indicadores e metas. |
+| Aprovador / Coordenador | Avaliar solicitações pendentes, aprovar ou reprovar alterações críticas e justificar decisões tomadas no fluxo de validação. | Visualizar solicitações pendentes; aprovar ou reprovar solicitações; registrar justificativas; consultar histórico de decisões; acompanhar dados consolidados. |
+| Parceiro Agrícola | Representa proprietários de terra e demais agentes externos relacionados à estratégia de terras da ATVOS. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados são cadastrados, atualizados e consultados por usuários internos autorizados. |
+| Fornecedor de Cana | Representa fornecedores vinculados ao fornecimento operacional de cana-de-açúcar, contratos e metas de desempenho. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados operacionais, contratos, metas e interações são gerenciados por usuários internos autorizados. |
+| Sistema Web | Processar requisições, validar regras de negócio, controlar permissões, registrar alterações, executar fluxos de solicitação e aprovação e persistir dados conforme a arquitetura da aplicação. | Executar validações, aplicar regras de acesso, registrar auditoria, manter histórico de alterações, controlar status dos registros e disponibilizar consultas conforme o perfil do usuário. |
+| Banco de Dados | Armazenar usuários, perfis, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas e histórico de alterações. | Persistir e recuperar dados; manter integridade referencial; aplicar restrições de unicidade; preservar registros históricos e suportar exclusão lógica. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+
+&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
+
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+
+```md id="t3vql2"
+<div align="center">
+
+<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+
+| Ator | Responsabilidades principais | Permissões principais |
+|---|---|---|
+| Administrador do Sistema | Gerenciar usuários internos, definir perfis de acesso, inativar contas e supervisionar a governança geral da aplicação. | Criar, editar, visualizar e inativar usuários; atribuir perfis de acesso; consultar registros administrativos; acompanhar ações críticas do sistema. |
+| Editor | Cadastrar e atualizar informações de parceiros agrícolas e fornecedores de cana; registrar interações; abrir solicitações de alteração quando necessário. | Criar e editar registros permitidos; registrar interações; consultar cadastros; enviar solicitações para validação; acompanhar status de solicitações próprias. |
+| Observador | Consultar informações consolidadas sobre parceiros, fornecedores, contratos, metas e histórico de relacionamento para apoiar a tomada de decisão. | Visualizar listas e perfis detalhados; aplicar filtros; consultar histórico; exportar listas quando permitido; acompanhar indicadores e metas. |
+| Aprovador / Coordenador | Avaliar solicitações pendentes, aprovar ou reprovar alterações críticas e justificar decisões tomadas no fluxo de validação. | Visualizar solicitações pendentes; aprovar ou reprovar solicitações; registrar justificativas; consultar histórico de decisões; acompanhar dados consolidados. |
+| Parceiro Agrícola | Representa proprietários de terra e demais agentes externos relacionados à estratégia de terras da ATVOS. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados são cadastrados, atualizados e consultados por usuários internos autorizados. |
+| Fornecedor de Cana | Representa fornecedores vinculados ao fornecimento operacional de cana-de-açúcar, contratos e metas de desempenho. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados operacionais, contratos, metas e interações são gerenciados por usuários internos autorizados. |
+| Sistema Web | Processar requisições, validar regras de negócio, controlar permissões, registrar alterações, executar fluxos de solicitação e aprovação e persistir dados conforme a arquitetura da aplicação. | Executar validações, aplicar regras de acesso, registrar auditoria, manter histórico de alterações, controlar status dos registros e disponibilizar consultas conforme o perfil do usuário. |
+| Banco de Dados | Armazenar usuários, perfis, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas e histórico de alterações. | Persistir e recuperar dados; manter integridade referencial; aplicar restrições de unicidade; preservar registros históricos e suportar exclusão lógica. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+```
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
 
@@ -1464,8 +1487,7 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### Introdução
 
-O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta camada conceitual é essencial para estabelecer a semântica dos dados e os
-metadados que irão conduzir a persistência das informações.
+O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta modelagem lógica é essencial para estabelecer a estrutura de persistência dos dados, os relacionamentos entre entidades e os mecanismos de integridade, rastreabilidade e governança implementados no sistema.
 
 O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
 
@@ -1616,6 +1638,19 @@ A modelagem dessa entidade foi refinada durante as etapas de implementação do 
 
 As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
 
+### Entidade Aprovação 
+A entidade Aprovação representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Seu objetivo é registrar aprovações, recusas, justificativas e responsáveis pelas decisões operacionais realizadas na plataforma. Os principais atributos associados são:
+
+| Atributo           | 
+| :------------------| 
+| id_aprovacao       | 
+| id_solicitacao     | 
+| id_usuario_decisor | 
+| decisao            | 
+| justificativa      | 
+| data_decisao       |
+
+ A modelagem dessa entidade fortalece os mecanismos de governança, rastreabilidade e controle transacional da aplicação, permitindo registrar formalmente as decisões administrativas associadas às solicitações submetidas pelos usuários. Além disso, a entidade permite auditoria completa do fluxo de aprovação, garantindo transparência operacional e aderência às regras de negócio relacionadas à validação de alterações críticas no sistema.
 
 ### Entidade Meta
 
@@ -1662,10 +1697,6 @@ Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e 
 
 Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
 
-Durante as etapas posteriores de implementação, a modelagem passou por evoluções estruturais para acompanhar a consolidação das funcionalidades efetivamente desenvolvidas na aplicação, garantindo alinhamento entre os requisitos de negócio, os fluxos operacionais implementados e a arquitetura do sistema.
-
-
-
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
 O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
@@ -1678,7 +1709,7 @@ Fonte. Elaboração própria (2026).
 
 A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
 
-Cada entidade possui atributos específicos de identificação, governança, controle operacional e rastreabilidade, permitindo que os dados sejam armazenados de maneira organizada, consistente e aderente às funcionalidades implementadas ao longo das sprints do projeto.
+Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
 
 A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
 
@@ -1697,13 +1728,16 @@ Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERA
 
 Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
 
+Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
+
 A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
 
 Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
 
+A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
 
-Já a entidade METAS foi estruturada para permitir o acompanhamento de indicadores de desempenho associados aos fornecedores. Por meio dela, torna-se possível monitorar volume de fornecimento, percentual de cumprimento e períodos de referência, fornecendo suporte à análise gerencial e à tomada de decisão operacional dentro da empresa.
-Os relacionamentos definidos no diagrama seguem predominantemente cardinalidades do tipo 1:N (um-para-muitos), refletindo o modelo operacional da Atvos, onde um único usuário pode gerenciar diversos parceiros, fornecedores, interações, aprovações e registros históricos simultaneamente. Essa estrutura simplifica a integridade referencial do banco de dados e favorece a implementação lógica no modelo relacional.
+Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
+
 
 Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
 
