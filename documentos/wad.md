@@ -2443,7 +2443,7 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ### (c) Dificuldades técnicas enfrentadas
 
-A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar o código antes de continuar as entregas.
+A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar a continuação das entregas depois do código.
 
 ### (d) Próximos passos
 
