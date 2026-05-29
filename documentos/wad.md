@@ -85,7 +85,6 @@
 
 &emsp;O etanol e outras fontes de bioenergia possuem relevância estratégica diante das discussões sobre transição energética e redução da dependência de combustíveis fósseis. Nesse contexto, a rastreabilidade das informações e a organização dos dados relacionados aos parceiros e fornecedores podem fortalecer a governança operacional da empresa e contribuir para maior confiabilidade dos processos ao longo da cadeia produtiva.
 
-
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
 &emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
@@ -501,44 +500,97 @@
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
-&emsp;O minimundo fundamenta-se na operação da Atvos no setor de bioenergia, especificamente na gestão de parcerias e fornecimento de cana-de-açúcar, envolvendo aproximadamente 5.000 parceiros rurais e fornecedores de matéria-prima. As principais entidades são: usuários internos (três perfis operacionais), parceiros (proprietários rurais com dados únicos e responsável ativo), fornecedores (fornecedores de cana e insumos), interações (registros de comunicação) e aprovações (validações gerenciais). As regras de negócio garantem auditoria imutável em todas as alterações, responsável ativo obrigatório para cada entidade, aprovações gerenciais para operações críticas e histórico completo para rastreabilidade.
+### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
+### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
+
+O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
+
+A aplicação tem como objetivo centralizar os cadastros de parceiros e fornecedores, registrar interações realizadas pela equipe interna, controlar alterações em dados sensíveis, apoiar fluxos de aprovação gerencial e permitir consultas estruturadas sobre os registros armazenados. Dessa forma, o sistema transforma informações antes fragmentadas em uma base única, organizada, rastreável e consultável.
+
+O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e aprovadores possuam diferentes níveis de atuação sobre os dados.
+
+As entidades principais consideradas no minimundo são: usuários internos, perfis de acesso, parceiros agrícolas, fornecedores de cana, contratos, interações, solicitações, aprovações, metas e histórico de alterações. Entre essas entidades, estabelecem-se relações voltadas tanto ao domínio de negócio quanto à governança da informação. Usuários internos podem cadastrar e atualizar parceiros e fornecedores, registrar interações e abrir solicitações de alteração. Solicitações podem ser avaliadas por usuários com permissão adequada, gerando registros de aprovação ou reprovação. Alterações relevantes ficam associadas ao histórico de alterações, preservando a rastreabilidade das ações executadas no sistema.
+
+Os parceiros e fornecedores representam entidades externas relevantes para a operação agrícola da ATVOS. Os parceiros agrícolas estão relacionados principalmente ao contexto de terras e relacionamento institucional, enquanto os fornecedores de cana estão ligados ao fornecimento operacional, contratos e metas de desempenho. As interações registram contatos, visitas, reuniões, observações e demais eventos de relacionamento, garantindo que o histórico com cada agente externo permaneça acessível mesmo em caso de troca de equipe.
+
+A modelagem também considera mecanismos de governança, como exclusão lógica, auditoria de alterações e controle de solicitações. Assim, registros críticos não são removidos fisicamente da base, mas marcados como excluídos quando necessário, preservando o histórico e garantindo maior segurança sobre os dados. O fluxo de solicitações e aprovações permite que alterações sensíveis sejam avaliadas antes de sua consolidação definitiva, fortalecendo a confiabilidade e a governança operacional da aplicação.
+
+A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza integrações automáticas com SharePoint, ERP ou ferramentas financeiras nesta versão do MVP. O objetivo central do sistema é fornecer uma base interna única, padronizada, segura, rastreável e consultável para apoiar a continuidade dos relacionamentos agrícolas, a governança dos dados e a tomada de decisão da empresa.
+
+### 3.1.0.2 Atores e Responsabilidades Principais
+
+<div align="center">
+
+<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+
+| Ator | Responsabilidades principais | Permissões principais |
+|---|---|---|
+| Administrador do Sistema | Gerenciar usuários internos, definir perfis de acesso, inativar contas e supervisionar a governança geral da aplicação. | Criar, editar, visualizar e inativar usuários; atribuir perfis de acesso; consultar registros administrativos; acompanhar ações críticas do sistema. |
+| Editor | Cadastrar e atualizar informações de parceiros agrícolas e fornecedores de cana; registrar interações; abrir solicitações de alteração quando necessário. | Criar e editar registros permitidos; registrar interações; consultar cadastros; enviar solicitações para validação; acompanhar status de solicitações próprias. |
+| Aprovador / Coordenador | Avaliar solicitações pendentes, aprovar ou reprovar alterações críticas e justificar decisões tomadas no fluxo de validação. | Visualizar solicitações pendentes; aprovar ou reprovar solicitações; registrar justificativas; consultar histórico de decisões; acompanhar dados consolidados. |
+| Parceiro Agrícola | Representa proprietários de terra e demais agentes externos relacionados à estratégia de terras da ATVOS. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados são cadastrados, atualizados e consultados por usuários internos autorizados. |
+| Fornecedor de Cana | Representa fornecedores vinculados ao fornecimento operacional de cana-de-açúcar, contratos e metas de desempenho. Não acessa diretamente a aplicação no MVP. | Não possui acesso ao sistema; seus dados operacionais, contratos, metas e interações são gerenciados por usuários internos autorizados. |
+| Sistema Web | Processar requisições, validar regras de negócio, controlar permissões, registrar alterações, executar fluxos de solicitação e aprovação e persistir dados conforme a arquitetura da aplicação. | Executar validações, aplicar regras de acesso, registrar auditoria, manter histórico de alterações, controlar status dos registros e disponibilizar consultas conforme o perfil do usuário. |
+| Banco de Dados | Armazenar usuários, perfis, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas e histórico de alterações. | Persistir e recuperar dados; manter integridade referencial; aplicar restrições de unicidade; preservar registros históricos e suportar exclusão lógica. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
 
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                 | Prioridade | Status    |
-| ----- | ------------------------------------------------------------------------- | ---------- | --------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                    | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).     | Alta       | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.              | Alta       | Planejado |
-| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.       | Alta       | Planejado |
-| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado.        | Média      | Planejado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout).                  | Média      | Planejado |
-| RF007 | O sistema deve permitir cadastro de parceiros.                            | Alta       | Planejado |
-| RF008 | O sistema deve permitir cadastro de fornecedores.                         | Alta       | Planejado |
-| RF009 | O sistema deve permitir consulta/listagem com busca textual e filtros.    | Alta       | Planejado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens.              | Média      | Planejado |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros.              | Alta       | Planejado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores.           | Alta       | Planejado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores.               | Alta       | Planejado |
-| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil permitido. | Média | Planejado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.       | Alta       | Planejado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência.         | Alta       | Planejado |
-| RF017 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.    | Alta       | Planejado |
-| RF018 | O sistema deve exibir histórico de interações por entidade.               | Média      | Planejado |
-| RF019 | O sistema deve exibir histórico/auditoria de alterações por registro.     | Alta       | Planejado |
-| RF020 | O sistema deve registrar logs de autenticação e acessos inválidos.        | Média      | Planejado |
-| RF021 | O sistema deve apresentar dashboard executivo com KPIs operacionais.      | Média      | Planejado |
-| RF022 | O sistema deve suportar fluxo de aprovação de alterações críticas.        | Média      | Planejado |
-| RF023 | O sistema deve permitir visualização de solicitações pendentes de aprovação. | Média   | Planejado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).     | Média      | Planejado |
-| RF025 | O sistema deve notificar o solicitante após decisão de aprovação.         | Baixa      | Planejado |
+```md id="n4j6sd"
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
+
+<div align="center">
+
+<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
+
+| ID    | Descrição | Prioridade | Status |
+| ----- | ---------- | ---------- | ------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
+| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
+| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
+| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
+| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
+| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
+| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
+| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
+| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
+| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
+| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
+| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
+| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
+| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
+| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
+| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
+| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
+| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
+| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
+| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
+| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
+| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
+```
+
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
 
@@ -547,35 +599,36 @@
 &emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
 
 <div align="center">
-<sub>Tabela 13 - Regras de Negócios do Projeto</sub>
 
-| ID   | Descrição                                                                                 | RF associado              |
-| ---- | ----------------------------------------------------------------------------------------- | ------------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                           | RF001, RF004             |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                 | RF001                    |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).             | RF002                    |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                 | RF003, RF004             |
-| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                     | RF004                    |
-| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.          | RF005, RF006             |
-| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.     | RF007, RF008, RF015      |
-| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.          | RF007, RF008, RF013      |
-| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                     | RF016                    |
-| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.      | RF014                    |
-| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.        | RF009, RF014             |
-| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.           | RF017, RF018             |
-| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                       | RF019                    |
-| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.           | RF020                    |
-| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.         | RF009, RF021, RF024      |
-| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.             | RF010                    |
-| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                     | RF022                    |
-| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.               | RF023                    |
-| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022      |
-| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                   | RF018, RF022             |
-| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.            | RF021, RF024             |
-| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                  | RF024                    |
-| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                   | RF019                    |
-| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.              | RF006                    |
-| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.      | RF025                    |
+<sub>Tabela X — Regras de Negócio do Projeto</sub>
+
+| ID   | Descrição | RF associado |
+| ---- | ---------- | ------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema. | RF001, RF004 |
+| RN02 | A senha informada no login deve corresponder ao hash persistido do usuário. | RF001 |
+| RN03 | Cada ação protegida deve validar o perfil de acesso do usuário antes da execução (RBAC obrigatório). | RF002 |
+| RN04 | Novos usuários devem iniciar com status "pendente" até decisão de aprovação administrativa. | RF003, RF004 |
+| RN05 | Apenas usuários autorizados podem aprovar ou reprovar usuários pendentes. | RF004 |
+| RN06 | Usuários autenticados devem possuir autenticação válida para acessar funcionalidades protegidas da aplicação. | RF005, RF006 |
+| RN07 | Cadastros de parceiros e fornecedores devem possuir CPF/CNPJ único entre registros ativos. | RF007, RF008, RF015 |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável interno associado ao cadastro. | RF007, RF008, RF013 |
+| RN09 | Campos obrigatórios não podem ser persistidos com valores nulos. | RF016 |
+| RN10 | Exclusões de parceiros, fornecedores e contratos devem ocorrer por exclusão lógica e apenas para usuários autorizados. | RF014, RF026 |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema. | RF009, RF014 |
+| RN12 | Toda interação registrada deve estar vinculada a uma entidade válida e ao usuário responsável pela ação. | RF017, RF018 |
+| RN13 | Toda alteração crítica realizada no sistema deve gerar trilha de auditoria imutável. | RF019 |
+| RN14 | Eventos relevantes de autenticação e operações críticas devem ser registrados para auditoria e rastreabilidade. | RF020 |
+| RN15 | Consultas, dashboards e relatórios devem considerar apenas registros válidos e não excluídos logicamente. | RF009, RF021, RF024 |
+| RN16 | Paginação e ordenação devem preservar consistência e integridade dos resultados retornados. | RF010 |
+| RN17 | Alterações críticas em registros operacionais somente podem ser efetivadas após aprovação de usuários autorizados. | RF022, RF030 |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários com permissão de aprovação. | RF023, RF030 |
+| RN19 | Aprovações e reprovações devem registrar usuário decisor, data, horário e justificativa associada. | RF022, RF030, RF031 |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória. | RF030, RF031 |
+| RN21 | Contratos devem estar obrigatoriamente vinculados a fornecedores válidos e ativos. | RF026, RF027 |
+| RN22 | Metas operacionais devem estar associadas a fornecedores válidos cadastrados no sistema. | RF028 |
+| RN23 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário na consulta original. | RF024 |
+| RN24 | O sistema deve preservar histórico completo de alterações, solicitações e aprovações realizadas nas entidades críticas. | RF019, RF032 |
+| RN25 | O resultado das solicitações de aprovação deve permanecer disponível para consulta pelos usuários envolvidos. | RF025, RF032 |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -625,35 +678,43 @@
 &emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
 
 <div align="center">
-<sub>Tabela 14 - Matriz de Rastreabilidade</sub>
 
-| RF    | RN associadas           | Endpoint                                                          | Método        |
-| ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
-| RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
-| RF002 | RN03                   | `/auth/me`                                                         | GET            |
-| RF003 | RN04                   | `/usuarios`                                                        | POST           |
-| RF004 | RN01, RN05, RN19       | `/usuarios/{id}/aprovacao`                                         | PATCH          |
-| RF005 | RN06, RN24             | `/auth/logout`                                                     | POST           |
-| RF006 | RN06, RN24             | `/auth/logout` ; `/auth/session`                                   | POST ; GET     |
-| RF007 | RN07, RN08             | `/parceiros`                                                       | POST           |
-| RF008 | RN07, RN08             | `/fornecedores`                                                    | POST           |
-| RF009 | RN11, RN15             | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF010 | RN16                   | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF011 | RN15                   | `/parceiros/{id}`                                                  | GET            |
-| RF012 | RN15                   | `/fornecedores/{id}`                                               | GET            |
-| RF013 | RN08, RN13             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | PUT            |
-| RF014 | RN10, RN11             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | DELETE         |
-| RF015 | RN07                   | `/parceiros` ; `/fornecedores`                                     | POST           |
-| RF016 | RN09                   | `/parceiros` ; `/fornecedores`                                     | POST ; PUT     |
-| RF017 | RN12                   | `/interacoes`                                                      | POST           |
-| RF018 | RN12                   | `/interacoes/{entidadeId}/historico`                               | GET            |
-| RF019 | RN13, RN23             | `/auditoria` ; `/auditoria/{entidade}/{id}`                        | GET            |
-| RF020 | RN14                   | `/logs/autenticacao`                                               | GET            |
-| RF021 | RN21                   | `/dashboard/kpis`                                                  | GET            |
-| RF022 | RN17, RN19, RN20       | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
-| RF023 | RN18                   | `/aprovacoes/pendentes`                                            | GET            |
-| RF024 | RN21, RN22             | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET ; POST |
-| RF025 | RN25                   | `/notificacoes`                                                    | POST           |
+<sub>Tabela X — Matriz de Rastreabilidade RF → RN → Endpoint</sub>
+
+| RF | RN associadas | Endpoint | Método |
+|----|----------------|-----------|---------|
+| RF001 | RN01, RN02 | `/auth/login` | POST |
+| RF002 | RN03 | `/auth/me` | GET |
+| RF003 | RN04 | `/usuarios` | POST |
+| RF004 | RN01, RN05 | `/usuarios/{id}/aprovacao` | PATCH |
+| RF005 | RN06 | `/auth/me` | GET |
+| RF006 | RN06 | `/auth/logout` | POST |
+| RF007 | RN07, RN08, RN09 | `/parceiros` | POST |
+| RF008 | RN07, RN08, RN09 | `/fornecedores` | POST |
+| RF009 | RN11, RN15, RN16 | `/parceiros` ; `/fornecedores` | GET |
+| RF010 | RN16 | `/parceiros` ; `/fornecedores` | GET |
+| RF011 | RN15 | `/parceiros/{id}` | GET |
+| RF012 | RN15 | `/fornecedores/{id}` | GET |
+| RF013 | RN08, RN13 | `/parceiros/{id}` ; `/fornecedores/{id}` | PUT |
+| RF014 | RN10, RN11 | `/parceiros/{id}` ; `/fornecedores/{id}` | DELETE |
+| RF015 | RN07 | `/parceiros` ; `/fornecedores` | POST |
+| RF016 | RN09 | `/parceiros` ; `/fornecedores` | POST ; PUT |
+| RF017 | RN12 | `/interacoes` | POST |
+| RF018 | RN12 | `/interacoes/{entidadeId}/historico` | GET |
+| RF019 | RN13, RN24 | `/auditoria` ; `/auditoria/{entidade}/{id}` | GET |
+| RF020 | RN14 | `/auditoria` | GET |
+| RF021 | RN15 | `/dashboard/kpis` | GET |
+| RF022 | RN17, RN19, RN20 | `/solicitacoes/{id}/aprovar` ; `/solicitacoes/{id}/reprovar` | PATCH |
+| RF023 | RN18 | `/solicitacoes/pendentes` | GET |
+| RF024 | RN15, RN23 | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET |
+| RF025 | RN25 | `/solicitacoes/{id}` | GET |
+| RF026 | RN10, RN21 | `/contratos` ; `/contratos/{id}` | POST ; PUT |
+| RF027 | RN21 | `/contratos` ; `/contratos/{id}` | GET |
+| RF028 | RN22 | `/metas` ; `/metas/{id}` | POST ; GET |
+| RF029 | RN17 | `/solicitacoes` | POST |
+| RF030 | RN17, RN18, RN19, RN20 | `/solicitacoes/{id}/aprovar` ; `/solicitacoes/{id}/reprovar` | PATCH |
+| RF031 | RN19, RN20 | `/solicitacoes/{id}/reprovar` | PATCH |
+| RF032 | RN24, RN25 | `/solicitacoes/historico` ; `/aprovacoes/historico` | GET |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -665,7 +726,87 @@
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-_Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário._
+&emsp;O sistema ATVOS foi desenvolvido utilizando o padrão de Arquitetura em Camadas (*Layered Architecture*), adotando especificamente o modelo arquitetural *Controller-Service-Repository*. Essa abordagem organiza a aplicação em fronteiras lógicas com responsabilidades rigidamente definidas, promovendo separação de responsabilidades (*Separation of Concerns*), baixo acoplamento estrutural, alta coesão funcional e maior facilidade de manutenção, evolução e escalabilidade do software.
+
+&emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
+
+<div align="center">
+    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+
+<pre>
+┌─────────────────────────────────────────────┐
+│                 CLIENTE/API                 │
+│  Navegador, Front-end ou Aplicação Externa  │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                 CONTROLLER                  │
+│ • Recebe requisições HTTP                   │
+│ • Valida parâmetros básicos                 │
+│ • Encaminha fluxos para os Services         │
+│ • Retorna respostas HTTP padronizadas       │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                   SERVICE                   │
+│ • Regras de negócio                         │
+│ • Controle de permissões                    │
+│ • Validações de integridade                 │
+│ • Processamento de KPIs e dashboards        │
+│ • Orquestração dos fluxos do sistema        │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                 REPOSITORY                  │
+│ • Abstração de persistência                 │
+│ • Consultas e transações                    │
+│ • Comunicação com banco de dados            │
+│ • Encapsulamento do acesso aos dados        │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                BANCO DE DADOS               │
+│ • Persistência das entidades do sistema     │
+│ • Fornecedor                                │
+│ • Contrato                                  │
+│ • Solicitação                               │
+│ • Usuário                                   │
+└─────────────────────────────────────────────┘
+
+                ┌─────────────────┐
+                │ Sistema de Logs │
+                │  Monitoramento  │
+                └─────────────────┘
+                         ▲
+                         │
+              Chamadas assíncronas
+</pre>
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A camada **Controller** atua como ponto de entrada da aplicação, sendo responsável por expor os endpoints da API REST e receber as requisições enviadas pelos clientes do sistema. Nessa camada são realizadas validações sintáticas iniciais, como verificação de parâmetros obrigatórios, formatos de entrada e estrutura dos dados recebidos. Além disso, o Controller possui a responsabilidade de intermediar a comunicação entre o cliente e as regras de negócio, encaminhando as operações para os serviços apropriados e convertendo os resultados da aplicação em respostas HTTP padronizadas.
+
+&emsp;A camada **Service** representa o núcleo da lógica de negócio do sistema ATVOS. Nela estão centralizados os fluxos de orquestração, as validações de regras corporativas, os mecanismos de autorização e as verificações de integridade das operações executadas pela aplicação. Essa camada também é responsável pelo processamento analítico e consolidação de informações estratégicas do sistema, como o cálculo de indicadores de desempenho (KPIs) utilizados nos dashboards gerenciais. Ao concentrar essas responsabilidades em uma camada intermediária, evita-se que regras de negócio fiquem distribuídas entre controladores ou mecanismos de persistência, preservando coesão arquitetural e facilitando manutenção futura.
+
+&emsp;A camada **Repository** é especializada na comunicação com a infraestrutura de persistência de dados. Sua função consiste em encapsular operações de leitura, escrita, atualização e recuperação das informações armazenadas no banco de dados, abstraindo detalhes técnicos relacionados a consultas, transações e mecanismos de acesso persistente. Esse isolamento impede que controladores ou serviços realizem acesso direto ao banco de dados, garantindo maior desacoplamento entre regras de negócio e mecanismos de persistência.
+
+&emsp;A camada **Model** representa as entidades de domínio e estruturas de dados manipuladas pela aplicação. Modelos como `Fornecedor`, `Contrato`, `Solicitacao` e `Usuario` definem atributos, relacionamentos e tipagens utilizadas durante o fluxo de processamento do sistema. Essas estruturas trafegam entre as camadas por meio de objetos de transferência de dados (*DTOs*), garantindo consistência semântica, integridade estrutural e padronização das informações processadas ao longo da aplicação.
+
+&emsp;O fluxo arquitetural ocorre de forma controlada e sequencial entre as camadas. Inicialmente, a requisição é recebida pelo Controller, que delega o processamento da operação ao Service correspondente. O Service executa validações de negócio, autorização e coordenação do fluxo operacional antes de solicitar ao Repository operações relacionadas à persistência dos dados. Após a comunicação com o banco de dados, o retorno percorre o fluxo inverso até o Controller, responsável pela serialização e entrega da resposta ao cliente da aplicação.
+
+&emsp;A arquitetura também incorpora mecanismos complementares de auditoria e monitoramento desacoplados do fluxo principal da aplicação. Operações de registro de logs, rastreabilidade e monitoramento são executadas de forma assíncrona, reduzindo impacto no tempo de resposta das funcionalidades críticas do sistema e contribuindo para requisitos não funcionais relacionados à confiabilidade, observabilidade e desempenho operacional.
+
+&emsp;A adoção do modelo Controller-Service-Repository proporciona benefícios arquiteturais relevantes para o projeto ATVOS. A separação clara de responsabilidades facilita a manutenção evolutiva da aplicação, permitindo alterações em regras de negócio, mecanismos de persistência ou interfaces de comunicação sem necessidade de refatorações estruturais extensivas. Além disso, a arquitetura melhora significativamente a testabilidade do sistema, possibilitando isolamento das camadas por meio de objetos simulados (*mocks*) em testes unitários e de integração.
+
+&emsp;Do ponto de vista da segurança e integridade operacional, a centralização das validações de autorização e consistência na camada Service reduz riscos de comportamento inconsistente e impede acesso indevido às operações críticas do sistema. Já o encapsulamento da persistência na camada Repository contribui para maior controle transacional e padronização das operações de acesso aos dados.
+
+&emsp;Dessa forma, a arquitetura em camadas adotada no sistema ATVOS não apenas organiza estruturalmente a aplicação, mas também estabelece uma base sólida para evolução contínua do software, garantindo modularidade, escalabilidade, confiabilidade e aderência às boas práticas modernas de engenharia de software.
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -708,7 +849,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 <div align="center">
-  <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
+  <sub>Imagem 9 - UC-01 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -768,7 +909,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 <div align="center">
-  <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
+  <sub>Imagem 10 - UC-02 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -826,7 +967,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 <div align="center">
-  <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
+  <sub>Imagem 11 - UC-03 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -884,7 +1025,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 <div align="center">
-  <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
+  <sub>Imagem 12 - UC-04 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -935,7 +1076,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
 
 <div align="center">
-  <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
+  <sub>Imagem 13 - UC-05 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -983,7 +1124,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 | O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES                               |
 
 <div align="center">
-  <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
+  <sub>Imagem 14 - UC-06 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1046,7 +1187,7 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 ---
 
 <div align="center">
-  <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
+  <sub>Imagem 15 - UC-07 - ATVOS</sub><br>
   <img src="../documentos/outros/UC-07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1060,8 +1201,8 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 &emsp;A estrutura foi elaborada considerando requisitos de governança informacional, controle operacional, auditoria de modificações, gerenciamento contratual e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
-  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub><br>
-  <img src="../documentos/assets/diagrama.classes.png">
+  <sub>Imagem 16 - Diagrama de Classes do Domínio - ATVOS</sub><br>
+  <img src="../documentos/assets/diagramaClasses.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1104,15 +1245,15 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <sub>Tabela 30 - Tabela de classes do domínio</sub>
 
-| Classe | Tipo | Papel no domínio |
-|---|---|---|
-| `EntidadeBase` | Classe abstrata | Centraliza atributos comuns de persistência e auditoria temporal. |
-| `User` | Classe principal | Representa usuários internos responsáveis pela operação e governança do sistema. |
-| `Parceiro` | Classe principal | Representa parceiros relacionados ao contexto territorial e contratual. |
-| `Fornecedor` | Classe principal | Representa fornecedores vinculados às operações comerciais da empresa. |
-| `FornecedorParceiro` | Classe híbrida | Representa entidades que atuam simultaneamente como fornecedor e parceiro. |
-| `Contrato` | Classe principal | Representa contratos associados às entidades comerciais do sistema. |
-| `Alteracao` | Classe de auditoria | Registra alterações realizadas no sistema para garantir rastreabilidade. |
+| Classe               | Tipo                | Papel no domínio                                                                 |
+| -------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| `EntidadeBase`       | Classe abstrata     | Centraliza atributos comuns de persistência e auditoria temporal.                |
+| `User`               | Classe principal    | Representa usuários internos responsáveis pela operação e governança do sistema. |
+| `Parceiro`           | Classe principal    | Representa parceiros relacionados ao contexto territorial e contratual.          |
+| `Fornecedor`         | Classe principal    | Representa fornecedores vinculados às operações comerciais da empresa.           |
+| `FornecedorParceiro` | Classe híbrida      | Representa entidades que atuam simultaneamente como fornecedor e parceiro.       |
+| `Contrato`           | Classe principal    | Representa contratos associados às entidades comerciais do sistema.              |
+| `Alteracao`          | Classe de auditoria | Registra alterações realizadas no sistema para garantir rastreabilidade.         |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1120,16 +1261,16 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 <sub>Tabela 31 - Tabela de relacionamentos principais</sub>
 
-| Relacionamento | Tipo UML | Multiplicidade | Interpretação |
-|---|---|---|---|
-| `User` — `Parceiro` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos parceiros. Cada parceiro possui um responsável principal. |
-| `User` — `Fornecedor` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos fornecedores simultaneamente. |
-| `User` — `FornecedorParceiro` | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplas entidades híbridas. |
-| `User` — `Alteracao` | Associação | `1` para `1..*` | Um usuário pode registrar várias alterações no sistema. |
-| `Parceiro` — `Contrato` | Composição | `1` para `1..*` | Um parceiro pode possuir múltiplos contratos associados ao longo do tempo. |
-| `Fornecedor` — `Contrato` | Composição | `1` para `1..*` | Um fornecedor pode possuir múltiplos contratos vinculados. |
-| `FornecedorParceiro` — `Contrato` | Composição | `1` para `1..*` | Uma entidade híbrida pode possuir múltiplos contratos associados. |
-| `EntidadeBase` — demais classes | Generalização | Herança | As entidades especializadas herdam atributos comuns de persistência e auditoria. |
+| Relacionamento                    | Tipo UML                | Multiplicidade  | Interpretação                                                                                 |
+| --------------------------------- | ----------------------- | --------------- | --------------------------------------------------------------------------------------------- |
+| `User` — `Parceiro`               | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos parceiros. Cada parceiro possui um responsável principal. |
+| `User` — `Fornecedor`             | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplos fornecedores simultaneamente.                             |
+| `User` — `FornecedorParceiro`     | Agregação compartilhada | `1` para `1..*` | Um usuário pode coordenar múltiplas entidades híbridas.                                       |
+| `User` — `Alteracao`              | Associação              | `1` para `1..*` | Um usuário pode registrar várias alterações no sistema.                                       |
+| `Parceiro` — `Contrato`           | Composição              | `1` para `1..*` | Um parceiro pode possuir múltiplos contratos associados ao longo do tempo.                    |
+| `Fornecedor` — `Contrato`         | Composição              | `1` para `1..*` | Um fornecedor pode possuir múltiplos contratos vinculados.                                    |
+| `FornecedorParceiro` — `Contrato` | Composição              | `1` para `1..*` | Uma entidade híbrida pode possuir múltiplos contratos associados.                             |
+| `EntidadeBase` — demais classes   | Generalização           | Herança         | As entidades especializadas herdam atributos comuns de persistência e auditoria.              |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1164,95 +1305,285 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 &emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
 &emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
+#### 3.2.3.1. Diagrama de Classes Arquitetural
+
+O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+
+Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Classes Arquitetural</sub>
+  <img src="assets/diagramaClassesArquitetural.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+**Camada Controller**
+
+A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
+No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
+
+`AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
+
+`FornecedorController` possui o papel de listar os fornecedores a partir da requisição do usuário, por meio do método `listar(req, res)`, que leva a requisição em si e a resposta à esta requisição.
+
+`DashboardController` expõe as KPIs do dashboard por meio do seu método `kpis(req, res)`, que leva uma requisição e uma resposta como argumentos. Este Controller também possui o método privado `extrairUsuário(req)`, que retorna o usuário correspondente ao especificado em uma requisição específica. Este método é utilizado por `kpis()` para que as informações do usuário sejam armazenadas em base da requisição obtida.
+
+`AtualizaproducaoController` controla diversas ações relacionadas à atualização de informações sobre a produção de fornecedores. Possui o método `listar(req, res)`, que é o responsável por chamar o Service de listar as informações. Também possui o método `exibirForm(req, res)`, que envia uma resposta ao usuário no caso de sucesso de envio de informações pelo formulário. O método `criar(req, res)` chama o Service de cadastrar um fornecedor e o método `atualizar(req, res)` chama o service de atualizar as informações e produção. Todos os métodos possuem tratamento de erros com blocos `try {...} catch {...}`, retornando uma resposta com o código HTTP adequado e a causa do erro.
+
+`LoginController` é o responsável pela autenticação do usuário, apenas chama o Service de login para prosseguir com a operação de autenticação, além de retornar o resultado da operação com o código HTTP adequado ao cliente.
+
+`ContratoController` realiza diversas operações relacionadas ao gerenciamento de contratos. São elas: gerenciar, buscar, cadastrar, atualizar e excluir contratos. Cada uma destas operações possui seu próprio método, cada um levando `(req, res, next)` como argumentos. Cada um destes métodos possui o cargo de chamar seu respectivo service para continuar com o fluxo.
+
+`AuditoriaController` realiza a listagem de registros de auditoria por meio do seu Repository. Retorna o código 200 OK caso seja possível acessar a listagem e retorna erro caso contário.
+
+`InteracaoController` opera as interações relacionadas ao gerenciamento de entidades, podendo criar e acessar o histórico de uma entidade. Ambas estas ações são representadas por seus respectivos métodos, que são titulados a partir da ação. O método `criar(req, res, next)` chama o service de Interação, ordenando-o para criar o usuário a partir dos dados da requisição, utilizando o ID especificado da mesma fonte.
+
+`NotificacaoController` possui a função de chamar o Service para criar uma notificação por meio do método `criar(req, res, next)`, que envia os dados do corpo da requisição para que a notificação possa ser criada, retornando o código 201 no caso de sucesso e um erro em caso de falha.
+
+`RelatorioController` é utilizado para vizualizar o relatório, podendo exportá-lo e fazer um resumo dele. Estas ações são representadas pelos métodos `exportar(_req, res, next)` e `resumo(req, res, next)` respectivamente, ambos retornando o que foi pretendido com um código 200 OK em caso de sucesso.
+
+`UserController` é o responsável por enviar as primeiras requisições das operações de cadastro de usuário e aprovação do status de um usuário. Para realizar estas ações, existem dois métodos dispostos para isso, ambos correspondentes às ações. O método `cadastrar(req, res, next)` chama a função `cadastrar(nome, email, senha_plana, perfil)` do `UserService` para iniciar o processo, passando as informações fornecidas pela requisição do usuário e retornando o código `201 Created` e uma mensagem no console informando se foi tudo bem no caso de êxito, sendo no caso de uma falha o código `400 Bad Request` e uma mensagem indicando o erro exato no console. Para realizar a decisão sobre o status de um usuário, o método adequado é o `aprovarOuReprovar(req, res, next)`. Este método envia o novo status ao usuário do ID especificado ao Service, além de também especificar o id do aprovador. Retorna o código `200 OK` em caso de sucesso e um erro `400 Bad Request` em caso de falha, além de indicar o resultado no console.
+
+`ParceiroController` é gerado pelo método `controllerFor(tipo)` no controller de entidade, assim contendo todos os métodos padronizados pela função. Sendo eles: `cadastrar(req, res, next)`, `listar(req, res, next)`, `atualizar(req, res, next)` e `excluir(req, res, next)`.
+
+**Camada Service**
+
+A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
+
+Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+
+`AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
+
+`FornecedorService` gerencia a listagem de fornecedores, possuindo as regras de negócio para isso. Possui um único método, `listarFornecedores()`, que chama o repository específico à ação e retorna a resposta. 
+
+`DashboardService` tem o papel de validar as regras de negócio para a geração de KPIs, além de fazer uma verificação inicial do usuário para garantir a segurança do processo, ação realizada pelo método `validarPermissao(usuario)`, que leva como parâmetro um modelo de usuário definido especificamente para o dashboard (`UsuarioDashboard`). A vizualização de fato do KPI é realizada por meio do método `visualizarKpis(usuario)`: realiza uma validação prévia do usuário chamando o método adequado para assim prosseguir com o cálculo dos KPIs, registrando o acesso ao dashboard também. O cálculo dos KPIs é feito pelo método `calcularKPis(kpisRawData)`, que pega os dados crus e obtém valores totais de fornecedores, categorias e dos contratos, além de obter o total do ticket médio. 
+
+`AtualizaproducaoService` contém todas as regras de negócio relacionadas à atualização dos dados de produção, assim possuindo quatro métodos que realizam ações para proceder com a atualização. O método `listar()` possui o papel de obter todos os registros de produção e retorná-los ao usuário. Já o método `cadastrar(data)` leva como parâmetro os dados a serem atualizados, realiza uma validação para verificar se eles são compatíveis e atendem as regras de negócio para assim enviá-los ao repository para que possam ser injetados no banco de dados. A atualização ocorre no método `atualizar(usuario, id, dados)`, que leva como argumento o usuário que está realizando a ação, o ID dele e os dados que serão alterados. O método realiza uma verificação do usuário, verificando se possui permissão ou se está autenticado, alem de realizar uma verificação dos dados, para possuir garantia de que são compatíveis com o banco e as regras de negócio.
+
+`LoginService` é o responsável pela autenticação. Ela ocorre de fato no método `authenticate(email, senha)`, que leva o email do usuário e sua senha. Após verificações diversas de ambos, ocorre a comparação do hash da senha, que se estiver de acordo provoca um retorno de um token JWT gerado.
+
+`ContratoService` se difere dos outros serviços pois não é uma classe, e sim um objeto. Ele possui a responsabilidade de armazenar as regras de negócio relacionadas ao gerenciamento de contratos. O primeiro método que possui é `buscarPorFornecedor(fornecedorId), que realiza uma busca de um fornecedor especificado pelo seu ID por meio de uma chamada ao Repository específico. Para realizar o cadastro de um novo contrato, o método adequado é o cadastrarContrato(fornecedorId, dados)`, que faz uso dos dados fornecidos por meio de seus parâmetros para enviar uma requisição ao Repository para armazená-las. No evento de uma atualização de contrato, o método a ser utilizado é o `atualizarContrato(fornecedorId, dados)`, que envia os dados especificados  ao fornecedor também especificado em uma requisição ao Repository. Se uma exclusão de um contrato for realizada, o método ideal para ser utilizado é o `excluirContrato(fornecedorId)`, que envia uma requisição ao Repository para que o contrato do usuário identificado pelo ID `fornecedorId` seja apagado. O método também envia um log ao sistema para registrar a exclusão.
+
+`UserService` é o responsável por realizar verificações baseadas nas regras de negócio tanto para o cadastro quanto para a decisão sobre o status do usuário. O método `cadastrar(nome, email, senha_plana, perfil)` realiza validações do email do usuário, além de transformar a senha plana em hash para poder enviá-la ao banco de dados com o Repository. No método `aprovarOuReprovar(id, status, userIdAprovador)`, ocorre a validação do status, sendo no caso de um diferente de “ativo” ou “reprovado” uma falha, interrompendo o fluxo. Também ocorre a requisição ao Service para alterar o status do usuário do ID especificado, que se em caso de falha retorna um erro de usuário não encontrado.
+
+`EntidadeService` é um serviço genérico utilizado para entidades, como parceiros e fornecedores por exemplo. Realiza validações para as quatro ações realizadas: cadastrar, listar, atualizar e excluir, cada ação com seu próprio método. Cada método das ações apenas chama o repository com o método correspondente, passando os dados corretos especificados nos parâmetros de cada um.
+
+`InteracaoService`atua como um guarda para todas as ações de interação (criar) e de visualização de histórico, verifica se todos os dados estão de acordo com o que é pedido garantindo assim a segurança da operação. Após a realização destas verificações, envia os dados ao `InteracaoRepository` para assim seguir com o fluxo.
+
+`NotificacaoService` serve para criar as notificações, ação realizada pelo seu único método `criar(body)`, que verifica se as informações da notificação, mensagem e destinatário, estão de acordo com o que é requerido. Se for o caso, as informações são passadas ao Repository para serem armazenadas no banco de dados.
+
+`sistema.log.service`, diferentemente de outros Services, não é uma classe. Exporta a função `registrarAtualizacao(registro)` que serve para armazenar registros de auditoria após a realização de atualizações de produção.
+
+`dashboard.acess.logger.service` assim como `sistema.log.service` não é uma classe, apenas exportando um método. Este método é `registrarAcesso(timestamp, usuario, dashboard)`, que apenas realiza um registro de quando um certo usuário acertou um certo dashboard.
+
+**Repository**
+
+A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
+
+Existem doze repositories no total, cada um possuindo a especificidade de um controller.
+
+`AprovacaoRepository` é o responsável pelo acesso aos dados de solicitações de aprovação de alterações em informações específicas. Desfruta de um método para listar as solicitações utilizando uma consulta `SELECT * from aprovacao`, que retorna as colunas correspondentes. Também possui um método `buscarPorId(id)` que realiza uma consulta utilizando o mesmo método `SELECT` para buscar uma solicitação especificada por seu ID. O método `decidir*(id, dados)` é o responsável por confirmar a decisão de fato, injeta os dados especificados (status, justificativa e id do decisor) no banco e retorna o resultado da operação.
+
+`DashboardRepository` realiza uma consulta no banco para selecionar os dados brutos para os cálculos de KPIs de fornecedores ativos por meio do seu único método, `buscarFornecedoresAtivos()`. Este método utiliza a query SQL `SELECT id, nome, categoria, valor_contrato, ativo, excluido FROM fornecedores` para selecionar os dados especificados de todos os fornecedores aptos para serem mostrados no dashboard.
+
+`FornecedorRepository` é o agente encarregado de realizar consultas sobre fornecedores no banco de dados. Possui cinco métodos que realizam consultas diferentes no banco de dados. `findById(id)` realiza uma consulta na tabela de fornecedores e seleciona os dados do fornecedor que corresponde ao de ID especificado. `findByCnpj(cnpj)` realiza a busca da mesma maneira, porém seleciona o fornecedor específico pelo seu CNPJ e não seu ID. `save(data)` insere os dados do fornecedor utilizando o método `INSERT` na tabela de fornecedores e os salva. `findAll()` simplesmente retorna todos os fornecedores por ordem decrescente de criação. `countByCnpj(cnpj)` realiza uma contagem, inicialmente filtrando todos os fornecedores para selecionar todos aqueles que possuem o cnpj especificado, assim conta quantos existem com aquele mesmo cnpj e retorna o número exato.
+`UserRepository` possui a responsabilidade de realizar consultas de dados de usuários no banco de dados. Possui um único atributo, que é sua base de dados onde realiza suas consultas, além de três métodos. `findByEmail(email)` consulta o banco de dados e seleciona o usuário que possui um email correspondente ao que foi especificado e o retorna. `cadastrar(nome, email, senhaHash, perfil, status)` realiza a inserção dos dados cadastrais de um usuário no banco de dados, armazena seu nome, seu email, senha criptografada em hash, perfil e seu status na tabela de usuários. `atualizarStatus(id, status)` realiza a atualização do status do usuário por meio do método SQL `UPDATE`, aonde seleciona a tabela pelo seu nome e o usuário pelo seu ID, utilizando o método `SET status` para definir o status para o que foi especificado no parâmetro da função.
+
+`ContratoRepository`, assim como seu Service não é uma classe, é um objeto, portanto não há atributos. Mas, existem quatro métodos que realizam consultas diversas no banco de dados de contratos. `buscarAtivoPorFornecedor(fornecedorId)` realiza uma busca na tabela e seleciona o contrato ativo de um fornecedor específico por seu ID. `salvarContrato(fornecedorId, dados)` insere um novo contrato no banco para o usuário de ID `fornecedorId`. Este método não deve ser confundido com o método `atualizarContrato(id, dados)`, pois ele ajusta campos específicos de um contrato utilizando o método SQL `UPDATE` dinamicamente, ao invés de trocar completamente o contrato por um novo. Uma exclusào de um contrato é realizada pelo método `excluirContrato(number)`, que apenas localiza o contrato por meio do seu ID na tabela de contratos e altera seu atributo `excluido` para `true`. 
+
+`EntidadeRepository` é um repository genérico representando as entidades presentes no projeto. Também é um objeto, mas dispõe de 4 métodos correspondentes às ações de entidades: criar, cadastrar, listar e excluir. Antes de realizar qualquer ação, especifica as tabelas de fornecedor e parceiro como as únicas permitidas. Assim, realiza inserções automaticamente utilizando o método SQL `INSERT`, sem a necessidade de especificar manualmente a tabela que será utilizada no momento da ação. Este mecanismo se repete nos outros métodos, apenas alterando a função SQL utilizada na ação. Em `listar(tipo, filtros)`, a função utilizada é `SELECT * FROM ${tabela} WHERE deletado=false`, especificando apenas os parceiros ou fornecedores que não foram excluidos. `atualizar(tipo, id)` utiliza a função `UPDATE` para atualizar a tabela conforme os requerimentos de atualização, alterando também a data da alteração para quando está sendo realizada. Na ação de exclusão, o método `excluir(tipo, id)` apenas altera o atributo 'excluido' para true com o método `SET`.
+
+`AtualizaproducaoRepository` trabalha com a tabela “atualizadados”. Com ela, realiza diversas ações com seus três métodos. Consegue inicialmente listar todas as atualizações com o método `findAll()`, que utiliza a query `SELECT`. Também consegue criar um registro de atualização da produção com `create(data)`, utilizando a query `INSERT` com os dados recebidos na requisição. Para realizar a atualização de fato, deve-se utilizar o método `update(id, dados)`, que coloca os dados nos campos pretendidos e os envia ao banco de dados utilizando a query `UPDATE`.
+
+`InteracaoRepository` é responsável por criar e buscar interações ocorridas, utiliza a tabela “interacoes”. O método `criar(dados)` insere os dados especificados no banco utilizando o método `INSERT`. Para consultar interações ocorridas baseadas no ID de quem a(s) realizou deve-se utilizar o método `historico(entidadeId)`, que seleciona as interações que foram realizadas pelo usuário especificado por seu ID o com a query `SELECT`.
+
+`NotificacaoRepository` cria as notificações na tabela “notificacao” com seu único método, o `criar(dados)`. Este método utiliza a query `INSERT` para inserir os dados específicos na tabela correta.
+
+`AuditoriaRepository` consegue buscar os registros de auditoria armazenados na tabela “auditoria” com seu método listar(), que utiliza a query `SELECT` e lista até 100 registros em ordem de criação decrescente.
+
+`RelatorioRepository` consegue tanto resumir quanto exportar um relatório. A maneira que resume é consultando as tabelas de parceiros, fornecedores, interações e aprovações para que possa selecionar os que não estão excluídos para colocar as informações em linhas simples, facilitando a interpretação delas. A exportação do contrato é realizada por meio do método `exportar(tipo)`, que retorna as informações do tipo especificado. No caso de indefinição de um tipo, o método retorna por padrão as informações de fornecedores.  
+
+**Camada Model**
+
+Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
+
+No projeto, existem 21 models de tipos que variam entre `types` e interfaces.
+
+`Solicitação` representa uma solicitação de aprovação, armazenando assim todas as informações relacionadas a uma solicitação. Os seus atributos são: id, titulo, descrição, status, dados da alteração solicitada, alterações que foram aplicadas, a justificativa da alteração, o id do aprovador, a data em que foi decidida, a data de criação e a data de atualização. 
+
+`StatusSolicitacao` é uma enumeração de três valores diferentes: PENDENTE, APROVADA e REJEITADA. Ela define os valores enquanto `Solicitacao` desfruta deles, assim formando uma relação de utilização entre `Solicitacao` e `StatusSolicitacao`.
+
+`DecisaoAprovacaoInput` é uma interface que contém todas as informações de uma decisão. É dependente da enumeração `DecisaoAprovacao` para definir o seu atributo de escolha, tendo outros atributos como a justificativa da decisão, o ID do aprovador e o perfil de usuário que realizou a solicitação.
+
+`DecisaoAprovacao` é uma enumeração que dita os valores possíveis de uma decisão de aprovação de solicitação, sendo os dois valores possíveis “APROVADA” e “REJEITADA”. É utilizada por `DecisaoAprovacaoInput` para armazenar o resultado da decisão de fato.
+
+A interface `Fornecedor` possui todos os dados necessários para um cadastro de um fornecedor. Sendo eles:id, nome da sua empresa, sigla da sua empresa, cpf, cnpj, telefone, email, cidade, estado, sua unidade, sua instância, a unidade do seu embaixador, nome do seu contrato, bp, código de fornecedor, data_nascimento, modalidade do contrato, meta acordada, volume de fornecimento, status, id do responsável, criado por, criado em, atualizado em, deletado, deletado em e deletado por. 
+
+`NovoFornecedor` é o modelo de fornecedor utilizado para armazenar as informações no momento do cadastro, possui dependência do modelo de Fornecedor, se adequando dos atributos apenas removendo os automaticamente gerados pelo banco de dados, ID e `created_at`.
+
+`CreateFornecedorInput` 
+
+`DashboardUsuario` é uma representação de um usuário que acessa o dashboard. Apenas armazena o seu ID, seu nome e o tipo do seu perfil.
+
+`FornecedorDadosRaw` armazena os dados crus do fornecedor para ser utilizado posteriormente nos cálculos de KPIs. As informações que armazena são:seu id, nome. categoria do fornecedor, valor do contrato, se está ativo e se está excluido. 
+
+`DashboardKpisDTO` armazena a transformação das informações do modelo `FornecedorDadosRaw` após serem processadas e calculadas. Este modelo armazena a quantidade total de fornecedores, de categorias, o valor total do contrato assim como seu ticket médio. 
+
+`DadosCadastro` é o armazenamento de dados recebidos na criação/atualização de um contrato antes da validação, já que recebe-os diretamente de uma requisição HTTP, o que justifica todos terem o tipo de unknown já que não é possível ter certeza do tipo dos dados.
+
+`UserRecord` é uma representação de um usuário originado do banco de dados, possuindo todos os atributos existentes na tabela usuarios. Sendo eles: id, nome, email, senha em hash e suas permissões.
+
+`EntidadeTipo` é uma enumeração que apenas define os possíveis tipos que uma entidade cadastrada pode ser. Os dois possíveis tipos são: parceiro ou fornecedor, sendo possível uma entidade possuir os dois tipos.
+
+`CadastroLogPayload` é uma interface que molda o payload utilizado pelo service `SistemaLog` para registrar o cadastro de um fornecedor. Possuindo a data em que o cadastro foi realizado, o usuário que realizou e o fornecedor cadastrado.
+
+`AtualizaProducao` é o modelo de uma atualização de produção, a interface dita quais informações devem ser fornecidas na requisição de uma atualização, representando assim uma linha na tabela atualizadados do banco. Possui um ID, a quantidade de produção, o estado da produção, uma observação do que foi atualizado, a data em que foi criada e a data de atualização como atributos. No momento do cadastro, nem todos os dados são enviados, assim sendo utilizada sua derivada `NovaAtualizadados`. Sua outra versão mais simplificada é `AtualizadadosAtualizar`, que altera apenas campos selecionados. 
+
+`Usuario` é o modelo que dita os dados que um usuário deve possuir, suas informações cadastrais não possuem quantidade tão grande quanto as de parceiros ou fornecedores, possuindo apenas um ID, um nome, e um perfil que pode ser ou admin, ou operador ou visitante. 
+
+`RegistroAtualizacaoLog` é o modelo de um log para o registro de uma atualização, padroniza os dados que serão registrados na auditoria. Depende do modelo `Usuario`, pois possui como atributo o usuário que realizou a atualização, alem da data em que foi realizada, um ID e o payload de dados atualizados.
+
+A interface `Contrato` é a representação de uma linha na tabela contratos, que possui todas as informações incluídas em um contrato. Sendo elas: id, id de um fornecedor, uma descrição, um valor financeiro, sua data de início, sua data de fim, se está ou não excluído a data em que foi criado. 
+
+O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se trata de um contrato no momento do cadastro, ou seja, possui todos os atributos de um contrato normal com exceção dos automaticamente gerados na tabela (id e created_at). 
+
+`AtualizarContrato` modela um contrato no momento de sua atualização, que nem sempre ocorre. Com isso, marca todos os atributos, que são herdados de `NovoContrato`, como Partial, assim tornando todos os campos como opcionais e permitindo atualizações parciais.
+
+`Parceiro` é a interface que modela as informações presentes em uma linha da tabela de parceiros.  Sendo suas informações: id, nome, cpf, cnpj, telefone, email, cidade, estado, unidade, fazenda, area contratada, area potencial, modalidade contrato, se está entre os 15 mais priorizados, relevância da sua área, se possui acesso ao portal, seu nome no portal, data_nascimento, observações, status, id do seu responsavel, por quem foi criado, quando foi criado, quando foi atualizado, se foi deletado,  quando foi deletado e por quem foi deletado.
+
+`NovoParceiro` é o parceiro no momento que é criado no momento do cadastro. Assim, herda todos os atributos de um parceiro, porém exclui os atributos gerados automaticamente na tabela. 
+
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 &emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
-&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas tracejadas e chamadas assíncronas para registro de logs.
+
+&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas
+tracejadas e chamadas assíncronas para registro de logs.
+
 &emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
+
 &emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
 
-<div align="center"> <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagrama.umllogin.png"> <sub>Fonte: Elaboração própria (2026).</sub> </div>
-
+<div align="center"> 
+<sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagramaUMLLogin.png"> 
+<sub>Fonte: Elaboração própria (2026).</sub> 
+</div>
 &emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
+
 &emsp;O Service realiza a validação inicial dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam válidos, o Service consulta o Repository para recuperar as informações do usuário no banco de dados.
+
 &emsp;Se o usuário não for encontrado ou as credenciais estiverem incorretas, o sistema retorna erro de autenticação (401 Unauthorized). Caso as credenciais sejam válidas, o Service gera um token de autenticação (como JWT) e retorna ao Controller.
+
 &emsp;O Controller, por sua vez, responde ao usuário com status 200 OK, incluindo o token de acesso, que será utilizado nas requisições subsequentes para controle de autorização.
+
 &emsp;De forma paralela, é realizada uma chamada assíncrona para o sistema de logs, registrando a tentativa de autenticação (sucesso ou falha), garantindo rastreabilidade e apoio a auditorias de segurança sem impactar o desempenho da aplicação.
 O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle de acesso por meio de validação de credenciais e emissão de token seguro, além de contribuir para o RNF-CONF-01 (confiabilidade) com o registro auditável das tentativas de login.
 
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
-  <img src="../documentos/assets/diagrama.umlcadastro.png">
+  <sub>Imagem 18 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
+  <img src="../documentos/assets/diagramaUMLCadastro.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 &emsp;Este diagrama apresenta o fluxo de cadastro de fornecedor. O processo inicia com o envio de dados pelo usuário ao Controller, que repassa a requisição ao Service.
+
 &emsp;O Service realiza a validação dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam corretos, o fluxo segue para o Repository, que realiza a persistência no banco de dados.
+
 &emsp;Após a confirmação da operação, a resposta retorna ao usuário com status 201 Created. De forma paralela, um log é registrado de forma assíncrona para o SistemaLog, garantindo rastreabilidade das operações.
 
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
-  <img src="../documentos/assets/diagrama.uml.png">
+  <sub>Imagem 19 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <img src="../documentos/assets/diagramaUML.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 &emsp;Este diagrama representa o fluxo de atualização de dados de produção. Inicialmente, o usuário envia uma requisição ao Controller, que a encaminha ao Service. O sistema verifica a autorização do usuário antes de qualquer processamento.
+
 &emsp;Caso o usuário não possua permissão, o fluxo é interrompido com retorno de erro (403 Forbidden). Caso esteja autorizado, os dados são validados e enviados ao Repository, responsável pela comunicação com o banco de dados.
+
 &emsp;Após a atualização, o Repository retorna o resultado ao Service, que o encaminha ao Controller, responsável por responder ao usuário com status 200 OK. Em paralelo, é realizada uma chamada assíncrona para registro de log, garantindo auditabilidade sem impactar o tempo de resposta.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagrama.umlconsulta.png">
+  <sub>Imagem 20 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <img src="../documentos/assets/diagramaUMLConsulta.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 &emsp;Este diagrama representa o fluxo de consulta de fornecedores. O processo inicia com uma requisição do usuário ao Controller, que encaminha a solicitação ao Service. O Service delega ao Repository a recuperação dos dados no banco.
+
 &emsp;O fluxo principal retorna a lista de fornecedores com status 200 OK. O diagrama contempla ainda dois cenários alternativos: erro de acesso ao banco (500 Internal Server Error) e ausência de registros (204 No Content).
+
 &emsp;Após a obtenção do resultado, o Repository retorna os dados ao Service, que os encaminha ao Controller, responsável por responder ao usuário. De forma paralela, é realizada uma chamada assíncrona para o sistema de monitoramento, permitindo o acompanhamento das consultas sem impactar o desempenho da aplicação.
 
 ---
 
 <div align="center">
-    <sub>Imagem 19 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
-        <img src="../documentos/assets/diagrama.umlsolicitacao.png">
+    <sub>Imagem 21 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
+        <img src="../documentos/assets/diagramaUMLSolicitacao.png">
     <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa os fluxos de aprovação ou reprovação de solicitações pendentes de alterações de informações, o fluxo é composto de três operações distintas que podem ocorrer no decorrer da ação. Na primeira operação, o usuário envia uma requisição ao controller, que logo requisita ao Service uma listagem das solicitações baseada nos critérios especificados. O Service então analisará se o usuário possui a permissão de lidar com solicitações, sendo no caso contrário retornado um erro 403: Forbidden, indicando que ele não pode realizar tal ação.  O Repository buscará as solicitações pendentes que se encaixam no filtro especificado, logo em seguida requisitará ao banco de dados que selecione todas as solicitações com status “pendente”. O banco retornará o que foi selecionado e a listagem estará disponível ao usuário, terminando o processo um código 200 OK, indicando que não houveram falhas. 
-&emsp;A segunda operação permite uma análise mais detalhada de uma solicitação específica. De início, o usuário envia ao Controller uma requisição de uma solicitação, porém agora especificando seu ID, a mesma validação de permissão será realizada, retornando o código 403 no caso de inibição. Em seguida, o Repository recebe a requisição de buscar a solicitação pelo ID especificado, requerendo ao banco de dados uma seleção de todas as solicitações em que o ID corresponde ao especificado na busca. Ele retornará tal solicitação e o Service lidará com uma possível ausência dela, que se comprovada retorna o erro 404 que indica justamente isto. Caso contrário, a solicitação será detalhadamente exibida ao usuário com retorno 200, sem erros.
-&emsp;A terceira operação é a própria decisão de fato. O usuário envia ao Service a solicitação com seu ID, sua decisão e sua justificativa. O service realiza a mesma validação de permissões já realizada em outras operações e retorna o código 403 caso o usuário não possua a permissão correta para a ação. Manda uma requisição ao Repository para buscar a requisição, que ordena o banco de dados à selecionar todas as que condizem com o ID especificado. Ele retornará os dados da solicitação e o Repository a solicitação em si. A verificação do status da solicitação será realizada pelo Service, que retorna um código 409: Conflict no caso de se ela já tiver sido resolvida por outra pessoa. No caso de aprovação, aplicará as alterações diretamente na tabela de fornecedores ou de parceiros. Caso contrário aplicará a decisão com sua respectiva justificativa na tabela de solicitações, sendo nenhum dado além destes alterado no banco. Em ambos os casos o status da solicitação é alterado para o resultado da decisão, registrando também um log assíncrono que não bloqueia a resposta do usuário por ser paralelo, retornando um código 200 OK.     
+&emsp;Este diagrama representa o fluxo de gerenciamento de solicitações de alteração de informações no sistema, contemplando as operações de listagem, consulta detalhada e decisão de aprovação ou reprovação. O objetivo da modelagem é evidenciar a interação entre as camadas Controller, Service, Repository e Banco de Dados, reforçando a separação de responsabilidades da arquitetura da aplicação.
+
+&emsp;O fluxo se inicia quando o usuário envia uma requisição ao Controller para visualizar solicitações pendentes. O Controller encaminha a operação ao Service responsável pela funcionalidade, que realiza a validação de permissões do usuário antes de prosseguir com o processamento. Caso o usuário não possua autorização adequada, o fluxo alternativo retorna erro de acesso (`403 Forbidden`).
+
+&emsp;Após a validação, o Service solicita ao Repository a recuperação das solicitações pendentes armazenadas no banco de dados. Os dados retornam ao Service, que organiza as informações e as encaminha ao Controller para resposta ao usuário com sucesso (`200 OK`).
+
+&emsp;O diagrama contempla também o fluxo de consulta detalhada de uma solicitação específica. Nesse cenário, o usuário informa o identificador da solicitação desejada, permitindo ao Service verificar sua existência. Caso a solicitação não seja encontrada, o sistema retorna um erro (`404 Not Found`). Caso exista, os detalhes são retornados normalmente ao usuário.
+
+&emsp;Na etapa de decisão, o usuário envia ao sistema a ação de aprovação ou reprovação da solicitação. O Service novamente realiza a validação de autorização e verifica o estado atual da solicitação antes de aplicar qualquer alteração. Caso a solicitação já tenha sido processada anteriormente, o fluxo alternativo retorna erro de conflito (`409 Conflict`), evitando inconsistências decorrentes de múltiplos processamentos simultâneos.
+
+&emsp;Quando a solicitação é aprovada, o Service coordena a atualização das informações correspondentes no sistema. Em casos de reprovação, o status da solicitação é atualizado juntamente com a justificativa informada pelo usuário responsável pela análise. Em ambos os cenários, o resultado da operação é retornado ao Controller, responsável por responder ao usuário com sucesso (`200 OK`).
+
+&emsp;De forma assíncrona, o sistema realiza o registro de logs das operações executadas, garantindo rastreabilidade e auditoria sem impactar diretamente o tempo de resposta da aplicação. O fluxo contribui diretamente para os requisitos não funcionais de segurança, confiabilidade e integridade das informações, assegurando controle de acesso, consistência de estados e histórico das decisões realizadas no sistema.
 
 ---
+
 <div align="center">
-    <sub>Imagem 20 - Diagrama de Sequência UML - Vizualizar Dashboard e KPIs</sub><br>
-        <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
+    <sub>Imagem 20 - Diagrama de Sequência UML - Visualizar Dashboard e KPIs</sub><br>
+        <img src="../documentos/assets/diagramaUMLVisualizacaoDashboard.png">
     <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;O fluxo consiste de cinco camadas: Controller, Service, Repository, Banco e SistemaLog. De início, o usuário envia uma requisição GET ao controller, com o endpoint `/dashboard/apis`, o controller irá enviar uma requisição ao service para obter os KPIs do dashboard de acordo com os filtros especificados, o service irá realizar uma validação das permissões do usuário, que no caso de ausência das permissões adequadas irá retornar um `ForbiddenError` ao controller, que retornará um erro `403: Forbidden`. No caso canônico o service requisitará uma busca dos KPIs com os filtros especificados ao Repository, que enviará uma requisição ao banco para selecionar todos os parceiros/fornecedores que estão ativos e não excluidos. O banco retornará os dados brutos dos KPIs, assim como o repository, sendo o Service o responsável pelos cálculos. No caso de erro de processamento, o Service retornará um InternalError e o controller, um 500: Internal Server Error. Caso contrário, os KPIs serão sucetivamente retornados ao usuário com um código 200 OK. O acesso será logado em todas as ocasiões.
+&emsp;Este diagrama representa o fluxo de visualização do dashboard e dos indicadores de desempenho (KPIs) do sistema. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, demonstrando o processo de recuperação, consolidação e apresentação das informações analíticas ao usuário.
+
+&emsp;O fluxo inicia quando o usuário solicita a visualização do dashboard ao Controller, responsável por encaminhar a requisição ao Service da funcionalidade. Antes do processamento dos dados, o Service realiza a validação das permissões do usuário, garantindo que apenas usuários autorizados possam acessar informações estratégicas do sistema. Caso a validação falhe, o fluxo alternativo retorna erro de acesso (`403 Forbidden`).
+
+&emsp;Após a validação, o Service solicita ao Repository a recuperação dos dados operacionais necessários para composição dos indicadores. O Repository realiza a comunicação com o banco de dados e retorna as informações ao Service, responsável pela consolidação, processamento e cálculo dos KPIs apresentados no dashboard.
+
+&emsp;O diagrama contempla ainda cenários alternativos relacionados a falhas de processamento ou indisponibilidade de dados. Nessas situações, o sistema retorna erro interno (`500 Internal Server Error`), preservando a integridade das operações e evitando exposição de informações inconsistentes ao usuário.
+
+&emsp;Concluído o processamento, os indicadores calculados são encaminhados ao Controller, que retorna a resposta ao usuário com sucesso (`200 OK`). Paralelamente, o sistema registra de forma assíncrona informações de monitoramento e auditoria, permitindo rastreabilidade das consultas realizadas sem impactar o desempenho da aplicação.
+
+&emsp;O fluxo reforça os requisitos não funcionais relacionados à segurança, confiabilidade e desempenho do sistema, além de evidenciar a centralização da lógica analítica na camada Service e o desacoplamento entre processamento de indicadores e persistência de dados.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
   <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+&emsp;Este diagrama representa os fluxos relacionados ao gerenciamento de contratos no sistema, contemplando operações de consulta, cadastro, atualização e exclusão lógica de contratos vinculados a fornecedores. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, reforçando a separação de responsabilidades adotada pela arquitetura da aplicação.
 
-&emsp;Este diagrama representa o fluxo de gerenciamento de contrato. De início, o usuário envia uma requisição para obter o contrato de um fornecedor específico, o Controller a encaminha para o Service que requisitará uma busca por parte do Service. O Service encaminhará a busca ao banco, que retornará o contrato específico se não estiver excluido. Ao chegar no Service, o mesmo verificará a condição de existência do contrato. Caso exista, será retornado sucetivamente (200 OK). Caso contrário, um erro de não encontrado será retornado ao usuário (404 Not Found). 
-&emsp;Ao cadastrar um novo contrato, o usuário envia uma requisição ao Controller com o método POST, especificando o usuário pelo seu ID. O Controller envia uma requisição ao Service com o ID do usuário e os dados do seu contrato para que ele possa validá-los. No caso de dados inválidos, será retornado um erro de validação ao usuário (`400 Bad Request`). O fluxo seguirá para o Repository, que requisitará ao banco salvar os dados do contrato do fornecedor especificado. O banco inserirá os dados na tabela de contratos (`INSERT INTO contratos VALUES (...)`) e retornará sucesso, a ação será logada e o sistema indicará sucesso ao usuário (`201 Created`).` 
-&emsp;Na ação de atualizar informações, o usuário envia uma requisição para alterar as informações de um contrato de um usuário específico (PATCH /usuarios/{id}/contrato) ao Controller, que a envia para o service. O Service será responsável de validar os dados da alteração, se forem incompatíveis será retornado um erro de validação (400) e se forem inexistentes será retornado um erro de não encontrado (404). O fluxo segue para o Repository, que envia a requisição ao banco de dados, que atualizará as informações especificadas utilizando o método `UPDATE contratos SET ... WHERE fornecedor_id = ?`. O banco retornará sucesso e a ação será logada, sendo indicado ao usuário que tudo ocorreu sucetivamente (200 OK).
-&emsp; Por fim, na ação de excluir um contrato, o usuário envia uma requisição ao Controller (`DELETE /fornecedor/{id}/contrato`). O Controller enviará uma requisição ao Service que procederá se o contrato existir, caso contrário um erro de não encontrado (`404: Not Found`) será retornado ao usuário. A requisição será encaminhada ao banco, que alterará a variável `excluido` para `true` no contrato especificado. O sistema indicará sucesso (`200 OK`) e a exclusão será logada assincronamente.
+&emsp;O fluxo de consulta inicia quando o usuário solicita a visualização de um contrato específico ao Controller. A requisição é encaminhada ao Service, responsável por coordenar a operação e solicitar ao Repository a recuperação das informações armazenadas no banco de dados. Caso o contrato não seja encontrado, o fluxo alternativo retorna erro (404 Not Found). Caso exista, os dados são retornados ao usuário com sucesso (200 OK).
+
+&emsp;No processo de cadastro, o usuário envia ao sistema as informações necessárias para criação de um novo contrato. O Controller encaminha os dados ao Service, que realiza as validações de consistência e integridade antes de prosseguir com a persistência. Em caso de inconsistências nos dados informados, o sistema retorna erro de validação (400 Bad Request). Quando os dados são considerados válidos, o Repository realiza a persistência das informações no banco de dados, retornando sucesso ao usuário (201 Created).
+
+&emsp;O diagrama contempla também o fluxo de atualização de contratos. Nesse cenário, o usuário solicita a alteração das informações de um contrato existente. O Service realiza a validação dos dados recebidos e verifica a existência do contrato antes de coordenar a atualização das informações persistidas. Caso o contrato não exista, o sistema retorna erro (404 Not Found). Caso os dados sejam inválidos, o fluxo alternativo retorna erro de validação (400 Bad Request). Quando todas as verificações são concluídas com sucesso, as alterações são persistidas e a operação é concluída com retorno (200 OK).
+
+&emsp;Por fim, o fluxo de exclusão lógica permite desativar contratos sem remoção física dos registros armazenados, preservando a rastreabilidade histórica das informações. Após a solicitação do usuário, o Service verifica a existência do contrato e coordena a atualização de seu estado lógico no sistema. Caso o contrato não seja localizado, o sistema retorna erro (404 Not Found). Em caso de sucesso, a operação é concluída com retorno (200 OK).
+
+&emsp;De forma assíncrona, todas as operações realizam registros de auditoria e monitoramento no sistema de logs, garantindo rastreabilidade das alterações sem impactar diretamente o desempenho da aplicação. O fluxo contribui para requisitos não funcionais relacionados à confiabilidade, integridade e segurança das informações, além de reforçar o desacoplamento entre regras de negócio e mecanismos de persistência de dados.
 
 ---
 
 &emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
 
-
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
-
-_Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções)._
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
@@ -1300,7 +1631,7 @@ Os wireframes são rascunhos feitos para ajudar durante o processo de planejamen
 
 Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
 
-### Fluxo 1: Cadastro de Fornecedor 
+### Fluxo 1: Cadastro de Fornecedor
 
 ---
 
@@ -1314,7 +1645,7 @@ Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz
 
 ---
 
-No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um *pop-up* aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído. 
+No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um _pop-up_ aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído.
 
 ### Fluxo 2: Consulta de Dados
 
@@ -1346,7 +1677,7 @@ O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de con
 
 ---
 
-O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um *pop-up* indicando que a solicitação foi criada efetivamente, se for o caso. 
+O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um _pop-up_ indicando que a solicitação foi criada efetivamente, se for o caso.
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
@@ -1378,153 +1709,215 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### Introdução
 
-O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades,  e suas propriedades intrínsecas, os atributos. Esta camada conceitual é essencial para estabelecer a semântica dos dados e os 
-  metadados que irão conduzir  a persistência das informações. 
+O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta modelagem lógica é essencial para estabelecer a estrutura de persistência dos dados, os relacionamentos entre entidades e os mecanismos de integridade, rastreabilidade e governança implementados no sistema.
 
-O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações. 
+O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
 
- A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio. 
+A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio.
 
- ### Estrutura conceitual das entidades e relacionamentos
+### Estrutura conceitual das entidades e relacionamentos
 
- A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
+A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
 
 ### Entidade Usuário
+
 A entidade Usuário representa os colaboradores internos da plataforma responsáveis pelo acesso e operação do sistema. Essa entidade é utilizada para autenticação, controle de permissões e rastreabilidade das ações executadas.
 Os principais atributos associados à entidade são:
 
-| Atributo               |
-|:----------------------|
-| id_usuario            |
-| nome                  |
-| email                 |
-| senha                 |
-| perfil_acesso         |
-| status                |
-| data_criacao          |
+| Atributo      |
+| :------------ |
+| id_usuario    |
+| nome          |
+| email         |
+| senha         |
+| perfil_acesso |
+| status        |
+| data_criacao  |
+
 Com base nos requisitos RF001, RF002, RF003 e RF004, cada usuário possui um perfil de acesso associado (Gerente ou Coordenador), permitindo controle RBAC (Role-Based Access Control) sobre as funcionalidades disponíveis na plataforma.
 Além disso, as regras RN01, RN03 e RN05 determinam que apenas usuários ativos e aprovados podem acessar o sistema e executar operações críticas.
 
 ### Entidade Parceiro
+
 A entidade Parceiro representa os proprietários rurais vinculados às operações de arrendamento de terras da Atvos.
 Essa entidade concentra informações cadastrais, operacionais e históricas utilizadas pelos Coordenadores de Parceiros durante o acompanhamento contratual e operacional.
 Os principais atributos associados são:
 
-| Atributo               |
-|:----------------------|
-| id_parceiro           |
-| nome_razao_social     |
-| cpf_cnpj              |
-| contato               |
-| localizacao           |
-| area_arrendada        |
-| status                |
-| data_cadastro         |
+| Atributo          |
+| :---------------- |
+| id_parceiro       |
+| nome_razao_social |
+| cpf_cnpj          |
+| contato           |
+| localizacao       |
+| area_arrendada    |
+| status            |
+| data_cadastro     |
+
 As user stories US02, US04 e US06 definem que cada parceiro deve possuir cadastro único, visualização consolidada e histórico completo de interações.
 A regra de negócio RN06 estabelece unicidade do CPF/CNPJ, enquanto a RN07 determina que todo parceiro deve possuir um responsável ativo associado.
 
 ### Entidade Fornecedor
+
 A entidade Fornecedor representa os fornecedores de cana-de-açúcar cadastrados no sistema.
 Seu objetivo é centralizar dados relacionados ao fornecimento operacional, desempenho e acompanhamento de metas.
 Os principais atributos associados são:
 
-| Atributo               |
-|:----------------------|
-| id_fornecedor         |
-| nome_razao_social     |
-| cpf_cnpj              |
-| contato               |
-| localizacao           |
-| volume_fornecimento   |
-| status                |
-| data_cadastro         |
+| Atributo            |
+| :------------------ |
+| id_fornecedor       |
+| nome_razao_social   |
+| cpf_cnpj            |
+| contato             |
+| localizacao         |
+| volume_fornecimento |
+| status              |
+| data_cadastro       |
+
 As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
 Da mesma forma que ocorre com parceiros, a RN06 garante unicidade cadastral e a RN07 exige associação obrigatória de responsável ativo.
 
+### Entidade Contrato
+
+A entidade Contrato representa os vínculos contratuais estabelecidos entre a organização e os fornecedores cadastrados no sistema. Seu objetivo é centralizar informações relacionadas à vigência contratual, situação operacional, valores associados e controle de alterações realizadas ao longo do ciclo de vida do contrato.
+
+Os principais atributos associados são:
+
+| Atributo       |
+| :------------- |
+| id_contrato    |
+| fornecedor_id  |
+| data_inicio    |
+| data_fim       |
+| status         |
+| valor_contrato |
+| observacoes    |
+| excluido       |
+| data_criacao   |
+
+A modelagem dessa entidade tornou-se necessária após a implementação dos fluxos de gerenciamento contratual desenvolvidos nas sprints posteriores do projeto, permitindo representar operações de cadastro, consulta, atualização e exclusão lógica de contratos realizadas pela aplicação.
+
+Além disso, a entidade possibilita rastreabilidade contratual e maior controle operacional sobre fornecedores vinculados ao ecossistema da Atvos, contribuindo para requisitos de confiabilidade, auditoria e governança de dados.
+
 ### Entidade Interação
+
 A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
 Essa entidade foi modelada a partir da user story US06 e do requisito funcional RF010, permitindo rastreabilidade completa das ações executadas.
 Os principais atributos associados são:
 
-| Atributo               |
-|:----------------------|
-| id_interacao          |
-| data_interacao        |
-| tipo_interacao        |
-| observacoes           |
-| responsavel           |
-| data_registro         |
+| Atributo       |
+| :------------- |
+| id_interacao   |
+| data_interacao |
+| tipo_interacao |
+| observacoes    |
+| responsavel    |
+| data_registro  |
+
 A regra RN09 determina que toda interação deve estar obrigatoriamente vinculada a uma entidade válida (parceiro ou fornecedor) e ao usuário responsável pelo registro.
 
 ### Entidade Histórico_Alterações
+
 A entidade Histórico_Alterações representa a trilha de auditoria do sistema.
 Seu objetivo é registrar todas as alterações realizadas em cadastros e operações críticas, garantindo integridade histórica e conformidade com os requisitos de rastreabilidade definidos pela Atvos.
 Os principais atributos associados são:
 
-| Atributo               |
-|:----------------------|
-| id_historico          |
-| entidade_alterada     |
-| campo_alterado        |
-| valor_anterior        |
-| valor_novo            |
-| data_alteracao        |
-| usuario_responsavel   |
-Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011.
-A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria.
+| Atributo            |
+| :------------------ |
+| id_historico        |
+| entidade            |
+| entidade_id         |
+| operacao            |
+| valor_anterior      |
+| valor_novo          |
+| data_alteracao      |
+| usuario_responsavel |
 
-### Entidade Aprovação
-A entidade Aprovação representa o fluxo de validação gerencial aplicado às alterações críticas realizadas no sistema.
-Seu objetivo é garantir que mudanças sensíveis passem obrigatoriamente por validação antes de serem efetivadas.
+
+ Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011. Durante a evolução da aplicação, sua estrutura foi refinada para suportar mecanismos mais robustos de auditoria operacional, rastreabilidade de alterações e monitoramento das operações executadas na plataforma.
+
+A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria, permitindo identificar a entidade modificada, a operação executada, os valores alterados e o responsável pela ação.
+
+
+### Entidade Solicitação
+
+A entidade Solicitação representa os fluxos transacionais de alterações críticas submetidas para validação gerencial dentro do sistema. Seu objetivo é garantir que operações sensíveis passem obrigatoriamente por processos de aprovação ou reprovação antes de serem efetivadas na base de dados.
+
 Os principais atributos associados são:
 
-| Atributo               |
-|:----------------------|
-| id_aprovacao          |
-| tipo_solicitacao      |
-| status_aprovacao      |
-| justificativa         |
-| data_solicitacao      |
-| data_decisao          |
-| decisor               |
-A modelagem dessa entidade foi derivada da user story US10 e do requisito RF013.
-A regra RN11 estabelece que alterações críticas só podem ser efetivadas após aprovação gerencial, enquanto a RN12 determina o registro obrigatório do decisor, data/hora e justificativa da decisão.
+| Atributo            |
+| :------------------ |
+| id_solicitacao      |
+| tipo_solicitacao    |
+| status              |
+| justificativa       |
+| usuario_solicitante |
+| usuario_decisor     |
+| data_solicitacao    |
+| data_decisao        |
+
+A modelagem dessa entidade foi refinada durante as etapas de implementação do sistema para representar de maneira mais consistente os fluxos operacionais de aprovação, rastreabilidade das decisões gerenciais e controle transacional das alterações realizadas na plataforma.
+
+As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
+
+### Entidade Aprovação 
+A entidade Aprovação representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Seu objetivo é registrar aprovações, recusas, justificativas e responsáveis pelas decisões operacionais realizadas na plataforma. Os principais atributos associados são:
+
+| Atributo           | 
+| :------------------| 
+| id_aprovacao       | 
+| id_solicitacao     | 
+| id_usuario_decisor | 
+| decisao            | 
+| justificativa      | 
+| data_decisao       |
+
+ A modelagem dessa entidade fortalece os mecanismos de governança, rastreabilidade e controle transacional da aplicação, permitindo registrar formalmente as decisões administrativas associadas às solicitações submetidas pelos usuários. Além disso, a entidade permite auditoria completa do fluxo de aprovação, garantindo transparência operacional e aderência às regras de negócio relacionadas à validação de alterações críticas no sistema.
 
 ### Entidade Meta
+
 A entidade Meta representa os indicadores de desempenho associados aos fornecedores.
 Seu propósito é permitir acompanhamento operacional do cumprimento de metas de fornecimento, produtividade e entregas.
 Os principais atributos associados são:
 
 | Atributo               |
-|:----------------------|
-| id_meta               |
-| meta_acordada         |
-| volume_entregue       |
-| percentual_cumprimento|
-| status_meta           |
-| periodo_referencia    |
+| :--------------------- |
+| id_meta                |
+| meta_acordada          |
+| volume_entregue        |
+| percentual_cumprimento |
+| status_meta            |
+| periodo_referencia     |
+
 A entidade foi fundamentada principalmente na user story US07, responsável pelo acompanhamento de metas e indicadores operacionais.
 
+### Decisões estruturais
 
- ### Decisões estruturais
-
- Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
+Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
 
 ### Categorização das Entidades e Perfis de Acesso:
- O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
+
+O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
 
 ### Arquitetura de Relacionamentos e Cardinalidade:
- A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
-### Mecanismos de Auditoria e Rastreabilidade: 
+
+A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
+
+### Mecanismos de Auditoria e Rastreabilidade:
+
 A presença de entidades como HISTORICO_ALTERACOES e INTERACOES demonstra uma preocupação central com a transparência e o monitoramento contínuo das atividades realizadas. Através desses registros, a empresa consegue reconstruir fluxos de trabalho e identificar os autores de cada modificação, fortalecendo as políticas de compliance institucional.
+
 ### Gestão de Desempenho e Fluxos Transacionais:
- O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
+
+O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
 
 ### Considerações finais
 
 O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
 
 Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
+
+Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
@@ -1536,27 +1929,48 @@ Fonte. Elaboração própria (2026).
 
 ### Descrição de estrutura
 
-A estrutura do diagrama apresentado  é composta pelas entidades centrais USUARIOS, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, APROVACOES e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais e mecanismos de auditoria necessários para o CRM corporativo da Atvos. Cada entidade possui atributos específicos de identificação, controle e operação, permitindo que os dados sejam armazenados de maneira organizada e consistente dentro da base relacional.
+A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
+
+Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
 
 A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
 
 As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
 
-A entidade INTERACOES foi modelada para registrar todas as comunicações, atendimentos e acompanhamentos realizados entre os usuários internos e os parceiros cadastrados no sistema. Sua presença é fundamental para garantir rastreabilidade operacional, permitindo que a empresa mantenha histórico completo das ações executadas, contatos realizados e ocorrências associadas ao relacionamento com parceiros e fornecedores.
+A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
+
+A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
+
+Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
+
 
 Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
 
-A entidade APROVACOES complementa esse processo ao representar os fluxos de validação gerencial do sistema. Alterações críticas e operações sensíveis passam por processos de solicitação e aprovação antes de serem efetivadas, garantindo maior segurança operacional e conformidade com as regras internas da organização. Essa modelagem demonstra preocupação não apenas com armazenamento de dados, mas também com o controle transacional e a validação das operações realizadas pelos usuários.
+Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
 
-Já a entidade METAS foi estruturada para permitir o acompanhamento de indicadores de desempenho associados aos fornecedores. Por meio dela, torna-se possível monitorar volume de fornecimento, percentual de cumprimento e períodos de referência, fornecendo suporte à análise gerencial e à tomada de decisão operacional dentro da empresa.
-Os relacionamentos definidos no diagrama seguem predominantemente cardinalidades do tipo 1:N (um-para-muitos), refletindo o modelo operacional da Atvos, onde um único usuário pode gerenciar diversos parceiros, fornecedores, interações, aprovações e registros históricos simultaneamente. Essa estrutura simplifica a integridade referencial do banco de dados e favorece a implementação lógica no modelo relacional.
+Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
+
+Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
+
+A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
+
+Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
+
+A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
+
+Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
+
 
 Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
+
+Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
+
 
 ### Conclusão
 
 Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
 
+Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
@@ -1635,6 +2049,7 @@ Fonte. Elaboração própria (2026).
 Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
 
 ---
+
 <div align="center">
   <sub>Imagem 30 - Modelo Físico Fornecedor-Parceiro </sub><br>
   <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png">
@@ -1647,6 +2062,7 @@ Registra o relacionamento e o histórico de contato com os parceiros ou forneced
 Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
 
 ---
+
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
 &emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
@@ -1658,6 +2074,7 @@ Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fo
 **Descrição:** Recupera apenas parceiros que podem aparecer nas listagens públicas do sistema, respeitando regras de negócio: devem estar ativos, não deletados e possuir um responsável associado. Utiliza três condições unidas por `AND`.
 
 **Expressão SQL:**
+
 ```sql
 SELECT *
 FROM parceiros
@@ -1667,6 +2084,7 @@ WHERE ativo = true
 ```
 
 **Proposições lógicas:**
+
 - $A$: O parceiro está ativo `(ativo = true)`
 - $B$: O parceiro não está deletado `(deletado = false)` → equivalente a $\lnot D$, onde $D$: "está deletado"
 - $C$: Possui responsável associado `(responsavel_id IS NOT NULL)`
@@ -1678,15 +2096,15 @@ WHERE ativo = true
 **Tabela Verdade:**
 
 | $A$ | $B\ (\lnot D)$ | $C$ | $A \land B$ | $(A \land B) \land C$ |
-|:---:|:---:|:---:|:---:|:---:|
-| F | F | F | F | **F** |
-| F | F | V | F | **F** |
-| F | V | F | F | **F** |
-| F | V | V | F | **F** |
-| V | F | F | F | **F** |
-| V | F | V | F | **F** |
-| V | V | F | V | **F** |
-| V | V | V | V | **V** |
+| :-: | :------------: | :-: | :---------: | :-------------------: |
+|  F  |       F        |  F  |      F      |         **F**         |
+|  F  |       F        |  V  |      F      |         **F**         |
+|  F  |       V        |  F  |      F      |         **F**         |
+|  F  |       V        |  V  |      F      |         **F**         |
+|  V  |       F        |  F  |      F      |         **F**         |
+|  V  |       F        |  V  |      F      |         **F**         |
+|  V  |       V        |  F  |      V      |         **F**         |
+|  V  |       V        |  V  |      V      |         **V**         |
 
 ---
 
@@ -1695,6 +2113,7 @@ WHERE ativo = true
 **Descrição:** Atualiza para `'ativo'` todos os usuários cujo status seja `'pendente'` ou `'reprovado'`, desde que não estejam já ativos. Combina `OR` e `AND`, evidenciando precedência de operadores e redundância semântica intencional.
 
 **Expressão SQL:**
+
 ```sql
 UPDATE usuarios
 SET status = 'ativo'
@@ -1703,6 +2122,7 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 ```
 
 **Proposições lógicas:**
+
 - $A$: Usuário está pendente `(status = 'pendente')`
 - $B$: Usuário está reprovado `(status = 'reprovado')`
 - $C$: Usuário não está ativo `(status <> 'ativo')`
@@ -1713,16 +2133,16 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 
 **Tabela Verdade:**
 
-| $A$ | $B$ | $C$ | $A \lor B$ | $(A \lor B) \land C$ |
-|:---:|:---:|:---:|:---:|:---:|
-| F | F | F | F | **F** |
-| F | F | V | F | **F** |
-| F | V | F | V | **F** |
-| F | V | V | V | **V** |
-| V | F | F | V | **F** |
-| V | F | V | V | **V** |
-| V | V | F (\*) | V | **F (\*)** |
-| V | V | V (\*) | V | **V (\*)** |
+| $A$ | $B$ |  $C$   | $A \lor B$ | $(A \lor B) \land C$ |
+| :-: | :-: | :----: | :--------: | :------------------: |
+|  F  |  F  |   F    |     F      |        **F**         |
+|  F  |  F  |   V    |     F      |        **F**         |
+|  F  |  V  |   F    |     V      |        **F**         |
+|  F  |  V  |   V    |     V      |        **V**         |
+|  V  |  F  |   F    |     V      |        **F**         |
+|  V  |  F  |   V    |     V      |        **V**         |
+|  V  |  V  | F (\*) |     V      |      **F (\*)**      |
+|  V  |  V  | V (\*) |     V      |      **V (\*)**      |
 
 ---
 
@@ -1731,6 +2151,7 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 **Descrição:** Seleciona produtos cuja categoria pertença a um conjunto pré-definido (`IN`) e cujo nome contenha determinado padrão textual (`LIKE`). Demonstra o operador `IN` como abreviação de múltiplos `OR` e o operador `LIKE` para correspondência de padrão.
 
 **Expressão SQL:**
+
 ```sql
 SELECT id, nome_fantasia, municipio
 FROM fornecedores
@@ -1739,6 +2160,7 @@ WHERE tipo_fornecedor IN ('cana', 'insumo', 'logistica')
 ```
 
 **Proposições lógicas:**
+
 - $A$: Categoria pertence ao conjunto `(categoria IN ('eletronico','informatica','acessorio'))` → equivalente a $A_1 \lor A_2 \lor A_3$
 - $B$: Nome contém o padrão `'USB'` `(nome LIKE '%USB%')`
 
@@ -1749,11 +2171,11 @@ WHERE tipo_fornecedor IN ('cana', 'insumo', 'logistica')
 **Tabela Verdade:**
 
 | $A\ (IN \equiv A_1 \lor A_2 \lor A_3)$ | $B\ (LIKE)$ | $A \land B$ |
-|:---:|:---:|:---:|
-| F | F | **F** |
-| F | V | **F** |
-| V | F | **F** |
-| V | V | **V** |
+| :------------------------------------: | :---------: | :---------: |
+|                   F                    |      F      |    **F**    |
+|                   F                    |      V      |    **F**    |
+|                   V                    |      F      |    **F**    |
+|                   V                    |      V      |    **V**    |
 
 ---
 
@@ -1762,6 +2184,7 @@ WHERE tipo_fornecedor IN ('cana', 'insumo', 'logistica')
 **Descrição:** Realiza exclusão lógica de fornecedores que estejam inativos ou sem responsável válido, preservando histórico para auditoria. Demonstra `OR` como conectivo principal e o padrão soft delete.
 
 **Expressão SQL:**
+
 ```sql
 UPDATE fornecedores
 SET deletado = true, deletado_em = NOW()
@@ -1770,6 +2193,7 @@ WHERE ativo = false
 ```
 
 **Proposições lógicas:**
+
 - $A$: Fornecedor está inativo `(ativo = false)` → equivalente a $\lnot E$, onde $E$: "está ativo"
 - $B$: Não possui responsável `(responsavel_id IS NULL)`
 
@@ -1780,11 +2204,11 @@ WHERE ativo = false
 **Tabela Verdade:**
 
 | $A\ (\lnot E)$ | $B$ | $A \lor B$ |
-|:---:|:---:|:---:|
-| F | F | **F** |
-| F | V | **V** |
-| V | F | **V** |
-| V | V | **V** |
+| :------------: | :-: | :--------: |
+|       F        |  F  |   **F**    |
+|       F        |  V  |   **V**    |
+|       V        |  F  |   **V**    |
+|       V        |  V  |   **V**    |
 
 ---
 
@@ -1793,6 +2217,7 @@ WHERE ativo = false
 **Descrição:** Remove definitivamente (DELETE físico) registros de log criados há mais de 365 dias e que não estejam vinculados a nenhum usuário ativo. Demonstra `NOT IN` com subconsulta e `AND` com condição temporal.
 
 **Expressão SQL:**
+
 ```sql
 DELETE FROM logs
 WHERE criado_em < NOW() - INTERVAL '365 days'
@@ -1802,6 +2227,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 ```
 
 **Proposições lógicas:**
+
 - $A$: Log foi criado há mais de 365 dias `(criado_em < NOW() - INTERVAL '365 days')`
 - $B$: Usuário vinculado ao log está ativo `(usuario_id IN (SELECT id FROM usuarios WHERE status = 'ativo'))`
 
@@ -1812,23 +2238,23 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 **Tabela Verdade:**
 
 | $A$ | $B$ | $\lnot B$ | $A \land \lnot B$ |
-|:---:|:---:|:---:|:---:|
-| F | F | V | **F** |
-| F | V | F | **F** |
-| V | F | V | **V** |
-| V | V | F | **F** |
+| :-: | :-: | :-------: | :---------------: |
+|  F  |  F  |     V     |       **F**       |
+|  F  |  V  |     F     |       **F**       |
+|  V  |  F  |     V     |       **V**       |
+|  V  |  V  |     F     |       **F**       |
 
 ---
 
 ### Síntese Comparativa
 
-| # | Comando | Conectivos usados | Operadores SQL especiais | Expressão lógica |
-|:---:|---|---|---|---|
-| 1 | `SELECT` | AND, NOT (¬D) | `IS NOT NULL` | $A \land \lnot D \land C$ |
-| 2 | `UPDATE` | OR, AND | — | $(A \lor B) \land C$ |
-| 3 | `SELECT` | AND, OR (implícito em IN) | `IN`, `LIKE` | $A \land B\ (A \equiv A_1 \lor A_2 \lor A_3)$ |
-| 4 | `UPDATE` | OR, NOT (¬E) | `IS NULL` | $\lnot E \lor B$ |
-| 5 | `DELETE` | AND, NOT | `NOT IN`, subconsulta | $A \land \lnot B$ |
+|  #  | Comando  | Conectivos usados         | Operadores SQL especiais | Expressão lógica                              |
+| :-: | -------- | ------------------------- | ------------------------ | --------------------------------------------- |
+|  1  | `SELECT` | AND, NOT (¬D)             | `IS NOT NULL`            | $A \land \lnot D \land C$                     |
+|  2  | `UPDATE` | OR, AND                   | —                        | $(A \lor B) \land C$                          |
+|  3  | `SELECT` | AND, OR (implícito em IN) | `IN`, `LIKE`             | $A \land B\ (A \equiv A_1 \lor A_2 \lor A_3)$ |
+|  4  | `UPDATE` | OR, NOT (¬E)              | `IS NULL`                | $\lnot E \lor B$                              |
+|  5  | `DELETE` | AND, NOT                  | `NOT IN`, subconsulta    | $A \land \lnot B$                             |
 
 As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
 
@@ -1929,42 +2355,41 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 <sub>Tabela 1 - Matriz de Rastreabilidade (RTM)</sub>
 
-| Persona | RF | RN | Endpoint | Tela | Teste | Evidência |
-|---|---|---|---|---|---|---|
-| Gerente de Operações | RF001 | RN01, RN02 | POST `/auth/login` | Login | CT01 | Print do login e resposta HTTP |
-| Gerente de Operações | RF002 | RN03 | GET `/auth/me` | Dashboard | CT02 | Teste de autorização |
-| Gerente de Operações | RF003 | RN04 | POST `/usuarios` | Cadastro de Usuário | CT03 | Registro persistido |
-| Gerente de Operações | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao` | Gestão de Usuários | CT04 | Log de aprovação |
-| Gerente de Operações | RF005 | RN06, RN24 | POST `/auth/logout` | Menu do Usuário | CT05 | Sessão encerrada |
-| Gerente de Operações | RF021 | RN21 | GET `/dashboard/kpis` | Dashboard Executivo | CT06 | Print do dashboard |
-| Gerente de Operações | RF022 | RN17, RN19 | GET `/aprovacoes` | Aprovações Pendentes | CT07 | Lista de aprovações |
-| Gerente de Operações | RF024 | RN21, RN22 | POST `/relatorios/export/pdf` | Relatórios | CT08 | Arquivo PDF exportado |
-| Coordenador de Parceiros | RF007 | RN07, RN08 | POST `/parceiros` | Cadastro de Parceiro | CT09 | Cadastro persistido |
-| Coordenador de Parceiros | RF009 | RN11, RN15 | GET `/parceiros` | Listagem de Parceiros | CT10 | Consulta filtrada |
-| Coordenador de Parceiros | RF010 | RN16 | GET `/parceiros?pagina=1` | Listagem de Parceiros | CT11 | Paginação funcionando |
-| Coordenador de Parceiros | RF011 | RN15 | GET `/parceiros/{id}` | Perfil do Parceiro | CT12 | Visualização detalhada |
-| Coordenador de Parceiros | RF013 | RN08, RN13 | PUT `/parceiros/{id}` | Edição de Parceiro | CT13 | Histórico atualizado |
-| Coordenador de Parceiros | RF014 | RN10, RN11 | DELETE `/parceiros/{id}` | Gestão de Parceiros | CT14 | Exclusão lógica registrada |
-| Coordenador de Parceiros | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT15 | Interação vinculada |
-| Coordenador de Parceiros | RF018 | RN12 | GET `/interacoes/{entidadeId}/historico` | Histórico de Interações | CT16 | Histórico retornado |
-| Coordenador de Parceiros | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}` | Auditoria | CT17 | Log de auditoria |
-| Coordenador de Parceiros | RF023 | RN18 | GET `/aprovacoes/pendentes` | Aprovações | CT18 | Solicitações exibidas |
-| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores` | Cadastro de Fornecedor | CT19 | Cadastro persistido |
-| Coordenador de Fornecedores | RF009 | RN15 | GET `/fornecedores` | Listagem de Fornecedores | CT20 | Busca e filtros |
-| Coordenador de Fornecedores | RF012 | RN15 | GET `/fornecedores/{id}` | Perfil do Fornecedor | CT21 | Visualização detalhada |
-| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}` | Edição de Fornecedor | CT22 | Auditoria gerada |
-| Coordenador de Fornecedores | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT23 | Interação registrada |
-| Coordenador de Fornecedores | RF024 | RN22 | POST `/relatorios/export/excel` | Relatórios | CT24 | Arquivo Excel exportado |
-| Todos | RF015 | RN07 | POST `/parceiros`; POST `/fornecedores` | Cadastro | CT25 | Validação de unicidade |
-| Todos | RF016 | RN09 | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição | CT26 | Validação de campos |
-| Todos | RF020 | RN14 | GET `/logs/autenticacao` | Segurança | CT27 | Registro de acessos |
+| Persona                     | RF    | RN         | Endpoint                                    | Tela                     | Teste | Evidência                      |
+| --------------------------- | ----- | ---------- | ------------------------------------------- | ------------------------ | ----- | ------------------------------ |
+| Gerente de Operações        | RF001 | RN01, RN02 | POST `/auth/login`                          | Login                    | CT01  | Print do login e resposta HTTP |
+| Gerente de Operações        | RF002 | RN03       | GET `/auth/me`                              | Dashboard                | CT02  | Teste de autorização           |
+| Gerente de Operações        | RF003 | RN04       | POST `/usuarios`                            | Cadastro de Usuário      | CT03  | Registro persistido            |
+| Gerente de Operações        | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao`            | Gestão de Usuários       | CT04  | Log de aprovação               |
+| Gerente de Operações        | RF005 | RN06, RN24 | POST `/auth/logout`                         | Menu do Usuário          | CT05  | Sessão encerrada               |
+| Gerente de Operações        | RF021 | RN21       | GET `/dashboard/kpis`                       | Dashboard Executivo      | CT06  | Print do dashboard             |
+| Gerente de Operações        | RF022 | RN17, RN19 | GET `/aprovacoes`                           | Aprovações Pendentes     | CT07  | Lista de aprovações            |
+| Gerente de Operações        | RF024 | RN21, RN22 | POST `/relatorios/export/pdf`               | Relatórios               | CT08  | Arquivo PDF exportado          |
+| Coordenador de Parceiros    | RF007 | RN07, RN08 | POST `/parceiros`                           | Cadastro de Parceiro     | CT09  | Cadastro persistido            |
+| Coordenador de Parceiros    | RF009 | RN11, RN15 | GET `/parceiros`                            | Listagem de Parceiros    | CT10  | Consulta filtrada              |
+| Coordenador de Parceiros    | RF010 | RN16       | GET `/parceiros?pagina=1`                   | Listagem de Parceiros    | CT11  | Paginação funcionando          |
+| Coordenador de Parceiros    | RF011 | RN15       | GET `/parceiros/{id}`                       | Perfil do Parceiro       | CT12  | Visualização detalhada         |
+| Coordenador de Parceiros    | RF013 | RN08, RN13 | PUT `/parceiros/{id}`                       | Edição de Parceiro       | CT13  | Histórico atualizado           |
+| Coordenador de Parceiros    | RF014 | RN10, RN11 | DELETE `/parceiros/{id}`                    | Gestão de Parceiros      | CT14  | Exclusão lógica registrada     |
+| Coordenador de Parceiros    | RF017 | RN12       | POST `/interacoes`                          | Registro de Interação    | CT15  | Interação vinculada            |
+| Coordenador de Parceiros    | RF018 | RN12       | GET `/interacoes/{entidadeId}/historico`    | Histórico de Interações  | CT16  | Histórico retornado            |
+| Coordenador de Parceiros    | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}`            | Auditoria                | CT17  | Log de auditoria               |
+| Coordenador de Parceiros    | RF023 | RN18       | GET `/aprovacoes/pendentes`                 | Aprovações               | CT18  | Solicitações exibidas          |
+| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores`                        | Cadastro de Fornecedor   | CT19  | Cadastro persistido            |
+| Coordenador de Fornecedores | RF009 | RN15       | GET `/fornecedores`                         | Listagem de Fornecedores | CT20  | Busca e filtros                |
+| Coordenador de Fornecedores | RF012 | RN15       | GET `/fornecedores/{id}`                    | Perfil do Fornecedor     | CT21  | Visualização detalhada         |
+| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}`                    | Edição de Fornecedor     | CT22  | Auditoria gerada               |
+| Coordenador de Fornecedores | RF017 | RN12       | POST `/interacoes`                          | Registro de Interação    | CT23  | Interação registrada           |
+| Coordenador de Fornecedores | RF024 | RN22       | POST `/relatorios/export/excel`             | Relatórios               | CT24  | Arquivo Excel exportado        |
+| Todos                       | RF015 | RN07       | POST `/parceiros`; POST `/fornecedores`     | Cadastro                 | CT25  | Validação de unicidade         |
+| Todos                       | RF016 | RN09       | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição        | CT26  | Validação de campos            |
+| Todos                       | RF020 | RN14       | GET `/logs/autenticacao`                    | Segurança                | CT27  | Registro de acessos            |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 &emsp;A RTM será continuamente refinada ao longo das sprints conforme evolução do backlog, implementação dos endpoints e definição dos testes automatizados. Sua manutenção garante rastreabilidade completa entre requisitos, regras de negócio, arquitetura da API, fluxos de interface e critérios de validação, reduzindo inconsistências entre especificação e implementação do sistema.
-
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
