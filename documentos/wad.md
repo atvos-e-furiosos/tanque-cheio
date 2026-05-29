@@ -2431,8 +2431,6 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - Testes de integração com Jest + Supertest cobrindo fluxos de aprovação, contratos, login, fornecedor e dashboard.
 - Estrutura de configuração via variáveis de ambiente (`.env`).
 
----
-
 ### (b) O que não foi concluído
 
 &emsp;Ao fim da Sprint 3, os seguintes itens planejados não foram entregues:
@@ -2443,17 +2441,13 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - **RF024 — Relatórios exportáveis:** o endpoint de relatório existe como estrutura, mas a exportação em PDF ou Excel não foi implementada.
 - **Frontend integrado:** as views EJS cobrem apenas fluxos de contratos, fornecedores, parceiros e usuários de forma parcial; não há interface para aprovações, dashboard, auditoria ou notificações.
 
----
-
 ### (c) Dificuldades técnicas enfrentadas
 
-_A ser preenchido._
-
----
+A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar o código antes de continuar as entregas.
 
 ### (d) Próximos passos
 
-_A ser preenchido._
+Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
