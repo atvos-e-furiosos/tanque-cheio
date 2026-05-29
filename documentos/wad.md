@@ -1550,57 +1550,57 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### Introdução
 
-O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta modelagem lógica é essencial para estabelecer a estrutura de persistência dos dados, os relacionamentos entre entidades e os mecanismos de integridade, rastreabilidade e governança implementados no sistema.
+&emsp;O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta modelagem lógica é essencial para estabelecer a estrutura de persistência dos dados, os relacionamentos entre entidades e os mecanismos de integridade, rastreabilidade e governança implementados no sistema.
 
-O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
+&emsp;O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
 
-A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio.
+&emsp;A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio.
 
 ### Estrutura conceitual das entidades e relacionamentos
 
-A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
+&emsp;A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
 
 ### Entidade Usuário
 
-A entidade Usuário representa os colaboradores internos da plataforma responsáveis pelo acesso e operação do sistema. Essa entidade é utilizada para autenticação, controle de permissões e rastreabilidade das ações executadas.
+&emsp;A entidade Usuário representa os colaboradores internos da plataforma responsáveis pelo acesso e operação do sistema. Essa entidade é utilizada para autenticação, controle de permissões e rastreabilidade das ações executadas.
 Os principais atributos associados à entidade são:
 
-| Atributo      |
-| :------------ |
-| id_usuario    |
-| nome          |
-| email         |
-| senha         |
-| perfil_acesso |
-| status        |
-| data_criacao  |
+                     | Atributo      |
+                     | :------------ |
+                     | id_usuario    |
+                     | nome          |
+                     | email         |
+                     | senha         |
+                     | perfil_acesso |
+                     | status        |
+                     | data_criacao  |
 
-Com base nos requisitos RF001, RF002, RF003 e RF004, cada usuário possui um perfil de acesso associado (Gerente ou Coordenador), permitindo controle RBAC (Role-Based Access Control) sobre as funcionalidades disponíveis na plataforma.
+&emsp;Com base nos requisitos RF001, RF002, RF003 e RF004, cada usuário possui um perfil de acesso associado (Gerente ou Coordenador), permitindo controle RBAC (Role-Based Access Control) sobre as funcionalidades disponíveis na plataforma.
 Além disso, as regras RN01, RN03 e RN05 determinam que apenas usuários ativos e aprovados podem acessar o sistema e executar operações críticas.
 
 ### Entidade Parceiro
 
-A entidade Parceiro representa os proprietários rurais vinculados às operações de arrendamento de terras da Atvos.
+&emsp;A entidade Parceiro representa os proprietários rurais vinculados às operações de arrendamento de terras da Atvos.
 Essa entidade concentra informações cadastrais, operacionais e históricas utilizadas pelos Coordenadores de Parceiros durante o acompanhamento contratual e operacional.
 Os principais atributos associados são:
 
-| Atributo          |
-| :---------------- |
-| id_parceiro       |
-| nome_razao_social |
-| cpf_cnpj          |
-| contato           |
-| localizacao       |
-| area_arrendada    |
-| status            |
-| data_cadastro     |
+                      | Atributo          |
+                      | :---------------- |
+                      | id_parceiro       |
+                      | nome_razao_social |
+                      | cpf_cnpj          |
+                      | contato           |
+                      | localizacao       |
+                      | area_arrendada    |
+                      | status            |
+                      | data_cadastro     |
 
-As user stories US02, US04 e US06 definem que cada parceiro deve possuir cadastro único, visualização consolidada e histórico completo de interações.
+&emsp;As user stories US02, US04 e US06 definem que cada parceiro deve possuir cadastro único, visualização consolidada e histórico completo de interações.
 A regra de negócio RN06 estabelece unicidade do CPF/CNPJ, enquanto a RN07 determina que todo parceiro deve possuir um responsável ativo associado.
 
 ### Entidade Fornecedor
 
-A entidade Fornecedor representa os fornecedores de cana-de-açúcar cadastrados no sistema.
+&emsp;A entidade Fornecedor representa os fornecedores de cana-de-açúcar cadastrados no sistema.
 Seu objetivo é centralizar dados relacionados ao fornecimento operacional, desempenho e acompanhamento de metas.
 Os principais atributos associados são:
 
@@ -1615,12 +1615,12 @@ Os principais atributos associados são:
 | status              |
 | data_cadastro       |
 
-As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
+&emsp;As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
 Da mesma forma que ocorre com parceiros, a RN06 garante unicidade cadastral e a RN07 exige associação obrigatória de responsável ativo.
 
 ### Entidade Contrato
 
-A entidade Contrato representa os vínculos contratuais estabelecidos entre a organização e os fornecedores cadastrados no sistema. Seu objetivo é centralizar informações relacionadas à vigência contratual, situação operacional, valores associados e controle de alterações realizadas ao longo do ciclo de vida do contrato.
+&emsp;A entidade Contrato representa os vínculos contratuais estabelecidos entre a organização e os fornecedores cadastrados no sistema. Seu objetivo é centralizar informações relacionadas à vigência contratual, situação operacional, valores associados e controle de alterações realizadas ao longo do ciclo de vida do contrato.
 
 Os principais atributos associados são:
 
@@ -1636,13 +1636,13 @@ Os principais atributos associados são:
 | excluido       |
 | data_criacao   |
 
-A modelagem dessa entidade tornou-se necessária após a implementação dos fluxos de gerenciamento contratual desenvolvidos nas sprints posteriores do projeto, permitindo representar operações de cadastro, consulta, atualização e exclusão lógica de contratos realizadas pela aplicação.
+&emsp;A modelagem dessa entidade tornou-se necessária após a implementação dos fluxos de gerenciamento contratual desenvolvidos nas sprints posteriores do projeto, permitindo representar operações de cadastro, consulta, atualização e exclusão lógica de contratos realizadas pela aplicação.
 
-Além disso, a entidade possibilita rastreabilidade contratual e maior controle operacional sobre fornecedores vinculados ao ecossistema da Atvos, contribuindo para requisitos de confiabilidade, auditoria e governança de dados.
+&emsp;Além disso, a entidade possibilita rastreabilidade contratual e maior controle operacional sobre fornecedores vinculados ao ecossistema da Atvos, contribuindo para requisitos de confiabilidade, auditoria e governança de dados.
 
 ### Entidade Interação
 
-A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
+&emsp;A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
 Essa entidade foi modelada a partir da user story US06 e do requisito funcional RF010, permitindo rastreabilidade completa das ações executadas.
 Os principais atributos associados são:
 
@@ -1655,11 +1655,11 @@ Os principais atributos associados são:
 | responsavel    |
 | data_registro  |
 
-A regra RN09 determina que toda interação deve estar obrigatoriamente vinculada a uma entidade válida (parceiro ou fornecedor) e ao usuário responsável pelo registro.
+&emsp;A regra RN09 determina que toda interação deve estar obrigatoriamente vinculada a uma entidade válida (parceiro ou fornecedor) e ao usuário responsável pelo registro.
 
 ### Entidade Histórico_Alterações
 
-A entidade Histórico_Alterações representa a trilha de auditoria do sistema.
+&emsp;A entidade Histórico_Alterações representa a trilha de auditoria do sistema.
 Seu objetivo é registrar todas as alterações realizadas em cadastros e operações críticas, garantindo integridade histórica e conformidade com os requisitos de rastreabilidade definidos pela Atvos.
 Os principais atributos associados são:
 
@@ -1675,14 +1675,14 @@ Os principais atributos associados são:
 | usuario_responsavel |
 
 
- Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011. Durante a evolução da aplicação, sua estrutura foi refinada para suportar mecanismos mais robustos de auditoria operacional, rastreabilidade de alterações e monitoramento das operações executadas na plataforma.
+&emsp;Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011. Durante a evolução da aplicação, sua estrutura foi refinada para suportar mecanismos mais robustos de auditoria operacional, rastreabilidade de alterações e monitoramento das operações executadas na plataforma.
 
-A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria, permitindo identificar a entidade modificada, a operação executada, os valores alterados e o responsável pela ação.
+&emsp;A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria, permitindo identificar a entidade modificada, a operação executada, os valores alterados e o responsável pela ação.
 
 
 ### Entidade Solicitação
 
-A entidade Solicitação representa os fluxos transacionais de alterações críticas submetidas para validação gerencial dentro do sistema. Seu objetivo é garantir que operações sensíveis passem obrigatoriamente por processos de aprovação ou reprovação antes de serem efetivadas na base de dados.
+&emsp;A entidade Solicitação representa os fluxos transacionais de alterações críticas submetidas para validação gerencial dentro do sistema. Seu objetivo é garantir que operações sensíveis passem obrigatoriamente por processos de aprovação ou reprovação antes de serem efetivadas na base de dados.
 
 Os principais atributos associados são:
 
@@ -1697,12 +1697,12 @@ Os principais atributos associados são:
 | data_solicitacao    |
 | data_decisao        |
 
-A modelagem dessa entidade foi refinada durante as etapas de implementação do sistema para representar de maneira mais consistente os fluxos operacionais de aprovação, rastreabilidade das decisões gerenciais e controle transacional das alterações realizadas na plataforma.
+&emsp;A modelagem dessa entidade foi refinada durante as etapas de implementação do sistema para representar de maneira mais consistente os fluxos operacionais de aprovação, rastreabilidade das decisões gerenciais e controle transacional das alterações realizadas na plataforma.
 
-As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
+&emsp;As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
 
 ### Entidade Aprovação 
-A entidade Aprovação representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Seu objetivo é registrar aprovações, recusas, justificativas e responsáveis pelas decisões operacionais realizadas na plataforma. Os principais atributos associados são:
+&emsp;A entidade Aprovação representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Seu objetivo é registrar aprovações, recusas, justificativas e responsáveis pelas decisões operacionais realizadas na plataforma. Os principais atributos associados são:
 
 | Atributo           | 
 | :------------------| 
@@ -1713,11 +1713,11 @@ A entidade Aprovação representa as decisões gerenciais vinculadas às solicit
 | justificativa      | 
 | data_decisao       |
 
- A modelagem dessa entidade fortalece os mecanismos de governança, rastreabilidade e controle transacional da aplicação, permitindo registrar formalmente as decisões administrativas associadas às solicitações submetidas pelos usuários. Além disso, a entidade permite auditoria completa do fluxo de aprovação, garantindo transparência operacional e aderência às regras de negócio relacionadas à validação de alterações críticas no sistema.
+&emsp;A modelagem dessa entidade fortalece os mecanismos de governança, rastreabilidade e controle transacional da aplicação, permitindo registrar formalmente as decisões administrativas associadas às solicitações submetidas pelos usuários. Além disso, a entidade permite auditoria completa do fluxo de aprovação, garantindo transparência operacional e aderência às regras de negócio relacionadas à validação de alterações críticas no sistema.
 
 ### Entidade Meta
 
-A entidade Meta representa os indicadores de desempenho associados aos fornecedores.
+&emsp;A entidade Meta representa os indicadores de desempenho associados aos fornecedores.
 Seu propósito é permitir acompanhamento operacional do cumprimento de metas de fornecimento, produtividade e entregas.
 Os principais atributos associados são:
 
@@ -1730,39 +1730,39 @@ Os principais atributos associados são:
 | status_meta            |
 | periodo_referencia     |
 
-A entidade foi fundamentada principalmente na user story US07, responsável pelo acompanhamento de metas e indicadores operacionais.
+&emsp;A entidade foi fundamentada principalmente na user story US07, responsável pelo acompanhamento de metas e indicadores operacionais.
 
 ### Decisões estruturais
 
-Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
+&emsp;Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
 
 ### Categorização das Entidades e Perfis de Acesso:
 
-O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
+&emsp;O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
 
 ### Arquitetura de Relacionamentos e Cardinalidade:
 
-A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
+&emsp;A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
 
 ### Mecanismos de Auditoria e Rastreabilidade:
 
-A presença de entidades como HISTORICO_ALTERACOES e INTERACOES demonstra uma preocupação central com a transparência e o monitoramento contínuo das atividades realizadas. Através desses registros, a empresa consegue reconstruir fluxos de trabalho e identificar os autores de cada modificação, fortalecendo as políticas de compliance institucional.
+&emsp;A presença de entidades como HISTORICO_ALTERACOES e INTERACOES demonstra uma preocupação central com a transparência e o monitoramento contínuo das atividades realizadas. Através desses registros, a empresa consegue reconstruir fluxos de trabalho e identificar os autores de cada modificação, fortalecendo as políticas de compliance institucional.
 
 ### Gestão de Desempenho e Fluxos Transacionais:
 
-O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
+&emsp;O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
 
 ### Considerações finais
 
-O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
+&emsp;O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
 
-Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
+&emsp;Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
 
-Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
+&emsp;Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
+&emsp;O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
 
 **Figura 19.** Diagrama Entidade-Relacionamento (DER).  
 ![Diagrama Entidade-Relacionamento (DER)](../documentos/assets/DiagramaDERAtvos.png)  
@@ -1770,58 +1770,56 @@ Fonte. Elaboração própria (2026).
 
 ### Descrição de estrutura
 
-A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
+&emsp;A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
 
-Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
+&emsp;Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
 
-A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
+&emsp;A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
 
-As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
+&emsp;As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
 
-A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
+&emsp;A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
 
-A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
+&emsp;A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
 
-Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
+&emsp;Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
 
+&emsp;Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
 
-Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
+&emsp;Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
 
-Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
+&emsp;Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
 
-Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
+&emsp;Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
 
-Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
+&emsp;A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
 
-A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
+&emsp;Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
 
-Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
+&emsp;A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
 
-A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
+&emsp;Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
 
-Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
+&emsp;Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
 
-
-Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
-
-Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
+&emsp;Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
 
 
 ### Conclusão
 
-Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
+&emsp;Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
 
-Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
+&emsp;Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
 ### Modelo Relacional
 
-O modelo relacional fundamenta-se na teoria dos conjuntos e na lógica de predicados de primeira ordem para representar dados como relações. Estruturalmente, estas relações são representadas como tabelas compostas por tuplas (linhas) e atributos (colunas), onde cada atributo é restrito por um domínio específico.
+&emsp;O modelo relacional fundamenta-se na teoria dos conjuntos e na lógica de predicados de primeira ordem para representar dados como relações. Estruturalmente, estas relações são representadas como tabelas compostas por tuplas (linhas) e atributos (colunas), onde cada atributo é restrito por um domínio específico.
 
-No contexto do projeto desenvolvido para a Atvos, o modelo relacional é incorporado para estruturar e organizar os dados operacionais relacionados à gestão de parceiros, fornecedores, usuários, interações, aprovações e registros de auditoria. A partir da modelagem conceitual previamente definida no MER e no DER, cada entidade do domínio foi convertida em tabelas relacionais interligadas por chaves primárias e estrangeiras, permitindo representar de forma consistente os vínculos existentes entre os diferentes elementos do sistema.
+&emsp;No contexto do projeto desenvolvido para a Atvos, o modelo relacional é incorporado para estruturar e organizar os dados operacionais relacionados à gestão de parceiros, fornecedores, usuários, interações, aprovações e registros de auditoria. A partir da modelagem conceitual previamente definida no MER e no DER, cada entidade do domínio foi convertida em tabelas relacionais interligadas por chaves primárias e estrangeiras, permitindo representar de forma consistente os vínculos existentes entre os diferentes elementos do sistema.
 
-Essa abordagem possibilita garantir integridade referencial, controle de redundância e rastreabilidade das operações realizadas na plataforma, além de assegurar maior confiabilidade no armazenamento e recuperação das informações. Dessa forma, o modelo relacional sustenta a centralização dos dados da organização em uma única base estruturada, substituindo o cenário anterior baseado em planilhas dispersas e controles manuais, contribuindo diretamente para a eficiência operacional, auditoria das alterações e suporte à tomada de decisão gerencial.
+&emsp;Essa abordagem possibilita garantir integridade referencial, controle de redundância e rastreabilidade das operações realizadas na plataforma, além de assegurar maior confiabilidade no armazenamento e recuperação das informações. Dessa forma, o modelo relacional sustenta a centralização dos dados da organização em uma única base estruturada, substituindo o cenário anterior baseado em planilhas dispersas e controles manuais, contribuindo diretamente para a eficiência operacional, auditoria das alterações e suporte à tomada de decisão gerencial.
 
 Abaixo temos o modelo com todas as descrições citadas:
 
@@ -1831,63 +1829,63 @@ Fonte. Elaboração própria (2026).
 
 ### Modelo Físico
 
-O Modelo Físico constitui a etapa final da modelagem, na qual o esquema lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada ao SGBD SQLite, permitindo a conversão de entidades e atributos em tabelas e colunas operacionais que sustentam os requisitos de negócio da Atvos.
+&emsp;O Modelo Físico constitui a etapa final da modelagem, na qual o esquema lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada ao SGBD SQLite, permitindo a conversão de entidades e atributos em tabelas e colunas operacionais que sustentam os requisitos de negócio da Atvos.
 
-Esse processo envolve a configuração de restrições de integridade, como o uso de chaves primárias e estrangeiras para garantir a rastreabilidade e o vínculo obrigatório entre usuários e registros, além de parâmetros de armazenamento que asseguram uma estrutura performática alinhada às métricas de latência do projeto. A aplicação prática desta camada traduz os requisitos de segurança e governança ao persistir credenciais por meio de hashes criptográficos e adotar o padrão de soft delete para auditoria imutável, transformando as definições acadêmicas em uma infraestrutura de dados funcional e segura para a gestão de parceiros e fornecedores.
+&emsp;Esse processo envolve a configuração de restrições de integridade, como o uso de chaves primárias e estrangeiras para garantir a rastreabilidade e o vínculo obrigatório entre usuários e registros, além de parâmetros de armazenamento que asseguram uma estrutura performática alinhada às métricas de latência do projeto. A aplicação prática desta camada traduz os requisitos de segurança e governança ao persistir credenciais por meio de hashes criptográficos e adotar o padrão de soft delete para auditoria imutável, transformando as definições acadêmicas em uma infraestrutura de dados funcional e segura para a gestão de parceiros e fornecedores.
 
 **Figura 21.** Modelo Físico Usuário.  
 ![Modelo Físico Usuário](../documentos/assets/modeloFisicoUsuario.png)  
 Fonte. Elaboração própria (2026).
 
-Representa os operadores e administradores do sistema. Ela controla o acesso através de credenciais (e-mail e senha) e gerencia o ciclo de vida da conta, que exige aprovação de um administrador para passar do status "pendente" para ativo.
+&emsp;Representa os operadores e administradores do sistema. Ela controla o acesso através de credenciais (e-mail e senha) e gerencia o ciclo de vida da conta, que exige aprovação de um administrador para passar do status "pendente" para ativo.
 
 **Figura 22.** Modelo Físico Parceiro.  
 ![Modelo Físico Parceiro](../documentos/assets/modeloFisicoParceiro.png)  
 Fonte. Elaboração própria (2026).
 
-Armazena os dados dos produtores rurais atendidos, incluindo informações cadastrais (CPF/CNPJ), localização e detalhes operacionais como área de fazenda e modalidades de contrato. Utiliza um sistema de "soft delete" (campo deletado) para preservar o histórico sem excluir os dados fisicamente.
+&emsp;Armazena os dados dos produtores rurais atendidos, incluindo informações cadastrais (CPF/CNPJ), localização e detalhes operacionais como área de fazenda e modalidades de contrato. Utiliza um sistema de "soft delete" (campo deletado) para preservar o histórico sem excluir os dados fisicamente.
 
 **Figura 23.** Modelo Físico Fornecedor.  
 ![Modelo Físico Fornecedor](../documentos/assets/modeloFisicoFornecedor.png)  
 Fonte. Elaboração própria (2026).
 
-Registra as empresas que fornecem insumos ou serviços, contendo dados corporativos, metas acordadas e volumes de fornecimento. Assim como a entidade Parceiro, mantém vínculos com usuários responsáveis e utiliza sinalizadores para exclusão lógica.
+&emsp;Registra as empresas que fornecem insumos ou serviços, contendo dados corporativos, metas acordadas e volumes de fornecimento. Assim como a entidade Parceiro, mantém vínculos com usuários responsáveis e utiliza sinalizadores para exclusão lógica.
 
 **Figura 24.** Modelo Físico Auditoria.  
 ![Modelo Físico Auditoria](../documentos/assets/modeloFisicoAuditoria.png)  
 Fonte. Elaboração própria (2026).
 
-Funciona como um log técnico detalhado que registra todas as mudanças granulares nos dados do banco. Ela captura exatamente qual campo foi alterado, o valor anterior e o novo valor, permitindo o rastreamento total de quem realizou cada operação.
+&emsp;Funciona como um log técnico detalhado que registra todas as mudanças granulares nos dados do banco. Ela captura exatamente qual campo foi alterado, o valor anterior e o novo valor, permitindo o rastreamento total de quem realizou cada operação.
 
 **Figura 25.** Modelo Físico Histórico Alteração.  
 ![Modelo Físico Histórico Alteração](../documentos/assets/modeloFisicoHistoricoAlteracao.png)  
 Fonte. Elaboração própria (2026).
 
-Atua como uma camada de visualização simplificada da auditoria para o usuário final. Enquanto a tabela de auditoria é técnica, esta entidade armazena descrições resumidas em texto legível sobre o que foi modificado em cada registro.
+&emsp;Atua como uma camada de visualização simplificada da auditoria para o usuário final. Enquanto a tabela de auditoria é técnica, esta entidade armazena descrições resumidas em texto legível sobre o que foi modificado em cada registro.
 
 **Figura 26.** Modelo Físico Contrato.  
 ![Modelo Físico Contrato](../documentos/assets/modeloFisicoContrato.png)  
 Fonte. Elaboração própria (2026).
 
-Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
+&emsp;Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
 
 **Figura 27.** Modelo Físico Alteração.  
 ![Modelo Físico Alteracao](../documentos/assets/modeloFisicoAlteracao.png)  
 Fonte. Elaboração própria (2026).
 
-Serve como uma área de "rascunho" ou solicitação para modificações cadastrais. Quando um usuário propõe uma mudança, os novos dados são armazenados aqui em formato JSON até que o processo de aprovação seja concluído.
+&emsp;Serve como uma área de "rascunho" ou solicitação para modificações cadastrais. Quando um usuário propõe uma mudança, os novos dados são armazenados aqui em formato JSON até que o processo de aprovação seja concluído.
 
 **Figura 28.** Modelo Físico Aprovação.  
 ![Modelo Físico Aprovação](../documentos/assets/modeloFisicoAprovacao.png)  
 Fonte. Elaboração própria (2026).
 
-Gerencia o fluxo de governança do sistema, registrando solicitações de mudanças, a decisão tomada (aprovado/recusado) por um coordenador e a justificativa. Ela armazena o "antes" e "depois" dos dados para permitir a comparação antes da decisão.
+&emsp;Gerencia o fluxo de governança do sistema, registrando solicitações de mudanças, a decisão tomada (aprovado/recusado) por um coordenador e a justificativa. Ela armazena o "antes" e "depois" dos dados para permitir a comparação antes da decisão.
 
 **Figura 29.** Modelo Físico Interação.  
 ![Modelo Físico Interação](../documentos/assets/modeloFisicoInteracao.png)  
 Fonte. Elaboração própria (2026).
 
-Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
+&emsp;Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
 
 ---
 
@@ -1900,7 +1898,7 @@ Registra o relacionamento e o histórico de contato com os parceiros ou forneced
 
 ---
 
-Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
+&emsp;Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
 
 ---
 
