@@ -1,4 +1,4 @@
-import { pool } from '../database/connection';
+import { pool } from '../config/connection';
 
 export const NotificacaoRepository = {
   async criar(dados: {
