@@ -87,12 +87,7 @@
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-&emsp;A análise SWOT é uma ferramenta pela qual o entendimento de um negócio ou projeto é facilitado por meio de quatro aspectos essenciais:
-
-- Strengths (Forças): diferenciais e pontos fortes do negócio.
-- Weaknesses (Fraquezas): o que pode ser melhorado e desafios internos.
-- Opportunities (Oportunidades): fatores externos que podem impulsionar o crescimento.
-- Threats (Ameaças): riscos e fatores que podem prejudicar a operação.
+&emsp; No mercado sucroenergético brasileiro, a ATVOS destaca-se pela sua relevância na produção de etanol e pela forte atuação junto aos parceiros agrícolas. Entretanto, a gestão de informações sobre fornecedores e proprietários de terra ainda apresenta dependência de controles descentralizados. A expansão de iniciativas como RenovaBio e o crescimento da demanda por combustíveis renováveis ampliam a importância de relacionamentos agrícolas bem estruturados. Por outro lado, fatores como mudanças climáticas, oscilações de mercado e perda de conhecimento decorrente da rotatividade de colaboradores representam desafios para a continuidade e eficiência da gestão.
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
@@ -102,7 +97,6 @@
 
 </div>
 
-&emsp;Na imagem, é apresentada uma Matriz SWOT da empresa ATVOS, baseada nesses princípios. Pela matriz, é mostrado como a organização se posiciona diante dos principais fatores internos e externos identificados, permitindo uma visão clara de suas condições atuais e dos desafios do mercado.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
@@ -112,7 +106,7 @@
 
 #### Dados Disponíveis
 
-&emsp;Não se aplica.
+Os dados estão disponíveis no SharePoint da área de Estratégia de Terras da ATVOS, de caráter confidencial. Os arquivos incluem bases cadastrais de fornecedores de cana, registros de contatos de parceiros e proprietários de terra, estruturas de cadastro existentes e informações de acesso ao portal de gestão de parceiros.
 
 #### Solução Proposta
 
@@ -501,27 +495,26 @@
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
 ### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
-### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
 
-O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
+&emsp;O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
 
-A aplicação tem como objetivo centralizar os cadastros de parceiros e fornecedores, registrar interações realizadas pela equipe interna, controlar alterações em dados sensíveis, apoiar fluxos de aprovação gerencial e permitir consultas estruturadas sobre os registros armazenados. Dessa forma, o sistema transforma informações antes fragmentadas em uma base única, organizada, rastreável e consultável.
+&emsp;A aplicação tem como objetivo centralizar os cadastros de parceiros e fornecedores, registrar interações realizadas pela equipe interna, controlar alterações em dados sensíveis, apoiar fluxos de aprovação gerencial e permitir consultas estruturadas sobre os registros armazenados. Dessa forma, o sistema transforma informações antes fragmentadas em uma base única, organizada, rastreável e consultável.
 
-O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e aprovadores possuam diferentes níveis de atuação sobre os dados.
+&emsp;O sistema será utilizado por equipes internas ligadas à gestão agrícola, estratégia de terras, coordenação operacional e administração da base de usuários. Cada usuário acessará a aplicação de acordo com seu perfil de permissão, respeitando o controle de acesso baseado em papéis, de modo que administradores, editores e aprovadores possuam diferentes níveis de atuação sobre os dados.
 
-As entidades principais consideradas no minimundo são: usuários internos, perfis de acesso, parceiros agrícolas, fornecedores de cana, contratos, interações, solicitações, aprovações, metas e histórico de alterações. Entre essas entidades, estabelecem-se relações voltadas tanto ao domínio de negócio quanto à governança da informação. Usuários internos podem cadastrar e atualizar parceiros e fornecedores, registrar interações e abrir solicitações de alteração. Solicitações podem ser avaliadas por usuários com permissão adequada, gerando registros de aprovação ou reprovação. Alterações relevantes ficam associadas ao histórico de alterações, preservando a rastreabilidade das ações executadas no sistema.
+&emsp;As entidades principais consideradas no minimundo são: usuários internos, perfis de acesso, parceiros agrícolas, fornecedores de cana, contratos, interações, solicitações, aprovações, metas e histórico de alterações. Entre essas entidades, estabelecem-se relações voltadas tanto ao domínio de negócio quanto à governança da informação. Usuários internos podem cadastrar e atualizar parceiros e fornecedores, registrar interações e abrir solicitações de alteração. Solicitações podem ser avaliadas por usuários com permissão adequada, gerando registros de aprovação ou reprovação. Alterações relevantes ficam associadas ao histórico de alterações, preservando a rastreabilidade das ações executadas no sistema.
 
-Os parceiros e fornecedores representam entidades externas relevantes para a operação agrícola da ATVOS. Os parceiros agrícolas estão relacionados principalmente ao contexto de terras e relacionamento institucional, enquanto os fornecedores de cana estão ligados ao fornecimento operacional, contratos e metas de desempenho. As interações registram contatos, visitas, reuniões, observações e demais eventos de relacionamento, garantindo que o histórico com cada agente externo permaneça acessível mesmo em caso de troca de equipe.
+&emsp;Os parceiros e fornecedores representam entidades externas relevantes para a operação agrícola da ATVOS. Os parceiros agrícolas estão relacionados principalmente ao contexto de terras e relacionamento institucional, enquanto os fornecedores de cana estão ligados ao fornecimento operacional, contratos e metas de desempenho. As interações registram contatos, visitas, reuniões, observações e demais eventos de relacionamento, garantindo que o histórico com cada agente externo permaneça acessível mesmo em caso de troca de equipe.
 
-A modelagem também considera mecanismos de governança, como exclusão lógica, auditoria de alterações e controle de solicitações. Assim, registros críticos não são removidos fisicamente da base, mas marcados como excluídos quando necessário, preservando o histórico e garantindo maior segurança sobre os dados. O fluxo de solicitações e aprovações permite que alterações sensíveis sejam avaliadas antes de sua consolidação definitiva, fortalecendo a confiabilidade e a governança operacional da aplicação.
+&emsp;A modelagem também considera mecanismos de governança, como exclusão lógica, auditoria de alterações e controle de solicitações. Assim, registros críticos não são removidos fisicamente da base, mas marcados como excluídos quando necessário, preservando o histórico e garantindo maior segurança sobre os dados. O fluxo de solicitações e aprovações permite que alterações sensíveis sejam avaliadas antes de sua consolidação definitiva, fortalecendo a confiabilidade e a governança operacional da aplicação.
 
-A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza integrações automáticas com SharePoint, ERP ou ferramentas financeiras nesta versão do MVP. O objetivo central do sistema é fornecer uma base interna única, padronizada, segura, rastreável e consultável para apoiar a continuidade dos relacionamentos agrícolas, a governança dos dados e a tomada de decisão da empresa.
+&emsp;A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza integrações automáticas com SharePoint, ERP ou ferramentas financeiras nesta versão do MVP. O objetivo central do sistema é fornecer uma base interna única, padronizada, segura, rastreável e consultável para apoiar a continuidade dos relacionamentos agrícolas, a governança dos dados e a tomada de decisão da empresa.
 
 ### 3.1.0.2 Atores e Responsabilidades Principais
 
 <div align="center">
 
-<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+<sub>Tabela 12 - Atores e responsabilidades do sistema CRM ATVOS</sub>
 
 | Ator | Responsabilidades principais | Permissões principais |
 |---|---|---|
@@ -541,15 +534,11 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
 
-<div align="center">
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
-
-```md id="n4j6sd"
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
 
 <div align="center">
 
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
+<sub>Tabela 13 - Requisitos Funcionais do Projeto</sub>
 
 | ID    | Descrição | Prioridade | Status |
 | ----- | ---------- | ---------- | ------- |
@@ -589,10 +578,8 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
-```
 
-
-&emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
+A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -600,7 +587,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
 
-<sub>Tabela X — Regras de Negócio do Projeto</sub>
+<sub>Tabela 14 - Regras de Negócio do Projeto</sub>
 
 | ID   | Descrição | RF associado |
 | ---- | ---------- | ------------- |
@@ -679,7 +666,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
 
-<sub>Tabela X — Matriz de Rastreabilidade RF → RN → Endpoint</sub>
+<sub>Tabela 15 - Matriz de Rastreabilidade RF → RN → Endpoint</sub>
 
 | RF | RN associadas | Endpoint | Método |
 |----|----------------|-----------|---------|
@@ -919,7 +906,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-03: Cadastro de parceiros e fornecedores
 
 <div align="center">
-<sub>Tabela 15 - User Case: UC-03</sub>
+<sub>Tabela 16 - User Case: UC-03</sub>
 
 | Campo                     | Descrição                                                                                                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -953,7 +940,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 9. Sistema exibe mensagem de sucesso
 
 <div align="center">
-<sub>Tabela 16 - Critério de aceite UC-03</sub>
+<sub>Tabela 17 - Critério de aceite UC-03</sub>
 
 | Critério                                                                                         |
 | ------------------------------------------------------------------------------------------------ |
@@ -977,7 +964,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-04: Registrar alterações e realizar busca
 
 <div align="center">
-<sub>Tabela 17 - User Case: UC-04</sub>
+<sub>Tabela 18 - User Case: UC-04</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1011,7 +998,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 7. Sistema exibe resultados filtrados
 
 <div align="center">
-<sub>Tabela 23 - Critério de aceite 4</sub>
+<sub>Tabela 19 - Critério de aceite 4</sub>
 
 | Critério                                                                                             |
 | ---------------------------------------------------------------------------------------------------- |
@@ -1066,7 +1053,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 25 - Critério de aceite 5</sub>
+<sub>Tabela 20 - Critério de aceite 5</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1114,7 +1101,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 28 - Critério de aceite 6</sub>
+<sub>Tabela 21 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -1134,7 +1121,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-07: Consultar histórico
 
 <div align="center">
-<sub>Tabela 29 - User Case</sub>
+<sub>Tabela 22 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1170,7 +1157,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 29 - Critério de aceite 7</sub>
+<sub>Tabela 23 - Critério de aceite 7</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1243,7 +1230,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 ---
 
-<sub>Tabela 30 - Tabela de classes do domínio</sub>
+<sub>Tabela 24 - Tabela de classes do domínio</sub>
 
 | Classe               | Tipo                | Papel no domínio                                                                 |
 | -------------------- | ------------------- | -------------------------------------------------------------------------------- |
@@ -1259,7 +1246,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 ---
 
-<sub>Tabela 31 - Tabela de relacionamentos principais</sub>
+<sub>Tabela 25 - Tabela de relacionamentos principais</sub>
 
 | Relacionamento                    | Tipo UML                | Multiplicidade  | Interpretação                                                                                 |
 | --------------------------------- | ----------------------- | --------------- | --------------------------------------------------------------------------------------------- |
