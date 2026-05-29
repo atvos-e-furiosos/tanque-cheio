@@ -1,5 +1,5 @@
 import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
-import { ValidationError } from '../errors/AppError';
+import { ConflictError, ValidationError } from '../helpers/app.error';
 
 function validarId(id: number): void {
   if (!Number.isInteger(id) || id <= 0) {
@@ -8,6 +8,26 @@ function validarId(id: number): void {
 }
 
 export const EntidadeService = {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+    if (typeof dados.nome !== 'string' || dados.nome.trim().length === 0) {
+      throw new ValidationError('nome é obrigatório');
+    }
+
+    try {
+      return await EntidadeRepository.cadastrar(tipo, dados);
+    } catch (error) {
+      if (error instanceof Error && /duplicate key value/i.test(error.message)) {
+        throw new ConflictError(`${tipo} já cadastrado com os dados informados`);
+      }
+
+      throw error;
+    }
+  },
+
+  async listar(tipo: EntidadeTipo, filtros?: Record<string, unknown>) {
+    return EntidadeRepository.listar(tipo, filtros);
+  },
+
   async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
     validarId(id);
     return EntidadeRepository.atualizar(tipo, id, dados);

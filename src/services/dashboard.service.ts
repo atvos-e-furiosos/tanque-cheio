@@ -2,9 +2,9 @@ import {
   DashboardKpisDTO,
   DashboardUsuario,
   FornecedorDashboardRaw,
-} from '../models/dashboard.model';
+} from '../repositories/models/dashboard.model';
 import { DashboardRepository } from '../repositories/dashboard.repository';
-import { registrarAcesso } from './dashboardAccessLogger.service';
+import { registrarAcesso } from './dashboard.access.logger.service';
 
 export class PermissionError extends Error {
   constructor() {

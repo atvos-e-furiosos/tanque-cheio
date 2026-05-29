@@ -1,5 +1,5 @@
-import { pool } from '../database/connection';
-import { Contrato, NovoContrato, AtualizarContrato } from '../models/contrato.model';
+import { pool } from '../config/connection';
+import { Contrato, NovoContrato, AtualizarContrato } from './models/contrato.model';
 
 /**
  * Mapeia o retorno bruto do pg (valor vem como string em NUMERIC) para o tipo Contrato.

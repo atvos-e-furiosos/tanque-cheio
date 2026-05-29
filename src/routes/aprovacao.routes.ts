@@ -1,10 +1,9 @@
 import { Router } from 'express';
 import { AprovacaoController } from '../controllers/aprovacao.controller';
 
-const router = Router();
+const aprovacaoRoutes = Router();
+const aprovacaoController = new AprovacaoController();
 
-router.get('/aprovacoes', AprovacaoController.listar);
-router.get('/aprovacoes/:id', AprovacaoController.buscar);
-router.patch('/aprovacoes/:id', AprovacaoController.decidir);
+aprovacaoRoutes.patch('/aprovacoes/:id', aprovacaoController.processar);
 
-export default router;
+export default aprovacaoRoutes;
