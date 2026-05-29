@@ -106,7 +106,7 @@
 
 #### Dados Disponíveis
 
-Os dados estão disponíveis no SharePoint da área de Estratégia de Terras da ATVOS, de caráter confidencial. Os arquivos incluem bases cadastrais de fornecedores de cana, registros de contatos de parceiros e proprietários de terra, estruturas de cadastro existentes e informações de acesso ao portal de gestão de parceiros.
+&emsp;Os dados estão disponíveis no SharePoint da área de Estratégia de Terras da ATVOS, de caráter confidencial. Os arquivos incluem bases cadastrais de fornecedores de cana, registros de contatos de parceiros e proprietários de terra, estruturas de cadastro existentes e informações de acesso ao portal de gestão de parceiros.
 
 #### Solução Proposta
 
@@ -579,7 +579,7 @@ Os dados estão disponíveis no SharePoint da área de Estratégia de Terras da 
 
 </div>
 
-A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
+&emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -1425,10 +1425,47 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
 
-### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
+### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
-_Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto._
+&emsp;Durante o desenvolvimento do backend do sistema ATVOS foram adotados padrões arquiteturais e princípios de engenharia de software com o objetivo de promover modularidade, baixo acoplamento, alta coesão e facilidade de manutenção. A seleção dessas abordagens foi motivada por necessidades reais identificadas durante a implementação dos módulos de autenticação, gerenciamento de parceiros, fornecedores, contratos, interações, auditoria e fluxos de aprovação.
 
+<div align="center">
+
+<sub>Tabela X – Padrões Arquiteturais e de Distribuição de Dados Aplicados</sub>
+
+| Padrão | Aplicação Concreta no Projeto | Justificativa Arquitetural |
+| :--- | :--- | :--- |
+| **Repository Pattern** | Implementado nos componentes responsáveis pela persistência de Usuários, Parceiros, Fornecedores, Contratos, Solicitações e demais entidades do domínio. | Centraliza o acesso aos dados e desacopla as regras de negócio das consultas e da tecnologia de persistência utilizada, facilitando testes e manutenções isoladas. |
+| **Service Layer Pattern** | Implementado na camada Service para processamento das regras de negócio, validações corporativas e fluxos operacionais. | Evita a concentração de lógica transacional nos Controllers, promovendo separação de responsabilidades e maior coesão entre os componentes. |
+| **Data Transfer Object (DTO)** | Utilizado para validação de payloads e transferência de dados entre a API e as camadas internas da aplicação. | Isola as entidades persistidas das estruturas expostas externamente, reduzindo acoplamento e mitigando vulnerabilidades de segurança (como *Mass Assignment*). |
+| **Dependency Injection** | Aplicada na injeção automática via construtor de Repositories em Services e de Services em Controllers. | Elimina dependências rígidas entre componentes e facilita manutenção, testes unitários com o uso de objetos simulados (*mocks*) e evolução arquitetural da solução. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+### Aplicação dos Princípios SOLID
+
+&emsp;Além dos padrões arquiteturais adotados, a implementação do sistema foi estruturada com base nos princípios da metodologia SOLID, visando aumentar a qualidade do código, a flexibilidade da solução e a facilidade de evolução ao longo do ciclo de vida do projeto.
+
+#### Single Responsibility Principle (SRP)
+&emsp;Cada componente da arquitetura possui uma única responsabilidade claramente definida e fortemente coesa. No módulo de parceiros agrícolas, por exemplo, o `ParceiroController` possui a responsabilidade exclusiva de gerenciar o protocolo HTTP (interceptar requisições e serializar respostas); o `ParceiroService` concentra exclusivamente as regras de negócio associadas ao gerenciamento e checagens de elegibilidade corporativas; enquanto o `ParceiroRepository` limita-se a executar as operações transacionais de persistência no banco de dados.
+
+#### Open/Closed Principle (OCP)
+&emsp;A arquitetura foi projetada para permitir a extensão de comportamentos sem a necessidade de modificar componentes já consolidados e homologados. No motor de processamento analítico e nos módulos de validação, regras de cálculo complexas ou dinâmicas podem ser incorporadas por meio de herança ou polimorfismo a partir de abstrações compartilhadas, permitindo que novas diretrizes de negócio estendam o comportamento do sistema sem alterar a estrutura core existente, minimizando riscos de regressão.
+
+#### Liskov Substitution Principle (LSP)
+&emsp;As abstrações utilizadas na comunicação entre as camadas garantem que implementações concretas possam substituir seus contratos originais sem comprometer a corretude esperada pelos componentes consumidores. No fluxo de autenticação, o `UsuarioService` consome operações definidas por uma interface de dados; qualquer implementação derivada que assine este contrato pode substituir o mecanismo interno de persistência de forma completamente transparente para a lógica de login da aplicação.
+
+#### Interface Segregation Principle (ISP)
+&emsp;Os contratos de interface que regem o sistema ATVOS foram definidos de forma granular e específica para cada contexto operacional, evitando a criação de interfaces infladas que forcem componentes a depender de métodos que não utilizam. Como reflexo prático, componentes assíncronos voltados apenas à leitura de métricas para os dashboards de KPIs consomem contratos de consulta especializados, mantendo-se totalmente segregados das assinaturas transacionais críticas de escrita e mutação de registros.
+
+#### Dependency Inversion Principle (DIP)
+&emsp;Os módulos de alto nível (camada *Service*) dependem estritamente de abstrações, e não de implementações concretas de baixo nível (infraestrutura). O `ContratoService` interage de forma exclusiva com a interface abstrata `IContratoRepository`. Essa inversão garante total imunidade tecnológica à aplicação, permitindo que alterações nos frameworks de acesso aos dados ou mesmo a substituição do SGBD subjacente ocorram sem a necessidade de refatorar nenhuma linha da camada intelectual de negócio.
+
+### Benefícios Arquiteturais Obtidos
+
+&emsp;A aplicação conjunta desses padrões e princípios permitiu a construção de uma arquitetura organizada segundo o padrão Controller-Service-Repository, favorecendo a separação de responsabilidades, a testabilidade isolada dos componentes por meio de testes unitários, a manutenção evolutiva do código e a escalabilidade da solução. Essa abordagem contribui diretamente para a sustentabilidade do sistema ATVOS, permitindo que novos requisitos, entidades e fluxos operacionais sejam incorporados de forma contínua sem comprometer a estabilidade e a confiabilidade da aplicação.
 ## 3.3. Wireframes (sprint 2)
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
