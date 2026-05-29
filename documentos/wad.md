@@ -521,7 +521,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
 
-<sub>Tabela X — Atores e responsabilidades do sistema CRM ATVOS</sub>
+<sub>Tabela 12 — Atores e responsabilidades do sistema CRM ATVOS</sub>
 
 | Ator | Responsabilidades principais | Permissões principais |
 |---|---|---|
@@ -542,14 +542,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 &emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
 
 <div align="center">
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
-
-```md id="n4j6sd"
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
-
-<div align="center">
-
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
+<sub>Tabela 13 - Requisitos Funcionais do Projeto</sub>
 
 | ID    | Descrição | Prioridade | Status |
 | ----- | ---------- | ---------- | ------- |
@@ -589,7 +582,6 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
-```
 
 
 &emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
@@ -600,7 +592,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
 
-<sub>Tabela X — Regras de Negócio do Projeto</sub>
+<sub>Tabela 14 — Regras de Negócio do Projeto</sub>
 
 | ID   | Descrição | RF associado |
 | ---- | ---------- | ------------- |
@@ -679,7 +671,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
 
-<sub>Tabela X — Matriz de Rastreabilidade RF → RN → Endpoint</sub>
+<sub>Tabela 15 — Matriz de Rastreabilidade RF → RN → Endpoint</sub>
 
 | RF | RN associadas | Endpoint | Método |
 |----|----------------|-----------|---------|
@@ -850,7 +842,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 9 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/uc.01.png.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -910,7 +902,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 10 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/uc.02.png.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -919,7 +911,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-03: Cadastro de parceiros e fornecedores
 
 <div align="center">
-<sub>Tabela 15 - User Case: UC-03</sub>
+<sub>Tabela 16 - User Case: UC-03</sub>
 
 | Campo                     | Descrição                                                                                                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -953,7 +945,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 9. Sistema exibe mensagem de sucesso
 
 <div align="center">
-<sub>Tabela 16 - Critério de aceite UC-03</sub>
+<sub>Tabela 17 - Critério de aceite UC-03</sub>
 
 | Critério                                                                                         |
 | ------------------------------------------------------------------------------------------------ |
@@ -968,7 +960,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 11 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/uc.03.png.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -977,7 +969,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-04: Registrar alterações e realizar busca
 
 <div align="center">
-<sub>Tabela 17 - User Case: UC-04</sub>
+<sub>Tabela 18 - User Case: UC-04</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1011,7 +1003,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 7. Sistema exibe resultados filtrados
 
 <div align="center">
-<sub>Tabela 23 - Critério de aceite 4</sub>
+<sub>Tabela 19 - Critério de aceite 4</sub>
 
 | Critério                                                                                             |
 | ---------------------------------------------------------------------------------------------------- |
@@ -1026,7 +1018,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 12 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/uc.04.png.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1066,7 +1058,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 25 - Critério de aceite 5</sub>
+<sub>Tabela 20 - Critério de aceite 5</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1077,7 +1069,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 13 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/uc.05.png.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1114,7 +1106,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 28 - Critério de aceite 6</sub>
+<sub>Tabela 21 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -1125,7 +1117,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 14 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/uc.06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1134,7 +1126,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 #### UC-07: Consultar histórico
 
 <div align="center">
-<sub>Tabela 29 - User Case</sub>
+<sub>Tabela 22 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1170,7 +1162,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 29 - Critério de aceite 7</sub>
+<sub>Tabela 23 - Critério de aceite 7</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1188,7 +1180,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 15 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/uc.07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1202,7 +1194,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 <div align="center">
   <sub>Imagem 16 - Diagrama de Classes do Domínio - ATVOS</sub><br>
-  <img src="../documentos/assets/diagramaClasses.png">
+  <img src="../documentos/assets/diagrama.classes.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -1243,7 +1235,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 ---
 
-<sub>Tabela 30 - Tabela de classes do domínio</sub>
+<sub>Tabela 24 - Tabela de classes do domínio</sub>
 
 | Classe               | Tipo                | Papel no domínio                                                                 |
 | -------------------- | ------------------- | -------------------------------------------------------------------------------- |
@@ -1259,7 +1251,7 @@ A aplicação não substitui sistemas corporativos externos da ATVOS nem realiza
 
 ---
 
-<sub>Tabela 31 - Tabela de relacionamentos principais</sub>
+<sub>Tabela 25 - Tabela de relacionamentos principais</sub>
 
 | Relacionamento                    | Tipo UML                | Multiplicidade  | Interpretação                                                                                 |
 | --------------------------------- | ----------------------- | --------------- | --------------------------------------------------------------------------------------------- |
@@ -1468,7 +1460,7 @@ tracejadas e chamadas assíncronas para registro de logs.
 &emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
 
 <div align="center"> 
-<sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagramaUMLLogin.png"> 
+<sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagrama.umllogin.png"> 
 <sub>Fonte: Elaboração própria (2026).</sub> 
 </div>
 &emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
@@ -2353,7 +2345,7 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 <div align="center">
 
-<sub>Tabela 1 - Matriz de Rastreabilidade (RTM)</sub>
+<sub>Tabela 26 - Matriz de Rastreabilidade (RTM)</sub>
 
 | Persona                     | RF    | RN         | Endpoint                                    | Tela                     | Teste | Evidência                      |
 | --------------------------- | ----- | ---------- | ------------------------------------------- | ------------------------ | ----- | ------------------------------ |
@@ -3036,7 +3028,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>tabela 16 - User Case</sub>
+<sub>Tabela 16 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3054,7 +3046,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>tabela 17 - Critério de aceite 1</sub>
+<sub>Tabela 17 - Critério de aceite 1</sub>
 
 | Critério                                                                                        |
 | ----------------------------------------------------------------------------------------------- |
@@ -3066,7 +3058,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>tabela 18 - User Case</sub>
+<sub>Tabela 18 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                                                  |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3084,7 +3076,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 19 - Critério de aceite <sub>
+<sub>Tabela 19 - Critério de aceite</sub>
 
 | Critério                                                                                              |
 | ----------------------------------------------------------------------------------------------------- |
@@ -3198,7 +3190,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 27 - User Case</sub>
+<sub>Tabela 26 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -3216,7 +3208,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 28 - Critério de aceite 6</sub>
+<sub>Tabela 27 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -3250,7 +3242,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 ---
 
 <div align="center">
-<sub>Tabela 29- Critério de aceite 7</sub>
+<sub>Tabela 29 - Critério de aceite 7</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |

@@ -104,6 +104,24 @@ describe('PATCH /aprovacoes/:id', () => {
     });
   });
 
+  it('GET /aprovacoes retorna as solicitacoes cadastradas', async () => {
+    const response = await request(app).get('/aprovacoes');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: solicitacaoPendenteId,
+          status: 'PENDENTE',
+        }),
+        expect.objectContaining({
+          id: solicitacaoProcessadaId,
+          status: 'REJEITADA',
+        }),
+      ]),
+    );
+  });
+
   it('Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada', async () => {
     const response = await request(app)
       .patch(`/aprovacoes/${solicitacaoProcessadaId}`)

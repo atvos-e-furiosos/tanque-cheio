@@ -1,36 +1,35 @@
 import { pool } from '../config/connection';
-import { atualizaproducao, NovaAtualizadados, AtualizadadosAtualizar } from './models/atualizaproducao.model';
+import {
+  AtualizadadosAtualizar,
+  NovaAtualizadados,
+  atualizaproducao,
+} from './models/atualizaproducao.model';
+
+type QueryValue = string | number | Date | null;
 
 export class atualizaproducaoRepository {
   async findAll(): Promise<atualizaproducao[]> {
-    console.log('[REPOSITORY] atualizaproducaoRepository.findAll() - Executando query SELECT');
     const result = await pool.query<atualizaproducao>(
       'SELECT id, quantidade, status, observacao, created_at, updated_at FROM atualizadados ORDER BY created_at DESC;',
     );
-    console.log('[REPOSITORY] atualizaproducaoRepository.findAll() - Query executada com sucesso, retornando', result.rows.length, 'registros');
+
     return result.rows;
   }
 
   async create(data: NovaAtualizadados): Promise<atualizaproducao> {
-    console.log('[REPOSITORY] atualizaproducaoRepository.create() - Iniciado com dados', data);
     const sql = `
       INSERT INTO atualizadados (quantidade, status, observacao)
       VALUES ($1, $2, $3)
       RETURNING *;
     `;
-    const params = [data.quantidade, data.status, data.observacao];
-    console.log('[REPOSITORY] atualizaproducaoRepository.create() - Executando INSERT com parâmetros', params);
+    const params: QueryValue[] = [data.quantidade, data.status, data.observacao ?? null];
     const result = await pool.query<atualizaproducao>(sql, params);
-    console.log('[REPOSITORY] atualizaproducaoRepository.create() - INSERT executado com sucesso, ID:', result.rows[0].id);
     return result.rows[0];
   }
 
   async update(id: number, dados: AtualizadadosAtualizar): Promise<atualizaproducao> {
-    console.log('[REPOSITORY] atualizaproducaoRepository.update() - Iniciado com id:', id, 'dados:', dados);
-
-    // Construir a query dinamicamente baseado nos campos fornecidos
     const campos: string[] = [];
-    const valores: any[] = [];
+    const valores: QueryValue[] = [];
     let paramIndex = 1;
 
     if ('quantidade' in dados && dados.quantidade !== undefined) {
@@ -47,7 +46,6 @@ export class atualizaproducaoRepository {
     }
 
     if (campos.length === 0) {
-      console.log('[REPOSITORY] AtualizadadosRepository.update() - Nenhum campo para atualizar');
       throw new Error('Nenhum campo para atualizar');
     }
 
@@ -62,15 +60,12 @@ export class atualizaproducaoRepository {
       RETURNING *;
     `;
 
-    console.log('[REPOSITORY] atualizaproducaoRepository.update() - Executando UPDATE com SQL:', sql, 'e parâmetros:', valores);
     const result = await pool.query<atualizaproducao>(sql, valores);
 
     if (result.rows.length === 0) {
-      console.log('[REPOSITORY] AtualizadadosRepository.update() - Registro não encontrado com id:', id);
-      throw new Error(`Registro com id=${id} não encontrado.`);
+      throw new Error(`Registro com id=${id} nao encontrado.`);
     }
 
-    console.log('[REPOSITORY] AtualizadadosRepository.update() - UPDATE executado com sucesso, ID:', result.rows[0].id);
     return result.rows[0];
   }
 }

@@ -6,6 +6,15 @@ import { DecisaoAprovacao } from '../repositories/models/solicitacao';
 export class AprovacaoController {
   constructor(private readonly aprovacaoService = new AprovacaoService()) {}
 
+  listar = async (_request: Request, response: Response, next: NextFunction) => {
+    try {
+      const solicitacoes = await this.aprovacaoService.listar();
+      return response.status(200).json({ data: solicitacoes });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
   processar = async (request: Request, response: Response, next: NextFunction) => {
     try {
       const id = Number(request.params.id);
