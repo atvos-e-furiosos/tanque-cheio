@@ -1846,6 +1846,12 @@ Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-
 
 Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
 
+<div align="center">
+  <sub>Imagem 23 - Tipografia</sub><br>
+  <img src="../documentos/assets/Tipografia.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 ---
 
 #### Fonte Principal — Poppins
