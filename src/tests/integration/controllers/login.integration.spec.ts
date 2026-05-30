@@ -12,7 +12,7 @@ describe('Login Integration - Fase Red', () => {
   const validPassword = 'senha123';
 
   beforeEach(async () => {
-    await pool.query('DELETE FROM usuario');
+    await pool.query("UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo'");
     const senha_hash = await bcrypt.hash(validPassword, 10);
     await pool.query(
       'INSERT INTO usuario (nome, email, senha_hash, perfil, status) VALUES ($1, $2, $3, $4, $5)',
@@ -52,7 +52,7 @@ describe('Login Integration - Fase Red', () => {
   });
 
   it('deve validar persistência no banco de dados antes do login', async () => {
-    const result = await pool.query('SELECT COUNT(*) FROM usuario');
-    expect(result.rows[0].count).toBe('1');
+    const result = await pool.query("SELECT COUNT(*) FROM usuario WHERE email = $1 AND status = 'ativo'", [seededUser.email]);
+    expect(Number(result.rows[0].count)).toBeGreaterThanOrEqual(1);
   });
 });

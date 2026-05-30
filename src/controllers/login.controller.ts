@@ -53,6 +53,13 @@ export class LoginController {
     if (!token) {
       return res.status(401).json({ message: 'Token não fornecido' });
     }
-    return res.status(200).json({ valid: true });
+    
+    try {
+      const jwt = require('jsonwebtoken');
+      jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      return res.status(200).json({ valid: true });
+    } catch (error) {
+      return res.status(401).json({ message: 'Token inválido' });
+    }
   }
 }
