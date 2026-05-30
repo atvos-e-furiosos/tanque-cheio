@@ -1772,7 +1772,7 @@ Para garantir consistência estética e funcionalidade na interface, as cores fo
 
 <div align="center">
   <sub>Imagem 22 - Cores</sub><br>
-  <img src="../documentos/assets/Cores.png">
+  <img src="../documentos/assets/Cores.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1918,7 +1918,7 @@ Essa escolha preserva características como modernidade, clareza visual e boa le
 
 <div align="center">
   <sub>Imagem 23 - Tipografia</sub><br>
-  <img src="../documentos/assets/Tipografia.png">
+  <img src="../documentos/assets/Tipografia.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1993,7 +1993,7 @@ A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, se
 
 <div align="center">
   <sub>Imagem 24 - Ícones</sub><br>
-  <img src="../documentos/assets/Ícones(1).png">
+  <img src="../documentos/assets/Icones.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -2088,37 +2088,37 @@ Foram selecionadas 6 telas principais para representar o protótipo nesta docume
 
 <div align="center">
   <sub>Imagem 25 - Tela de login</sub><br>
-  <img src="../documentos/assets/Protótipo/Login.png">
+  <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 26 - Tela inicial do sistema</sub><br>
-  <img src="../documentos/assets/Protótipo/Inicial.png">
+  <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
-  <img src="../documentos/assets/Protótipo/Cadastro.png">
+  <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
-  <img src="../documentos/assets/Protótipo/Consulta.png">
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
-  <img src="../documentos/assets/Protótipo/Editar.png">
+  <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
-  <img src="../documentos/assets/Protótipo/Avaliar.png">
+  <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
