@@ -1921,6 +1921,12 @@ A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, se
 **Stroke:** 2px
 **Cor principal:** Azul Atvos `#3F5B70`
 
+<div align="center">
+  <sub>Imagem 24 - Ícones</sub><br>
+  <img src="../documentos/assets/Ícones(1).png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 ##### Navegação
 
 Usados na barra lateral do sistema.
