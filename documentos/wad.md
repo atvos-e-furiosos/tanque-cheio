@@ -1647,8 +1647,6 @@ O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa est�
 
 . O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
----
-
 ### Fluxo 2: Acesar Notificações
 
 <div align="center">
@@ -1683,8 +1681,6 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ### Fluxo 4: Consulta de Contrato
 
----
-
 <div align="center">
   <sub>Imagem 22 - Consulta de cadastros</sub>
   <img src="assets/wireframes/Consultar.png" width="75%">
@@ -1701,11 +1697,9 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ### Fluxo 5: Editar Cadastro
 
----
-
 <div align="center">
   <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/Editar.png">
+  <img src="assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1718,6 +1712,36 @@ O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataform
 Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
 
 Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+ 
+### Fluxo 6: Visualizar Histórico
+
+<div align="center">
+  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+
+Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+
+
+### Fluxo 7: Aprovar Edições
+
+<div align="center">
+  <sub>Imagem 25 - Aprovar Edições</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+### Conclusão
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
