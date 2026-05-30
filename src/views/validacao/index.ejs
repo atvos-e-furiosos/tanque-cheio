@@ -1,0 +1,86 @@
+<%- include('../partials/header', { title }) %>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="eyebrow">Barema WebAPI</p>
+    <h1>Validacao visual dos endpoints testados</h1>
+    <p>
+      Acompanhe os endpoints principais, os arquivos de teste associados e o acesso direto
+      a view de contratos que demonstra o fluxo visual ja integrado ao backend.
+    </p>
+  </section>
+
+  <section class="metrics-grid" aria-label="Resumo dos testes">
+    <article class="metric-card">
+      <span>Total mapeado</span>
+      <strong><%= summary.total %></strong>
+    </article>
+    <article class="metric-card metric-success">
+      <span>Cobertos</span>
+      <strong><%= summary.covered %></strong>
+    </article>
+    <article class="metric-card">
+      <span>Parciais</span>
+      <strong><%= summary.partial %></strong>
+    </article>
+    <article class="metric-card">
+      <span>Pendentes</span>
+      <strong><%= summary.pending %></strong>
+    </article>
+  </section>
+
+  <section class="panel validation-summary">
+    <div>
+      <p class="eyebrow">Comando de verificacao</p>
+      <h2><%= summary.lastCommand %></h2>
+      <p><%= summary.lastResult %></p>
+    </div>
+    <div class="actions-row">
+      <a class="button button-primary" href="/contratos">Abrir view de contratos</a>
+      <a class="button button-secondary" href="/">Voltar ao inicio</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="table-header">
+      <div>
+        <p class="eyebrow">Matriz de conferencia</p>
+        <h2>Endpoints cobertos nos testes atuais</h2>
+      </div>
+    </div>
+
+    <div class="responsive-table">
+      <table class="validation-table">
+        <thead>
+          <tr>
+            <th>RF</th>
+            <th>Metodo</th>
+            <th>Endpoint</th>
+            <th>Teste / evidencia</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% endpointStatuses.forEach((item) => { %>
+            <tr>
+              <td><%= item.rf %></td>
+              <td><span class="method-badge"><%= item.method %></span></td>
+              <td>
+                <code><%= item.endpoint %></code>
+                <small><%= item.description %></small>
+              </td>
+              <td><code><%= item.testFile %></code></td>
+              <td>
+                <span class="status-pill status-<%= item.status.toLowerCase() %>">
+                  <%= item.status %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

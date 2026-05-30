@@ -2662,23 +2662,40 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 <div align="center">
 <sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição                                                                | Prioridade | Status    |
-| ----- | ------------------------------------------------------------------------ | ---------- | --------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                   | Alta       | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades por perfil de acesso (RBAC).    | Alta       | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.             | Alta       | Planejado |
-| RF004 | O sistema deve permitir aprovação/reprovação de usuários pendentes.      | Alta       | Planejado |
-| RF005 | O sistema deve permitir cadastro de parceiros.                           | Alta       | Planejado |
-| RF006 | O sistema deve permitir cadastro de fornecedores.                        | Alta       | Planejado |
-| RF007 | O sistema deve permitir consulta/listagem com busca e filtros.           | Alta       | Planejado |
-| RF008 | O sistema deve permitir edição de parceiros e fornecedores.              | Alta       | Planejado |
-| RF009 | O sistema deve permitir exclusão de registros conforme perfil permitido. | Média      | Planejado |
-| RF010 | O sistema deve registrar interações vinculadas ao parceiro/fornecedor.   | Alta       | Planejado |
-| RF011 | O sistema deve exibir histórico/auditoria de alterações por registro.    | Alta       | Planejado |
-| RF012 | O sistema deve apresentar dashboard executivo com KPIs operacionais.     | Média      | Planejado |
-| RF013 | O sistema deve suportar fluxo de aprovação de alterações críticas.       | Média      | Planejado |
-| RF014 | O sistema deve gerar relatórios filtráveis e exportáveis (PDF/Excel).    | Média      | Planejado |
-| RF015 | O sistema deve notificar o solicitante após decisão de aprovação.        | Baixa      | Planejado |
+| ID    | Descrição | Prioridade | Status |
+| ----- | ---------- | ---------- | ------- |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
+| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
+| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
+| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
+| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
+| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
+| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
+| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
+| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
+| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
+| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
+| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
+| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
+| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
+| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
+| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
+| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
+| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
+| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
+| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
+| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
+| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
+| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 

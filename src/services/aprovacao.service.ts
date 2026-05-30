@@ -7,6 +7,10 @@ const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR']);
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
 
+  async listar(): Promise<Solicitacao[]> {
+    return this.aprovacaoRepository.findAll();
+  }
+
   async processar(id: number, input: ProcessarAprovacaoInput): Promise<Solicitacao> {
     if (!Number.isInteger(id) || id <= 0) {
       throw new AppError('Id da solicitacao invalido', 400);

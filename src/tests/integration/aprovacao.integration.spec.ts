@@ -1,6 +1,6 @@
 import request from 'supertest';
-import { app } from '../../src/server';
-import { databaseConfigSummary, pool } from '../../src/config/connection';
+import { app } from '../../server';
+import { databaseConfigSummary, pool } from '../../config/connection';
 
 function formatDatabaseError(error: unknown): string {
   const maybeAggregate = error as { errors?: unknown[] };
@@ -102,6 +102,24 @@ describe('PATCH /aprovacoes/:id', () => {
       status: 'APROVADA',
       aprovador_id: 10,
     });
+  });
+
+  it('GET /aprovacoes retorna as solicitacoes cadastradas', async () => {
+    const response = await request(app).get('/aprovacoes');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: solicitacaoPendenteId,
+          status: 'PENDENTE',
+        }),
+        expect.objectContaining({
+          id: solicitacaoProcessadaId,
+          status: 'REJEITADA',
+        }),
+      ]),
+    );
   });
 
   it('Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada', async () => {

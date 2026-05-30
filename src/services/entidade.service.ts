@@ -13,6 +13,16 @@ export const EntidadeService = {
       throw new ValidationError('nome é obrigatório');
     }
 
+    if (dados.cpf) {
+      const records = await EntidadeRepository.listar(tipo, { cpf: dados.cpf });
+      if (records.length > 0) throw new ConflictError(`${tipo} já cadastrado com o CPF informado`);
+    }
+    
+    if (dados.cnpj) {
+      const records = await EntidadeRepository.listar(tipo, { cnpj: dados.cnpj });
+      if (records.length > 0) throw new ConflictError(`${tipo} já cadastrado com o CNPJ informado`);
+    }
+
     try {
       return await EntidadeRepository.cadastrar(tipo, dados);
     } catch (error) {
