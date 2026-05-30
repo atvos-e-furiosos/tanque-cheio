@@ -1887,9 +1887,97 @@ Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a na
 
 ### 3.4.3 Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+#### Ícones
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+Os ícones foram usados para deixar o sistema mais fácil de entender e navegar.
+
+Eles ajudam o usuário a reconhecer rapidamente ações, menus, status e informações importantes da interface.
+
+A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, sem preenchimento e com traço fino.
+
+**Biblioteca:** lucide-react
+**Estilo:** outline
+**Stroke:** 2px
+**Cor principal:** Azul Atvos `#3F5B70`
+
+##### Navegação
+
+Usados na barra lateral do sistema.
+
+| Ícone         | Uso            |
+| ------------- | -------------- |
+| Home          | Página inicial |
+| ClipboardList | Cadastro       |
+| Search        | Consultas      |
+| User          | Perfil         |
+| Settings      | Configurações  |
+| LogOut        | Sair           |
+
+##### Header e ações gerais
+
+Usados na barra superior e em ações comuns da interface.
+
+| Ícone        | Uso                    |
+| ------------ | ---------------------- |
+| Bell         | Notificações           |
+| ChevronDown  | Abrir menu             |
+| ChevronLeft  | Voltar                 |
+| ChevronRight | Avançar                |
+| ArrowUpRight | Acessar página ou ação |
+| UserPlus     | Novo cadastro          |
+
+##### Formulários e dados
+
+Usados para representar campos e informações do cadastro.
+
+| Ícone     | Uso                |
+| --------- | ------------------ |
+| Check     | Confirmação        |
+| XCircle   | Erro ou reprovação |
+| Tag       | Tipo de cadastro   |
+| Building2 | Dados da empresa   |
+| Phone     | Telefone           |
+| FileText  | Documentação       |
+| MapPin    | Localização        |
+| Globe     | Portal             |
+| Mail      | E-mail             |
+| Filter    | Filtros            |
+
+##### Ações
+
+Usados para indicar funções que o usuário pode executar.
+
+| Ícone     | Uso                 |
+| --------- | ------------------- |
+| Download  | Baixar ou exportar  |
+| Plus      | Adicionar           |
+| History   | Histórico           |
+| RefreshCw | Atualizar ou limpar |
+| Edit3     | Editar              |
+| Send      | Enviar solicitação  |
+
+##### Status
+
+Usados para mostrar o estado de uma informação.
+
+| Ícone         | Uso                    |
+| ------------- | ---------------------- |
+| CheckCircle2  | Concluído ou aprovado  |
+| AlertCircle   | Pendente ou em análise |
+| AlertTriangle | Alerta                 |
+
+##### Outros ícones
+
+Usados em partes específicas do sistema.
+
+| Ícone      | Uso                                 |
+| ---------- | ----------------------------------- |
+| Users      | Usuários, parceiros ou fornecedores |
+| TrendingUp | Indicadores de crescimento          |
+| FileCheck  | Documento aprovado                  |
+| Clock      | Tempo ou movimentação recente       |
+| Landmark   | Fazenda ou instituição              |
+| Maximize2  | Expandir visualização               |
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
