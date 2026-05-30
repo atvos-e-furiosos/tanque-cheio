@@ -2008,7 +2008,31 @@ Usados em partes específicas do sistema.
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-_posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
+Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
+
+As telas demonstram os principais fluxos de uso do sistema, desde o acesso inicial até o cadastro, consulta e acompanhamento de solicitações.
+
+### Telas demonstrativas do protótipo
+
+Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
+
+* Tela de login;
+* Tela inicial do sistema;
+* Tela de cadastro de parceiro/fornecedor;
+* Tela de consulta de cadastros;
+* Tela de solicitação de alteração cadastral;
+* Tela de análise de solicitação, com opção de aprovar ou reprovar.
+
+Essas telas seguem uma estrutura visual consistente, com barra lateral de navegação, cabeçalho superior, cards, tabelas, botões, campos de formulário e badges de status. A interface utiliza as cores institucionais da Atvos, com destaque para o laranja nas ações principais e o azul Atvos em elementos estruturais, como menus e cabeçalhos de seções.
+
+Durante a validação com o parceiro, o design foi aprovado principalmente por apresentar uma interface mais limpa, organizada e estruturada por cards, facilitando a leitura das informações e a navegação pelo sistema. O parceiro também demonstrou aprovação em relação às cores utilizadas e ao estilo visual da solução. No entanto, foram solicitados alguns ajustes referentes ao sistema de cadastros, que serão considerados e atendidos na próxima sprint.
+
+### Link para o protótipo completo
+
+O protótipo completo pode ser acessado publicamente pelo link abaixo:
+
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
