@@ -1687,7 +1687,139 @@ _Descreva aqui orientações gerais para o leitor sobre como utilizar os compone
 
 ### 3.4.1 Cores
 
-_Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
+A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+
+Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+---
+
+#### Cores Primárias
+
+As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+
+Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+
+Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+
+**Laranja Principal**
+
+* **HEX:** `#F6811A`
+* **RGB:** `rgb(246, 129, 26)`
+* **RGBA:** `rgba(246, 129, 26, 1)`
+
+Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+
+**Azul Atvos**
+
+* **HEX:** `#3F5B70`
+* **RGB:** `rgb(63, 91, 112)`
+* **RGBA:** `rgba(63, 91, 112, 1)`
+
+Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+
+---
+
+#### Cores Secundárias
+
+As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+
+Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+
+**Laranja Médio**
+
+* **HEX:** `#F18100`
+* **RGB:** `rgb(241, 129, 0)`
+* **RGBA:** `rgba(241, 129, 0, 1)`
+
+Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+
+**Laranja Claro**
+
+* **HEX:** `#FAA500`
+* **RGB:** `rgb(250, 165, 0)`
+* **RGBA:** `rgba(250, 165, 0, 1)`
+
+Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+
+---
+
+#### Cores de Feedback
+
+As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+
+**Cor de Sucesso**
+
+* **HEX:** `#96B400`
+
+Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+
+**Cor de Atenção**
+
+* **HEX:** `#FCCD00`
+
+Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+
+**Cor de Erro**
+
+* **HEX:** `#D64545`
+
+Aplicada em mensagens de falha, validações incorretas, campos inválidos e ações bloqueadas.
+
+---
+
+#### Cores Base
+
+As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+
+Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+
+**Branco**
+
+* **HEX:** `#FFFFFF`
+
+Utilizado em cards, cabeçalhos, formulários e superfícies principais.
+
+**Cinza Claro**
+
+* **HEX:** `#EEF1F2`
+
+Aplicado em sidebar, campos de entrada, estados neutros e áreas secundárias.
+
+**Cinza Página**
+
+* **HEX:** `#F4F6F8`
+
+Utilizado como fundo geral das telas do sistema.
+
+**Cinza de Tabela**
+
+* **HEX:** `#F7F9FA`
+
+Aplicado em cabeçalhos e rodapés de tabelas.
+
+**Cinza Escuro**
+
+* **HEX:** `#26343D`
+
+Responsável pelos títulos, textos principais e conteúdos prioritários.
+
+**Texto Suave**
+
+* **HEX:** `#8FA0AD`
+
+Empregado em legendas, placeholders, datas e informações secundárias.
+
+**Borda**
+
+* **HEX:** `#D8DFE3`
+
+Utilizada na delimitação visual de inputs, cards, divisores e componentes.
+
+---
+
+### Conclusão
+
+Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
