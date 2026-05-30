@@ -4,7 +4,7 @@ import { pool } from '../../config/connection';
 
 describe('POST /usuarios', () => {
   beforeEach(async () => {
-    await pool.query('DELETE FROM usuario WHERE email = $1', ['novo_usuario@teste.com']);
+    await pool.query("UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo' WHERE email = $1", ['novo_usuario@teste.com']);
   });
 
   afterAll(async () => {
@@ -23,7 +23,7 @@ describe('POST /usuarios', () => {
 
     // Se o WAD manda que usuário tem q ser criado, o code pode ser 201
     expect(response.status).toBe(201);
-    expect(response.body).toHaveProperty('status', 'pendente');
+    expect(response.body.user).toHaveProperty('status', 'pendente');
     
     // Validate RN02 (hash persistido vs plain text, we check the DB directly)
     const result = await pool.query('SELECT * FROM usuario WHERE email = $1', ['novo_usuario@teste.com']);
