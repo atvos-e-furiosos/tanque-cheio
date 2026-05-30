@@ -73,14 +73,12 @@ export class AtualizaproducaoService {
 
     const result = await this.repo.update(id, dados);
 
-    registrarAtualizacao({
+    void registrarAtualizacao({
       timestamp: new Date(),
       usuario,
       id,
       payload: dados,
-    }).catch((err) => {
-      console.log('[SERVICE] Falha ao registrar log:', err);
-    });
+    }).catch(() => undefined);
 
     return result;
   }

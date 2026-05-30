@@ -21,7 +21,6 @@ export class LoginService {
   private repository = new UserRepository();
 
   async authenticate(email: string, senha: string): Promise<string> {
-    console.log('[LoginService] autenticar chamado', { email });
     const validationErrors: string[] = [];
 
     if (!email) {

@@ -25,7 +25,7 @@ export class AtualizaproducaoController {
 
   atualizar = async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
-    const usuario = (req as any).user as Usuario | undefined;
+    const usuario = this.extrairUsuario(req);
     const dados = req.body;
 
     if (!usuario) {
@@ -56,4 +56,22 @@ export class AtualizaproducaoController {
       res.status(500).json({ erro: 'Erro interno do servidor.' });
     }
   };
+
+  private extrairUsuario(req: Request): Usuario | undefined {
+    const usuario = (req as any).user as Usuario | undefined;
+
+    if (usuario) {
+      return usuario;
+    }
+
+    const id = req.header('x-usuario-id');
+    const nome = req.header('x-usuario-nome');
+    const perfil = req.header('x-usuario-perfil') as Usuario['perfil'] | undefined;
+
+    if (!id || !nome || !perfil) {
+      return undefined;
+    }
+
+    return { id, nome, perfil };
+  }
 }
