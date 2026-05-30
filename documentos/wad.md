@@ -1631,9 +1631,23 @@ Os wireframes são rascunhos feitos para ajudar durante o processo de planejamen
 
 Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
 
-### Fluxo 1: Cadastro de Fornecedor
+### Fluxo 1: Login
+
+<div align="center">
+  <sub>Imagem 19 - Fluxo de login/sub>
+  <img src="assets/wireframes/Login.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+---
+
+O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
+
+. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
 ---
+### Fluxo 2: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
   <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
@@ -1642,8 +1656,6 @@ Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
-
----
 
 No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um _pop-up_ aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído.
 
