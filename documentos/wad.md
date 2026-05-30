@@ -1683,7 +1683,17 @@ Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e su
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+#### Orientações de Uso do Guia de Estilos
+
+Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+
+Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+
+A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+
+O guia completo pode ser acessado pelo link:
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
+
 
 ### 3.4.1 Cores
 
