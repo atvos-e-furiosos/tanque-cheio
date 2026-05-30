@@ -2016,12 +2016,41 @@ As telas demonstram os principais fluxos de uso do sistema, desde o acesso inici
 
 Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
 
-* Tela de login;
-* Tela inicial do sistema;
-* Tela de cadastro de parceiro/fornecedor;
-* Tela de consulta de cadastros;
-* Tela de solicitação de alteração cadastral;
-* Tela de análise de solicitação, com opção de aprovar ou reprovar.
+<div align="center">
+  <sub>Imagem 25 - Tela de login</sub><br>
+  <img src="../documentos/assets/Protótipo/Login.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <img src="../documentos/assets/Protótipo/Inicial.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <img src="../documentos/assets/Protótipo/Cadastro.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <img src="../documentos/assets/Protótipo/Consulta.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <img src="../documentos/assets/Protótipo/Editar.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <img src="../documentos/assets/Protótipo/Avaliar.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 Essas telas seguem uma estrutura visual consistente, com barra lateral de navegação, cabeçalho superior, cards, tabelas, botões, campos de formulário e badges de status. A interface utiliza as cores institucionais da Atvos, com destaque para o laranja nas ações principais e o azul Atvos em elementos estruturais, como menus e cabeçalhos de seções.
 
