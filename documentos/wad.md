@@ -1694,12 +1694,17 @@ A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos,
 O guia completo pode ser acessado pelo link:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
-
 ### 3.4.1 Cores
 
 A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
 
 Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+<div align="center">
+  <sub>Imagem 22 - Cores</sub><br>
+  <img src="../documentos/assets/Cores.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ---
 
