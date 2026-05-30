@@ -1823,7 +1823,67 @@ Dessa forma, a organização cromática do sistema permite construir uma interfa
 
 ### 3.4.2 Tipografia
 
-_Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
+A tipografia do sistema foi definida com o objetivo de garantir legibilidade, organização visual e consistência entre as diferentes telas da plataforma.
+
+Sua aplicação busca facilitar a leitura das informações, melhorar a compreensão dos conteúdos e reforçar a identidade visual adotada no sistema.
+
+Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-se pela utilização da família tipográfica **Poppins** no desenvolvimento da interface, devido à sua disponibilidade gratuita, facilidade de implementação e proximidade estética com a fonte oficial da marca.
+
+Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
+
+---
+
+#### Fonte Principal — Poppins
+
+A fonte **Poppins** é utilizada em toda a interface do sistema, variando seus pesos tipográficos conforme a importância das informações e contribuindo para a construção de uma hierarquia visual clara e padronizada.
+
+* **Família tipográfica:** `Poppins`
+* **Fonte substituta da identidade Atvos:** `Campton`
+* **Fallback:** `sans-serif`
+
+---
+
+##### Aplicações Principais
+
+**Poppins Bold — 700**
+
+Utilizada em títulos de tela, indicadores principais, KPIs, títulos de cards e botões de maior destaque.
+
+**Poppins SemiBold — 600**
+
+Aplicada em labels de formulários, itens ativos, nomes em destaque e informações que exigem maior hierarquia visual.
+
+**Poppins Medium — 500**
+
+Utilizada em menus secundários, configurações e microinformações da interface.
+
+**Poppins Regular — 400**
+
+Aplicada em textos gerais, conteúdos de tabelas, valores de campos e informações corridas do sistema.
+
+---
+
+##### Hierarquia Tipográfica
+
+| Elemento            |           Peso | Tamanho | Aplicação                                 |
+| ------------------- | -------------: | ------: | ----------------------------------------- |
+| KPI — número grande |     Bold — 700 |    28px | Indicadores e métricas principais         |
+| Título de tela      |     Bold — 700 |    22px | Cabeçalhos principais                     |
+| Título de card      |     Bold — 700 |    17px | Estrutura interna de cards                |
+| Corpo do texto      |  Regular — 400 |    13px | Conteúdo geral e textos informativos      |
+| Label de campo      | SemiBold — 600 |    12px | Campos de formulário                      |
+| Caption / Data      |  Regular — 400 |    11px | Informações secundárias, datas e legendas |
+| Microtexto          |   Medium — 500 |    10px | Logo, cargos e conteúdos reduzidos        |
+| Botões              |     Bold — 700 |    13px | Chamadas de ação                          |
+
+---
+
+#### Conclusão
+
+A definição tipográfica foi estruturada para criar uma hierarquia visual consistente entre os diferentes níveis de informação do sistema.
+
+Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a navegação pela interface fica mais intuitiva para o usuário.
+
 
 ### 3.4.3 Iconografia e imagens
 
