@@ -1717,7 +1717,7 @@ Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro
 
 <div align="center">
   <sub>Imagem 24 - Visualizar Histórico</sub>
-  <img src="assets/wireframes/Editar.png" width= "75%">
+  <img src="assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1733,13 +1733,19 @@ Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pe
 
 <div align="center">
   <sub>Imagem 25 - Aprovar Edições</sub>
-  <img src="assets/wireframes/Editar.png" width= "75%">
+  <img src="assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
 ---
+
+O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+
+Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+
+Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
 
 ### Conclusão
 
