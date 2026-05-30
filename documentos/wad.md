@@ -1699,13 +1699,13 @@ O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataf
 
 Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
 
-### Fluxo 3: Alteração de Cadastro
+### Fluxo 5: Editar Cadastro
 
 ---
 
 <div align="center">
-  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/fluxo.3.png">
+  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/Editar.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1713,7 +1713,11 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ---
 
-O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um _pop-up_ indicando que a solicitação foi criada efetivamente, se for o caso.
+O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+
+Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+
+Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
