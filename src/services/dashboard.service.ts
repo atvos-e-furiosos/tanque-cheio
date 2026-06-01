@@ -19,9 +19,7 @@ export class DashboardService {
   async visualizarKpis(usuario: DashboardUsuario): Promise<DashboardKpisDTO> {
     this.validarPermissao(usuario);
 
-    void registrarAcesso(new Date(), usuario, 'dashboard-kpis').catch((err) => {
-      console.log('[SERVICE] Falha assincrona ao registrar acesso ao dashboard', err);
-    });
+    void registrarAcesso(new Date(), usuario, 'dashboard-kpis').catch(() => undefined);
 
     const kpisRawData = await this.repo.buscarFornecedoresAtivos();
     return this.calcularKpis(kpisRawData);

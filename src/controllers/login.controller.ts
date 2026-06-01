@@ -2,9 +2,23 @@ import { Request, Response } from 'express';
 import { logSystemEvent } from '../helpers/system.log';
 import { LoginService } from '../services/login.service';
 
+function errorStatus(error: unknown): number {
+  return typeof error === 'object' && error !== null && 'statusCode' in error
+    ? Number((error as { statusCode?: number }).statusCode ?? 500)
+    : 500;
+}
+
+function errorPayload(error: unknown): { message: string; errors?: string[] } {
+  const message = error instanceof Error ? error.message : 'Erro interno ao processar login';
+  const errors = typeof error === 'object' && error !== null && 'errors' in error
+    ? (error as { errors?: string[] }).errors
+    : undefined;
+
+  return errors ? { message, errors } : { message };
+}
+
 export class LoginController {
   static async login(req: Request, res: Response) {
-    console.log('[LoginController] login chamado', req.body);
     const loginService = new LoginService();
 
     try {
@@ -18,15 +32,9 @@ export class LoginController {
       });
 
       return res.status(200).json({ token });
-    } catch (error: any) {
-      const status = error.statusCode ?? 500;
-      const payload: { message: string; errors?: string[] } = {
-        message: error.message ?? 'Erro interno ao processar login',
-      };
-
-      if (error.errors) {
-        payload.errors = error.errors;
-      }
+    } catch (error: unknown) {
+      const status = errorStatus(error);
+      const payload = errorPayload(error);
 
       await logSystemEvent({
         event: 'login_failure',
@@ -45,6 +53,13 @@ export class LoginController {
     if (!token) {
       return res.status(401).json({ message: 'Token não fornecido' });
     }
-    return res.status(200).json({ valid: true });
+    
+    try {
+      const jwt = require('jsonwebtoken');
+      jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      return res.status(200).json({ valid: true });
+    } catch (error) {
+      return res.status(401).json({ message: 'Token inválido' });
+    }
   }
 }

@@ -20,15 +20,23 @@ export type PoolLike = {
 };
 
 const createTestPool = (): PoolLike => {
+  let parceiroId = 1;
   let fornecedorId = 1;
   let contratoId = 1;
   let atualizaId = 1;
   let solicitacaoId = 1;
+  let interacaoId = 1;
+  let auditoriaId = 1;
+  let notificacaoId = 1;
+  let parceiros: any[] = [];
   let fornecedores: any[] = [];
   let contratos: any[] = [];
   let usuarios: any[] = [];
   let atualizadados: any[] = [];
   let solicitacoes: any[] = [];
+  let interacoes: any[] = [];
+  let auditorias: any[] = [];
+  let notificacoes: any[] = [];
 
   const createContrato = (params: any[]) => ({
     id: contratoId++,
@@ -40,6 +48,39 @@ const createTestPool = (): PoolLike => {
     excluido: false,
     created_at: new Date(),
   });
+
+  const entityStore = (table: string) => table === 'PARCEIRO' ? parceiros : fornecedores;
+  const setEntityStore = (table: string, rows: any[]) => {
+    if (table === 'PARCEIRO') {
+      parceiros = rows;
+      return;
+    }
+
+    fornecedores = rows;
+  };
+  const nextEntityId = (table: string) => table === 'PARCEIRO' ? parceiroId++ : fornecedorId++;
+  const resetEntityId = (table: string) => {
+    if (table === 'PARCEIRO') {
+      parceiroId = 1;
+      return;
+    }
+
+    fornecedorId = 1;
+  };
+  const audit = (acao: string, entidade: string, entidadeId: number, usuarioId?: number | null) => {
+    auditorias.push({
+      id: auditoriaId++,
+      acao,
+      entidade,
+      entidade_id: entidadeId,
+      usuario_id: usuarioId ?? null,
+      criado_em: new Date(),
+    });
+  };
+  const parseInsertFields = (sql: string, table: string) => {
+    const match = sql.match(new RegExp(`INSERT\\s+INTO\\s+${table}\\s*\\(([^)]+)\\)`, 'i'));
+    return match?.[1].split(',').map((field) => field.trim()) ?? [];
+  };
 
   const pool: PoolLike = {
     query: async <T = any>(text: string, params: any[] = []) => {
@@ -230,15 +271,84 @@ const createTestPool = (): PoolLike => {
         return { rows: (row ? [row] : []) as T[], rowCount: row ? 1 : 0 };
       }
 
+      if (normalizedSql.includes('FROM SOLICITACOES')) {
+        const rows = [...solicitacoes].sort((a, b) => {
+          const criadoDiff = Number(b.criado_em) - Number(a.criado_em);
+          return criadoDiff || b.id - a.id;
+        });
+        return { rows: rows as T[], rowCount: rows.length };
+      }
+
+      if (normalizedSql.startsWith('TRUNCATE TABLE PARCEIRO')) {
+        parceiros = [];
+        parceiroId = 1;
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
       if (normalizedSql.startsWith('TRUNCATE TABLE FORNECEDORES')) {
         fornecedores = [];
         fornecedorId = 1;
         return { rows: [] as T[], rowCount: 0 };
       }
 
+      if (normalizedSql.startsWith('TRUNCATE TABLE INTERACAO')) {
+        interacoes = [];
+        interacaoId = 1;
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('TRUNCATE TABLE AUDITORIA')) {
+        auditorias = [];
+        auditoriaId = 1;
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('TRUNCATE TABLE NOTIFICACAO')) {
+        notificacoes = [];
+        notificacaoId = 1;
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
       if (normalizedSql.includes('FROM FORNECEDORES') && normalizedSql.includes('WHERE CNPJ = $1')) {
         const fornecedor = fornecedores.find((item) => item.cnpj === params[0]);
         return { rows: (fornecedor ? [fornecedor] : []) as T[], rowCount: fornecedor ? 1 : 0 };
+      }
+
+      if (normalizedSql.includes('FROM PARCEIRO') && normalizedSql.includes('WHERE CNPJ = $1')) {
+        const parceiro = parceiros.find((item) => item.cnpj === params[0]);
+        return { rows: (parceiro ? [parceiro] : []) as T[], rowCount: parceiro ? 1 : 0 };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO PARCEIRO')) {
+        const fields = parseInsertFields(text, 'parceiro');
+        const cnpjIndex = fields.indexOf('cnpj');
+        const cpfIndex = fields.indexOf('cpf');
+        const cnpj = cnpjIndex >= 0 ? params[cnpjIndex] : undefined;
+        const cpf = cpfIndex >= 0 ? params[cpfIndex] : undefined;
+
+        if (
+          parceiros.some((item) =>
+            (cnpj && item.cnpj === cnpj && item.deletado === false) ||
+            (cpf && item.cpf === cpf && item.deletado === false)
+          )
+        ) {
+          throw new Error('duplicate key value violates unique constraint');
+        }
+
+        const row = fields.reduce<Record<string, unknown>>((acc, field, index) => {
+          acc[field] = params[index];
+          return acc;
+        }, {});
+        const parceiro = {
+          id: nextEntityId('PARCEIRO'),
+          deletado: false,
+          criado_em: new Date(),
+          atualizado_em: new Date(),
+          ...row,
+        };
+        parceiros.push(parceiro);
+        audit('cadastro', 'parceiro', parceiro.id);
+        return { rows: [parceiro] as T[], rowCount: 1 };
       }
 
       if (normalizedSql.startsWith('INSERT INTO FORNECEDORES') && params.length === 0) {
@@ -254,7 +364,9 @@ const createTestPool = (): PoolLike => {
             email: match[3],
             telefone: null,
             endereco: null,
+            deletado: false,
             created_at: new Date(),
+            atualizado_em: new Date(),
           };
           fornecedores.push(fornecedor);
           return fornecedor;
@@ -263,24 +375,149 @@ const createTestPool = (): PoolLike => {
       }
 
       if (normalizedSql.startsWith('INSERT INTO FORNECEDORES')) {
-        if (fornecedores.some((item) => item.cnpj === params[1])) {
+        const fields = parseInsertFields(text, 'fornecedores');
+        const cnpjIndex = fields.indexOf('cnpj');
+        const cnpj = cnpjIndex >= 0 ? params[cnpjIndex] : params[1];
+
+        if (fornecedores.some((item) => item.cnpj === cnpj && item.deletado === false)) {
           throw new Error('duplicate key value violates unique constraint');
         }
+        const row = fields.length > 0
+          ? fields.reduce<Record<string, unknown>>((acc, field, index) => {
+              acc[field] = params[index];
+              return acc;
+            }, {})
+          : {
+              nome: params[0],
+              cnpj: params[1],
+              email: params[2],
+              telefone: params[3],
+              endereco: params[4],
+            };
         const fornecedor = {
-          id: fornecedorId++,
-          nome: params[0],
-          cnpj: params[1],
-          email: params[2],
-          telefone: params[3],
-          endereco: params[4],
+          id: nextEntityId('FORNECEDORES'),
+          deletado: false,
           created_at: new Date(),
+          atualizado_em: new Date(),
+          ...row,
         };
         fornecedores.push(fornecedor);
+        audit('cadastro', 'fornecedores', fornecedor.id);
         return { rows: [fornecedor] as T[], rowCount: 1 };
       }
 
+      if (normalizedSql.startsWith('UPDATE PARCEIRO') || normalizedSql.startsWith('UPDATE FORNECEDORES')) {
+        const table = normalizedSql.startsWith('UPDATE PARCEIRO') ? 'PARCEIRO' : 'FORNECEDORES';
+        const rows = entityStore(table);
+        const id = Number(params[params.length - 1]);
+        const row = rows.find((item) => item.id === id && item.deletado === false);
+
+        if (!row) {
+          return { rows: [] as T[], rowCount: 0 };
+        }
+
+        if (normalizedSql.includes('SET DELETADO = TRUE')) {
+          row.deletado = true;
+          row.deletado_em = new Date();
+          row.deletado_por = params[0] ?? null;
+          row.atualizado_em = new Date();
+          audit('exclusao', table.toLowerCase(), id, row.deletado_por);
+          return { rows: [row] as T[], rowCount: 1 };
+        }
+
+        const assignments = text.match(/SET\s+([\s\S]+?)\s+WHERE/i)?.[1].split(',') ?? [];
+        assignments.forEach((assignment, index) => {
+          const field = assignment.split('=')[0].trim();
+          if (field !== 'atualizado_em') {
+            row[field] = params[index];
+          }
+        });
+        row.atualizado_em = new Date();
+        audit('atualizacao', table.toLowerCase(), id);
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('COUNT(*)') && normalizedSql.includes('FROM PARCEIRO')) {
+        const total = parceiros.filter((item) => item.deletado === false).length;
+        return { rows: [{ total }] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('COUNT(*)') && normalizedSql.includes('FROM FORNECEDORES')) {
+        const total = fornecedores.filter((item) => item.deletado === false).length;
+        return { rows: [{ total }] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('FROM PARCEIRO')) {
+        let rows = [...parceiros];
+        if (normalizedSql.includes('DELETADO = FALSE')) {
+          rows = rows.filter((item) => item.deletado === false);
+        }
+        if (normalizedSql.includes('WHERE ID = $1')) {
+          rows = rows.filter((item) => item.id === Number(params[0]));
+        }
+        return { rows: rows as T[], rowCount: rows.length };
+      }
+
       if (normalizedSql.includes('FROM FORNECEDORES')) {
-        return { rows: [...fornecedores] as T[], rowCount: fornecedores.length };
+        let rows = [...fornecedores];
+        if (normalizedSql.includes('DELETADO = FALSE')) {
+          rows = rows.filter((item) => item.deletado === false);
+        }
+        if (normalizedSql.includes('WHERE ID = $1')) {
+          rows = rows.filter((item) => item.id === Number(params[0]));
+        }
+        return { rows: rows as T[], rowCount: rows.length };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO INTERACAO')) {
+        const row = {
+          id: interacaoId++,
+          entidade_tipo: params[0],
+          entidade_id: Number(params[1]),
+          autor_id: params[2] ?? null,
+          data_interacao: params[3] ? new Date(params[3]) : new Date(),
+          tipo: params[4] ?? null,
+          observacoes: params[5] ?? null,
+          criado_em: new Date(),
+        };
+        interacoes.push(row);
+        audit('interacao', row.entidade_tipo, row.entidade_id, row.autor_id);
+        return { rows: [row] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('COUNT(*)') && normalizedSql.includes('FROM INTERACAO')) {
+        return { rows: [{ total: interacoes.length }] as T[], rowCount: 1 };
+      }
+
+      if (normalizedSql.includes('FROM INTERACAO')) {
+        let rows = [...interacoes];
+        if (normalizedSql.includes('WHERE ENTIDADE_ID = $1')) {
+          rows = rows.filter((item) => item.entidade_id === Number(params[0]));
+        }
+        rows.sort((a, b) => Number(b.data_interacao) - Number(a.data_interacao) || Number(b.criado_em) - Number(a.criado_em));
+        return { rows: rows as T[], rowCount: rows.length };
+      }
+
+      if (normalizedSql.includes('FROM AUDITORIA')) {
+        const rows = [...auditorias].sort((a, b) => Number(b.criado_em) - Number(a.criado_em));
+        return { rows: rows.slice(0, 100) as T[], rowCount: rows.length };
+      }
+
+      if (normalizedSql.includes('FROM APROVACAO')) {
+        return { rows: [] as T[], rowCount: 0 };
+      }
+
+      if (normalizedSql.startsWith('INSERT INTO NOTIFICACAO')) {
+        const row = {
+          id: notificacaoId++,
+          destinatario_id: Number(params[0]),
+          aprovacao_id: params[1] === null ? null : Number(params[1]),
+          mensagem: params[2],
+          lida: false,
+          criado_em: new Date(),
+        };
+        notificacoes.push(row);
+        return { rows: [row] as T[], rowCount: 1 };
       }
 
       return { rows: [] as T[], rowCount: 0 };

@@ -1,9 +1,11 @@
 import { Request, Response } from 'express';
+import request from 'supertest';
 
 jest.mock('../../../services/sistema.log.service', () => ({
   registrarAtualizacao: jest.fn().mockResolvedValue(undefined),
 }));
 
+import { app } from '../../../server';
 import { AtualizaproducaoController } from '../../../controllers/atualizaproducao.controller';
 import { pool } from '../../../config/connection';
 import { atualizaproducaoRepository } from '../../../repositories/atualizaproducao.repository';
@@ -69,6 +71,18 @@ const dadosAtualizacao = {
   quantidade: 150,
   status: 'em_andamento',
   observacao: 'producao revisada',
+};
+
+const headersAdmin = {
+  'x-usuario-id': usuarioAdmin.id,
+  'x-usuario-nome': usuarioAdmin.nome,
+  'x-usuario-perfil': usuarioAdmin.perfil,
+};
+
+const headersVisitante = {
+  'x-usuario-id': usuarioVisitante.id,
+  'x-usuario-nome': usuarioVisitante.nome,
+  'x-usuario-perfil': usuarioVisitante.perfil,
 };
 
 describe('Atualizar producao - PUT /producao/:id', () => {
@@ -186,5 +200,48 @@ describe('Atualizar producao - PUT /producao/:id', () => {
       observacao: dadosAtualizacao.observacao,
     });
     expect(result.rows[0].updated_at).toBeTruthy();
+  });
+
+  it('rota HTTP - PUT /producao/:id atualiza producao com usuario autenticado por headers', async () => {
+    const response = await request(app)
+      .put(`/producao/${idsTeste[0]}`)
+      .set(headersAdmin)
+      .send(dadosAtualizacao);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      sucesso: true,
+      data: {
+        id: idsTeste[0],
+        quantidade: dadosAtualizacao.quantidade,
+        status: dadosAtualizacao.status,
+        observacao: dadosAtualizacao.observacao,
+      },
+    });
+
+    const result = await pool.query(
+      'SELECT quantidade, status, observacao, updated_at FROM atualizadados WHERE id = $1',
+      [idsTeste[0]],
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0]).toMatchObject({
+      quantidade: dadosAtualizacao.quantidade,
+      status: dadosAtualizacao.status,
+      observacao: dadosAtualizacao.observacao,
+    });
+    expect(result.rows[0].updated_at).toBeTruthy();
+  });
+
+  it('rota HTTP - PUT /producao/:id retorna 403 para usuario visitante', async () => {
+    const response = await request(app)
+      .put(`/producao/${idsTeste[0]}`)
+      .set(headersVisitante)
+      .send(dadosAtualizacao);
+
+    expect(response.status).toBe(403);
+    expect(response.body).toMatchObject({
+      erro: expect.stringContaining('autorizado'),
+    });
   });
 });

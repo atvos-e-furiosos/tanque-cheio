@@ -164,6 +164,128 @@ input {
   margin-top: 20px;
 }
 
+.metrics-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.metric-card span {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.metric-success {
+  border-color: #a7e8be;
+}
+
+.validation-summary {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.validation-summary h2,
+.table-header h2 {
+  margin: 0 0 8px;
+}
+
+.validation-summary p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.table-header {
+  margin-bottom: 16px;
+}
+
+.responsive-table {
+  overflow-x: auto;
+}
+
+.validation-table {
+  border-collapse: collapse;
+  min-width: 860px;
+  width: 100%;
+}
+
+.validation-table th,
+.validation-table td {
+  border-top: 1px solid var(--border);
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.validation-table th {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.validation-table code {
+  background: #eef4f1;
+  border-radius: 4px;
+  display: inline-block;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 13px;
+  padding: 3px 6px;
+}
+
+.validation-table small {
+  color: var(--muted);
+  display: block;
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+.method-badge,
+.status-pill {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.method-badge {
+  background: #edf2ff;
+  color: #344054;
+}
+
+.status-coberto {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-parcial {
+  background: #fef0c7;
+  color: #93370d;
+}
+
+.status-pendente {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
 .alert {
   border-radius: 6px;
   font-weight: 700;
@@ -222,8 +344,14 @@ input {
   .nav,
   .inline-fields,
   .form-grid,
-  .details-grid {
+  .details-grid,
+  .metrics-grid {
     grid-template-columns: 1fr;
+  }
+
+  .validation-summary {
+    align-items: flex-start;
+    display: grid;
   }
 
   .nav {

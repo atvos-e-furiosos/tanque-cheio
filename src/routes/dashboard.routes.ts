@@ -10,7 +10,6 @@ const controller = new DashboardController(service);
 const router = Router();
 
 router.get('/dashboard/kpis', (req, res, next) => {
-  console.log('[ROUTE] GET /dashboard/kpis - Requisicao recebida');
   controller.kpis(req, res).catch(next);
 });
 

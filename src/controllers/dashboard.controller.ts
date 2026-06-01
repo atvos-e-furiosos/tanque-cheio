@@ -6,22 +6,17 @@ export class DashboardController {
   constructor(private readonly service: DashboardService) {}
 
   kpis = async (req: Request, res: Response): Promise<void> => {
-    console.log('[CONTROLLER] DashboardController.kpis() - Iniciado');
     const usuario = this.extrairUsuario(req);
 
     if (!usuario) {
-      console.log('[CONTROLLER] DashboardController.kpis() - Usuario nao informado');
       res.status(401).json({ error: 'Usuario nao informado' });
       return;
     }
 
     try {
       const kpis = await this.service.visualizarKpis(usuario);
-      console.log('[CONTROLLER] DashboardController.kpis() - KPIs calculados');
       res.status(200).json(kpis);
     } catch (err) {
-      console.log('[CONTROLLER] DashboardController.kpis() - Erro:', err);
-
       if (err instanceof PermissionError) {
         res.status(403).json({ error: err.message });
         return;
