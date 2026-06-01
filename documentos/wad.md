@@ -1420,21 +1420,328 @@ Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e su
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+#### Orientações de Uso do Guia de Estilos
+
+Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+
+Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+
+A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+
+O guia completo pode ser acessado pelo link:
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-_Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
+A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+
+Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+<div align="center">
+  <sub>Imagem 22 - Cores</sub><br>
+  <img src="../documentos/assets/Cores.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Cores Primárias
+
+As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+
+Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+
+Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+
+**Laranja Principal**
+
+* **HEX:** `#F6811A`
+* **RGB:** `rgb(246, 129, 26)`
+* **RGBA:** `rgba(246, 129, 26, 1)`
+
+Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+
+**Azul Atvos**
+
+* **HEX:** `#3F5B70`
+* **RGB:** `rgb(63, 91, 112)`
+* **RGBA:** `rgba(63, 91, 112, 1)`
+
+Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+
+---
+
+#### Cores Secundárias
+
+As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+
+Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+
+**Laranja Médio**
+
+* **HEX:** `#F18100`
+* **RGB:** `rgb(241, 129, 0)`
+* **RGBA:** `rgba(241, 129, 0, 1)`
+
+Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+
+**Laranja Claro**
+
+* **HEX:** `#FAA500`
+* **RGB:** `rgb(250, 165, 0)`
+* **RGBA:** `rgba(250, 165, 0, 1)`
+
+Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+
+---
+
+#### Cores de Feedback
+
+As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+
+**Cor de Sucesso**
+
+* **HEX:** `#96B400`
+
+Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+
+**Cor de Atenção**
+
+* **HEX:** `#FCCD00`
+
+Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+
+**Cor de Erro**
+
+* **HEX:** `#D64545`
+
+Aplicada em mensagens de falha, validações incorretas, campos inválidos e ações bloqueadas.
+
+---
+
+#### Cores Base
+
+As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+
+Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+
+**Branco**
+
+* **HEX:** `#FFFFFF`
+
+Utilizado em cards, cabeçalhos, formulários e superfícies principais.
+
+**Cinza Claro**
+
+* **HEX:** `#EEF1F2`
+
+Aplicado em sidebar, campos de entrada, estados neutros e áreas secundárias.
+
+**Cinza Página**
+
+* **HEX:** `#F4F6F8`
+
+Utilizado como fundo geral das telas do sistema.
+
+**Cinza de Tabela**
+
+* **HEX:** `#F7F9FA`
+
+Aplicado em cabeçalhos e rodapés de tabelas.
+
+**Cinza Escuro**
+
+* **HEX:** `#26343D`
+
+Responsável pelos títulos, textos principais e conteúdos prioritários.
+
+**Texto Suave**
+
+* **HEX:** `#8FA0AD`
+
+Empregado em legendas, placeholders, datas e informações secundárias.
+
+**Borda**
+
+* **HEX:** `#D8DFE3`
+
+Utilizada na delimitação visual de inputs, cards, divisores e componentes.
+
+---
+
+### Conclusão
+
+Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
-_Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
+A tipografia do sistema foi definida com o objetivo de garantir legibilidade, organização visual e consistência entre as diferentes telas da plataforma.
+
+Sua aplicação busca facilitar a leitura das informações, melhorar a compreensão dos conteúdos e reforçar a identidade visual adotada no sistema.
+
+Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-se pela utilização da família tipográfica **Poppins** no desenvolvimento da interface, devido à sua disponibilidade gratuita, facilidade de implementação e proximidade estética com a fonte oficial da marca.
+
+Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
+
+<div align="center">
+  <sub>Imagem 23 - Tipografia</sub><br>
+  <img src="../documentos/assets/Tipografia.png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Fonte Principal — Poppins
+
+A fonte **Poppins** é utilizada em toda a interface do sistema, variando seus pesos tipográficos conforme a importância das informações e contribuindo para a construção de uma hierarquia visual clara e padronizada.
+
+* **Família tipográfica:** `Poppins`
+* **Fonte substituta da identidade Atvos:** `Campton`
+* **Fallback:** `sans-serif`
+
+---
+
+##### Aplicações Principais
+
+**Poppins Bold — 700**
+
+Utilizada em títulos de tela, indicadores principais, KPIs, títulos de cards e botões de maior destaque.
+
+**Poppins SemiBold — 600**
+
+Aplicada em labels de formulários, itens ativos, nomes em destaque e informações que exigem maior hierarquia visual.
+
+**Poppins Medium — 500**
+
+Utilizada em menus secundários, configurações e microinformações da interface.
+
+**Poppins Regular — 400**
+
+Aplicada em textos gerais, conteúdos de tabelas, valores de campos e informações corridas do sistema.
+
+---
+
+##### Hierarquia Tipográfica
+
+| Elemento            |           Peso | Tamanho | Aplicação                                 |
+| ------------------- | -------------: | ------: | ----------------------------------------- |
+| KPI — número grande |     Bold — 700 |    28px | Indicadores e métricas principais         |
+| Título de tela      |     Bold — 700 |    22px | Cabeçalhos principais                     |
+| Título de card      |     Bold — 700 |    17px | Estrutura interna de cards                |
+| Corpo do texto      |  Regular — 400 |    13px | Conteúdo geral e textos informativos      |
+| Label de campo      | SemiBold — 600 |    12px | Campos de formulário                      |
+| Caption / Data      |  Regular — 400 |    11px | Informações secundárias, datas e legendas |
+| Microtexto          |   Medium — 500 |    10px | Logo, cargos e conteúdos reduzidos        |
+| Botões              |     Bold — 700 |    13px | Chamadas de ação                          |
+
+---
+
+#### Conclusão
+
+A definição tipográfica foi estruturada para criar uma hierarquia visual consistente entre os diferentes níveis de informação do sistema.
+
+Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a navegação pela interface fica mais intuitiva para o usuário.
+
 
 ### 3.4.3 Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+#### Ícones
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+Os ícones foram usados para deixar o sistema mais fácil de entender e navegar.
+
+Eles ajudam o usuário a reconhecer rapidamente ações, menus, status e informações importantes da interface.
+
+A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, sem preenchimento e com traço fino.
+
+**Biblioteca:** lucide-react
+**Estilo:** outline
+**Stroke:** 2px
+**Cor principal:** Azul Atvos `#3F5B70`
+
+<div align="center">
+  <sub>Imagem 24 - Ícones</sub><br>
+  <img src="../documentos/assets/Ícones(1).png">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+##### Navegação
+
+Usados na barra lateral do sistema.
+
+| Ícone         | Uso            |
+| ------------- | -------------- |
+| Home          | Página inicial |
+| ClipboardList | Cadastro       |
+| Search        | Consultas      |
+| User          | Perfil         |
+| Settings      | Configurações  |
+| LogOut        | Sair           |
+
+##### Header e ações gerais
+
+Usados na barra superior e em ações comuns da interface.
+
+| Ícone        | Uso                    |
+| ------------ | ---------------------- |
+| Bell         | Notificações           |
+| ChevronDown  | Abrir menu             |
+| ChevronLeft  | Voltar                 |
+| ChevronRight | Avançar                |
+| ArrowUpRight | Acessar página ou ação |
+| UserPlus     | Novo cadastro          |
+
+##### Formulários e dados
+
+Usados para representar campos e informações do cadastro.
+
+| Ícone     | Uso                |
+| --------- | ------------------ |
+| Check     | Confirmação        |
+| XCircle   | Erro ou reprovação |
+| Tag       | Tipo de cadastro   |
+| Building2 | Dados da empresa   |
+| Phone     | Telefone           |
+| FileText  | Documentação       |
+| MapPin    | Localização        |
+| Globe     | Portal             |
+| Mail      | E-mail             |
+| Filter    | Filtros            |
+
+##### Ações
+
+Usados para indicar funções que o usuário pode executar.
+
+| Ícone     | Uso                 |
+| --------- | ------------------- |
+| Download  | Baixar ou exportar  |
+| Plus      | Adicionar           |
+| History   | Histórico           |
+| RefreshCw | Atualizar ou limpar |
+| Edit3     | Editar              |
+| Send      | Enviar solicitação  |
+
+##### Status
+
+Usados para mostrar o estado de uma informação.
+
+| Ícone         | Uso                    |
+| ------------- | ---------------------- |
+| CheckCircle2  | Concluído ou aprovado  |
+| AlertCircle   | Pendente ou em análise |
+| AlertTriangle | Alerta                 |
+
+##### Outros ícones
+
+Usados em partes específicas do sistema.
+
+| Ícone      | Uso                                 |
+| ---------- | ----------------------------------- |
+| Users      | Usuários, parceiros ou fornecedores |
+| TrendingUp | Indicadores de crescimento          |
+| FileCheck  | Documento aprovado                  |
+| Clock      | Tempo ou movimentação recente       |
+| Landmark   | Fazenda ou instituição              |
+| Maximize2  | Expandir visualização               |
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
