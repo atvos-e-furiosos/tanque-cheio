@@ -1,3 +1,13 @@
+/* ============================================================================
+ * REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+ * Boa cobertura de fluxos (RF008–RF015), mas:
+ *  - A identidade vem por headers x-usuario-id/-perfil (o cliente "se diz" quem
+ *    é). Não há JWT exigido aqui, e os testes de 401 (sem token) estão com
+ *    it.skip em outros specs. Resultado: autenticação/autorização não é exercida.
+ *  - Como roda no pool em memória, não valida o SQL real (ver connection.ts).
+ *  - ENTREGA DE SEXTA: incluir teste do fluxo autenticado real (login -> token
+ *    -> rota protegida) para provar a sessão ponta a ponta.
+ * ========================================================================== */
 import request from 'supertest';
 import { pool } from '../../config/connection';
 import { app } from '../../server';

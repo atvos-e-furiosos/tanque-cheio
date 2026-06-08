@@ -1,3 +1,14 @@
+/* ============================================================================
+ * REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+ * Controller de login/validação — peça central da gestão de sessão. A melhorar:
+ *  - validate() usa require('jsonwebtoken') inline (inconsistente com o import
+ *    do projeto) e fallback de segredo 'secret', DIFERENTE do 'jwt-secret-123'
+ *    do login.service. Sem JWT_SECRET no ambiente, o token gerado no login
+ *    nem valida aqui. Unificar segredo e estilo de import.
+ *  - ENTREGA DE SEXTA: este é o endpoint que o front vai usar para sustentar a
+ *    sessão (validar token ao carregar páginas protegidas). Vale extrair a
+ *    verificação para um middleware reaproveitável e proteger as rotas com ele.
+ * ========================================================================== */
 import { Request, Response } from 'express';
 import { logSystemEvent } from '../helpers/system.log';
 import { LoginService } from '../services/login.service';

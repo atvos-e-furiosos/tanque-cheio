@@ -1,3 +1,17 @@
+/* ============================================================================
+ * REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+ * Ponto de entrada da aplicação. Pontos de melhoria:
+ *  - Não há middleware global de autenticação/sessão: as rotas são montadas
+ *    "cruas" e a maioria confia em headers x-usuario-* (o cliente diz quem é).
+ *    Para a ENTREGA DE SEXTA (back + front funcionais, com login e gestão de
+ *    sessão no front), o backend expõe /auth/login (JWT), mas nenhuma rota é
+ *    de fato protegida. Falta um middleware que exija o token e popule o
+ *    usuário a partir dele.
+ *  - Rotas sem prefixo/versionamento (ex.: /api/v1) e com desenhos concorrentes
+ *    para contrato (ver contrato.controller).
+ *  - errorHandler está corretamente por último (bom); considerar também um
+ *    handler 404 explícito antes dele.
+ * ========================================================================== */
 import dotenv from 'dotenv';
 import express from 'express';
 import path from 'path';

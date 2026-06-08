@@ -1,3 +1,17 @@
+<%#
+  ===========================================================================
+  REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+  (Comentário EJS <%# %> — não é renderizado, não muda a página.)
+  ENTREGA DE SEXTA (front + back funcionais, com login e gestão de sessão):
+   - Este front (EJS) NÃO tem tela de login nem qualquer estado de sessão.
+     A home só linka /contratos e /validacao-webapi, sem exigir usuário logado.
+   - Falta: página /login que consome /auth/login, guarda a sessão (cookie
+     httpOnly de preferência), redireciona quem não está autenticado e mostra
+     usuário logado + botão Sair. Hoje qualquer um acessa as páginas direto.
+   - O backend já tem login (JWT); o gargalo da entrega é o FRONT consumir e
+     manter essa sessão.
+  ===========================================================================
+%>
 <%- include('partials/header', { title: 'Início' }) %>
 
 <main class="container">

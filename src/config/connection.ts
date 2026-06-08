@@ -1,3 +1,15 @@
+/* ============================================================================
+ * REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+ * Camada de conexão. Ponto MAIS importante da revisão:
+ *  - Em NODE_ENV=test, createTestPool() é um emulador de Postgres EM MEMÓRIA
+ *    escrito à mão (~500 linhas casando strings de SQL). Logo, os "testes de
+ *    integração" NÃO batem num banco real: validam o código contra um fake que
+ *    o próprio time escreveu para satisfazer o código (risco circular).
+ *  - Isso dá falsa sensação de cobertura e já MASCARA divergências reais de
+ *    schema (ver user.repository x migration de usuarios).
+ *  - Sugestão: rodar os testes contra um Postgres real (Testcontainers ou um
+ *    schema de teste no Supabase) e reservar o fake só para testes de unidade.
+ * ========================================================================== */
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { Pool } from 'pg';

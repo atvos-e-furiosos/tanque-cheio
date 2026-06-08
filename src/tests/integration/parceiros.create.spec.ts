@@ -1,3 +1,13 @@
+/* ============================================================================
+ * REVISÃO DO PROFESSOR — Semana 8 (Afonso) — COMENTÁRIO DE REVISÃO, NÃO ALTERA O CÓDIGO
+ * Este teste está ENFRAQUECIDO e dá falsa confiança:
+ *  - O caso de sucesso só assegura expect(status).not.toBe(404) e faz
+ *    console.warn em vez de falhar quando o payload diverge da WAD. Ou seja,
+ *    não valida o comportamento esperado de fato — passa quase sempre.
+ *  - O caso de duplicidade (RN06) está com it.skip: a regra de negócio crítica
+ *    não é verificada. Reativar e afirmar o 409.
+ *  - Usa fallback de segredo 'secret' (divergente do service); ver login.service.
+ * ========================================================================== */
 import request from 'supertest';
 import { app } from '../../server';
 import { pool } from '../../config/connection';
