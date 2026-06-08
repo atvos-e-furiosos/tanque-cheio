@@ -2222,19 +2222,43 @@ Estratégicamente, o projeto pretende alcançar quatro objetivos: centralizar a 
 
 ## 6.2 Análise de Mercado
 
-_a) Visão Geral do Setor (até 250 palavras)_
-_Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis._
+**Visão geral do setor**
 
-_b) Tamanho e Crescimento do Mercado (até 250 palavras)_
-_Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis._
+A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No lado setorial, a Atvos atua em um segmento estratégico para a economia brasileira e para a agenda de descarbonização: a empresa opera com etanol, açúcar, energia elétrica e CBIOs, tem operações em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, capacidade de produzir 3,3 bilhões de litros de etanol e de cogeração de 4,2 mil GWh, além de se posicionar como uma das maiores emissoras de CBIOs do país. 
 
-_c) Tendências de Mercado (até 300 palavras)_
-_Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis._
+No lado econômico, o ambiente continua robusto. O governo federal anunciou R$ 516,2 bilhões para a agricultura empresarial no Plano Safra 2025/2026, com destaque para financiamento de custeio, comercialização e infraestrutura produtiva. Esse volume reforça a capacidade de investimento do agro e sustenta a tese de digitalização de processos críticos. 
+
+No lado regulatório e tecnológico, a pressão por governança cresceu. A ANPD publicou guia orientativo para esclarecer papéis de controlador, operador e encarregado, o que reforça a necessidade de sistemas que tratem dados pessoais com estrutura, responsabilidade e rastreabilidade. No setor de combustíveis, a decisão de elevar a mistura obrigatória para E30 e B15 a partir de 1º de agosto de 2025 ampliou a relevância do ecossistema bioenergético. Somado a isso, o clima segue sendo fator de risco operacional relevante, como indicam quedas de produtividade e ATR observadas no Centro-Sul. 
+
+**Tamanho e crescimento do mercado**
+
+Pelo ângulo de software corporativo, o mercado endereçável é expressivo e crescente. O mercado global de CRM foi avaliado em US$ 73,40 bilhões em 2024 e deve atingir US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030. Nesse mesmo mercado, grandes empresas responderam por 59,9% da participação em 2024, e soluções em nuvem lideraram a implantação com 58,2% de share. Isso é particularmente relevante para a aplicação da Atvos, que nasce com lógica B2B, foco enterprise e entrega web centralizada. 
+
+Pelo ângulo vertical do agro digital, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para chegar a US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030. O relatório inclui o Brasil no recorte geográfico e aponta crescimento impulsionado por computação em nuvem, gestão em tempo real e integração com dados de campo. 
+
+No Brasil, a atratividade do mercado comprador é reforçada pelo próprio peso do agro. O Plano Safra 2025/2026 elevou os recursos para a agricultura empresarial ao maior patamar da série recente. Para uma solução como esta, isso significa um ambiente em que grandes grupos agroindustriais têm incentivo para investir em eficiência operacional, rastreabilidade e gestão integrada de relacionamento com fornecedores e parceiros estratégicos. Em outras palavras, a aplicação não atende um nicho marginal; ela responde a uma dor recorrente de um setor capitalizado, regulado e cada vez mais dependente de dados.
+
+**Tendências de mercado**
+
+A primeira tendência é a consolidação de dados como ativo operacional. Salesforce posiciona CRM moderno como plataforma capaz de reunir, entender e acionar dados “de qualquer fonte”, combinando analytics, conectividade, automação de fluxo e segurança. Isso fortalece a lógica da aplicação da Atvos: sair da fragmentação em planilhas e migrar para uma base viva, pesquisável e auditável. 
+
+A segunda tendência é a convergência entre CRM, ERP, IA e operação de campo. A Microsoft apresenta o Dynamics 365 como conjunto de aplicações para vendas, atendimento, field service, finanças e supply chain, com agentes de IA e geração de insights para acelerar decisões e automatizar tarefas. Em paralelo, SAP mostra que, no agronegócio, as prioridades passam por engajamento com growers, gestão contratual, rastreabilidade, inteligência de risco, desempenho de fornecedores e visibilidade operacional ponta a ponta. 
+
+A terceira tendência é ESG com dados verificáveis. SAP destaca agribusiness solutions voltadas a cadeias transparentes, resilientes e sustentáveis, com dashboards de ESG e carbon management. No contexto brasileiro, a própria Atvos comunica sua atuação em CBIOs e energia renovável, o que reforça a necessidade de bases cadastrais confiáveis e trilhas de relacionamento bem documentadas. 
+
+A quarta tendência é a intensificação da agenda bioenergética. A elevação da mistura obrigatória de biocombustíveis e a diversificação de matérias-primas para etanol ampliam a complexidade do setor e valorizam sistemas capazes de organizar contratos, fornecedores, parceiros e evidências operacionais com maior velocidade e qualidade. Nesse cenário, a aplicação proposta conversa diretamente com o que o mercado mais precisa: menos dispersão, mais rastreabilidade e decisões com base em dados. 
 
 ## 6.3 Análise da Concorrência
 
-_a) Principais Concorrentes (até 250 palavras)_
-_Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado._
+**Principais concorrentes**
+
+Entre os concorrentes diretos, três grupos se destacam. O primeiro é a Salesforce, que oferece CRM com módulos de vendas, atendimento, analytics, automação de fluxo, integração de dados, agentes de IA e ecossistema de parceiros. Seu posicionamento é de plataforma ampla e altamente escalável, adequada para grandes organizações, mas com custo, complexidade e escopo frequentemente superiores ao necessário para dores muito específicas de uma operação agroindustrial. 
+
+O segundo é o Microsoft Dynamics 365, que combina CRM e ERP com vendas, customer service, field service, supply chain e automações orientadas por IA. O ponto forte é a integração com o ecossistema Microsoft e a robustez para empresas enterprise; o ponto fraco, no caso de uma dor muito específica como a da Atvos, é a necessidade de maior parametrização e implantação mais pesada. 
+
+O terceiro é o ecossistema SAP, especialmente SAP Ariba Supplier Management e SAP Agribusiness. A SAP entrega gestão de ciclo de vida de fornecedores, risco, desempenho, grower engagement, contratos agrícolas e inteligência operacional. O posicionamento é fortemente corporativo e aderente a cadeias complexas, mas com maior sofisticação e custo de entrada. 
+
+Como concorrentes indiretos, aparecem as próprias planilhas, arquivos em SharePoint e controles descentralizados, além de ERPs genéricos adaptados de forma parcial. No caso da Atvos, esse modelo já foi identificado como origem do problema de negócio. 
 
 _b) Vantagens Competitivas da Aplicação Web (até 250 palavras)_
 _Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes._
