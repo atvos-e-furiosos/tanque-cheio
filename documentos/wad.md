@@ -2212,9 +2212,13 @@ _Posicione aqui o relatório dos testes SUS realizados._
 
 ## 6.1 Resumo Executivo
 
-_Preencher com até 300 palavras, sem necessidade de fonte_
+A oportunidade de mercado do projeto nasce de um problema operacional muito concreto: na Atvos, informações de parceiros, fornecedores e proprietários de terra ainda circulam em planilhas, arquivos dispersos e bases descentralizadas, o que dificulta a consolidação da visão gerencial, aumenta o risco de inconsistências e torna a tomada de decisão mais lenta. A aplicação proposta responde exatamente a esse gargalo ao criar um ambiente web único para cadastro, consulta, busca e atualização de registros, com dashboards dedicados, autenticação, histórico de interações, trilha de auditoria e fluxos de aprovação. 
 
-_Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos._
+O momento de mercado é favorável. O agronegócio brasileiro segue recebendo forte estímulo público, como mostra o Plano Safra 2025/2026 com R$ 516,2 bilhões para a agricultura empresarial, enquanto o setor sucroenergético ganha importância adicional no contexto de transição energética e expansão do uso de biocombustíveis. Ao mesmo tempo, cresce a demanda por sistemas que unifiquem dados, reduzam dependência de controles manuais e deem suporte a compliance, rastreabilidade e decisões em tempo real. 
+
+O principal diferencial competitivo da aplicação está em sua especialização. Em vez de replicar um CRM genérico, a solução foi desenhada para a rotina real de relacionamento agrícola e gestão de fornecedores do setor bioenergético, com campos, fluxos e métricas aderentes ao contexto da Estratégia de Terras e da operação da Atvos. Isso reduz fricção de adoção, simplifica treinamento e aumenta a utilidade prática para coordenadores e gestores. 
+
+Estratégicamente, o projeto pretende alcançar quatro objetivos: centralizar a base operacional, elevar a confiabilidade dos dados, acelerar a resposta gerencial e construir uma fundação digital sobre a qual a empresa possa evoluir para análises mais avançadas, relatórios executivos e, futuramente, recursos apoiados por inteligência artificial. 
 
 ## 6.2 Análise de Mercado
 
