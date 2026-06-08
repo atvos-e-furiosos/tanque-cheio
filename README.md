@@ -52,25 +52,37 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 *Acrescentar as informações necessárias sobre pré-requisitos (IDEs, bibliotecas, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar a aplicação a partir de sua máquina local.*
 
-*exemplo de instruções*
+Para executar a aplicação localmente:
 
-Aqui encontram-se todas as instruções necessárias para a instalação de todos os programas, bibliotecas e ferramentas imprescindíveis para a configuração do ambiente de desenvolvimento.
-
-1. Baixar e instalar o node.js: [https://nodejs.org/pt-br/](https://nodejs.org/pt-br/) (versão 16.15.1 LTS)
-2. Clone o repositório em questão.
-3. No modo administrador, abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src/backend" no diretório raiz do repositório clonado e digite o segundo comando:
+1. Instale as dependências:
 
 ```sh
 npm install
 ```
 
-Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto. Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
+2. Crie um arquivo `.env` a partir do `.env.example` e configure pelo menos `DATABASE_URL`, `JWT_SECRET` e `PORT`.
+
+3. Rode as migrations no banco configurado:
 
 ```sh
-npm start
+npm run migrate
 ```
-5. Agora você pode acessar a aplicação através do link http://localhost:1234/
-6. O servidor está online.
+
+4. Inicie a aplicação em modo desenvolvimento:
+
+```sh
+npm run dev
+```
+
+5. Acesse a aplicação em `http://localhost:3000` ou na porta definida em `PORT`.
+
+Para rodar os testes, mantenha `DATABASE_URL` apontando para um banco PostgreSQL real de teste e execute:
+
+```sh
+npm test
+```
+
+Os testes não usam mais emulador de banco em memória; por isso, falhas de schema ou migration passam a aparecer como falhas reais de integração.
 
 ## 🗃 Histórico de lançamentos
 
