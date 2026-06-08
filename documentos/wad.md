@@ -2260,16 +2260,37 @@ O terceiro é o ecossistema SAP, especialmente SAP Ariba Supplier Management e S
 
 Como concorrentes indiretos, aparecem as próprias planilhas, arquivos em SharePoint e controles descentralizados, além de ERPs genéricos adaptados de forma parcial. No caso da Atvos, esse modelo já foi identificado como origem do problema de negócio. 
 
-_b) Vantagens Competitivas da Aplicação Web (até 250 palavras)_
-_Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes._
+**Vantagens competitivas da aplicação web**
+
+A principal vantagem competitiva da aplicação é a aderência ao contexto real do projeto. A solução foi concebida para resolver a gestão de parceiros, proprietários de terra e fornecedores de cana dentro da rotina da Atvos, e não para atender genericamente qualquer processo comercial. Isso a torna mais objetiva, mais fácil de adotar e mais útil no dia a dia.
+
+Outro diferencial é a simplicidade orientada a valor. Enquanto plataformas como SAP, Salesforce e Dynamics oferecem uma grande quantidade de módulos, a aplicação concentra-se no que gera resultado imediato: cadastro estruturado, busca rápida, dashboards específicos, histórico de interações, auditoria, autenticação e aprovações. Em um ambiente que hoje sofre com dispersão de dados, isso é mais importante do que amplitude funcional excessiva.
+
+Há também uma vantagem de implementação. Por ser uma solução web modular, com API, banco estruturado e arquitetura separada por controllers, services e repositories, o projeto pode evoluir por etapas, com menor esforço de implantação e menor resistência dos usuários.
+
+Por fim, a aplicação cria uma base de dados limpa e governada para expansões futuras, como relatórios exportáveis, alertas, indicadores executivos e recursos de IA. Em termos estratégicos, ela não compete por abrangência; compete por foco, aderência e velocidade de captura de valor. 
 
 ## 6.4 Público-Alvo
 
-_a) Segmentação de Mercado (até 250 palavras)_
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.\*
+**Segmentação de mercado**
 
-_b) Perfil do Público-Alvo (até 250 palavras)_
-_Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias._
+O segmento prioritário é composto por empresas agroindustriais e bioenergéticas de médio e grande porte que operam com múltiplas unidades, relacionamento intenso com fornecedores e parceiros rurais e necessidade de controle contratual, histórico de interações e governança de dados. Esse recorte é coerente com o comportamento do mercado de CRM, no qual grandes empresas concentraram 59,9% da receita em 2024, e com o fato de soluções em nuvem já liderarem a implantação. 
+
+Dentro desse universo, o beachhead natural da aplicação são grupos com perfil semelhante ao da Atvos: operação distribuída em diferentes estados, presença forte no Centro-Sul, grande volume de interações com agentes da cadeia agrícola e relevância crescente da agenda ESG e de biocombustíveis. A própria Atvos opera em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, o que exemplifica bem esse perfil de cliente-inicial. 
+
+Em uma expansão futura, a solução pode atender também empresas de trading agrícola, cooperativas, processadoras de alimentos, grupos de originação e outras agroindústrias que precisem organizar relacionamento com fornecedores, growers e bases contratuais. Essa ampliação é coerente com o avanço do software agro, cujo mercado global deve crescer 17,3% ao ano até 2030. 
+
+Assim, a segmentação mais consistente é B2B enterprise verticalizada: grandes operações agroindustriais que valorizam eficiência, auditabilidade, baixa dependência de controles manuais e capacidade de expansão digital.
+
+**Perfil do público-alvo**
+
+O decisor econômico tende a ser um gerente ou diretor ligado a operações, suprimentos, estratégia de terras, relacionamento agrícola, transformação digital ou TI corporativa. Já o usuário principal é mais tático-operacional: coordenadores de parceiros, coordenadores de fornecedores e gerentes de operações. Esse recorte está totalmente alinhado às personas documentadas no projeto. 
+
+Demograficamente, trata-se menos de um público de massa e mais de um público ocupacional: profissionais corporativos do agronegócio, concentrados em regiões de operação agroindustrial, com atuação híbrida entre rotina administrativa, contato com campo e interface com gestão. Na Atvos, isso ocorre em polos distribuídos por quatro estados, o que reforça a necessidade de acesso web, padronização de dados e visibilidade compartilhada. 
+
+Psicograficamente, esse público valoriza controle, previsibilidade, velocidade de resposta, rastreabilidade e redução de risco. Não busca “mais uma plataforma”; busca diminuir retrabalho, evitar perda de informação e ter segurança para decidir.
+
+Comportamentalmente, o problema atual mostra um usuário acostumado a conviver com planilhas, arquivos paralelos e buscas demoradas. Por isso, a necessidade central não é sofisticada no discurso, mas é crítica na prática: encontrar rapidamente dados confiáveis, acompanhar histórico, registrar interações, aprovar fluxos e manter memória organizacional. É exatamente esse encaixe entre dor cotidiana e utilidade imediata que torna o público-alvo bem definido. 
 
 ## 6.5 Posicionamento
 
