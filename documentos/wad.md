@@ -2622,6 +2622,1066 @@ _Liste e descreva os testes automatizados dos endpoints criados e planejados par
 
 _Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
 
+### 5.1.3. Testes de Integração de Endpoints
+
+## POST `/usuarios`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de usuário com dados válidos e status inicial pendente
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o e-mail informado
+- **Entrada:** `{ "nome": "Usuario Novo", "email": "novo_usuario@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `user.status = "pendente"`; senha persistida como hash no banco
+- **RN Relacionada:** RN04, RN02
+- **RF Relacionado:** RF003
+
+---
+
+## GET `/parceiros`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de parceiros com usuário autenticado
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` como array
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — tentativa de listar parceiros sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /parceiros` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar parceiros
+- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
+- **Entrada:** `GET /parceiros` com token de perfil não autorizado
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de parceiros sem registros disponíveis
+- **Pré-condição:** Não há parceiros ativos cadastrados
+- **Entrada:** `GET /parceiros`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhum parceiro foi encontrado
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF007
+
+---
+
+## POST `/parceiros`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de parceiro com dados válidos
+- **Pré-condição:** Token JWT válido; responsável cadastrado
+- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "telefone": "11999999999", "email": "parceiro@teste.com", "cidade": "Sao Paulo", "estado": "SP", "unidade": "Unidade 1", "fazenda": "Fazenda 1", "status": "ATIVO", "responsavel_id": 1 }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Parceiro cadastrado; rota não retorna 404
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar parceiro sem campo obrigatório `nome`
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "cnpj": "44444444000144", "email": "sem.nome@teste.com" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...nome..." }`
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar parceiro com CPF/CNPJ duplicado
+- **Pré-condição:** Parceiro já cadastrado com o mesmo CPF/CNPJ
+- **Entrada:** Payload de parceiro com CPF/CNPJ já existente
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** `{ "error": "ConflictError", "message": "...parceiro..." }`
+- **RN Relacionada:** RN06
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — responsável informado não existe
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
+- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "email": "parceiro@teste.com", "responsavel_id": 999999 }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF005
+
+---
+
+## PUT `/parceiros/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de parceiro cadastrado
+- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
+- **Entrada:** `{ "nome": "Parceiro Atualizado", "email": "parceiro.atualizado@teste.com", "telefone": "11999999999" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
+- **RN Relacionada:** RN07, RN10
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar parceiro com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `PUT /parceiros/0` com `{ "nome": "Parceiro Invalido" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...id..." }`
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de atualizar parceiro para CPF/CNPJ duplicado
+- **Pré-condição:** Dois parceiros cadastrados; um deles já possui o CPF/CNPJ informado
+- **Entrada:** `PUT /parceiros/:id` com `{ "cnpj": "33333333000133" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CPF/CNPJ
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar parceiro inexistente
+- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
+- **Entrada:** `PUT /parceiros/999999` com `{ "nome": "Parceiro Atualizado" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+## DELETE `/parceiros/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de parceiro
+- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
+- **Entrada:** `DELETE /parceiros/:id`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; parceiro não aparece na listagem padrão
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir parceiro com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `DELETE /parceiros/0`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir parceiro
+- **Pré-condição:** Parceiro cadastrado; usuário sem perfil autorizado
+- **Entrada:** `DELETE /parceiros/:id`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de excluir parceiro inexistente
+- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
+- **Entrada:** `DELETE /parceiros/999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+## GET `/fornecedores`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de fornecedores com usuário autenticado
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` como array
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — tentativa de listar fornecedores sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /fornecedores` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar fornecedores
+- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
+- **Entrada:** `GET /fornecedores` com token de perfil não autorizado
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de fornecedores sem registros disponíveis
+- **Pré-condição:** Não há fornecedores ativos cadastrados
+- **Entrada:** `GET /fornecedores`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhum fornecedor foi encontrado
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF007
+
+---
+
+
+## POST `/fornecedores`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de fornecedor com dados válidos
+- **Pré-condição:** Banco limpo
+- **Entrada:** `{ "nome": "Fornecedor de Tecnologia Brasil", "cnpj": "12345678000199", "email": "comercial@techbrasil.com" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `data.nome` e `data.cnpj` iguais aos enviados
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar fornecedor sem `nome`
+- **Pré-condição:** Banco limpo
+- **Entrada:** `{ "cnpj": "12345678000199", "email": "semnome@teste.com" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Payload rejeitado pelo controller
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar fornecedor com CNPJ duplicado
+- **Pré-condição:** Fornecedor já cadastrado com o mesmo CNPJ
+- **Entrada:** `{ "nome": "Fornecedor Clone Ltda", "cnpj": "99999999000199", "email": "clone@fornecedor.com" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém propriedade `error`
+- **RN Relacionada:** RN06
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — responsável informado não existe
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
+- **Entrada:** `{ "nome": "Fornecedor Teste", "cnpj": "12345678000199", "email": "fornecedor@teste.com", "responsavel_id": 999999 }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF006
+
+---
+
+## PUT `/fornecedores/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de fornecedor cadastrado
+- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
+- **Entrada:** `{ "nome": "Fornecedor Atualizado", "email": "fornecedor.atualizado@teste.com", "telefone": "11777770000" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
+- **RN Relacionada:** RN07, RN10
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar fornecedor com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `PUT /fornecedores/0` com `{ "nome": "Fornecedor Invalido" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de atualizar fornecedor para CNPJ duplicado
+- **Pré-condição:** Dois fornecedores cadastrados; um deles já possui o CNPJ informado
+- **Entrada:** `PUT /fornecedores/:id` com `{ "cnpj": "22222222000122" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CNPJ
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `PUT /fornecedores/999999` com `{ "nome": "Fornecedor Atualizado" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+## DELETE `/fornecedores/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de fornecedor
+- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
+- **Entrada:** `DELETE /fornecedores/:id`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; fornecedor não aparece na listagem padrão
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir fornecedor com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `DELETE /fornecedores/0`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir fornecedor
+- **Pré-condição:** Fornecedor cadastrado; usuário sem perfil autorizado
+- **Entrada:** `DELETE /fornecedores/:id`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de excluir fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `DELETE /fornecedores/999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+## GET `/interacoes/:entidadeId/historico`
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /interacoes/0/historico`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
+- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
+- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
+- **Entrada:** `GET /interacoes/999999/historico`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+## POST `/interacoes`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — registro de interação vinculada a fornecedor
+- **Pré-condição:** Fornecedor cadastrado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Primeira reuniao", "data_interacao": "2026-05-01T10:00:00.000Z" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `entidade_tipo`, `entidade_id`, `autor_id`, `tipo` e `observacoes`
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de registrar interação com `entidadeId` inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 0, "tipo": "reuniao" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...entidadeId..." }`
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta registrar interação
+- **Pré-condição:** Entidade cadastrada; usuário autenticado sem perfil autorizado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Reunião sem permissão" }`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — entidade vinculada à interação não existe
+- **Pré-condição:** Nenhum fornecedor ou parceiro cadastrado com o ID informado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 999999, "tipo": "reuniao", "descricao": "Entidade inexistente" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade não encontrada
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+## GET `/interacoes/:entidadeId/historico`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta do histórico de interações em ordem decrescente
+- **Pré-condição:** Fornecedor cadastrado com duas interações registradas
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` com 2 itens; interação mais recente aparece primeiro
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /interacoes/0/historico`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
+- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
+- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
+- **Entrada:** `GET /interacoes/999999/historico`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+## GET `/auditoria`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta de eventos de auditoria gerados por operações críticas
+- **Pré-condição:** Parceiro atualizado e excluído
+- **Entrada:** `GET /auditoria`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém eventos com `acao = atualizacao` e `acao = exclusao`
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtros de auditoria em formato inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /auditoria?dataInicio=invalida`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação para filtro inválido
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar auditoria
+- **Pré-condição:** Usuário sem perfil autorizado
+- **Entrada:** `GET /auditoria`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de auditoria para entidade inexistente
+- **Pré-condição:** Nenhuma auditoria cadastrada para a entidade informada
+- **Entrada:** `GET /auditoria?entidade=parceiro&entidadeId=999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando registros de auditoria não encontrados
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+## GET `/dashboard/kpis`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta dos KPIs do dashboard por usuário autorizado
+- **Pré-condição:** Usuário gerente autenticado por headers
+- **Entrada:** Headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `totalFornecedores`, `totalCategorias`, `valorTotalContratos`, `ticketMedioContrato`
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — headers obrigatórios de usuário ausentes
+- **Pré-condição:** N/A
+- **Entrada:** `GET /dashboard/kpis` sem headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando dados de usuário ausentes ou inválidos
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — perfil não autorizado tenta acessar dashboard
+- **Pré-condição:** Usuário autenticado com perfil sem permissão
+- **Entrada:** `GET /dashboard/kpis` com `x-usuario-perfil: visitante`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — usuário dos headers não encontrado
+- **Pré-condição:** Nenhum usuário cadastrado com o ID informado
+- **Entrada:** `GET /dashboard/kpis` com `x-usuario-id: 999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF012
+
+---
+
+
+## GET `/aprovacoes`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de solicitações cadastradas
+- **Pré-condição:** Solicitações cadastradas no banco
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém solicitações com status `PENDENTE` e/ou `REJEITADA`
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtro de status inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /aprovacoes?status=INVALIDO`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando status inválido
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta listar aprovações
+- **Pré-condição:** Usuário autenticado sem perfil autorizado
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — não há solicitações cadastradas
+- **Pré-condição:** Tabela de solicitações vazia
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhuma solicitação foi encontrada
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+## PATCH `/aprovacoes/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — aprovação de solicitação pendente por usuário autorizado
+- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
+- **Entrada:** `{ "decisao": "APROVAR" }` com headers `x-usuario-id: 10`, `x-usuario-perfil: APROVADOR`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `status = APROVADA` e `aprovador_id = 10`
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — rejeição sem justificativa obrigatória
+- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
+- **Entrada:** `{ "decisao": "REJEITAR" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "Justificativa e obrigatoria para rejeicao" }`
+- **RN Relacionada:** RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de aprovar solicitação já processada
+- **Pré-condição:** Solicitação já rejeitada cadastrada
+- **Entrada:** `{ "decisao": "APROVAR" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** `{ "error": "Solicitacao ja processada" }`
+- **RN Relacionada:** RN11
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de processar solicitação inexistente
+- **Pré-condição:** Nenhuma solicitação cadastrada com o ID informado
+- **Entrada:** `PATCH /aprovacoes/999999` com `{ "decisao": "APROVAR" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando solicitação não encontrada
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+## GET `/relatorios`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta de relatório agregado das entidades ativas
+- **Pré-condição:** Parceiro e fornecedor cadastrados
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `parceiros`, `fornecedores`, `interacoes`, `aprovacoesPendentes`
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtros de relatório inválidos
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /relatorios?periodo=invalido`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação para filtro inválido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar relatórios
+- **Pré-condição:** Usuário autenticado sem perfil autorizado
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — relatório sem dados disponíveis
+- **Pré-condição:** Não há parceiros, fornecedores, interações ou aprovações cadastrados
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para relatório
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+## POST `/relatorios/export`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exportação de relatório no formato solicitado
+- **Pré-condição:** Fornecedor cadastrado
+- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `formato = csv`, `tipo = fornecedores`, `total = 1` e lista de dados exportados
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — formato de exportação ausente ou inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `{ "formato": "", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando formato obrigatório ou inválido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de exportar tipo não permitido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `{ "formato": "csv", "tipo": "tipo_invalido" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando tipo de relatório não permitido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — exportação sem dados para o tipo solicitado
+- **Pré-condição:** Não há registros ativos do tipo solicitado
+- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para exportação
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+
+## POST `/notificacoes`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de notificação válida para destinatário
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Existe um contrato aguardando analise." }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `destinatario_id = 2`, `aprovacao_id = 1`, `mensagem` e `lida = false`
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar notificação com destinatário inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "destinatarioId": 0, "mensagem": "Mensagem invalida" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...destinatarioId..." }`
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar notificação para fluxo de aprovação já encerrado
+- **Pré-condição:** Aprovação informada já está concluída ou inválida para notificação
+- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Notificação duplicada" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando conflito no envio da notificação
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — destinatário informado não existe
+- **Pré-condição:** Nenhum usuário cadastrado com o `destinatarioId` informado
+- **Entrada:** `{ "destinatarioId": 999999, "aprovacaoId": 1, "mensagem": "Mensagem para usuário inexistente" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando destinatário não encontrado
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+## POST `/auth/login`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — login com credenciais válidas
+- **Pré-condição:** Usuário ativo cadastrado com senha persistida em hash
+- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha123" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `token`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de login com e-mail inválido e senha vazia
+- **Pré-condição:** N/A
+- **Entrada:** `{ "email": "nao-email", "senha": "" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém propriedade `errors`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de login com senha incorreta
+- **Pré-condição:** Usuário ativo cadastrado
+- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha-invalida" }`
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Body contém propriedade `message`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de login com e-mail não cadastrado
+- **Pré-condição:** Nenhum usuário cadastrado com o e-mail informado
+- **Entrada:** `{ "email": "inexistente@teste.com", "senha": "senha123" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+## GET `/auth/validate`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — validação de token JWT válido
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Requisição não retorna 401 nem 403
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — requisição sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /auth/validate` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de validar token inválido
+- **Pré-condição:** Token inválido
+- **Entrada:** Header `Authorization: Bearer invalid-token`
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — token válido referencia usuário inexistente
+- **Pré-condição:** Token assinado com ID de usuário que não existe mais no banco
+- **Entrada:** Header `Authorization: Bearer <token_usuario_inexistente>`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+## PUT `/producao/:id`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de produção por usuário autorizado
+- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
+- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `sucesso = true`; dados atualizados; banco contém `updated_at`
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar o campo `id` no payload
+- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
+- **Entrada:** `{ "id": 5, "quantidade": 100 }`
+- **HTTP Status Esperado:** 422
+- **Resposta Esperada:** Erro contém `id`; auditoria não é chamada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário visitante tenta atualizar produção
+- **Pré-condição:** Registro de produção cadastrado; usuário visitante nos headers
+- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Erro contém `autorizado`
+- **RN Relacionada:** RN03
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar produção inexistente
+- **Pré-condição:** Nenhum registro de produção cadastrado com o ID informado
+- **Entrada:** `PUT /producao/999999` com `{ "quantidade": 150, "status": "em_andamento", "observacao": "produção revisada" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando registro de produção não encontrado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+## POST `/fornecedor/:id/contrato`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de contrato com dados válidos
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "descricao": "Contrato de prestação de serviço", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `id`, `fornecedor_id`, `descricao`, `valor` e `excluido = false`
+- **RN Relacionada:** RN02, RN03, RN04
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar contrato sem `descricao`
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "valor": 2500, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "message": "descricao é obrigatório" }`
+- **RN Relacionada:** RN02
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar contrato com valor negativo
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "descricao": "Contrato com valor inválido", "valor": -100, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Mensagem contém `valor` e `maior que zero`
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de criar contrato para fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `POST /fornecedor/999999/contrato` com `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN02, RN03, RN04
+- **RF Relacionado:** RF026
+
+## DELETE `/fornecedor/:id/contrato`
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de contrato
+- **Pré-condição:** Contrato cadastrado para o fornecedor informado
+- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `contrato.excluido = true`; banco mantém o contrato com exclusão lógica
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir contrato com ID de fornecedor inválido
+- **Pré-condição:** N/A
+- **Entrada:** `DELETE /fornecedor/0/contrato`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando ID inválido
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de excluir contrato já excluído logicamente
+- **Pré-condição:** Contrato do fornecedor já está com `excluido = true`
+- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando que o contrato já foi excluído
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — contrato inexistente para o fornecedor informado
+- **Pré-condição:** Nenhum contrato cadastrado para o fornecedor informado
+- **Entrada:** `DELETE /fornecedor/999999/contrato`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
