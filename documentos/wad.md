@@ -707,7 +707,12 @@
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-_Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário._
+<div align="center">
+  <sub>Imagem 8 - Diagrama de Arquitetura da Solução - ATVOS</sub>
+  <img src="assets/diagrama de arquitetura de soluçao.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
