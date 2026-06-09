@@ -2224,21 +2224,21 @@ Concluiu-se que os objetivos estratégicos do projeto são elevar a eficiência 
 
 ### 6.2.1 Visão Geral do Setor
 
-A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No contexto da Atvos, esse setor envolve uma cadeia produtiva de grande escala, com produção de etanol, açúcar, energia elétrica e CBIOs, além de relacionamento contínuo com parceiros agrícolas, fornecedores e proprietários de terra. A empresa opera em quatro estados, oito unidades agroindustriais e três escritórios, com capacidade de produzir 3,3 bilhões de litros de etanol por safra, gerar 4,2 mil GWh de energia elétrica limpa ao ano e emitir mais de 4 milhões de créditos de descarbonização por safra.
+A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo. No contexto da Atvos, esse setor envolve uma cadeia produtiva de grande escala, com produção de etanol, açúcar, energia elétrica e CBIOs, além de relacionamento com parceiros agrícolas, fornecedores e proprietários de terra. A empresa opera em quatro estados, oito unidades agroindustriais e três escritórios, com capacidade de produzir 3,3 bilhões de litros de etanol por safra, gerar 4,2 mil GWh de energia elétrica limpa ao ano e emitir mais de 4 milhões de créditos de descarbonização por safra (Atvos, 2025).
 
-Do ponto de vista econômico, observou-se ambiente favorável à modernização do agronegócio. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial, reforçando crédito para custeio, comercialização e infraestrutura produtiva. Esse cenário amplia a necessidade de soluções digitais capazes de dar suporte a operações maiores, integradas e dependentes de informações confiáveis.
+Do ponto de vista econômico, observou-se ambiente favorável à modernização do agronegócio. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial, reforçando crédito para custeio, comercialização e infraestrutura produtiva (Governo Federal, 2025). Esse cenário amplia a necessidade de soluções digitais capazes de apoiar operações maiores e dependentes de informações confiáveis.
 
 No aspecto tecnológico, identificou-se uma transição do uso básico de ferramentas digitais para sistemas integrados de gestão, dashboards, bancos de dados centralizados e fluxos automatizados. Para a aplicação proposta, essa tendência justifica a substituição de planilhas e bases dispersas por uma plataforma web com cadastro, consulta, aprovação, auditoria e indicadores.
 
-No campo regulatório, foi observado aumento da pressão por governança, rastreabilidade e proteção de dados. A LGPD e as orientações da ANPD reforçam responsabilidades no tratamento de dados pessoais. Além disso, misturas obrigatórias como E30 e B15 fortalecem o ecossistema bioenergético, tornando mais relevante a gestão eficiente de fornecedores, parceiros e informações operacionais.
+No campo regulatório, foi observado aumento da pressão por governança, rastreabilidade e proteção de dados. A LGPD e as orientações da ANPD reforçam responsabilidades no tratamento de dados pessoais (Presidência da República, 2018; Autoridade Nacional de Proteção de Dados, 2021). Além disso, misturas obrigatórias como E30 e B15 fortalecem o ecossistema bioenergético.
 
-**Tamanho e crescimento do mercado**
+### 6.2.2 Tamanho e Crescimento do Mercado
 
-Pelo ângulo de software corporativo, o mercado endereçável é expressivo e crescente. O mercado global de CRM foi avaliado em US$ 73,40 bilhões em 2024 e deve atingir US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030 (Grand View Research, 2025a). Nesse mesmo mercado, grandes empresas responderam por 59,9% da participação em 2024, e soluções em nuvem lideraram a implantação com 58,2% de share. Isso é particularmente relevante para a aplicação da Atvos, que nasce com lógica B2B, foco enterprise e entrega web centralizada. 
+O mercado endereçável da aplicação deve ser analisado por dois eixos complementares: software corporativo de gestão e digitalização do agro. No primeiro eixo, observou-se crescimento expressivo do mercado global de CRM, avaliado em US$ 73,40 bilhões em 2024 e projetado para US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030 (Grand View Research, 2025a). Também foi identificado que grandes empresas representaram 59,9% da participação em 2024, enquanto soluções em nuvem lideraram a implantação, com 58,2%. Esses dados são relevantes porque a aplicação da Atvos possui lógica B2B, foco enterprise e entrega web centralizada.
 
-Pelo ângulo vertical do agro digital, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para chegar a US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030. O relatório inclui o Brasil no recorte geográfico e aponta crescimento impulsionado por computação em nuvem, gestão em tempo real e integração com dados de campo. 
+No segundo eixo, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030 (Grand View Research, 2025b). Esse crescimento é impulsionado por computação em nuvem, gestão em tempo real, integração de dados e maior necessidade de controle sobre operações agrícolas.
 
-No Brasil, a atratividade do mercado comprador é reforçada pelo próprio peso do agro. O Plano Safra 2025/2026 elevou os recursos para a agricultura empresarial ao maior patamar da série recente. Para uma solução como esta, isso significa um ambiente em que grandes grupos agroindustriais têm incentivo para investir em eficiência operacional, rastreabilidade e gestão integrada de relacionamento com fornecedores e parceiros estratégicos. Em outras palavras, a aplicação não atende um nicho marginal; ela responde a uma dor recorrente de um setor capitalizado, regulado e cada vez mais dependente de dados.
+No Brasil, a atratividade do mercado comprador é reforçada pelo peso econômico do agronegócio e pelo aumento dos recursos públicos destinados ao setor. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial (Governo Federal, 2025). Para a aplicação proposta, esse cenário indica um mercado com capacidade de investimento em eficiência operacional, rastreabilidade, integração de dados e gestão de relacionamento com fornecedores e parceiros estratégicos. Assim, a solução responde a uma dor recorrente de um setor capitalizado, regulado e dependente de dados.
 
 **Tendências de mercado**
 
@@ -2359,6 +2359,10 @@ _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futu
 Atvos. (2025). Relatório anual 2024/2025. https://relatorioanual2024-2025.atvos.com/
 
 Autoridade Nacional de Proteção de Dados. (2021). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Governo Federal. https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf
+
+Grand View Research. (2025a). Customer relationship management market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market
+
+Grand View Research. (2025b). Farm management software market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/farm-management-software-market
 
 Governo Federal. (2025). Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026
 
