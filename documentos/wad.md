@@ -2626,6 +2626,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/usuarios`
 
+&emsp;Este endpoint tem como objetivo criar um novo usuário para a plataforma. Em caso de sucesso, o código `201 Created` é retornado, indicando que o usuário foi criado e está no banco de dados. Os  cenários abrangem o sucesso, falhas de validação de email e violações da regra de negócio. As regras de negócio RN02 e RN04 são as seguidas pelo endpoint.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de usuário com dados válidos e status inicial pendente
 - **Pré-condição:** Nenhum usuário ativo cadastrado com o e-mail informado
@@ -2637,7 +2639,42 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ---
 
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar usuário sem campo obrigatório `email`
+- **Pré-condição:** N/A
+- **Entrada:** `{ "nome": "Usuario Sem Email", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando que `email` é obrigatório; nenhum usuário é persistido
+- **RN Relacionada:** RN04
+- **RF Relacionado:** RF003
+
+---
+
+**CT-EP-003**
+- **Cenário:** Falha de validação — tentativa de criar usuário com e-mail em formato inválido
+- **Pré-condição:** N/A
+- **Entrada:** `{ "nome": "Usuario Email Invalido", "email": "email-invalido", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando formato inválido para `email`; nenhum usuário é persistido
+- **RN Relacionada:** RN04
+- **RF Relacionado:** RF003
+
+---
+
+**CT-EP-004**
+- **Cenário:** Regra de negócio violada — tentativa de criar usuário com e-mail já cadastrado
+- **Pré-condição:** Usuário já cadastrado com o e-mail `usuario_existente@teste.com`
+- **Entrada:** `{ "nome": "Usuario Duplicado", "email": "usuario_existente@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando que o e-mail já está em uso; nenhum novo usuário é persistido
+- **RN Relacionada:** RN04, RN02
+- **RF Relacionado:** RF003
+
+---
+
 ## GET `/parceiros`
+
+&emsp;A responsabilidade deste endpoint é de obter as informações dos parceiros para que possam ser listadas ao usuário, retornando `200 OK` em caso de sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jús às regras de negócio RN03 e RN13.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — listagem de parceiros com usuário autenticado
@@ -2685,6 +2722,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/parceiros`
 
+&emsp;A função deste endpoint é de cadastrar um parceiro, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação com campo obrigatório ausente, a tentativa de criar parceiro sem CPF/CNPJ e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
+
+
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de parceiro com dados válidos
 - **Pré-condição:** Token JWT válido; responsável cadastrado
@@ -2730,6 +2770,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## PUT `/parceiros/:id`
+
+&emsp;Este endpoint tem como função a atualização de dados cadastrais de um parceiro, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de parceiro com um ID inválido, a duplicação de um CPF/CNPJ e a inexistência do parceiro. As regras de negócio seguidas são: RN06, RN07 e RN10. 
+
 
 **CT-EP-001**
 - **Cenário:** Sucesso — atualização de parceiro cadastrado
@@ -2777,6 +2820,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## DELETE `/parceiros/:id`
 
+&emsp;Este endpoint gerencia a exclusão lógica de um parceiro, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um parceiro com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um parceiro inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+
+
 **CT-EP-001**
 - **Cenário:** Sucesso — exclusão lógica de parceiro
 - **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
@@ -2822,6 +2868,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## GET `/fornecedores`
+
+&emsp;A responsabilidade deste endpoint é de obter as informações dos fornecedores para que possam ser listadas ao usuário, retornando `200 OK` se o usuário estiver autorizado, resultando em sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jus às regras de negócio RN03 e RN13 também.
+
 
 **CT-EP-001**
 - **Cenário:** Sucesso — listagem de fornecedores com usuário autenticado
@@ -2870,6 +2919,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/fornecedores`
 
+&emsp;A função deste endpoint é de cadastrar um fornecedor, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação sem um nome especificado, a tentativa de criar parceiro com dados duplicados a outro ja cadastrado e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
+
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de fornecedor com dados válidos
 - **Pré-condição:** Banco limpo
@@ -2915,6 +2966,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## PUT `/fornecedores/:id`
+
+&emsp;Este endpoint tem como função a atualização de dados cadastrais de um fornecedor, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de fornecedor com um ID inválido, a duplicação de um CNPJ e a inexistência do fornecedor. As regras de negócio seguidas são a RN07 e a RN10.
+
 
 **CT-EP-001**
 - **Cenário:** Sucesso — atualização de fornecedor cadastrado
@@ -2962,6 +3016,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## DELETE `/fornecedores/:id`
 
+&emsp;Este endpoint gerencia a exclusão lógica de um fornecedor, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um fornecedor com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um fornecedor inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+
+
 **CT-EP-001**
 - **Cenário:** Sucesso — exclusão lógica de fornecedor
 - **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
@@ -3008,6 +3065,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## GET `/interacoes/:entidadeId/historico`
 
+&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
+
+
 **CT-EP-002**
 - **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
 - **Pré-condição:** Usuário autenticado
@@ -3040,6 +3100,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 - **RF Relacionado:** RF011
 
 ## POST `/interacoes`
+
+&emsp;A responsabilidade deste endpoint é testar o registro das interações dos usuários, retornando o código `201 Created` em caso de sucesso. Os testes também cobrem tentativa de registrar interação por parte de um usuário com ID inválido, violação da regra de negócio e entidade inexistente. O endpoint segue as regras de negócio RN03 e RN09.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — registro de interação vinculada a fornecedor
@@ -3087,6 +3149,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## GET `/interacoes/:entidadeId/historico`
 
+&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — consulta do histórico de interações em ordem decrescente
 - **Pré-condição:** Fornecedor cadastrado com duas interações registradas
@@ -3133,6 +3197,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## GET `/auditoria`
 
+&emsp;O endpoint tem como responsabilidade realizar a listagem de eventos de auditoria de ações críticas, possuindo o status HTTP `200 OK` em caso de sucesso. Os testes, além do sucesso, cobrem filtros inválidos, regra de negócio violada e consulta para entidade inexistente, seuindo as regras de negócio RN03 e RN10.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — consulta de eventos de auditoria gerados por operações críticas
 - **Pré-condição:** Parceiro atualizado e excluído
@@ -3178,6 +3244,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## GET `/dashboard/kpis`
+
+&emsp;Este endpoint realiza o cálculo e a listagem de KPIs do dashboard, retornando status `200 OK` em caso de sucesso. Seus testes cobrem situações de falha de validação, violação da regra de negócio e ausência de usuário do header.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — consulta dos KPIs do dashboard por usuário autorizado
@@ -3226,6 +3294,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## GET `/aprovacoes`
 
+&emsp;Este endpoint possui a função de listar as solicitações de alterações de informações cadastrais, retorna um código `200 OK` em caso de sucesso. Seus testes, além do sucesso, cobrem filtro de status inválido, usuário sem autorização e ausência de solicitações cadastradas. As regras de negócio seguidas por este endpoint são a RN11 e a RN12.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — listagem de solicitações cadastradas
 - **Pré-condição:** Solicitações cadastradas no banco
@@ -3271,6 +3341,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## PATCH `/aprovacoes/:id`
+
+&emsp;Este endpoint gerencia a decisão para uma solicitação, podendo ela ser aprovada ou rejeitada. Em caso de sucesso, o status HTTP é `200 OK` e as alterações propostas são devidamente executadas no sistema. Alem do sucesso, seus testes cobrem a ausência de uma justificativa, tentativa de decisão sob uma solicitação já processada e a tentativa de decisão sob uma solicitação inexistente. As regras de negócio seguidas são a RN11 e a RN12.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — aprovação de solicitação pendente por usuário autorizado
@@ -3318,6 +3390,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## GET `/relatorios`
 
+&emsp;A responsabilidade deste endpoint é retornar o resumo agregado das entidades ativas, sendo o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem filtros inválidos, tentativa de consulta por parte de usuário não autorizado e a ausência de dados disponíveis em um relatório. As regras RN03 e RN13 são as regras de negócio seguidas.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — consulta de relatório agregado das entidades ativas
 - **Pré-condição:** Parceiro e fornecedor cadastrados
@@ -3364,6 +3438,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/relatorios/export`
 
+&emsp;Este endpoint tem como responsabilidade exportar os dados de um relatório em um certo formato, obtendo o status `200 OK` em caso de sucesso. Seus testes cobrem também outros casos: formato de exportação ausente ou inválido, tentativa de exportar tipo não permitido e a exportação sem dados para o tipo especificado. O endpoint segue a regra de negócio RN13.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — exportação de relatório no formato solicitado
 - **Pré-condição:** Fornecedor cadastrado
@@ -3408,8 +3484,9 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ---
 
-
 ## POST `/notificacoes`
+
+&emsp;Este endpoint possui a função de criar notificações aos usuários, retornando o código `201 Created` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de criar uma com um destinatário inválido, a tentativa de criar uma para um fluxo de aprovação já encerrado e a inexistência de um destinatário. A regra de negócio seguida pelo endpoint é a RN14.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de notificação válida para destinatário
@@ -3457,6 +3534,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/auth/login`
 
+&emsp;A responsabilidade deste endpoint é gerenciar o login do usuário, retornando o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de autenticação com um um email inválido e uma ausência de senha, uma senha incorreta e um email não cadastrado. As regras de negócio seguidas são a RN01 e a RN02.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — login com credenciais válidas
 - **Pré-condição:** Usuário ativo cadastrado com senha persistida em hash
@@ -3502,6 +3581,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 ---
 
 ## GET `/auth/validate`
+
+&emsp;Este endpoint tem a função de validar o token JWT, para assim garantir o acesso do usuário à plataforma. Os testes cobridos são: sucesso, requisição sem token, validação de um token inválido e referência de usuário inexistente. A regra de negócio seguida por este endpoint é a RN03.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — validação de token JWT válido
@@ -3549,6 +3630,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## PUT `/producao/:id`
 
+&emsp;Este endpoint tem a responsabilidade de gerenciar a atualização de produção de um parceiro, retornando código `200 OK` em caso de sucesso. Os testes cobrem, além do sucesso, tentativa de atualizar o campo id no payload, usuário não autorizado (visitante) tenta atualizar e a atualização de uma produção inexistente. As regras RN03 e RN10 são as regras de negócio seguidas pelo endpoint. 
+
 **CT-EP-001**
 - **Cenário:** Sucesso — atualização de produção por usuário autorizado
 - **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
@@ -3595,6 +3678,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ## POST `/fornecedor/:id/contrato`
 
+&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, sendo no caso do processo ocorrer sucessivamente retornado o código `201 Created`. Além do sucesso, os testes cobrem falhas de validação, tentativa de criação com valores inválidos e inexistência de fornecedor. As regras de negócio seguidas pelo endpoint são: RN02, RN03 e RN04.
+
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de contrato com dados válidos
 - **Pré-condição:** Tabela de contratos disponível
@@ -3638,6 +3723,8 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 - **RF Relacionado:** RF026
 
 ## DELETE `/fornecedor/:id/contrato`
+
+&emsp;Este endpoint possui a responsabilidade de realizar uma exclusão lógica de um contrato de um fornecedor, alterando o valor do seu atributo `excluido` para `true` e retornando o código `200 OK` em caso de sucesso. Os testes também cobrem a tentativa de exclusão para um fornecedor inválido, a tentativa de exclusão para um fornecedor já logicamente excluido e contrato inexistente. A regra de negócio seguida por este endpoint é a RN08.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — exclusão lógica de contrato
