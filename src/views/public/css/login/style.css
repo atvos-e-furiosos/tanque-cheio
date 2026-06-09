@@ -45,7 +45,7 @@
   object-fit: cover;
 }
 
-.login .container {
+.login .login-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -56,14 +56,14 @@
   position: relative;
 }
 
-.login .heading {
+.login .login-title-wrapper {
   position: relative;
   align-self: stretch;
   width: 100%;
   height: 28.59px;
 }
 
-.login .text-wrapper {
+.login .login-title {
   position: absolute;
   top: 0;
   left: calc(50.00% - 87px);
@@ -77,14 +77,14 @@
   white-space: nowrap;
 }
 
-.login .paragraph {
+.login .login-subtitle-wrapper {
   position: relative;
   align-self: stretch;
   width: 100%;
   height: 19.5px;
 }
 
-.login .div {
+.login .login-subtitle {
   position: absolute;
   top: 2px;
   left: calc(50.00% - 113px);
@@ -98,14 +98,14 @@
   white-space: nowrap;
 }
 
-.login .container-2 {
+.login .form-group {
   margin-left: 49px;
   width: 568px;
   height: 92.8px;
   position: relative;
 }
 
-.login .text-wrapper-2 {
+.login .form-label {
   position: absolute;
   top: 1px;
   left: 0;
@@ -118,7 +118,7 @@
   white-space: nowrap;
 }
 
-.login .email-input {
+.login .email-input-group {
   display: flex;
   width: 393px;
   height: 44px;
@@ -134,7 +134,7 @@
   border-color: #d8dfe3;
 }
 
-.login .text-wrapper-3 {
+.login .form-input {
   position: relative;
   width: fit-content;
   font-family: "Poppins-Regular", Helvetica;
@@ -178,7 +178,7 @@
   left: 4.69%;
 }
 
-.login .password-input {
+.login .password-input-group {
   display: flex;
   width: 393px;
   height: 44px;
@@ -238,7 +238,7 @@
   left: 33.85%;
 }
 
-.login .link {
+.login .forgot-password-link {
   position: absolute;
   top: 76px;
   left: 264px;
@@ -247,7 +247,7 @@
   display: flex;
 }
 
-.login .text-wrapper-4 {
+.login .forgot-password-text {
   margin-top: 0.7px;
   width: 129px;
   height: 18px;
@@ -260,7 +260,7 @@
   white-space: nowrap;
 }
 
-.login .div-wrapper {
+.login .submit-button-wrapper {
   margin-left: 49px;
   width: 568px;
   height: 92.8px;
@@ -273,7 +273,7 @@
   align-items: center;
 }
 
-.login .text-wrapper-5 {
+.login .submit-button-text {
   position: relative;
   width: fit-content;
   font-family: "Poppins-Bold", Helvetica;
@@ -312,40 +312,40 @@
 }
 
 .login .atvos-brand,
-.login .container,
-.login .container-2,
-.login .div-wrapper {
+.login .login-header,
+.login .form-group,
+.login .submit-button-wrapper {
   width: calc(100% - 98px);
   max-width: 568px;
 }
 
-.login .heading,
-.login .paragraph {
+.login .login-title-wrapper,
+.login .login-subtitle-wrapper {
   height: auto;
 }
 
-.login .text-wrapper {
+.login .login-title {
   position: static;
   display: block;
 }
 
-.login .div {
+.login .login-subtitle {
   position: static;
   margin: 0;
 }
 
-.login .container-2 {
+.login .form-group {
   height: 92.8px;
 }
 
-.login .email-input,
-.login .password-input {
+.login .email-input-group,
+.login .password-input-group {
   width: 393px;
   max-width: 393px;
 }
 
-.login .email-input .text-wrapper-3,
-.login .password-input .text-wrapper-3 {
+.login .email-input-group .form-input,
+.login .password-input-group .form-input {
   width: 100%;
   border: 0;
   outline: 0;
@@ -359,8 +359,8 @@
   line-height: normal;
 }
 
-.login .email-input .text-wrapper-3::placeholder,
-.login .password-input .text-wrapper-3::placeholder {
+.login .email-input-group .form-input::placeholder,
+.login .password-input-group .form-input::placeholder {
   color: #b8c5ce;
   opacity: 1;
 }
@@ -371,13 +371,13 @@
   cursor: pointer;
 }
 
-.login .div-wrapper {
+.login .submit-button-wrapper {
   border: 0;
   cursor: pointer;
   margin-top: 0;
 }
 
-.login .link {
+.login .forgot-password-link {
   align-items: flex-start;
 }
 
@@ -392,9 +392,9 @@
   }
 
   .login .atvos-brand,
-  .login .container,
-  .login .container-2,
-  .login .div-wrapper {
+  .login .login-header,
+  .login .form-group,
+  .login .submit-button-wrapper {
     width: calc(100% - 32px);
     max-width: none;
     margin-left: 16px;
@@ -404,8 +404,8 @@
     padding: 0 24px;
   }
 
-  .login .email-input,
-  .login .password-input {
+  .login .email-input-group,
+  .login .password-input-group {
     width: 100%;
     max-width: none;
   }
@@ -415,7 +415,7 @@
     right: 12px;
   }
 
-  .login .link {
+  .login .forgot-password-link {
     left: auto;
     right: 0;
   }
