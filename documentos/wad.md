@@ -2240,15 +2240,15 @@ No segundo eixo, o mercado global de farm management software foi estimado em US
 
 No Brasil, a atratividade do mercado comprador é reforçada pelo peso econômico do agronegócio e pelo aumento dos recursos públicos destinados ao setor. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial (Governo Federal, 2025). Para a aplicação proposta, esse cenário indica um mercado com capacidade de investimento em eficiência operacional, rastreabilidade, integração de dados e gestão de relacionamento com fornecedores e parceiros estratégicos. Assim, a solução responde a uma dor recorrente de um setor capitalizado, regulado e dependente de dados.
 
-**Tendências de mercado**
+### 6.2.3 Tendências de Mercado
 
-A primeira tendência é a consolidação de dados como ativo operacional. Salesforce posiciona CRM moderno como plataforma capaz de reunir, entender e acionar dados “de qualquer fonte”, combinando analytics, conectividade, automação de fluxo e segurança. Isso fortalece a lógica da aplicação da Atvos: sair da fragmentação em planilhas e migrar para uma base viva, pesquisável e auditável. 
+A primeira tendência identificada é a consolidação de dados como ativo operacional. Plataformas corporativas modernas passaram a reunir dados de diferentes fontes, aplicar analytics, automatizar fluxos e reforçar segurança, como observado em soluções de CRM e dados da Salesforce (Salesforce, 2026). Para a aplicação da Atvos, isso sustenta a migração de planilhas e bases dispersas para uma plataforma web pesquisável, integrada e auditável.
 
-A segunda tendência é a convergência entre CRM, ERP, IA e operação de campo. A Microsoft apresenta o Dynamics 365 como conjunto de aplicações para vendas, atendimento, field service, finanças e supply chain, com agentes de IA e geração de insights para acelerar decisões e automatizar tarefas. Em paralelo, SAP mostra que, no agronegócio, as prioridades passam por engajamento com growers, gestão contratual, rastreabilidade, inteligência de risco, desempenho de fornecedores e visibilidade operacional ponta a ponta. 
+A segunda tendência é a convergência entre CRM, ERP, inteligência artificial e operação de campo. Soluções corporativas como Dynamics 365 integram vendas, atendimento, field service, finanças e cadeia de suprimentos, indicando que empresas buscam menos sistemas isolados e mais processos conectados (Microsoft, 2026). No agronegócio, a SAP também aponta crescimento de soluções voltadas a relacionamento com produtores, contratos, rastreabilidade, gestão de risco e visibilidade operacional (SAP, 2026).
 
-A terceira tendência é ESG com dados verificáveis. SAP destaca agribusiness solutions voltadas a cadeias transparentes, resilientes e sustentáveis, com dashboards de ESG e carbon management. No contexto brasileiro, a própria Atvos comunica sua atuação em CBIOs e energia renovável, o que reforça a necessidade de bases cadastrais confiáveis e trilhas de relacionamento bem documentadas. 
+A terceira tendência é o avanço de ESG com dados verificáveis. A SAP destaca dashboards de ESG, gestão de carbono e cadeias agrícolas transparentes, enquanto a Atvos comunica atuação em energia renovável, CBIOs e transição energética (SAP, 2026; Atvos, 2025). Isso reforça a importância de cadastros confiáveis, histórico de interações e trilhas de auditoria.
 
-A quarta tendência é a intensificação da agenda bioenergética. A elevação da mistura obrigatória de biocombustíveis e a diversificação de matérias-primas para etanol ampliam a complexidade do setor e valorizam sistemas capazes de organizar contratos, fornecedores, parceiros e evidências operacionais com maior velocidade e qualidade. Nesse cenário, a aplicação proposta conversa diretamente com o que o mercado mais precisa: menos dispersão, mais rastreabilidade e decisões com base em dados. 
+A quarta tendência é a intensificação da agenda bioenergética. A elevação das misturas obrigatórias para E30 e B15 aumenta a relevância dos biocombustíveis e amplia a complexidade do setor (Governo Federal, 2025). Nesse cenário, concluiu-se que sistemas capazes de organizar fornecedores, parceiros, contratos, aprovações e evidências operacionais tendem a ganhar adoção por reduzirem dispersão e apoiarem decisões baseadas em dados.
 
 ## 6.3 Análise da Concorrência
 
@@ -2366,7 +2366,13 @@ Grand View Research. (2025b). Farm management software market size, share & tren
 
 Governo Federal. (2025). Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026
 
-Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.html
+
+Microsoft. (2026). Dynamics 365 products. https://www.microsoft.com/en-us/dynamics-365/products
+
+Salesforce. (2026). Agentforce 360 Platform. https://www.salesforce.com/platform/
+
+SAP. (2026). Agribusiness industry software. https://www.sap.com/industries/agribusiness.html
 
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
