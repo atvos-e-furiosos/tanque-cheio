@@ -2222,13 +2222,15 @@ Concluiu-se que os objetivos estratégicos do projeto são elevar a eficiência 
 
 ## 6.2 Análise de Mercado
 
-**Visão geral do setor**
+### 6.2.1 Visão Geral do Setor
 
-A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No lado setorial, a Atvos atua em um segmento estratégico para a economia brasileira e para a agenda de descarbonização: a empresa opera com etanol, açúcar, energia elétrica e CBIOs, tem operações em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, capacidade de produzir 3,3 bilhões de litros de etanol e de cogeração de 4,2 mil GWh, além de se posicionar como uma das maiores emissoras de CBIOs do país. 
+A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No contexto da Atvos, esse setor envolve uma cadeia produtiva de grande escala, com produção de etanol, açúcar, energia elétrica e CBIOs, além de relacionamento contínuo com parceiros agrícolas, fornecedores e proprietários de terra. A empresa opera em quatro estados, oito unidades agroindustriais e três escritórios, com capacidade de produzir 3,3 bilhões de litros de etanol por safra, gerar 4,2 mil GWh de energia elétrica limpa ao ano e emitir mais de 4 milhões de créditos de descarbonização por safra.
 
-No lado econômico, o ambiente continua robusto. O governo federal anunciou R$ 516,2 bilhões para a agricultura empresarial no Plano Safra 2025/2026, com destaque para financiamento de custeio, comercialização e infraestrutura produtiva. Esse volume reforça a capacidade de investimento do agro e sustenta a tese de digitalização de processos críticos. 
+Do ponto de vista econômico, observou-se ambiente favorável à modernização do agronegócio. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial, reforçando crédito para custeio, comercialização e infraestrutura produtiva. Esse cenário amplia a necessidade de soluções digitais capazes de dar suporte a operações maiores, integradas e dependentes de informações confiáveis.
 
-No lado regulatório e tecnológico, a pressão por governança cresceu. A ANPD publicou guia orientativo para esclarecer papéis de controlador, operador e encarregado, o que reforça a necessidade de sistemas que tratem dados pessoais com estrutura, responsabilidade e rastreabilidade. No setor de combustíveis, a decisão de elevar a mistura obrigatória para E30 e B15 a partir de 1º de agosto de 2025 ampliou a relevância do ecossistema bioenergético. Somado a isso, o clima segue sendo fator de risco operacional relevante, como indicam quedas de produtividade e ATR observadas no Centro-Sul. 
+No aspecto tecnológico, identificou-se uma transição do uso básico de ferramentas digitais para sistemas integrados de gestão, dashboards, bancos de dados centralizados e fluxos automatizados. Para a aplicação proposta, essa tendência justifica a substituição de planilhas e bases dispersas por uma plataforma web com cadastro, consulta, aprovação, auditoria e indicadores.
+
+No campo regulatório, foi observado aumento da pressão por governança, rastreabilidade e proteção de dados. A LGPD e as orientações da ANPD reforçam responsabilidades no tratamento de dados pessoais. Além disso, misturas obrigatórias como E30 e B15 fortalecem o ecossistema bioenergético, tornando mais relevante a gestão eficiente de fornecedores, parceiros e informações operacionais.
 
 **Tamanho e crescimento do mercado**
 
@@ -2354,6 +2356,14 @@ _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futu
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
+Atvos. (2025). Relatório anual 2024/2025. https://relatorioanual2024-2025.atvos.com/
+
+Autoridade Nacional de Proteção de Dados. (2021). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Governo Federal. https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf
+
+Governo Federal. (2025). Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026
+
+Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
 Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
@@ -2365,7 +2375,7 @@ g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 b
 g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
 PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
-. <br>
+.
 
 Reuters. (2025, 25 de junho). Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters. https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/
 
