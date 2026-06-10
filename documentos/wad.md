@@ -707,7 +707,12 @@
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-_Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário._
+<div align="center">
+  <sub>Imagem 8 - Diagrama de Arquitetura da Solução - ATVOS</sub>
+  <img src="assets/diagrama de arquitetura de soluçao.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -1366,15 +1371,13 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
 
-Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
+Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
-### Fluxo 1: Cadastro de Fornecedor 
-
----
+### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
-  <img src="assets/wireframes/fluxo.1.png">
+  <sub>Imagem 19 - Fluxo de login</sub>
+  <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1382,15 +1385,15 @@ Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz
 
 ---
 
-No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um *pop-up* aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído. 
+O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
 
-### Fluxo 2: Consulta de Dados
+. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
----
+### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 20 - Fluxo de consulta de cadastros</sub>
-  <img src="assets/wireframes/fluxo.2.png">
+  <sub>Imagem 20 - Notificações </sub>
+  <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1398,15 +1401,15 @@ No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Es
 
 ---
 
-O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de consultar os dados presentes no banco da plataforma. Esta também é uma funcionalidade universal, sendo de livre acesso à todos os usuários independentemente do seu tipo. O fluxo é composto por três telas diferentes, sendo elas: tela inicial (tela 01), tela de busca e resultados (tela 03) e a tela de dados cadastrais (4). O usuário inicialmente deve clicar no campo "Consultar" posicionado ao lado do campo "Cadastrar", assim carregará a tela de busca onde poderá inserir o nome ou o CPF/CNPJ do parceiro/fornecedor que deseja consultar. Ao localizá-lo, a tela com suas informações será carregada após ser clicado, ela possui informações essenciais do contrato, havendo a possibilidade de carregar informações adicionais por meio do botão "Expandir".
+O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
 
-### Fluxo 3: Alteração de Cadastro
+Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
 
----
+### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/fluxo.3.png">
+  <sub>Imagem 21 - Cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1414,31 +1417,463 @@ O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de con
 
 ---
 
-O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um *pop-up* indicando que a solicitação foi criada efetivamente, se for o caso. 
+O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
+
+### Fluxo 4: Consulta de Contrato
+
+<div align="center">
+  <sub>Imagem 22 - Consulta de cadastros</sub>
+  <img src="assets/wireframes/Consultar.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
+
+### Fluxo 5: Editar Cadastro
+
+<div align="center">
+  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+
+Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+
+Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+ 
+### Fluxo 6: Visualizar Histórico
+
+<div align="center">
+  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+
+Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+
+
+### Fluxo 7: Aprovar Edições
+
+<div align="center">
+  <sub>Imagem 25 - Aprovar Edições</sub>
+  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+
+Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+
+Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
+
+### Conclusão
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+#### Orientações de Uso do Guia de Estilos
+
+Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+
+Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+
+A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+
+O guia completo pode ser acessado pelo link:
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-_Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
+A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+
+Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+<div align="center">
+  <sub>Imagem 22 - Cores</sub><br>
+  <img src="../documentos/assets/Cores.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Cores Primárias
+
+As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+
+Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+
+Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+
+**Laranja Principal**
+
+* **HEX:** `#F6811A`
+* **RGB:** `rgb(246, 129, 26)`
+* **RGBA:** `rgba(246, 129, 26, 1)`
+
+Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+
+**Azul Atvos**
+
+* **HEX:** `#3F5B70`
+* **RGB:** `rgb(63, 91, 112)`
+* **RGBA:** `rgba(63, 91, 112, 1)`
+
+Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+
+---
+
+#### Cores Secundárias
+
+As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+
+Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+
+**Laranja Médio**
+
+* **HEX:** `#F18100`
+* **RGB:** `rgb(241, 129, 0)`
+* **RGBA:** `rgba(241, 129, 0, 1)`
+
+Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+
+**Laranja Claro**
+
+* **HEX:** `#FAA500`
+* **RGB:** `rgb(250, 165, 0)`
+* **RGBA:** `rgba(250, 165, 0, 1)`
+
+Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+
+---
+
+#### Cores de Feedback
+
+As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+
+**Cor de Sucesso**
+
+* **HEX:** `#96B400`
+
+Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+
+**Cor de Atenção**
+
+* **HEX:** `#FCCD00`
+
+Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+
+**Cor de Erro**
+
+* **HEX:** `#D64545`
+
+Aplicada em mensagens de falha, validações incorretas, campos inválidos e ações bloqueadas.
+
+---
+
+#### Cores Base
+
+As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+
+Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+
+**Branco**
+
+* **HEX:** `#FFFFFF`
+
+Utilizado em cards, cabeçalhos, formulários e superfícies principais.
+
+**Cinza Claro**
+
+* **HEX:** `#EEF1F2`
+
+Aplicado em sidebar, campos de entrada, estados neutros e áreas secundárias.
+
+**Cinza Página**
+
+* **HEX:** `#F4F6F8`
+
+Utilizado como fundo geral das telas do sistema.
+
+**Cinza de Tabela**
+
+* **HEX:** `#F7F9FA`
+
+Aplicado em cabeçalhos e rodapés de tabelas.
+
+**Cinza Escuro**
+
+* **HEX:** `#26343D`
+
+Responsável pelos títulos, textos principais e conteúdos prioritários.
+
+**Texto Suave**
+
+* **HEX:** `#8FA0AD`
+
+Empregado em legendas, placeholders, datas e informações secundárias.
+
+**Borda**
+
+* **HEX:** `#D8DFE3`
+
+Utilizada na delimitação visual de inputs, cards, divisores e componentes.
+
+---
+
+### Conclusão
+
+Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
-_Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
+A tipografia do sistema foi definida com o objetivo de garantir legibilidade, organização visual e consistência entre as diferentes telas da plataforma.
+
+Sua aplicação busca facilitar a leitura das informações, melhorar a compreensão dos conteúdos e reforçar a identidade visual adotada no sistema.
+
+Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-se pela utilização da família tipográfica **Poppins** no desenvolvimento da interface, devido à sua disponibilidade gratuita, facilidade de implementação e proximidade estética com a fonte oficial da marca.
+
+Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
+
+<div align="center">
+  <sub>Imagem 23 - Tipografia</sub><br>
+  <img src="../documentos/assets/Tipografia.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Fonte Principal — Poppins
+
+A fonte **Poppins** é utilizada em toda a interface do sistema, variando seus pesos tipográficos conforme a importância das informações e contribuindo para a construção de uma hierarquia visual clara e padronizada.
+
+* **Família tipográfica:** `Poppins`
+* **Fonte substituta da identidade Atvos:** `Campton`
+* **Fallback:** `sans-serif`
+
+---
+
+##### Aplicações Principais
+
+**Poppins Bold — 700**
+
+Utilizada em títulos de tela, indicadores principais, KPIs, títulos de cards e botões de maior destaque.
+
+**Poppins SemiBold — 600**
+
+Aplicada em labels de formulários, itens ativos, nomes em destaque e informações que exigem maior hierarquia visual.
+
+**Poppins Medium — 500**
+
+Utilizada em menus secundários, configurações e microinformações da interface.
+
+**Poppins Regular — 400**
+
+Aplicada em textos gerais, conteúdos de tabelas, valores de campos e informações corridas do sistema.
+
+---
+
+##### Hierarquia Tipográfica
+
+| Elemento            |           Peso | Tamanho | Aplicação                                 |
+| ------------------- | -------------: | ------: | ----------------------------------------- |
+| KPI — número grande |     Bold — 700 |    28px | Indicadores e métricas principais         |
+| Título de tela      |     Bold — 700 |    22px | Cabeçalhos principais                     |
+| Título de card      |     Bold — 700 |    17px | Estrutura interna de cards                |
+| Corpo do texto      |  Regular — 400 |    13px | Conteúdo geral e textos informativos      |
+| Label de campo      | SemiBold — 600 |    12px | Campos de formulário                      |
+| Caption / Data      |  Regular — 400 |    11px | Informações secundárias, datas e legendas |
+| Microtexto          |   Medium — 500 |    10px | Logo, cargos e conteúdos reduzidos        |
+| Botões              |     Bold — 700 |    13px | Chamadas de ação                          |
+
+---
+
+#### Conclusão
+
+A definição tipográfica foi estruturada para criar uma hierarquia visual consistente entre os diferentes níveis de informação do sistema.
+
+Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a navegação pela interface fica mais intuitiva para o usuário.
+
 
 ### 3.4.3 Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+#### Ícones
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+Os ícones foram usados para deixar o sistema mais fácil de entender e navegar.
+
+Eles ajudam o usuário a reconhecer rapidamente ações, menus, status e informações importantes da interface.
+
+A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, sem preenchimento e com traço fino.
+
+**Biblioteca:** lucide-react
+**Estilo:** outline
+**Stroke:** 2px
+**Cor principal:** Azul Atvos `#3F5B70`
+
+<div align="center">
+  <sub>Imagem 24 - Ícones</sub><br>
+  <img src="../documentos/assets/Icones.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+##### Navegação
+
+Usados na barra lateral do sistema.
+
+| Ícone         | Uso            |
+| ------------- | -------------- |
+| Home          | Página inicial |
+| ClipboardList | Cadastro       |
+| Search        | Consultas      |
+| User          | Perfil         |
+| Settings      | Configurações  |
+| LogOut        | Sair           |
+
+##### Header e ações gerais
+
+Usados na barra superior e em ações comuns da interface.
+
+| Ícone        | Uso                    |
+| ------------ | ---------------------- |
+| Bell         | Notificações           |
+| ChevronDown  | Abrir menu             |
+| ChevronLeft  | Voltar                 |
+| ChevronRight | Avançar                |
+| ArrowUpRight | Acessar página ou ação |
+| UserPlus     | Novo cadastro          |
+
+##### Formulários e dados
+
+Usados para representar campos e informações do cadastro.
+
+| Ícone     | Uso                |
+| --------- | ------------------ |
+| Check     | Confirmação        |
+| XCircle   | Erro ou reprovação |
+| Tag       | Tipo de cadastro   |
+| Building2 | Dados da empresa   |
+| Phone     | Telefone           |
+| FileText  | Documentação       |
+| MapPin    | Localização        |
+| Globe     | Portal             |
+| Mail      | E-mail             |
+| Filter    | Filtros            |
+
+##### Ações
+
+Usados para indicar funções que o usuário pode executar.
+
+| Ícone     | Uso                 |
+| --------- | ------------------- |
+| Download  | Baixar ou exportar  |
+| Plus      | Adicionar           |
+| History   | Histórico           |
+| RefreshCw | Atualizar ou limpar |
+| Edit3     | Editar              |
+| Send      | Enviar solicitação  |
+
+##### Status
+
+Usados para mostrar o estado de uma informação.
+
+| Ícone         | Uso                    |
+| ------------- | ---------------------- |
+| CheckCircle2  | Concluído ou aprovado  |
+| AlertCircle   | Pendente ou em análise |
+| AlertTriangle | Alerta                 |
+
+##### Outros ícones
+
+Usados em partes específicas do sistema.
+
+| Ícone      | Uso                                 |
+| ---------- | ----------------------------------- |
+| Users      | Usuários, parceiros ou fornecedores |
+| TrendingUp | Indicadores de crescimento          |
+| FileCheck  | Documento aprovado                  |
+| Clock      | Tempo ou movimentação recente       |
+| Landmark   | Fazenda ou instituição              |
+| Maximize2  | Expandir visualização               |
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-_posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
+Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
+
+As telas demonstram os principais fluxos de uso do sistema, desde o acesso inicial até o cadastro, consulta e acompanhamento de solicitações.
+
+### Telas demonstrativas do protótipo
+
+Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
+
+<div align="center">
+  <sub>Imagem 25 - Tela de login</sub><br>
+  <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+Essas telas seguem uma estrutura visual consistente, com barra lateral de navegação, cabeçalho superior, cards, tabelas, botões, campos de formulário e badges de status. A interface utiliza as cores institucionais da Atvos, com destaque para o laranja nas ações principais e o azul Atvos em elementos estruturais, como menus e cabeçalhos de seções.
+
+Durante a validação com o parceiro, o design foi aprovado principalmente por apresentar uma interface mais limpa, organizada e estruturada por cards, facilitando a leitura das informações e a navegação pelo sistema. O parceiro também demonstrou aprovação em relação às cores utilizadas e ao estilo visual da solução. No entanto, foram solicitados alguns ajustes referentes ao sistema de cadastros, que serão considerados e atendidos na próxima sprint.
+
+### Link para o protótipo completo
+
+O protótipo completo pode ser acessado publicamente pelo link abaixo:
+
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
@@ -2155,8 +2590,6 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - Testes de integração com Jest + Supertest cobrindo fluxos de aprovação, contratos, login, fornecedor e dashboard.
 - Estrutura de configuração via variáveis de ambiente (`.env`).
 
----
-
 ### (b) O que não foi concluído
 
 &emsp;Ao fim da Sprint 3, os seguintes itens planejados não foram entregues:
@@ -2167,17 +2600,13 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - **RF024 — Relatórios exportáveis:** o endpoint de relatório existe como estrutura, mas a exportação em PDF ou Excel não foi implementada.
 - **Frontend integrado:** as views EJS cobrem apenas fluxos de contratos, fornecedores, parceiros e usuários de forma parcial; não há interface para aprovações, dashboard, auditoria ou notificações.
 
----
-
 ### (c) Dificuldades técnicas enfrentadas
 
-_A ser preenchido._
-
----
+A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar a continuação das entregas depois do código.
 
 ### (d) Próximos passos
 
-_A ser preenchido._
+Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
