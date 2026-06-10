@@ -2624,6 +2624,10 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ### 5.1.3. Testes de Integração de Endpoints
 
+&emsp;Esta seção apresenta os testes de integração dos principais endpoints da aplicação.
+
+&emsp;Cada endpoint possui quatro testes diferentes, cada um cobrindo um cenário obrigatório entre sucesso(200/201), falha de validação(400/422), violação da regra de negócio (409) e recurso não encontrado (404). Os identificadores dos casos de teste são condizentes com a matriz de rastreabilidade da plataforma, estabelecendo rastreabilidade completa entre os testes e os requisitos do sistema.
+
 ## POST `/usuarios`
 
 &emsp;Este endpoint tem como objetivo criar um novo usuário para a plataforma. Em caso de sucesso, o código `201 Created` é retornado, indicando que o usuário foi criado e está no banco de dados. Os  cenários abrangem o sucesso, falhas de validação de email e violações da regra de negócio. As regras de negócio RN02 e RN04 são as seguidas pelo endpoint.
@@ -3767,6 +3771,10 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 - **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
 - **RN Relacionada:** RN08
 - **RF Relacionado:** RF026
+
+---
+
+&emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
 
 
 ## 5.2. Testes de usabilidade (sprint 5)
