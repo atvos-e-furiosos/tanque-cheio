@@ -7,21 +7,31 @@ function validarId(id: number): void {
   }
 }
 
+async function validarUnicidade(
+  tipo: EntidadeTipo,
+  chave: 'cpf' | 'cnpj',
+  valor: unknown,
+): Promise<void> {
+  if (!valor) {
+    return;
+  }
+
+  const records = await EntidadeRepository.listar(tipo, { [chave]: valor });
+  if (records.length > 0) {
+    throw new ConflictError(`${tipo} já cadastrado com o ${chave.toUpperCase()} informado`);
+  }
+}
+
 export const EntidadeService = {
   async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
     if (typeof dados.nome !== 'string' || dados.nome.trim().length === 0) {
       throw new ValidationError('nome é obrigatório');
     }
 
-    if (dados.cpf) {
-      const records = await EntidadeRepository.listar(tipo, { cpf: dados.cpf });
-      if (records.length > 0) throw new ConflictError(`${tipo} já cadastrado com o CPF informado`);
-    }
-    
-    if (dados.cnpj) {
-      const records = await EntidadeRepository.listar(tipo, { cnpj: dados.cnpj });
-      if (records.length > 0) throw new ConflictError(`${tipo} já cadastrado com o CNPJ informado`);
-    }
+    await Promise.all([
+      validarUnicidade(tipo, 'cpf', dados.cpf),
+      validarUnicidade(tipo, 'cnpj', dados.cnpj),
+    ]);
 
     try {
       return await EntidadeRepository.cadastrar(tipo, dados);
