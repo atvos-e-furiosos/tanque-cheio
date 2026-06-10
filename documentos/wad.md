@@ -2191,12 +2191,49 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-_Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:_
+### 5.1.1. Estratégia de Testes
 
-- **_White-box_** _— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação)._
-- **_Black-box_** _— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna._
+#### Separação por camada
 
-_Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
+A estratégia de testes adota uma pirâmide de três camadas alinhada à arquitetura do projeto: **Repository → Service → Controller**.
+
+**Camada Service — caixa-branca (testes unitários)**
+
+A camada Service concentra toda a lógica de negócio: validações de entrada, controle de perfis autorizados, verificações de estado de entidades e coordenação transacional. Por isso, é testada via testes unitários de caixa-branca — o código interno é conhecido e cada ramificação de decisão é exercitada diretamente. O isolamento é garantido por injeção de dependência via construtor: `new AprovacaoService(repository)` permite substituir o repositório real por um dublê `jest.fn()` sem qualquer alteração no código de produção.
+
+**Camada Controller — caixa-preta (testes de integração)**
+
+A camada Controller é responsável exclusivamente pelo contrato HTTP: deserialização do payload, extração de headers, delegação ao Service e serialização da resposta. É testada como caixa-preta via **Supertest**, que despacha requisições HTTP reais contra a instância `app` sem levantar um servidor em porta de rede. O teste valida apenas o comportamento observável pelo cliente (status code, corpo da resposta) sem pressupor detalhes de implementação interna. O isolamento entre testes é garantido por `TRUNCATE ... RESTART IDENTITY` executado no `beforeEach` de cada suíte.
+
+**Camada Repository — opcional**
+
+Testes sobre o Repository são reservados para queries com lógica não trivial — filtros compostos, agrupamentos ou cálculos em SQL. Operações CRUD simples que apenas repassam parâmetros ao driver não são testadas isoladamente, pois já são exercitadas pelos testes de integração do Controller.
+
+---
+
+#### Padrão AAA (Arrange, Act, Assert)
+
+Todos os casos de teste, unitários ou de integração, seguem o padrão **AAA**:
+
+- **Arrange** — configuração do estado inicial: instanciação do objeto sob teste, definição dos retornos dos dublês (`mockResolvedValue`, `mockRejectedValue`) e inserção de fixtures no banco quando aplicável.
+- **Act** — execução da operação: chamada direta ao método do Service ou disparo da requisição HTTP via Supertest.
+- **Assert** — verificação do resultado: status code, corpo da resposta, estado persistido no banco ou exceção lançada (`rejects.toMatchObject`).
+
+O padrão é reforçado pela opção `clearMocks: true` no `jest.config.ts`, que reinicia o estado de todos os dublês entre casos automaticamente.
+
+---
+
+#### Determinismo e isolamento
+
+Os testes foram projetados para produzir o mesmo resultado independentemente de qualquer fator externo.
+
+**Independência de ordem de execução.** Cada caso de teste configura seu próprio estado via `beforeEach`, nunca dependendo de estado deixado por outro teste. Os testes de integração executam `TRUNCATE ... RESTART IDENTITY CASCADE` antes de cada caso, zerando dados e sequências de ID do banco.
+
+**Independência do relógio do sistema.** Nenhum teste acopla sua assertion a um valor absoluto de timestamp ou `Date.now()`. Campos de data são verificados apenas quanto à presença (`toBeDefined()`) ou comparados a valores inseridos pelo próprio teste.
+
+**Ausência de dependências de rede.** Na camada Service, o repositório é inteiramente substituído por dublês Jest, eliminando qualquer acesso ao banco ou a serviços externos. Os testes de integração utilizam exclusivamente o banco PostgreSQL do ambiente de desenvolvimento, sem dependência de APIs de terceiros.
+
+**Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
