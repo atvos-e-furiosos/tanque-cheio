@@ -2198,6 +2198,109 @@ _Liste e descreva os testes automatizados dos endpoints criados e planejados par
 
 _Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
 
+### 5.1.4. Evidências de Execução
+
+**Tabela de Mapeamento CT -> RN -> RF**
+
+| CT | Descrição | RN | RF | Endpoint | Status |
+|---|---|---|---|---|---|
+| CT-EP-001 | Criação de usuário com dados válidos e status inicial pendente | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-002 | Tentativa de criar usuário sem campo obrigatório `email` | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-003 | Tentativa de criar usuário com e-mail em formato inválido | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-004 | Tentativa de criar usuário com e-mail já cadastrado | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-001 | Listagem de parceiros com usuário autenticado | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-002 | Tentativa de listar parceiros sem token | RN03 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar parceiros | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-004 | Consulta de parceiros sem registros disponíveis | RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-001 | Criação de parceiro com dados válidos | RN06, RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-002 | Tentativa de criar parceiro sem campo obrigatório `nome` | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-003 | Tentativa de criar parceiro com CPF/CNPJ duplicado | RN06 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-004 | Tentativa de criar parceiro com responsável inexistente | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-001 | Atualização de parceiro cadastrado | RN07, RN10 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar parceiro com ID inválido | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar parceiro para CPF/CNPJ duplicado | RN06, RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar parceiro inexistente | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de parceiro | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir parceiro com ID inválido | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir parceiro | RN08 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir parceiro inexistente | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-001 | Listagem de fornecedores com usuário autenticado | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de listar fornecedores sem token | RN03 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar fornecedores | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-004 | Consulta de fornecedores sem registros disponíveis | RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-001 | Criação de fornecedor com dados válidos | RN06, RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de criar fornecedor sem `nome` | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-003 | Tentativa de criar fornecedor com CNPJ duplicado | RN06 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-004 | Tentativa de criar fornecedor com responsável inexistente | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-001 | Atualização de fornecedor cadastrado | RN07, RN10 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar fornecedor com ID inválido | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar fornecedor para CNPJ duplicado | RN06, RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar fornecedor inexistente | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir fornecedor com ID inválido | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir fornecedor | RN08 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir fornecedor inexistente | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-001 | Registro de interação vinculada a fornecedor | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-002 | Tentativa de registrar interação com `entidadeId` inválido | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta registrar interação | RN03, RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-004 | Tentativa de registrar interação para entidade inexistente | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-001 | Consulta do histórico de interações em ordem decrescente | RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-002 | Tentativa de consultar histórico com `entidadeId` inválido | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar histórico | RN03, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-004 | Consulta de histórico para entidade inexistente | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-001 | Consulta de eventos de auditoria gerados por operações críticas | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-002 | Consulta de auditoria com filtros inválidos | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar auditoria | RN03, RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-004 | Consulta de auditoria para entidade inexistente | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-001 | Consulta dos KPIs do dashboard por usuário autorizado | RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-002 | Consulta de KPIs sem headers obrigatórios de usuário | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-003 | Perfil não autorizado tenta acessar dashboard | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-004 | Consulta de dashboard com usuário inexistente nos headers | RN03 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-001 | Listagem de solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-002 | Listagem de aprovações com filtro de status inválido | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta listar aprovações | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-004 | Listagem sem solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-001 | Consulta de relatório agregado das entidades ativas | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-002 | Consulta de relatórios com filtros inválidos | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar relatórios | RN03, RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-004 | Consulta de relatório sem dados disponíveis | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-001 | Exportação de relatório no formato solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-002 | Exportação com formato ausente ou inválido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-003 | Tentativa de exportar tipo de relatório não permitido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-004 | Exportação sem dados para o tipo solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-001 | Criação de notificação válida para destinatário | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-002 | Tentativa de criar notificação com destinatário inválido | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-003 | Tentativa de criar notificação para fluxo já encerrado | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-004 | Tentativa de criar notificação para destinatário inexistente | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-001 | Login com credenciais válidas | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-002 | Tentativa de login com e-mail inválido e senha vazia | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-003 | Tentativa de login com senha incorreta | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-004 | Tentativa de login com e-mail não cadastrado | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-001 | Validação de token JWT válido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-002 | Requisição de validação sem token | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-003 | Tentativa de validar token inválido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-004 | Token válido referencia usuário inexistente | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-001 | Atualização de produção por usuário autorizado | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar o campo `id` no payload | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-003 | Usuário visitante tenta atualizar produção | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar produção inexistente | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-001 | Criação de contrato com dados válidos | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN02 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN03 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-001 | Exclusão lógica de contrato | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de excluir contrato com ID de fornecedor inválido | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de excluir contrato já excluído logicamente | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de excluir contrato inexistente para o fornecedor | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+
+---
+
+&emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
