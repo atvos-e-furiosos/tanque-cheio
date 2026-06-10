@@ -18,7 +18,8 @@ import path from 'path';
 import aprovacaoRoutes from './routes/aprovacao.routes';
 import auditoriaRoutes from './routes/auditoria.routes';
 import atualizaproducaoRoutes from './routes/atualizaproducao.routes';
-import contratoRoutes from './routes/contrato.routes';
+import contratoApiRoutes from './routes/contrato.api.routes';
+import contratoWebRoutes from './routes/contrato.web.routes';
 import dashboardRoutes from './routes/dashboard.routes';
 import entidadeRoutes from './routes/entidade.routes';
 import interacaoRoutes from './routes/alteracao.routes';
@@ -28,6 +29,7 @@ import relatorioRoutes from './routes/relatorio.routes';
 import userRoutes from './routes/user.routes';
 import validacaoRoutes from './routes/validacao.routes';
 import { errorHandler } from './helpers/error.handler';
+import { optionalAuth, requireAuth } from './middlewares/auth.middleware';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
@@ -40,11 +42,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'views', 'public')));
 
-app.get('/', (_req, res) => {
+app.use(optionalAuth);
+app.use(loginRoutes);
+
+app.get('/', requireAuth, (_req, res) => {
   res.render('home');
 });
 
-app.use(loginRoutes);
+app.use(requireAuth);
 app.use(userRoutes);
 app.use(entidadeRoutes);
 app.use(interacaoRoutes);
@@ -53,7 +58,8 @@ app.use(dashboardRoutes);
 app.use(aprovacaoRoutes);
 app.use(relatorioRoutes);
 app.use(notificacaoRoutes);
-app.use(contratoRoutes);
+app.use(contratoWebRoutes);
+app.use(contratoApiRoutes);
 app.use(atualizaproducaoRoutes);
 app.use(validacaoRoutes);
 app.use(errorHandler);

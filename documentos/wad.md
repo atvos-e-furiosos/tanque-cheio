@@ -2046,10 +2046,10 @@ Os endpoints, caracterizados como sub-recursos mapeados por URLs específicas, o
 
 | Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
 |:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `GET` | `/fornecedor/:id/contrato` | Não obrigatório. | Não aplicável. | Retorna contrato ativo vinculado ao fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato deve estar vigente e não removido logicamente. |
-| `POST` | `/fornecedor/:id/contrato` | `Content-Type: application/json` | `descricao`<br>`valor`<br>`data_inicio`<br>`data_fim` | Cria contrato e associa ao fornecedor informado. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN02`: descrição é obrigatória.<br>`RN03`: valor deve ser maior que zero.<br>`RN04`: data final deve ser posterior à inicial. |
-| `PATCH` | `/fornecedor/:id/contrato` | `Content-Type: application/json` | Campos contratuais editáveis, como `valor` e `data_fim`. | Atualiza contrato ativo do fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato alterado deve estar ativo.<br>`RN04`: alteração de vigência deve manter conformidade temporal. |
-| `DELETE` | `/fornecedor/:id/contrato` | Não obrigatório. | Não aplicável. | Marca contrato como removido logicamente. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato removido deve existir e estar associado à entidade.<br>`RN08`: exclusão é lógica para preservar histórico contratual. |
+| `GET` | `/api/fornecedores/:id/contrato` | Não obrigatório. | Não aplicável. | Retorna contrato ativo vinculado ao fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato deve estar vigente e não removido logicamente. |
+| `POST` | `/api/fornecedores/:id/contrato` | `Content-Type: application/json` | `descricao`<br>`valor`<br>`data_inicio`<br>`data_fim` | Cria contrato e associa ao fornecedor informado. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN02`: descrição é obrigatória.<br>`RN03`: valor deve ser maior que zero.<br>`RN04`: data final deve ser posterior à inicial. |
+| `PATCH` | `/api/fornecedores/:id/contrato` | `Content-Type: application/json` | Campos contratuais editáveis, como `valor` e `data_fim`. | Atualiza contrato ativo do fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato alterado deve estar ativo.<br>`RN04`: alteração de vigência deve manter conformidade temporal. |
+| `DELETE` | `/api/fornecedores/:id/contrato` | Não obrigatório. | Não aplicável. | Marca contrato como removido logicamente. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato removido deve existir e estar associado à entidade.<br>`RN08`: exclusão é lógica para preservar histórico contratual. |
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
 ### 3.8.1. Autenticação
@@ -2212,58 +2212,137 @@ _Posicione aqui o relatório dos testes SUS realizados._
 
 ## 6.1 Resumo Executivo
 
-_Preencher com até 300 palavras, sem necessidade de fonte_
+A oportunidade de mercado do projeto nasce de um problema operacional muito concreto: na Atvos, informações de parceiros, fornecedores e proprietários de terra ainda circulam em planilhas, arquivos dispersos e bases descentralizadas, o que dificulta a consolidação da visão gerencial, aumenta o risco de inconsistências e torna a tomada de decisão mais lenta. A aplicação proposta responde exatamente a esse gargalo ao criar um ambiente web único para cadastro, consulta, busca e atualização de registros, com dashboards dedicados, autenticação, histórico de interações, trilha de auditoria e fluxos de aprovação. 
 
-_Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos._
+O momento de mercado é favorável. O agronegócio brasileiro segue recebendo forte estímulo público, como mostra o Plano Safra 2025/2026 com R$ 516,2 bilhões para a agricultura empresarial, enquanto o setor sucroenergético ganha importância adicional no contexto de transição energética e expansão do uso de biocombustíveis. Ao mesmo tempo, cresce a demanda por sistemas que unifiquem dados, reduzam dependência de controles manuais e deem suporte a compliance, rastreabilidade e decisões em tempo real. 
+
+O principal diferencial competitivo da aplicação está em sua especialização. Em vez de replicar um CRM genérico, a solução foi desenhada para a rotina real de relacionamento agrícola e gestão de fornecedores do setor bioenergético, com campos, fluxos e métricas aderentes ao contexto da Estratégia de Terras e da operação da Atvos. Isso reduz fricção de adoção, simplifica treinamento e aumenta a utilidade prática para coordenadores e gestores. 
+
+Estratégicamente, o projeto pretende alcançar quatro objetivos: centralizar a base operacional, elevar a confiabilidade dos dados, acelerar a resposta gerencial e construir uma fundação digital sobre a qual a empresa possa evoluir para análises mais avançadas, relatórios executivos e, futuramente, recursos apoiados por inteligência artificial. 
 
 ## 6.2 Análise de Mercado
 
-_a) Visão Geral do Setor (até 250 palavras)_
-_Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis._
+**Visão geral do setor**
 
-_b) Tamanho e Crescimento do Mercado (até 250 palavras)_
-_Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis._
+A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No lado setorial, a Atvos atua em um segmento estratégico para a economia brasileira e para a agenda de descarbonização: a empresa opera com etanol, açúcar, energia elétrica e CBIOs, tem operações em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, capacidade de produzir 3,3 bilhões de litros de etanol e de cogeração de 4,2 mil GWh, além de se posicionar como uma das maiores emissoras de CBIOs do país. 
 
-_c) Tendências de Mercado (até 300 palavras)_
-_Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis._
+No lado econômico, o ambiente continua robusto. O governo federal anunciou R$ 516,2 bilhões para a agricultura empresarial no Plano Safra 2025/2026, com destaque para financiamento de custeio, comercialização e infraestrutura produtiva. Esse volume reforça a capacidade de investimento do agro e sustenta a tese de digitalização de processos críticos. 
+
+No lado regulatório e tecnológico, a pressão por governança cresceu. A ANPD publicou guia orientativo para esclarecer papéis de controlador, operador e encarregado, o que reforça a necessidade de sistemas que tratem dados pessoais com estrutura, responsabilidade e rastreabilidade. No setor de combustíveis, a decisão de elevar a mistura obrigatória para E30 e B15 a partir de 1º de agosto de 2025 ampliou a relevância do ecossistema bioenergético. Somado a isso, o clima segue sendo fator de risco operacional relevante, como indicam quedas de produtividade e ATR observadas no Centro-Sul. 
+
+**Tamanho e crescimento do mercado**
+
+Pelo ângulo de software corporativo, o mercado endereçável é expressivo e crescente. O mercado global de CRM foi avaliado em US$ 73,40 bilhões em 2024 e deve atingir US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030 (Grand View Research, 2025a). Nesse mesmo mercado, grandes empresas responderam por 59,9% da participação em 2024, e soluções em nuvem lideraram a implantação com 58,2% de share. Isso é particularmente relevante para a aplicação da Atvos, que nasce com lógica B2B, foco enterprise e entrega web centralizada. 
+
+Pelo ângulo vertical do agro digital, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para chegar a US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030. O relatório inclui o Brasil no recorte geográfico e aponta crescimento impulsionado por computação em nuvem, gestão em tempo real e integração com dados de campo. 
+
+No Brasil, a atratividade do mercado comprador é reforçada pelo próprio peso do agro. O Plano Safra 2025/2026 elevou os recursos para a agricultura empresarial ao maior patamar da série recente. Para uma solução como esta, isso significa um ambiente em que grandes grupos agroindustriais têm incentivo para investir em eficiência operacional, rastreabilidade e gestão integrada de relacionamento com fornecedores e parceiros estratégicos. Em outras palavras, a aplicação não atende um nicho marginal; ela responde a uma dor recorrente de um setor capitalizado, regulado e cada vez mais dependente de dados.
+
+**Tendências de mercado**
+
+A primeira tendência é a consolidação de dados como ativo operacional. Salesforce posiciona CRM moderno como plataforma capaz de reunir, entender e acionar dados “de qualquer fonte”, combinando analytics, conectividade, automação de fluxo e segurança. Isso fortalece a lógica da aplicação da Atvos: sair da fragmentação em planilhas e migrar para uma base viva, pesquisável e auditável. 
+
+A segunda tendência é a convergência entre CRM, ERP, IA e operação de campo. A Microsoft apresenta o Dynamics 365 como conjunto de aplicações para vendas, atendimento, field service, finanças e supply chain, com agentes de IA e geração de insights para acelerar decisões e automatizar tarefas. Em paralelo, SAP mostra que, no agronegócio, as prioridades passam por engajamento com growers, gestão contratual, rastreabilidade, inteligência de risco, desempenho de fornecedores e visibilidade operacional ponta a ponta. 
+
+A terceira tendência é ESG com dados verificáveis. SAP destaca agribusiness solutions voltadas a cadeias transparentes, resilientes e sustentáveis, com dashboards de ESG e carbon management. No contexto brasileiro, a própria Atvos comunica sua atuação em CBIOs e energia renovável, o que reforça a necessidade de bases cadastrais confiáveis e trilhas de relacionamento bem documentadas. 
+
+A quarta tendência é a intensificação da agenda bioenergética. A elevação da mistura obrigatória de biocombustíveis e a diversificação de matérias-primas para etanol ampliam a complexidade do setor e valorizam sistemas capazes de organizar contratos, fornecedores, parceiros e evidências operacionais com maior velocidade e qualidade. Nesse cenário, a aplicação proposta conversa diretamente com o que o mercado mais precisa: menos dispersão, mais rastreabilidade e decisões com base em dados. 
 
 ## 6.3 Análise da Concorrência
 
-_a) Principais Concorrentes (até 250 palavras)_
-_Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado._
+**Principais concorrentes**
 
-_b) Vantagens Competitivas da Aplicação Web (até 250 palavras)_
-_Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes._
+Entre os concorrentes diretos, três grupos se destacam. O primeiro é a Salesforce, que oferece CRM com módulos de vendas, atendimento, analytics, automação de fluxo, integração de dados, agentes de IA e ecossistema de parceiros. Seu posicionamento é de plataforma ampla e altamente escalável, adequada para grandes organizações, mas com custo, complexidade e escopo frequentemente superiores ao necessário para dores muito específicas de uma operação agroindustrial. 
+
+O segundo é o Microsoft Dynamics 365, que combina CRM e ERP com vendas, customer service, field service, supply chain e automações orientadas por IA. O ponto forte é a integração com o ecossistema Microsoft e a robustez para empresas enterprise; o ponto fraco, no caso de uma dor muito específica como a da Atvos, é a necessidade de maior parametrização e implantação mais pesada. 
+
+O terceiro é o ecossistema SAP, especialmente SAP Ariba Supplier Management e SAP Agribusiness. A SAP entrega gestão de ciclo de vida de fornecedores, risco, desempenho, grower engagement, contratos agrícolas e inteligência operacional. O posicionamento é fortemente corporativo e aderente a cadeias complexas, mas com maior sofisticação e custo de entrada. 
+
+Como concorrentes indiretos, aparecem as próprias planilhas, arquivos em SharePoint e controles descentralizados, além de ERPs genéricos adaptados de forma parcial. No caso da Atvos, esse modelo já foi identificado como origem do problema de negócio. 
+
+**Vantagens competitivas da aplicação web**
+
+A principal vantagem competitiva da aplicação é a aderência ao contexto real do projeto. A solução foi concebida para resolver a gestão de parceiros, proprietários de terra e fornecedores de cana dentro da rotina da Atvos, e não para atender genericamente qualquer processo comercial. Isso a torna mais objetiva, mais fácil de adotar e mais útil no dia a dia.
+
+Outro diferencial é a simplicidade orientada a valor. Enquanto plataformas como SAP, Salesforce e Dynamics oferecem uma grande quantidade de módulos, a aplicação concentra-se no que gera resultado imediato: cadastro estruturado, busca rápida, dashboards específicos, histórico de interações, auditoria, autenticação e aprovações. Em um ambiente que hoje sofre com dispersão de dados, isso é mais importante do que amplitude funcional excessiva.
+
+Há também uma vantagem de implementação. Por ser uma solução web modular, com API, banco estruturado e arquitetura separada por controllers, services e repositories, o projeto pode evoluir por etapas, com menor esforço de implantação e menor resistência dos usuários.
+
+Por fim, a aplicação cria uma base de dados limpa e governada para expansões futuras, como relatórios exportáveis, alertas, indicadores executivos e recursos de IA. Em termos estratégicos, ela não compete por abrangência; compete por foco, aderência e velocidade de captura de valor. 
 
 ## 6.4 Público-Alvo
 
-_a) Segmentação de Mercado (até 250 palavras)_
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.\*
+**Segmentação de mercado**
 
-_b) Perfil do Público-Alvo (até 250 palavras)_
-_Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias._
+O segmento prioritário é composto por empresas agroindustriais e bioenergéticas de médio e grande porte que operam com múltiplas unidades, relacionamento intenso com fornecedores e parceiros rurais e necessidade de controle contratual, histórico de interações e governança de dados. Esse recorte é coerente com o comportamento do mercado de CRM, no qual grandes empresas concentraram 59,9% da receita em 2024, e com o fato de soluções em nuvem já liderarem a implantação. 
+
+Dentro desse universo, o beachhead natural da aplicação são grupos com perfil semelhante ao da Atvos: operação distribuída em diferentes estados, presença forte no Centro-Sul, grande volume de interações com agentes da cadeia agrícola e relevância crescente da agenda ESG e de biocombustíveis. A própria Atvos opera em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, o que exemplifica bem esse perfil de cliente-inicial. 
+
+Em uma expansão futura, a solução pode atender também empresas de trading agrícola, cooperativas, processadoras de alimentos, grupos de originação e outras agroindústrias que precisem organizar relacionamento com fornecedores, growers e bases contratuais. Essa ampliação é coerente com o avanço do software agro, cujo mercado global deve crescer 17,3% ao ano até 2030. 
+
+Assim, a segmentação mais consistente é B2B enterprise verticalizada: grandes operações agroindustriais que valorizam eficiência, auditabilidade, baixa dependência de controles manuais e capacidade de expansão digital.
+
+**Perfil do público-alvo**
+
+O decisor econômico tende a ser um gerente ou diretor ligado a operações, suprimentos, estratégia de terras, relacionamento agrícola, transformação digital ou TI corporativa. Já o usuário principal é mais tático-operacional: coordenadores de parceiros, coordenadores de fornecedores e gerentes de operações. Esse recorte está totalmente alinhado às personas documentadas no projeto. 
+
+Demograficamente, trata-se menos de um público de massa e mais de um público ocupacional: profissionais corporativos do agronegócio, concentrados em regiões de operação agroindustrial, com atuação híbrida entre rotina administrativa, contato com campo e interface com gestão. Na Atvos, isso ocorre em polos distribuídos por quatro estados, o que reforça a necessidade de acesso web, padronização de dados e visibilidade compartilhada. 
+
+Psicograficamente, esse público valoriza controle, previsibilidade, velocidade de resposta, rastreabilidade e redução de risco. Não busca “mais uma plataforma”; busca diminuir retrabalho, evitar perda de informação e ter segurança para decidir.
+
+Comportamentalmente, o problema atual mostra um usuário acostumado a conviver com planilhas, arquivos paralelos e buscas demoradas. Por isso, a necessidade central não é sofisticada no discurso, mas é crítica na prática: encontrar rapidamente dados confiáveis, acompanhar histórico, registrar interações, aprovar fluxos e manter memória organizacional. É exatamente esse encaixe entre dor cotidiana e utilidade imediata que torna o público-alvo bem definido. 
 
 ## 6.5 Posicionamento
 
-_a) Proposta de Valor Única (até 250 palavras)_
-_Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado._
+**Proposta de valor única**
 
-_b) Estratégia de Diferenciação (até 250 palavras)_
-_Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento._
+A proposta de valor da aplicação pode ser sintetizada assim: transformar a gestão de parceiros e fornecedores do setor sucroenergético em um processo centralizado, rastreável e acionável, reduzindo a dependência de planilhas e acelerando a tomada de decisão.
+
+O que torna a solução única não é apenas o fato de ser um sistema web, mas o fato de ser um sistema web desenhado a partir de uma dor específica da Atvos. Ela nasce do problema real de bases dispersas no SharePoint e em planilhas, e responde com funcionalidades igualmente específicas: dashboards distintos para parceiros e fornecedores, busca integrada, cadastro estruturado, histórico de interações, auditoria e autenticação com controle de entrada de usuários. 
+
+Em vez de disputar o mercado pela promessa genérica de “transformação digital”, a aplicação se posiciona como uma ferramenta de governança operacional. Seu valor vem de organizar o que hoje está descentralizado, preservar conhecimento que antes ficava pulverizado entre pessoas e arquivos e permitir que a gestão atue com mais clareza. Esse posicionamento é particularmente forte em um setor que combina escala, pressão por eficiência, exigências de compliance e relevância crescente da agenda de sustentabilidade. 
+
+**Estratégia de diferenciação**
+
+A diferenciação será construída por foco, e não por excesso de funcionalidades. Enquanto CRMs generalistas entregam uma plataforma ampla para múltiplos setores, a aplicação se diferencia por ser verticalizada para a lógica de relacionamento agrícola e fornecimento do setor bioenergético.
+
+Isso aparece em quatro frentes. A primeira é a linguagem do produto: campos, fluxos e entidades fazem sentido para o usuário real. A segunda é a experiência: consultar parceiros, fornecedores e interações em uma interface mais simples é mais valioso do que navegar por um sistema genérico supercarregado. A terceira é a governança: auditoria, histórico e padronização dos cadastros ajudam a reduzir o risco de inconsistência. A quarta é a escalabilidade inteligente: a arquitetura já permite crescer para relatórios exportáveis, dashboards executivos, notificações e, futuramente, assistentes de IA.
+
+Na prática, a lógica do posicionamento é clara: menos generalismo, mais aderência. A aplicação não tenta ser “o SAP da empresa”; ela quer ser a melhor solução possível para uma dor operacional específica, com curva de adoção menor, implantação mais ágil e valor percebido mais rápido. Esse é um posicionamento coerente, defensável e competitivo.
+
+
+## 6.5 Business Model Canvas
 
 ## 6.6 Estratégia de Marketing
 
-_a) Produto/Serviço (até 200 palavras)_
-_Descreva as funcionalidades, benefícios e diferenciais da aplicação_
+**Produto/Serviço**
 
-_b) Preço (até 200 palavras)_
-_Explique o modelo de precificação adotado e justifique com base nas análises anteriores._
+A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
-_c) Praça (Distribuição) (até 200 palavras)_
-_Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público._
+O principal benefício funcional é consolidar, em um único ambiente, informações hoje dispersas em planilhas e arquivos. O benefício gerencial é reduzir o tempo de busca, melhorar a confiabilidade da base e apoiar decisões com mais rastreabilidade. Já o diferencial competitivo do serviço está na especialização para o contexto da Atvos e de empresas semelhantes do agroindustrial, evitando a rigidez e o excesso de complexidade de plataformas generalistas. Em suma, trata-se de um produto de governança operacional com vocação para evoluir para inteligência de negócio. 
 
-_d) Promoção (até 200 palavras)_
-_Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas._
+**Preço**
+
+Para o contexto atual da Atvos, a adoção inicial faz mais sentido como solução corporativa interna validada por projeto. Porém, considerando sua escalabilidade, o modelo mais coerente para comercialização futura é SaaS B2B enterprise com implantação + assinatura anual.
+
+A cobrança de implantação remuneraria parametrização, migração de base, treinamento e eventuais integrações. Já a assinatura anual poderia variar conforme número de unidades, usuários ativos, volume de registros e módulos contratados, com adicionais para BI avançado, exportação de relatórios e recursos de IA. Essa lógica é consistente com o mercado, em que cloud CRM já lidera a implantação e grandes empresas concentram a maior parte do gasto. 
+
+A justificativa do modelo é simples: o cliente não compra apenas software, mas redução de retrabalho, padronização de dados e ganho de velocidade decisória. Em um ambiente corporativo, preço baseado em valor entregue e complexidade operacional é mais adequado do que cobrança puramente transacional. Para entrada comercial, um piloto pago ou patrocinado por uma unidade também é recomendável, porque reduz barreira de adoção e facilita prova de ROI.
+
+**Praça**
+
+A distribuição da aplicação deve ocorrer prioritariamente por canal digital próprio, como plataforma web acessada via navegador, com hospedagem em nuvem e credenciais corporativas. Esse formato é o mais aderente ao público-alvo, que precisa de acesso rápido em ambiente administrativo e, eventualmente, em contexto híbrido escritório-campo. O próprio mercado de CRM e software agro aponta preferência crescente por modelos cloud e web-based. 
+
+No caso da Atvos, a entrega acontece via ambiente corporativo, com apoio de TI interna, onboarding orientado e usuários-chave em cada área. Para futura expansão comercial, os principais canais seriam venda consultiva direta, demonstrações remotas, prova de conceito, parceiros de implantação e integradores especializados em agro e transformação digital.
+
+Ou seja, a “praça” não é física; é um modelo de distribuição digital enterprise. O produto chega ao cliente por meio de implantação assistida, treinamento, documentação e suporte contínuo, com foco em adoção real e não apenas em disponibilização técnica.
+
+**Promoção**
+Como se trata de uma solução B2B de nicho, a promoção deve ser menos massiva e mais precisa. A estratégia mais eficaz é combinar account-based marketing, conteúdo técnico e prova de valor. O primeiro eixo é produzir estudos de caso com métricas de ganho operacional, mostrando redução de dispersão de dados, melhoria de rastreabilidade e ganho de velocidade de consulta. O segundo é marketing de conteúdo em LinkedIn, blog e webinars sobre temas como governança de fornecedores no agro, gestão de parceiros rurais, LGPD aplicada a bases operacionais e digitalização no setor bioenergético. 
+
+O terceiro eixo é SEO e mídia paga de intenção, com foco em termos específicos como “gestão de fornecedores agro”, “CRM para usinas”, “controle de parceiros rurais” e “software de relacionamento agrícola”. O quarto é presença em eventos setoriais, ecossistemas agtech e redes de inovação corporativa. O quinto é relacionamento: criar usuários-embaixadores dentro da operação, pois em produtos enterprise a recomendação interna tem alto peso na adoção.
+
+Para a Atvos, a promoção inicial mais importante não é publicitária; é institucional. Uma implantação bem-sucedida com patrocinador executivo e usuários-chave engajados é, na prática, a primeira e melhor campanha de aquisição.
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
@@ -2287,6 +2366,14 @@ g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio
 
 PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
 . <br>
+
+Reuters. (2025, 25 de junho). Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters. https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/
+
+Ministério da Fazenda. (2025, 2 de julho). Governo Federal lança Plano Safra 2025/2026 com foco em transformação ecológica e justiça social. Governo Federal. https://www.gov.br/fazenda/pt-br/assuntos/noticias/2025/julho/governo-federal-lanca-plano-safra-2025-2026-com-foco-em-transformacao-ecologica-e-justica-social
+
+Salesforce. (s.d.). Salesforce CRM: The world’s #1 AI CRM. Salesforce. https://www.salesforce.com/crm/
+
+Grand View Research. (2025). Customer relationship management market size, share & trends analysis report, 2030. Grand View Research. https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market
 
 SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira
 . <br><br>
