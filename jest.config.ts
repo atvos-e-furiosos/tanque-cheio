@@ -23,6 +23,12 @@ const config: Config = {
   verbose: true,
   forceExit: true,
   clearMocks: true,
+  coverageThreshold: {
+    global: {
+      branches: 70,
+      lines: 80,
+    },
+  },
 };
 
 export default config;

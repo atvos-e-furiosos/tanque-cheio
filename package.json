@@ -10,7 +10,8 @@
     "migrate": "tsx src/migrations/migrate.ts",
     "test": "cross-env NODE_ENV=test jest --config jest.config.ts --runInBand",
     "test:fornecedor": "cross-env NODE_ENV=test jest --config jest.config.ts src/tests/integration/controllers/fornecedor.integration.spec.ts --runInBand",
-    "lint": "eslint src --ext .ts"
+    "lint": "eslint src --ext .ts",
+    "test:cov": "jest --coverage --coverageReporters=text"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -31,12 +32,14 @@
     "@types/supertest": "^7.2.0",
     "cross-env": "^7.0.3",
     "eslint": "^10.4.1",
+    "eslint-plugin-sonarjs": "^4.0.3",
     "jest": "^30.4.2",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.10",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "tsx": "^4.21.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.61.0"
   }
 }
