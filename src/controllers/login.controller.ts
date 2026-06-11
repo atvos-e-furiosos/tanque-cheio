@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { logSystemEvent } from '../helpers/system.log';
+import { verifyJwtToken } from '../helpers/jwt';
 import { LoginService } from '../services/login.service';
 
 function errorStatus(error: unknown): number {
@@ -18,6 +19,39 @@ function errorPayload(error: unknown): { message: string; errors?: string[] } {
 }
 
 export class LoginController {
+  static form(req: Request, res: Response) {
+    res.render('login', {
+      title: 'Login',
+      error: null,
+      email: typeof req.query.email === 'string' ? req.query.email : '',
+      hideNav: true,
+    });
+  }
+
+  static async loginPage(req: Request, res: Response) {
+    const loginService = new LoginService();
+
+    try {
+      const token = await loginService.authenticate(req.body.email, req.body.senha);
+
+      res.cookie('access_token', token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 1000,
+      });
+
+      return res.redirect('/');
+    } catch (error: unknown) {
+      return res.status(errorStatus(error)).render('login', {
+        title: 'Login',
+        error: errorPayload(error).message,
+        email: req.body.email ?? '',
+        hideNav: true,
+      });
+    }
+  }
+
   static async login(req: Request, res: Response) {
     const loginService = new LoginService();
 
@@ -48,16 +82,20 @@ export class LoginController {
     }
   }
 
+  static logout(_req: Request, res: Response) {
+    res.clearCookie('access_token');
+    return res.redirect('/login');
+  }
+
   static async validate(req: Request, res: Response) {
     const token = req.headers.authorization?.split(' ')[1];
     if (!token) {
       return res.status(401).json({ message: 'Token não fornecido' });
     }
-    
+
     try {
-      const jwt = require('jsonwebtoken');
-      jwt.verify(token, process.env.JWT_SECRET || 'secret');
-      return res.status(200).json({ valid: true });
+      const user = verifyJwtToken(token);
+      return res.status(200).json({ valid: true, user });
     } catch (error) {
       return res.status(401).json({ message: 'Token inválido' });
     }

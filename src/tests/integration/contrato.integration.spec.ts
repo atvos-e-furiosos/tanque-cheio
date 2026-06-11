@@ -1,9 +1,8 @@
 import request from 'supertest';
 import { app } from '../../server';
 import { pool } from '../../config/connection';
+import jwt from 'jsonwebtoken';
 
-// SistemaLog é integração externa assíncrona — mockamos para não bater no console
-// real e poder validar que as funções foram chamadas pelo service.
 jest.mock('../../helpers/sistema.log');
 
 import {
@@ -12,10 +11,20 @@ import {
 } from '../../helpers/sistema.log';
 
 const FORNECEDOR_ID = 1;
+const JWT_SECRET = process.env.JWT_SECRET || 'test-jwt-secret';
+const validToken = jwt.sign(
+  { sub: '1', id: 1, nome: 'Admin Teste', email: 'admin@teste.local', perfil: 'admin' },
+  JWT_SECRET,
+  { expiresIn: '1h' },
+);
+const authHeader = { Authorization: `Bearer ${validToken}` };
+
+function contratoUrl(fornecedorId: number): string {
+  return `/api/fornecedores/${fornecedorId}/contrato`;
+}
 
 describe('Fluxo de cadastro de contrato — integração', () => {
   beforeAll(async () => {
-    // Garante que a tabela existe (no ambiente local rode `npm run migrate` antes).
     await pool.query(`
       CREATE TABLE IF NOT EXISTS contratos (
         id SERIAL PRIMARY KEY,
@@ -31,7 +40,6 @@ describe('Fluxo de cadastro de contrato — integração', () => {
   });
 
   beforeEach(async () => {
-    // Limpa a tabela e insere 1 contrato seed com fornecedor_id = 1
     await pool.query('TRUNCATE TABLE contratos RESTART IDENTITY CASCADE');
     await pool.query(
       `INSERT INTO contratos (fornecedor_id, descricao, valor, data_inicio, data_fim)
@@ -44,9 +52,6 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     await pool.end();
   });
 
-  // ---------------------------------------------------------------------------
-  // Caso 1 — Sucesso
-  // ---------------------------------------------------------------------------
   it('deve retornar 201 ao cadastrar contrato com dados válidos', async () => {
     const novoFornecedor = 99;
     const payload = {
@@ -57,7 +62,8 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     };
 
     const res = await request(app)
-      .post(`/fornecedor/${novoFornecedor}/contrato`)
+      .post(contratoUrl(novoFornecedor))
+      .set(authHeader)
       .send(payload);
 
     expect(res.status).toBe(201);
@@ -68,7 +74,6 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     expect(Number(res.body.valor)).toBe(payload.valor);
     expect(res.body.excluido).toBe(false);
 
-    // SistemaLog mockado foi chamado pelo service
     expect(registrarCadastro).toHaveBeenCalledTimes(1);
     expect(registrarCadastro).toHaveBeenCalledWith(
       expect.any(Date),
@@ -77,12 +82,10 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     );
   });
 
-  // ---------------------------------------------------------------------------
-  // Caso 2 — RN violada (RN-03: valor > 0)
-  // ---------------------------------------------------------------------------
   it('deve retornar 400 ao cadastrar com valor negativo — RN violada', async () => {
     const res = await request(app)
-      .post(`/fornecedor/${FORNECEDOR_ID}/contrato`)
+      .post(contratoUrl(FORNECEDOR_ID))
+      .set(authHeader)
       .send({
         descricao: 'Contrato com valor inválido',
         valor: -100,
@@ -97,12 +100,10 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     expect(registrarCadastro).not.toHaveBeenCalled();
   });
 
-  // ---------------------------------------------------------------------------
-  // Caso 3 — Payload inválido (RN-02: descricao obrigatório)
-  // ---------------------------------------------------------------------------
   it('deve retornar 400 ao cadastrar sem descricao — payload inválido', async () => {
     const res = await request(app)
-      .post(`/fornecedor/${FORNECEDOR_ID}/contrato`)
+      .post(contratoUrl(FORNECEDOR_ID))
+      .set(authHeader)
       .send({
         valor: 2500,
         data_inicio: '2026-06-01',
@@ -114,9 +115,6 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     expect(registrarCadastro).not.toHaveBeenCalled();
   });
 
-  // ---------------------------------------------------------------------------
-  // Caso 4 — Persistência (consulta direta no banco)
-  // ---------------------------------------------------------------------------
   it('deve persistir o contrato no banco após cadastro bem-sucedido', async () => {
     const novoFornecedor = 42;
     const payload = {
@@ -127,12 +125,12 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     };
 
     const res = await request(app)
-      .post(`/fornecedor/${novoFornecedor}/contrato`)
+      .post(contratoUrl(novoFornecedor))
+      .set(authHeader)
       .send(payload);
 
     expect(res.status).toBe(201);
 
-    // Consulta o banco diretamente para confirmar persistência
     const { rows } = await pool.query(
       `SELECT * FROM contratos WHERE fornecedor_id = $1 AND excluido = false`,
       [novoFornecedor]
@@ -145,16 +143,14 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     expect(Number(rows[0].fornecedor_id)).toBe(novoFornecedor);
   });
 
-  // ---------------------------------------------------------------------------
-  // Caso bônus — Exclusão lógica (RN-05)
-  // ---------------------------------------------------------------------------
   it('deve marcar excluido=true ao deletar contrato — exclusão lógica', async () => {
-    const res = await request(app).delete(`/fornecedor/${FORNECEDOR_ID}/contrato`);
+    const res = await request(app)
+      .delete(contratoUrl(FORNECEDOR_ID))
+      .set(authHeader);
 
     expect(res.status).toBe(200);
     expect(res.body.contrato.excluido).toBe(true);
 
-    // Verifica direto no banco: registro ainda existe, mas com excluido = true
     const { rows } = await pool.query(
       `SELECT excluido FROM contratos WHERE fornecedor_id = $1`,
       [FORNECEDOR_ID]
