@@ -68,7 +68,8 @@
         <a class="button button-secondary" href="/contratos/fornecedor/<%= contrato.fornecedor_id %>/editar">
           Editar contrato
         </a>
-        <form action="/contratos/fornecedor/<%= contrato.fornecedor_id %>/excluir" method="POST">
+        <form action="/contratos/fornecedor/<%= contrato.fornecedor_id %>" method="POST">
+          <input type="hidden" name="_method" value="DELETE">
           <button class="button button-danger" type="submit">
             Excluir contrato
           </button>

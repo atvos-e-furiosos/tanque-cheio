@@ -14,6 +14,8 @@ import relatorioRoutes from './routes/relatorio.routes';
 import userRoutes from './routes/user.routes';
 import validacaoRoutes from './routes/validacao.routes';
 import { errorHandler } from './helpers/error.handler';
+import { requireAuth } from './middlewares/auth.middleware';
+import { UserController } from './controllers/user.controller';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
@@ -26,11 +28,26 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'views', 'public')));
 
+app.use((req, _res, next) => {
+  const method = typeof req.body?._method === 'string'
+    ? req.body._method.toUpperCase()
+    : '';
+
+  if (req.method === 'POST' && ['PATCH', 'DELETE'].includes(method)) {
+    req.method = method;
+    delete req.body._method;
+  }
+
+  next();
+});
+
 app.get('/', (_req, res) => {
   res.render('home');
 });
 
 app.use(loginRoutes);
+app.post('/usuarios', UserController.cadastrar);
+app.use(requireAuth);
 app.use(userRoutes);
 app.use(entidadeRoutes);
 app.use(interacaoRoutes);

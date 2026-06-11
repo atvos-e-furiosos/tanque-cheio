@@ -16,9 +16,13 @@
   <section class="panel">
     <form
       class="contract-form"
-      action="<%= mode === 'edit' ? `/contratos/fornecedor/${fornecedorId}/atualizar` : `/contratos/fornecedor/${fornecedorId}` %>"
+      action="/contratos/fornecedor/<%= fornecedorId %>"
       method="POST"
     >
+      <% if (mode === 'edit') { %>
+        <input type="hidden" name="_method" value="PATCH">
+      <% } %>
+
       <label for="descricao">Descrição</label>
       <input
         id="descricao"

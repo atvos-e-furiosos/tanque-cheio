@@ -2,6 +2,11 @@ import { afterAll, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import request from 'supertest';
 import { app } from '../../../server';
 import { closeDatabase, findFornecedorByCnpj, resetDatabase } from '../helpers/test.db';
+const authHeaders = {
+  'x-usuario-id': '1',
+  'x-usuario-nome': 'Fornecedor Teste',
+  'x-usuario-perfil': 'gerente',
+};
 
 
 // Critério 4: Isolar integrações externas (SistemaLogService) com jest.mock()
@@ -37,6 +42,7 @@ describe('Suite de Testes de Integração - Fluxo de Fornecedores', () => {
 
     const response = await request(app)
       .post('/fornecedores')
+      .set(authHeaders)
       .send(payloadValido);
 
 
@@ -56,12 +62,13 @@ describe('Suite de Testes de Integração - Fluxo de Fornecedores', () => {
 
 
     // Insere o primeiro registro com sucesso via rota
-    await request(app).post('/fornecedores').send(payload);
+    await request(app).post('/fornecedores').set(authHeaders).send(payload);
 
 
     // Tenta inserir o segundo com o mesmo CNPJ para violar a RN do Service
     const response = await request(app)
       .post('/fornecedores')
+      .set(authHeaders)
       .send({
         nome: 'Fornecedor Clone Ltda',
         cnpj: '99999999000199',
@@ -83,6 +90,7 @@ describe('Suite de Testes de Integração - Fluxo de Fornecedores', () => {
 
     const response = await request(app)
       .post('/fornecedores')
+      .set(authHeaders)
       .send(payloadInvalido);
 
 
@@ -99,7 +107,7 @@ describe('Suite de Testes de Integração - Fluxo de Fornecedores', () => {
 
 
     // Dispara a criação via HTTP
-    await request(app).post('/fornecedores').send(payload);
+    await request(app).post('/fornecedores').set(authHeaders).send(payload);
 
 
     const fornecedorNoBanco = await findFornecedorByCnpj(payload.cnpj);

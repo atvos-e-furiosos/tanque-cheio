@@ -48,9 +48,9 @@ export const EntidadeService = {
     return EntidadeRepository.listar(tipo, filtros);
   },
 
-  async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
+  async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>, usuarioId: number | null = null) {
     validarId(id);
-    return EntidadeRepository.atualizar(tipo, id, dados);
+    return EntidadeRepository.atualizar(tipo, id, dados, usuarioId);
   },
 
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {

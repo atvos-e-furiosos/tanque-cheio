@@ -56,13 +56,13 @@ const makeController = () => {
 };
 
 const usuarioAdmin: Usuario = {
-  id: 'usr-1',
+  id: '1',
   nome: 'Admin',
   perfil: 'admin',
 };
 
 const usuarioVisitante: Usuario = {
-  id: 'usr-3',
+  id: '3',
   nome: 'Visitante',
   perfil: 'visitante',
 };

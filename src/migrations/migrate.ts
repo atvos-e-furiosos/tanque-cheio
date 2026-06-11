@@ -211,18 +211,18 @@ const runMigrations = async () => {
     // 11 - interacao
     // anota visita, ligacao, reuniao, etc. usa entidade_tipo igual o contrato.
     await query(`
-      CREATE TABLE IF NOT EXISTS alteracao (
+      CREATE TABLE IF NOT EXISTS interacao (
         id             SERIAL PRIMARY KEY,
         entidade_tipo  VARCHAR(100) NOT NULL,
         entidade_id    INTEGER NOT NULL,
         autor_id       INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
-        data_alteracao TIMESTAMP NOT NULL,
+        data_interacao TIMESTAMP NOT NULL,
         tipo           VARCHAR(100),
         observacoes    TEXT,
         criado_em      TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('11 alteracao');
+    console.log('11 interacao');
 
     // 12 - fornecedor_parceiro
     // tabela do meio pra ligar fornecedor com parceiro (N pra N). o UNIQUE eh pra nao duplicar par.

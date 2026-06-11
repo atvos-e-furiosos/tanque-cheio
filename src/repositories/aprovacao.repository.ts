@@ -69,11 +69,11 @@ export class AprovacaoRepository {
       `
         UPDATE solicitacoes
         SET
-          status = $1,
+          status = $1::varchar,
           aprovador_id = $2,
           justificativa = $3,
           alteracoes_aplicadas = CASE
-            WHEN $1 = 'APROVADA' THEN dados_alteracao
+            WHEN $1::varchar = 'APROVADA' THEN dados_alteracao
             ELSE alteracoes_aplicadas
           END,
           decidido_em = NOW(),
