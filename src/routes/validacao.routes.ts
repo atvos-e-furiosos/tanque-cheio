@@ -47,7 +47,7 @@ const endpointStatuses: EndpointStatus[] = [
   {
     rf: 'RF009',
     method: 'POST',
-    endpoint: '/api/fornecedores/:id/contrato',
+    endpoint: '/fornecedor/:id/contrato',
     description: 'Cadastro de contrato vinculado a fornecedor.',
     testFile: 'src/tests/integration/contrato.integration.spec.ts',
     status: 'Coberto',
@@ -55,7 +55,7 @@ const endpointStatuses: EndpointStatus[] = [
   {
     rf: 'RF009',
     method: 'DELETE',
-    endpoint: '/api/fornecedores/:id/contrato',
+    endpoint: '/fornecedor/:id/contrato',
     description: 'Exclusao logica de contrato vinculado a fornecedor.',
     testFile: 'src/tests/integration/contrato.integration.spec.ts',
     status: 'Coberto',
