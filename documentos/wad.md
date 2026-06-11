@@ -1319,7 +1319,13 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
+
+<div align="center">
+  <sub>Imagem 19 - Diagrama de Implantação - ATVOS</sub><br>
+  <img src="../documentos/assets/diagrama de implantaçao.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
