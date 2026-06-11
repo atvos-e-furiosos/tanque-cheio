@@ -9,7 +9,8 @@
     "start": "tsx src/server.ts",
     "migrate": "tsx src/migrations/migrate.ts",
     "test": "cross-env NODE_ENV=test jest --config jest.config.ts --runInBand",
-    "test:fornecedor": "cross-env NODE_ENV=test jest --config jest.config.ts src/tests/integration/controllers/fornecedor.integration.spec.ts --runInBand"
+    "test:fornecedor": "cross-env NODE_ENV=test jest --config jest.config.ts src/tests/integration/controllers/fornecedor.integration.spec.ts --runInBand",
+    "lint": "eslint src --ext .ts"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -20,6 +21,7 @@
     "pg": "^8.21.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/bcrypt": "^5.0.0",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
@@ -28,6 +30,7 @@
     "@types/pg": "^8.20.0",
     "@types/supertest": "^7.2.0",
     "cross-env": "^7.0.3",
+    "eslint": "^10.4.1",
     "jest": "^30.4.2",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.10",

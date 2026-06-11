@@ -29,7 +29,7 @@ function controllerFor(tipo: EntidadeTipo) {
 
     async atualizar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body);
+        const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body, usuarioId(req));
         res.status(200).json({ data });
       } catch (error) {
         next(error);

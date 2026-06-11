@@ -93,6 +93,7 @@ describe('PATCH /aprovacoes/:id', () => {
     const response = await request(app)
       .patch(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' });
 
@@ -105,7 +106,11 @@ describe('PATCH /aprovacoes/:id', () => {
   });
 
   it('GET /aprovacoes retorna as solicitacoes cadastradas', async () => {
-    const response = await request(app).get('/aprovacoes');
+    const response = await request(app)
+      .get('/aprovacoes')
+      .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR');
 
     expect(response.status).toBe(200);
     expect(response.body.data).toEqual(
@@ -126,6 +131,7 @@ describe('PATCH /aprovacoes/:id', () => {
     const response = await request(app)
       .patch(`/aprovacoes/${solicitacaoProcessadaId}`)
       .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' });
 
@@ -137,6 +143,7 @@ describe('PATCH /aprovacoes/:id', () => {
     const response = await request(app)
       .patch(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'REJEITAR' });
 
@@ -148,6 +155,7 @@ describe('PATCH /aprovacoes/:id', () => {
     await request(app)
       .patch(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' })
       .expect(200);
