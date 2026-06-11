@@ -1319,7 +1319,17 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
+
+<div align="center">
+  <sub>Imagem 19 - Diagrama de Implantação - ATVOS</sub><br>
+  <img src="../documentos/assets/diagrama de implantaçao.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da solução ATVOS. Nele, o usuário acessa o sistema por meio de um navegador web, que se comunica com a aplicação frontend responsável pela interface e pela interação com as funcionalidades do sistema. As requisições realizadas pelo frontend são enviadas à API REST desenvolvida em Node.js com Express, onde ficam concentradas as rotas, os controllers, os services e os repositories responsáveis pelo processamento das regras de negócio e pelo acesso aos dados.
+
+&emsp;A camada de backend realiza a autenticação, a autorização e a validação das operações antes de consultar ou persistir informações no banco de dados SQLite. Esse banco armazena os dados de usuários, parceiros, fornecedores, contratos, interações, auditorias e solicitações de alteração. Dessa forma, o diagrama evidencia a separação entre cliente, servidor e persistência, demonstrando como os componentes se conectam por canais de comunicação HTTP/JSON e consultas SQL para garantir organização, rastreabilidade e manutenção da aplicação.
 
 ### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
