@@ -40,7 +40,7 @@ function controllerFor(tipo: EntidadeTipo) {
       try {
         const data = await EntidadeService.excluir(tipo, Number(req.params.id), usuarioId(req));
         res.status(200).json({
-          mensagem: 'Registro excluído logicamente',
+          mensagem: 'Registro inativado logicamente',
           data,
         });
       } catch (error) {

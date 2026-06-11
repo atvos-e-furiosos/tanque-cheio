@@ -58,7 +58,7 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
 async function registrarAuditoria(
   tipo: EntidadeTipo,
   id: number,
-  operacao: 'atualizacao' | 'exclusao',
+  operacao: 'atualizacao' | 'inativacao',
   usuarioId: number | null,
   valorNovo?: unknown,
 ) {
@@ -156,7 +156,7 @@ export const EntidadeRepository = {
     );
 
     const data = rows[0] ?? { id, deletado: true, deletado_por: usuarioId };
-    await registrarAuditoria(tipo, id, 'exclusao', usuarioId, data);
+    await registrarAuditoria(tipo, id, 'inativacao', usuarioId, data);
 
     return data;
   },

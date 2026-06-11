@@ -90,11 +90,6 @@ const createTestPool = (): PoolLike => {
         return { rows: [] as T[], rowCount: 0 };
       }
 
-      if (normalizedSql.startsWith('DELETE FROM USUARIOS') || normalizedSql.startsWith('DELETE FROM USUARIO')) {
-        usuarios = [];
-        return { rows: [] as T[], rowCount: 0 };
-      }
-
       if (normalizedSql.startsWith('INSERT INTO USUARIOS') || normalizedSql.startsWith('INSERT INTO USUARIO')) {
         const [nome, email, senha_hash, perfil, status] = params;
         const id = usuarios.length + 1;
@@ -169,10 +164,19 @@ const createTestPool = (): PoolLike => {
         return { rows: [] as T[], rowCount: 0 };
       }
 
-      if (normalizedSql.startsWith('DELETE FROM ATUALIZADADOS')) {
+      if (normalizedSql.startsWith("UPDATE ATUALIZADADOS SET STATUS = 'INATIVO'") && normalizedSql.includes('ID = ANY')) {
         const ids = params[0] as number[] | undefined;
-        atualizadados = ids ? atualizadados.filter((item) => !ids.includes(item.id)) : [];
-        return { rows: [] as T[], rowCount: 0 };
+        let count = 0;
+        if (ids) {
+          atualizadados.forEach((item) => {
+            if (ids.includes(item.id)) {
+              item.status = 'inativo';
+              item.updated_at = new Date();
+              count += 1;
+            }
+          });
+        }
+        return { rows: [] as T[], rowCount: count };
       }
 
       if (normalizedSql.startsWith('INSERT INTO ATUALIZADADOS') && normalizedSql.includes('VALUES ($1, 80')) {

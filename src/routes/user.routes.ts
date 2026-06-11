@@ -4,6 +4,6 @@ import { UserController } from '../controllers/user.controller';
 const router = Router();
 
 router.post('/usuarios', UserController.cadastrar);
-router.patch('/usuarios/:id/aprovacao', UserController.aprovarOuReprovar);
+router.put('/usuarios/:id/aprovacao', UserController.aprovarOuReprovar);
 
 export default router;
