@@ -2200,7 +2200,15 @@ _Posicione aqui também o relatório de cobertura de testes Jest se houver (atra
 
 ### 5.1.4. Evidências de Execução
 
+&emsp;Esta seção apresenta os resultados de execução dos testes documentados anteriormente. Para realizá-los, deve-se utilizar o comando `npm run test`, que executará cada um e retornará dados sobre o resultado deles. Além do teste regular, também foi criado um relatorio de cobertura, que indica qual parte do código está sendo efetivamente executada e testada, contribuindo para a detecção de falhas e para a otimização da plataforma.
+
+---
+
 **Output do comando `npm run test`**
+
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+
+---
 
 ```bash
 npm run test
@@ -2473,7 +2481,17 @@ Time:        5.777 s, estimated 41 s
 Ran all test suites.
 ```
 
+---
+
+&emsp;Todos os testes foram executados e todos passaram, indicando uma boa qualidade de código e do funcionamento geral da aplicação.
+
+---
+
 **Relatorio de Cobertura**
+
+&emsp;O relatório de cobertura permite uma vizualização precisa do aproveitamento do código nos testes, permitindo a busca de pontos que potencialmente podem prejudicar a plataforma por induzirem falhas. Ele é obtido ao executar o script `test:cov` definido no arquivo de configurações do npm, que essencialmente chama a suite Jest para realizar os testes e também retornar estas métricas. Abaixo, está a tabela obtida no comando adaptada à notação markdown para uma melhor compatibilidade com este documento.
+
+---
 
 | File | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |---|---|---|---|---|---|
@@ -2550,7 +2568,15 @@ Ran all test suites.
 | **src/tests/integration/helpers** | **90** | **100** | **100** | **90** | |
 | test.db.ts | 90 | 100 | 100 | 90 | 12 |
 
+---
+
+&emsp;Todas as camadas da aplicação (controller, repository, service e routes) estão bem cobertas, possuindo a maior parte de suas linhas testadas. Algumas no entanto possuem porcentágens muito baixas, impactando a cobertura global de 55,92%. Isso se dá por conta de ser tanto arquivos duplicados quanto pertencentes à camada Migrations, que não é coberta por testes de integração. Fora as desavenças mencionadas, a cobertura real do código é maior do que a registrada, indicando boa construção dos testes. 
+
+---
+
 **Tabela de Mapeamento CT -> RN -> RF**
+
+&emsp;A tabela de mapeamento é a síntese principal de rastreabilidade do projeto. Nela, cada caso de teste possui um requisito funcional e uma regra de negócio indicadas, além do seu endpoint correspondente e seu status, assim obtendo rastreabilidade total.
 
 | CT | Descrição | RN | RF | Endpoint | Status |
 |---|---|---|---|---|---|
