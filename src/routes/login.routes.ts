@@ -22,10 +22,10 @@ router.get('/notificacoes', (req, res) => {
 router.get('/consulta', (req, res) => {
     // Assuming consulta loads parceiros or fornecedores, pointing to parceiros as default
     // or maybe the user meant fornecedores. We'll let it be fornecedores/index
-    res.render('fornecedores');
+    res.render('consulta');
 });
 router.get('/contrato', (req, res) => {
-    res.render('contratos');
+    res.render('contrato');
 });
 router.get('/historico', (req, res) => {
     // Assuming there might be a historico folder, or just mapping to it
