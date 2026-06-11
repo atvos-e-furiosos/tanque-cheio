@@ -707,7 +707,94 @@
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-_Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário._
+&emsp;O sistema ATVOS foi desenvolvido utilizando o padrão de Arquitetura em Camadas (*Layered Architecture*), adotando especificamente o modelo arquitetural *Controller-Service-Repository*. Essa abordagem organiza a aplicação em fronteiras lógicas com responsabilidades rigidamente definidas, promovendo separação de responsabilidades (*Separation of Concerns*), baixo acoplamento estrutural, alta coesão funcional e maior facilidade de manutenção, evolução e escalabilidade do software.
+
+<div align="center">
+  <sub>Imagem 8 - Diagrama de Arquitetura da Solução - ATVOS</sub>
+  <img src="assets/diagrama de arquitetura de soluçao.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
+
+<div align="center">
+    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+
+<pre>
+┌─────────────────────────────────────────────┐
+│                 CLIENTE/API                 │
+│  Navegador, Front-end ou Aplicação Externa  │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                 CONTROLLER                  │
+│ • Recebe requisições HTTP                   │
+│ • Valida parâmetros básicos                 │
+│ • Encaminha fluxos para os Services         │
+│ • Retorna respostas HTTP padronizadas       │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                   SERVICE                   │
+│ • Regras de negócio                         │
+│ • Controle de permissões                    │
+│ • Validações de integridade                 │
+│ • Processamento de KPIs e dashboards        │
+│ • Orquestração dos fluxos do sistema        │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                 REPOSITORY                  │
+│ • Abstração de persistência                 │
+│ • Consultas e transações                    │
+│ • Comunicação com banco de dados            │
+│ • Encapsulamento do acesso aos dados        │
+└─────────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────┐
+│                BANCO DE DADOS               │
+│ • Persistência das entidades do sistema     │
+│ • Fornecedor                                │
+│ • Contrato                                  │
+│ • Solicitação                               │
+│ • Usuário                                   │
+└─────────────────────────────────────────────┘
+
+                ┌─────────────────┐
+                │ Sistema de Logs │
+                │  Monitoramento  │
+                └─────────────────┘
+                         ▲
+                         │
+              Chamadas assíncronas
+</pre>
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A camada **Controller** atua como ponto de entrada da aplicação, sendo responsável por expor os endpoints da API REST e receber as requisições enviadas pelos clientes do sistema. Nessa camada são realizadas validações sintáticas iniciais, como verificação de parâmetros obrigatórios, formatos de entrada e estrutura dos dados recebidos. Além disso, o Controller possui a responsabilidade de intermediar a comunicação entre o cliente e as regras de negócio, encaminhando as operações para os serviços apropriados e convertendo os resultados da aplicação em respostas HTTP padronizadas.
+
+&emsp;A camada **Service** representa o núcleo da lógica de negócio do sistema ATVOS. Nela estão centralizados os fluxos de orquestração, as validações de regras corporativas, os mecanismos de autorização e as verificações de integridade das operações executadas pela aplicação. Essa camada também é responsável pelo processamento analítico e consolidação de informações estratégicas do sistema, como o cálculo de indicadores de desempenho (KPIs) utilizados nos dashboards gerenciais. Ao concentrar essas responsabilidades em uma camada intermediária, evita-se que regras de negócio fiquem distribuídas entre controladores ou mecanismos de persistência, preservando coesão arquitetural e facilitando manutenção futura.
+
+&emsp;A camada **Repository** é especializada na comunicação com a infraestrutura de persistência de dados. Sua função consiste em encapsular operações de leitura, escrita, atualização e recuperação das informações armazenadas no banco de dados, abstraindo detalhes técnicos relacionados a consultas, transações e mecanismos de acesso persistente. Esse isolamento impede que controladores ou serviços realizem acesso direto ao banco de dados, garantindo maior desacoplamento entre regras de negócio e mecanismos de persistência.
+
+&emsp;A camada **Model** representa as entidades de domínio e estruturas de dados manipuladas pela aplicação. Modelos como `Fornecedor`, `Contrato`, `Solicitacao` e `Usuario` definem atributos, relacionamentos e tipagens utilizadas durante o fluxo de processamento do sistema. Essas estruturas trafegam entre as camadas por meio de objetos de transferência de dados (*DTOs*), garantindo consistência semântica, integridade estrutural e padronização das informações processadas ao longo da aplicação.
+
+&emsp;O fluxo arquitetural ocorre de forma controlada e sequencial entre as camadas. Inicialmente, a requisição é recebida pelo Controller, que delega o processamento da operação ao Service correspondente. O Service executa validações de negócio, autorização e coordenação do fluxo operacional antes de solicitar ao Repository operações relacionadas à persistência dos dados. Após a comunicação com o banco de dados, o retorno percorre o fluxo inverso até o Controller, responsável pela serialização e entrega da resposta ao cliente da aplicação.
+
+&emsp;A arquitetura também incorpora mecanismos complementares de auditoria e monitoramento desacoplados do fluxo principal da aplicação. Operações de registro de logs, rastreabilidade e monitoramento são executadas de forma assíncrona, reduzindo impacto no tempo de resposta das funcionalidades críticas do sistema e contribuindo para requisitos não funcionais relacionados à confiabilidade, observabilidade e desempenho operacional.
+
+&emsp;A adoção do modelo Controller-Service-Repository proporciona benefícios arquiteturais relevantes para o projeto ATVOS. A separação clara de responsabilidades facilita a manutenção evolutiva da aplicação, permitindo alterações em regras de negócio, mecanismos de persistência ou interfaces de comunicação sem necessidade de refatorações estruturais extensivas. Além disso, a arquitetura melhora significativamente a testabilidade do sistema, possibilitando isolamento das camadas por meio de objetos simulados (*mocks*) em testes unitários e de integração.
+
+&emsp;Do ponto de vista da segurança e integridade operacional, a centralização das validações de autorização e consistência na camada Service reduz riscos de comportamento inconsistente e impede acesso indevido às operações críticas do sistema. Já o encapsulamento da persistência na camada Repository contribui para maior controle transacional e padronização das operações de acesso aos dados.
+
+&emsp;Dessa forma, a arquitetura em camadas adotada no sistema ATVOS não apenas organiza estruturalmente a aplicação, mas também estabelece uma base sólida para evolução contínua do software, garantindo modularidade, escalabilidade, confiabilidade e aderência às boas práticas modernas de engenharia de software.
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -1206,6 +1293,157 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 &emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
 &emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
+#### 3.2.3.1. Diagrama de Classes Arquitetural
+
+O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+
+Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Classes Arquitetural</sub>
+  <img src="assets/diagramaClassesArquitetural.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+**Camada Controller**
+
+A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
+No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
+
+`AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
+
+`FornecedorController` possui o papel de listar os fornecedores a partir da requisição do usuário, por meio do método `listar(req, res)`, que leva a requisição em si e a resposta à esta requisição.
+
+`DashboardController` expõe as KPIs do dashboard por meio do seu método `kpis(req, res)`, que leva uma requisição e uma resposta como argumentos. Este Controller também possui o método privado `extrairUsuário(req)`, que retorna o usuário correspondente ao especificado em uma requisição específica. Este método é utilizado por `kpis()` para que as informações do usuário sejam armazenadas em base da requisição obtida.
+
+`AtualizaproducaoController` controla diversas ações relacionadas à atualização de informações sobre a produção de fornecedores. Possui o método `listar(req, res)`, que é o responsável por chamar o Service de listar as informações. Também possui o método `exibirForm(req, res)`, que envia uma resposta ao usuário no caso de sucesso de envio de informações pelo formulário. O método `criar(req, res)` chama o Service de cadastrar um fornecedor e o método `atualizar(req, res)` chama o service de atualizar as informações e produção. Todos os métodos possuem tratamento de erros com blocos `try {...} catch {...}`, retornando uma resposta com o código HTTP adequado e a causa do erro.
+
+`LoginController` é o responsável pela autenticação do usuário, apenas chama o Service de login para prosseguir com a operação de autenticação, além de retornar o resultado da operação com o código HTTP adequado ao cliente.
+
+`ContratoController` realiza diversas operações relacionadas ao gerenciamento de contratos. São elas: gerenciar, buscar, cadastrar, atualizar e excluir contratos. Cada uma destas operações possui seu próprio método, cada um levando `(req, res, next)` como argumentos. Cada um destes métodos possui o cargo de chamar seu respectivo service para continuar com o fluxo.
+
+`AuditoriaController` realiza a listagem de registros de auditoria por meio do seu Repository. Retorna o código 200 OK caso seja possível acessar a listagem e retorna erro caso contário.
+
+`InteracaoController` opera as interações relacionadas ao gerenciamento de entidades, podendo criar e acessar o histórico de uma entidade. Ambas estas ações são representadas por seus respectivos métodos, que são titulados a partir da ação. O método `criar(req, res, next)` chama o service de Interação, ordenando-o para criar o usuário a partir dos dados da requisição, utilizando o ID especificado da mesma fonte.
+
+`NotificacaoController` possui a função de chamar o Service para criar uma notificação por meio do método `criar(req, res, next)`, que envia os dados do corpo da requisição para que a notificação possa ser criada, retornando o código 201 no caso de sucesso e um erro em caso de falha.
+
+`RelatorioController` é utilizado para vizualizar o relatório, podendo exportá-lo e fazer um resumo dele. Estas ações são representadas pelos métodos `exportar(_req, res, next)` e `resumo(req, res, next)` respectivamente, ambos retornando o que foi pretendido com um código 200 OK em caso de sucesso.
+
+`UserController` é o responsável por enviar as primeiras requisições das operações de cadastro de usuário e aprovação do status de um usuário. Para realizar estas ações, existem dois métodos dispostos para isso, ambos correspondentes às ações. O método `cadastrar(req, res, next)` chama a função `cadastrar(nome, email, senha_plana, perfil)` do `UserService` para iniciar o processo, passando as informações fornecidas pela requisição do usuário e retornando o código `201 Created` e uma mensagem no console informando se foi tudo bem no caso de êxito, sendo no caso de uma falha o código `400 Bad Request` e uma mensagem indicando o erro exato no console. Para realizar a decisão sobre o status de um usuário, o método adequado é o `aprovarOuReprovar(req, res, next)`. Este método envia o novo status ao usuário do ID especificado ao Service, além de também especificar o id do aprovador. Retorna o código `200 OK` em caso de sucesso e um erro `400 Bad Request` em caso de falha, além de indicar o resultado no console.
+
+`ParceiroController` é gerado pelo método `controllerFor(tipo)` no controller de entidade, assim contendo todos os métodos padronizados pela função. Sendo eles: `cadastrar(req, res, next)`, `listar(req, res, next)`, `atualizar(req, res, next)` e `excluir(req, res, next)`.
+
+**Camada Service**
+
+A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
+
+Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+
+`AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
+
+`FornecedorService` gerencia a listagem de fornecedores, possuindo as regras de negócio para isso. Possui um único método, `listarFornecedores()`, que chama o repository específico à ação e retorna a resposta. 
+
+`DashboardService` tem o papel de validar as regras de negócio para a geração de KPIs, além de fazer uma verificação inicial do usuário para garantir a segurança do processo, ação realizada pelo método `validarPermissao(usuario)`, que leva como parâmetro um modelo de usuário definido especificamente para o dashboard (`UsuarioDashboard`). A vizualização de fato do KPI é realizada por meio do método `visualizarKpis(usuario)`: realiza uma validação prévia do usuário chamando o método adequado para assim prosseguir com o cálculo dos KPIs, registrando o acesso ao dashboard também. O cálculo dos KPIs é feito pelo método `calcularKPis(kpisRawData)`, que pega os dados crus e obtém valores totais de fornecedores, categorias e dos contratos, além de obter o total do ticket médio. 
+
+`AtualizaproducaoService` contém todas as regras de negócio relacionadas à atualização dos dados de produção, assim possuindo quatro métodos que realizam ações para proceder com a atualização. O método `listar()` possui o papel de obter todos os registros de produção e retorná-los ao usuário. Já o método `cadastrar(data)` leva como parâmetro os dados a serem atualizados, realiza uma validação para verificar se eles são compatíveis e atendem as regras de negócio para assim enviá-los ao repository para que possam ser injetados no banco de dados. A atualização ocorre no método `atualizar(usuario, id, dados)`, que leva como argumento o usuário que está realizando a ação, o ID dele e os dados que serão alterados. O método realiza uma verificação do usuário, verificando se possui permissão ou se está autenticado, alem de realizar uma verificação dos dados, para possuir garantia de que são compatíveis com o banco e as regras de negócio.
+
+`LoginService` é o responsável pela autenticação. Ela ocorre de fato no método `authenticate(email, senha)`, que leva o email do usuário e sua senha. Após verificações diversas de ambos, ocorre a comparação do hash da senha, que se estiver de acordo provoca um retorno de um token JWT gerado.
+
+`ContratoService` se difere dos outros serviços pois não é uma classe, e sim um objeto. Ele possui a responsabilidade de armazenar as regras de negócio relacionadas ao gerenciamento de contratos. O primeiro método que possui é `buscarPorFornecedor(fornecedorId), que realiza uma busca de um fornecedor especificado pelo seu ID por meio de uma chamada ao Repository específico. Para realizar o cadastro de um novo contrato, o método adequado é o cadastrarContrato(fornecedorId, dados)`, que faz uso dos dados fornecidos por meio de seus parâmetros para enviar uma requisição ao Repository para armazená-las. No evento de uma atualização de contrato, o método a ser utilizado é o `atualizarContrato(fornecedorId, dados)`, que envia os dados especificados  ao fornecedor também especificado em uma requisição ao Repository. Se uma exclusão de um contrato for realizada, o método ideal para ser utilizado é o `excluirContrato(fornecedorId)`, que envia uma requisição ao Repository para que o contrato do usuário identificado pelo ID `fornecedorId` seja apagado. O método também envia um log ao sistema para registrar a exclusão.
+
+`UserService` é o responsável por realizar verificações baseadas nas regras de negócio tanto para o cadastro quanto para a decisão sobre o status do usuário. O método `cadastrar(nome, email, senha_plana, perfil)` realiza validações do email do usuário, além de transformar a senha plana em hash para poder enviá-la ao banco de dados com o Repository. No método `aprovarOuReprovar(id, status, userIdAprovador)`, ocorre a validação do status, sendo no caso de um diferente de “ativo” ou “reprovado” uma falha, interrompendo o fluxo. Também ocorre a requisição ao Service para alterar o status do usuário do ID especificado, que se em caso de falha retorna um erro de usuário não encontrado.
+
+`EntidadeService` é um serviço genérico utilizado para entidades, como parceiros e fornecedores por exemplo. Realiza validações para as quatro ações realizadas: cadastrar, listar, atualizar e excluir, cada ação com seu próprio método. Cada método das ações apenas chama o repository com o método correspondente, passando os dados corretos especificados nos parâmetros de cada um.
+
+`InteracaoService`atua como um guarda para todas as ações de interação (criar) e de visualização de histórico, verifica se todos os dados estão de acordo com o que é pedido garantindo assim a segurança da operação. Após a realização destas verificações, envia os dados ao `InteracaoRepository` para assim seguir com o fluxo.
+
+`NotificacaoService` serve para criar as notificações, ação realizada pelo seu único método `criar(body)`, que verifica se as informações da notificação, mensagem e destinatário, estão de acordo com o que é requerido. Se for o caso, as informações são passadas ao Repository para serem armazenadas no banco de dados.
+
+`sistema.log.service`, diferentemente de outros Services, não é uma classe. Exporta a função `registrarAtualizacao(registro)` que serve para armazenar registros de auditoria após a realização de atualizações de produção.
+
+`dashboard.acess.logger.service` assim como `sistema.log.service` não é uma classe, apenas exportando um método. Este método é `registrarAcesso(timestamp, usuario, dashboard)`, que apenas realiza um registro de quando um certo usuário acertou um certo dashboard.
+
+**Repository**
+
+A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
+
+Existem doze repositories no total, cada um possuindo a especificidade de um controller.
+
+`AprovacaoRepository` é o responsável pelo acesso aos dados de solicitações de aprovação de alterações em informações específicas. Desfruta de um método para listar as solicitações utilizando uma consulta `SELECT * from aprovacao`, que retorna as colunas correspondentes. Também possui um método `buscarPorId(id)` que realiza uma consulta utilizando o mesmo método `SELECT` para buscar uma solicitação especificada por seu ID. O método `decidir*(id, dados)` é o responsável por confirmar a decisão de fato, injeta os dados especificados (status, justificativa e id do decisor) no banco e retorna o resultado da operação.
+
+`DashboardRepository` realiza uma consulta no banco para selecionar os dados brutos para os cálculos de KPIs de fornecedores ativos por meio do seu único método, `buscarFornecedoresAtivos()`. Este método utiliza a query SQL `SELECT id, nome, categoria, valor_contrato, ativo, excluido FROM fornecedores` para selecionar os dados especificados de todos os fornecedores aptos para serem mostrados no dashboard.
+
+`FornecedorRepository` é o agente encarregado de realizar consultas sobre fornecedores no banco de dados. Possui cinco métodos que realizam consultas diferentes no banco de dados. `findById(id)` realiza uma consulta na tabela de fornecedores e seleciona os dados do fornecedor que corresponde ao de ID especificado. `findByCnpj(cnpj)` realiza a busca da mesma maneira, porém seleciona o fornecedor específico pelo seu CNPJ e não seu ID. `save(data)` insere os dados do fornecedor utilizando o método `INSERT` na tabela de fornecedores e os salva. `findAll()` simplesmente retorna todos os fornecedores por ordem decrescente de criação. `countByCnpj(cnpj)` realiza uma contagem, inicialmente filtrando todos os fornecedores para selecionar todos aqueles que possuem o cnpj especificado, assim conta quantos existem com aquele mesmo cnpj e retorna o número exato.
+`UserRepository` possui a responsabilidade de realizar consultas de dados de usuários no banco de dados. Possui um único atributo, que é sua base de dados onde realiza suas consultas, além de três métodos. `findByEmail(email)` consulta o banco de dados e seleciona o usuário que possui um email correspondente ao que foi especificado e o retorna. `cadastrar(nome, email, senhaHash, perfil, status)` realiza a inserção dos dados cadastrais de um usuário no banco de dados, armazena seu nome, seu email, senha criptografada em hash, perfil e seu status na tabela de usuários. `atualizarStatus(id, status)` realiza a atualização do status do usuário por meio do método SQL `UPDATE`, aonde seleciona a tabela pelo seu nome e o usuário pelo seu ID, utilizando o método `SET status` para definir o status para o que foi especificado no parâmetro da função.
+
+`ContratoRepository`, assim como seu Service não é uma classe, é um objeto, portanto não há atributos. Mas, existem quatro métodos que realizam consultas diversas no banco de dados de contratos. `buscarAtivoPorFornecedor(fornecedorId)` realiza uma busca na tabela e seleciona o contrato ativo de um fornecedor específico por seu ID. `salvarContrato(fornecedorId, dados)` insere um novo contrato no banco para o usuário de ID `fornecedorId`. Este método não deve ser confundido com o método `atualizarContrato(id, dados)`, pois ele ajusta campos específicos de um contrato utilizando o método SQL `UPDATE` dinamicamente, ao invés de trocar completamente o contrato por um novo. Uma exclusào de um contrato é realizada pelo método `excluirContrato(number)`, que apenas localiza o contrato por meio do seu ID na tabela de contratos e altera seu atributo `excluido` para `true`. 
+
+`EntidadeRepository` é um repository genérico representando as entidades presentes no projeto. Também é um objeto, mas dispõe de 4 métodos correspondentes às ações de entidades: criar, cadastrar, listar e excluir. Antes de realizar qualquer ação, especifica as tabelas de fornecedor e parceiro como as únicas permitidas. Assim, realiza inserções automaticamente utilizando o método SQL `INSERT`, sem a necessidade de especificar manualmente a tabela que será utilizada no momento da ação. Este mecanismo se repete nos outros métodos, apenas alterando a função SQL utilizada na ação. Em `listar(tipo, filtros)`, a função utilizada é `SELECT * FROM ${tabela} WHERE deletado=false`, especificando apenas os parceiros ou fornecedores que não foram excluidos. `atualizar(tipo, id)` utiliza a função `UPDATE` para atualizar a tabela conforme os requerimentos de atualização, alterando também a data da alteração para quando está sendo realizada. Na ação de exclusão, o método `excluir(tipo, id)` apenas altera o atributo 'excluido' para true com o método `SET`.
+
+`AtualizaproducaoRepository` trabalha com a tabela “atualizadados”. Com ela, realiza diversas ações com seus três métodos. Consegue inicialmente listar todas as atualizações com o método `findAll()`, que utiliza a query `SELECT`. Também consegue criar um registro de atualização da produção com `create(data)`, utilizando a query `INSERT` com os dados recebidos na requisição. Para realizar a atualização de fato, deve-se utilizar o método `update(id, dados)`, que coloca os dados nos campos pretendidos e os envia ao banco de dados utilizando a query `UPDATE`.
+
+`InteracaoRepository` é responsável por criar e buscar interações ocorridas, utiliza a tabela “interacoes”. O método `criar(dados)` insere os dados especificados no banco utilizando o método `INSERT`. Para consultar interações ocorridas baseadas no ID de quem a(s) realizou deve-se utilizar o método `historico(entidadeId)`, que seleciona as interações que foram realizadas pelo usuário especificado por seu ID o com a query `SELECT`.
+
+`NotificacaoRepository` cria as notificações na tabela “notificacao” com seu único método, o `criar(dados)`. Este método utiliza a query `INSERT` para inserir os dados específicos na tabela correta.
+
+`AuditoriaRepository` consegue buscar os registros de auditoria armazenados na tabela “auditoria” com seu método listar(), que utiliza a query `SELECT` e lista até 100 registros em ordem de criação decrescente.
+
+`RelatorioRepository` consegue tanto resumir quanto exportar um relatório. A maneira que resume é consultando as tabelas de parceiros, fornecedores, interações e aprovações para que possa selecionar os que não estão excluídos para colocar as informações em linhas simples, facilitando a interpretação delas. A exportação do contrato é realizada por meio do método `exportar(tipo)`, que retorna as informações do tipo especificado. No caso de indefinição de um tipo, o método retorna por padrão as informações de fornecedores.  
+
+**Camada Model**
+
+Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
+
+No projeto, existem 21 models de tipos que variam entre `types` e interfaces.
+
+`Solicitação` representa uma solicitação de aprovação, armazenando assim todas as informações relacionadas a uma solicitação. Os seus atributos são: id, titulo, descrição, status, dados da alteração solicitada, alterações que foram aplicadas, a justificativa da alteração, o id do aprovador, a data em que foi decidida, a data de criação e a data de atualização. 
+
+`StatusSolicitacao` é uma enumeração de três valores diferentes: PENDENTE, APROVADA e REJEITADA. Ela define os valores enquanto `Solicitacao` desfruta deles, assim formando uma relação de utilização entre `Solicitacao` e `StatusSolicitacao`.
+
+`DecisaoAprovacaoInput` é uma interface que contém todas as informações de uma decisão. É dependente da enumeração `DecisaoAprovacao` para definir o seu atributo de escolha, tendo outros atributos como a justificativa da decisão, o ID do aprovador e o perfil de usuário que realizou a solicitação.
+
+`DecisaoAprovacao` é uma enumeração que dita os valores possíveis de uma decisão de aprovação de solicitação, sendo os dois valores possíveis “APROVADA” e “REJEITADA”. É utilizada por `DecisaoAprovacaoInput` para armazenar o resultado da decisão de fato.
+
+A interface `Fornecedor` possui todos os dados necessários para um cadastro de um fornecedor. Sendo eles:id, nome da sua empresa, sigla da sua empresa, cpf, cnpj, telefone, email, cidade, estado, sua unidade, sua instância, a unidade do seu embaixador, nome do seu contrato, bp, código de fornecedor, data_nascimento, modalidade do contrato, meta acordada, volume de fornecimento, status, id do responsável, criado por, criado em, atualizado em, deletado, deletado em e deletado por. 
+
+`NovoFornecedor` é o modelo de fornecedor utilizado para armazenar as informações no momento do cadastro, possui dependência do modelo de Fornecedor, se adequando dos atributos apenas removendo os automaticamente gerados pelo banco de dados, ID e `created_at`.
+
+`CreateFornecedorInput` 
+
+`DashboardUsuario` é uma representação de um usuário que acessa o dashboard. Apenas armazena o seu ID, seu nome e o tipo do seu perfil.
+
+`FornecedorDadosRaw` armazena os dados crus do fornecedor para ser utilizado posteriormente nos cálculos de KPIs. As informações que armazena são:seu id, nome. categoria do fornecedor, valor do contrato, se está ativo e se está excluido. 
+
+`DashboardKpisDTO` armazena a transformação das informações do modelo `FornecedorDadosRaw` após serem processadas e calculadas. Este modelo armazena a quantidade total de fornecedores, de categorias, o valor total do contrato assim como seu ticket médio. 
+
+`DadosCadastro` é o armazenamento de dados recebidos na criação/atualização de um contrato antes da validação, já que recebe-os diretamente de uma requisição HTTP, o que justifica todos terem o tipo de unknown já que não é possível ter certeza do tipo dos dados.
+
+`UserRecord` é uma representação de um usuário originado do banco de dados, possuindo todos os atributos existentes na tabela usuarios. Sendo eles: id, nome, email, senha em hash e suas permissões.
+
+`EntidadeTipo` é uma enumeração que apenas define os possíveis tipos que uma entidade cadastrada pode ser. Os dois possíveis tipos são: parceiro ou fornecedor, sendo possível uma entidade possuir os dois tipos.
+
+`CadastroLogPayload` é uma interface que molda o payload utilizado pelo service `SistemaLog` para registrar o cadastro de um fornecedor. Possuindo a data em que o cadastro foi realizado, o usuário que realizou e o fornecedor cadastrado.
+
+`AtualizaProducao` é o modelo de uma atualização de produção, a interface dita quais informações devem ser fornecidas na requisição de uma atualização, representando assim uma linha na tabela atualizadados do banco. Possui um ID, a quantidade de produção, o estado da produção, uma observação do que foi atualizado, a data em que foi criada e a data de atualização como atributos. No momento do cadastro, nem todos os dados são enviados, assim sendo utilizada sua derivada `NovaAtualizadados`. Sua outra versão mais simplificada é `AtualizadadosAtualizar`, que altera apenas campos selecionados. 
+
+`Usuario` é o modelo que dita os dados que um usuário deve possuir, suas informações cadastrais não possuem quantidade tão grande quanto as de parceiros ou fornecedores, possuindo apenas um ID, um nome, e um perfil que pode ser ou admin, ou operador ou visitante. 
+
+`RegistroAtualizacaoLog` é o modelo de um log para o registro de uma atualização, padroniza os dados que serão registrados na auditoria. Depende do modelo `Usuario`, pois possui como atributo o usuário que realizou a atualização, alem da data em que foi realizada, um ID e o payload de dados atualizados.
+
+A interface `Contrato` é a representação de uma linha na tabela contratos, que possui todas as informações incluídas em um contrato. Sendo elas: id, id de um fornecedor, uma descrição, um valor financeiro, sua data de início, sua data de fim, se está ou não excluído a data em que foi criado. 
+
+O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se trata de um contrato no momento do cadastro, ou seja, possui todos os atributos de um contrato normal com exceção dos automaticamente gerados na tabela (id e created_at). 
+
+`AtualizarContrato` modela um contrato no momento de sua atualização, que nem sempre ocorre. Com isso, marca todos os atributos, que são herdados de `NovoContrato`, como Partial, assim tornando todos os campos como opcionais e permitindo atualizações parciais.
+
+`Parceiro` é a interface que modela as informações presentes em uma linha da tabela de parceiros.  Sendo suas informações: id, nome, cpf, cnpj, telefone, email, cidade, estado, unidade, fazenda, area contratada, area potencial, modalidade contrato, se está entre os 15 mais priorizados, relevância da sua área, se possui acesso ao portal, seu nome no portal, data_nascimento, observações, status, id do seu responsavel, por quem foi criado, quando foi criado, quando foi atualizado, se foi deletado,  quando foi deletado e por quem foi deletado.
+
+`NovoParceiro` é o parceiro no momento que é criado no momento do cadastro. Assim, herda todos os atributos de um parceiro, porém exclui os atributos gerados automaticamente na tabela.
+
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 &emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
@@ -1366,15 +1604,13 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
 
-Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
+Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
-### Fluxo 1: Cadastro de Fornecedor 
-
----
+### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
-  <img src="assets/wireframes/fluxo.1.png">
+  <sub>Imagem 19 - Fluxo de login</sub>
+  <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1382,15 +1618,15 @@ Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz
 
 ---
 
-No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um *pop-up* aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído. 
+O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
 
-### Fluxo 2: Consulta de Dados
+. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
----
+### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 20 - Fluxo de consulta de cadastros</sub>
-  <img src="assets/wireframes/fluxo.2.png">
+  <sub>Imagem 20 - Notificações </sub>
+  <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1398,15 +1634,15 @@ No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Es
 
 ---
 
-O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de consultar os dados presentes no banco da plataforma. Esta também é uma funcionalidade universal, sendo de livre acesso à todos os usuários independentemente do seu tipo. O fluxo é composto por três telas diferentes, sendo elas: tela inicial (tela 01), tela de busca e resultados (tela 03) e a tela de dados cadastrais (4). O usuário inicialmente deve clicar no campo "Consultar" posicionado ao lado do campo "Cadastrar", assim carregará a tela de busca onde poderá inserir o nome ou o CPF/CNPJ do parceiro/fornecedor que deseja consultar. Ao localizá-lo, a tela com suas informações será carregada após ser clicado, ela possui informações essenciais do contrato, havendo a possibilidade de carregar informações adicionais por meio do botão "Expandir".
+O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
 
-### Fluxo 3: Alteração de Cadastro
+Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
 
----
+### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/fluxo.3.png">
+  <sub>Imagem 21 - Cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1414,31 +1650,463 @@ O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de con
 
 ---
 
-O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um *pop-up* indicando que a solicitação foi criada efetivamente, se for o caso. 
+O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
+
+### Fluxo 4: Consulta de Contrato
+
+<div align="center">
+  <sub>Imagem 22 - Consulta de cadastros</sub>
+  <img src="assets/wireframes/Consultar.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
+
+### Fluxo 5: Editar Cadastro
+
+<div align="center">
+  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+
+Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+
+Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+ 
+### Fluxo 6: Visualizar Histórico
+
+<div align="center">
+  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+
+Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+
+
+### Fluxo 7: Aprovar Edições
+
+<div align="center">
+  <sub>Imagem 25 - Aprovar Edições</sub>
+  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+
+Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+
+Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
+
+### Conclusão
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+#### Orientações de Uso do Guia de Estilos
+
+Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+
+Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+
+A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+
+O guia completo pode ser acessado pelo link:
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-_Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
+A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+
+Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+<div align="center">
+  <sub>Imagem 22 - Cores</sub><br>
+  <img src="../documentos/assets/Cores.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Cores Primárias
+
+As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+
+Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+
+Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+
+**Laranja Principal**
+
+* **HEX:** `#F6811A`
+* **RGB:** `rgb(246, 129, 26)`
+* **RGBA:** `rgba(246, 129, 26, 1)`
+
+Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+
+**Azul Atvos**
+
+* **HEX:** `#3F5B70`
+* **RGB:** `rgb(63, 91, 112)`
+* **RGBA:** `rgba(63, 91, 112, 1)`
+
+Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+
+---
+
+#### Cores Secundárias
+
+As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+
+Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+
+**Laranja Médio**
+
+* **HEX:** `#F18100`
+* **RGB:** `rgb(241, 129, 0)`
+* **RGBA:** `rgba(241, 129, 0, 1)`
+
+Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+
+**Laranja Claro**
+
+* **HEX:** `#FAA500`
+* **RGB:** `rgb(250, 165, 0)`
+* **RGBA:** `rgba(250, 165, 0, 1)`
+
+Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+
+---
+
+#### Cores de Feedback
+
+As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+
+**Cor de Sucesso**
+
+* **HEX:** `#96B400`
+
+Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+
+**Cor de Atenção**
+
+* **HEX:** `#FCCD00`
+
+Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+
+**Cor de Erro**
+
+* **HEX:** `#D64545`
+
+Aplicada em mensagens de falha, validações incorretas, campos inválidos e ações bloqueadas.
+
+---
+
+#### Cores Base
+
+As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+
+Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+
+**Branco**
+
+* **HEX:** `#FFFFFF`
+
+Utilizado em cards, cabeçalhos, formulários e superfícies principais.
+
+**Cinza Claro**
+
+* **HEX:** `#EEF1F2`
+
+Aplicado em sidebar, campos de entrada, estados neutros e áreas secundárias.
+
+**Cinza Página**
+
+* **HEX:** `#F4F6F8`
+
+Utilizado como fundo geral das telas do sistema.
+
+**Cinza de Tabela**
+
+* **HEX:** `#F7F9FA`
+
+Aplicado em cabeçalhos e rodapés de tabelas.
+
+**Cinza Escuro**
+
+* **HEX:** `#26343D`
+
+Responsável pelos títulos, textos principais e conteúdos prioritários.
+
+**Texto Suave**
+
+* **HEX:** `#8FA0AD`
+
+Empregado em legendas, placeholders, datas e informações secundárias.
+
+**Borda**
+
+* **HEX:** `#D8DFE3`
+
+Utilizada na delimitação visual de inputs, cards, divisores e componentes.
+
+---
+
+### Conclusão
+
+Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
-_Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
+A tipografia do sistema foi definida com o objetivo de garantir legibilidade, organização visual e consistência entre as diferentes telas da plataforma.
+
+Sua aplicação busca facilitar a leitura das informações, melhorar a compreensão dos conteúdos e reforçar a identidade visual adotada no sistema.
+
+Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-se pela utilização da família tipográfica **Poppins** no desenvolvimento da interface, devido à sua disponibilidade gratuita, facilidade de implementação e proximidade estética com a fonte oficial da marca.
+
+Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
+
+<div align="center">
+  <sub>Imagem 23 - Tipografia</sub><br>
+  <img src="../documentos/assets/Tipografia.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Fonte Principal — Poppins
+
+A fonte **Poppins** é utilizada em toda a interface do sistema, variando seus pesos tipográficos conforme a importância das informações e contribuindo para a construção de uma hierarquia visual clara e padronizada.
+
+* **Família tipográfica:** `Poppins`
+* **Fonte substituta da identidade Atvos:** `Campton`
+* **Fallback:** `sans-serif`
+
+---
+
+##### Aplicações Principais
+
+**Poppins Bold — 700**
+
+Utilizada em títulos de tela, indicadores principais, KPIs, títulos de cards e botões de maior destaque.
+
+**Poppins SemiBold — 600**
+
+Aplicada em labels de formulários, itens ativos, nomes em destaque e informações que exigem maior hierarquia visual.
+
+**Poppins Medium — 500**
+
+Utilizada em menus secundários, configurações e microinformações da interface.
+
+**Poppins Regular — 400**
+
+Aplicada em textos gerais, conteúdos de tabelas, valores de campos e informações corridas do sistema.
+
+---
+
+##### Hierarquia Tipográfica
+
+| Elemento            |           Peso | Tamanho | Aplicação                                 |
+| ------------------- | -------------: | ------: | ----------------------------------------- |
+| KPI — número grande |     Bold — 700 |    28px | Indicadores e métricas principais         |
+| Título de tela      |     Bold — 700 |    22px | Cabeçalhos principais                     |
+| Título de card      |     Bold — 700 |    17px | Estrutura interna de cards                |
+| Corpo do texto      |  Regular — 400 |    13px | Conteúdo geral e textos informativos      |
+| Label de campo      | SemiBold — 600 |    12px | Campos de formulário                      |
+| Caption / Data      |  Regular — 400 |    11px | Informações secundárias, datas e legendas |
+| Microtexto          |   Medium — 500 |    10px | Logo, cargos e conteúdos reduzidos        |
+| Botões              |     Bold — 700 |    13px | Chamadas de ação                          |
+
+---
+
+#### Conclusão
+
+A definição tipográfica foi estruturada para criar uma hierarquia visual consistente entre os diferentes níveis de informação do sistema.
+
+Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a navegação pela interface fica mais intuitiva para o usuário.
+
 
 ### 3.4.3 Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+#### Ícones
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+Os ícones foram usados para deixar o sistema mais fácil de entender e navegar.
+
+Eles ajudam o usuário a reconhecer rapidamente ações, menus, status e informações importantes da interface.
+
+A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, sem preenchimento e com traço fino.
+
+**Biblioteca:** lucide-react
+**Estilo:** outline
+**Stroke:** 2px
+**Cor principal:** Azul Atvos `#3F5B70`
+
+<div align="center">
+  <sub>Imagem 24 - Ícones</sub><br>
+  <img src="../documentos/assets/Icones.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+##### Navegação
+
+Usados na barra lateral do sistema.
+
+| Ícone         | Uso            |
+| ------------- | -------------- |
+| Home          | Página inicial |
+| ClipboardList | Cadastro       |
+| Search        | Consultas      |
+| User          | Perfil         |
+| Settings      | Configurações  |
+| LogOut        | Sair           |
+
+##### Header e ações gerais
+
+Usados na barra superior e em ações comuns da interface.
+
+| Ícone        | Uso                    |
+| ------------ | ---------------------- |
+| Bell         | Notificações           |
+| ChevronDown  | Abrir menu             |
+| ChevronLeft  | Voltar                 |
+| ChevronRight | Avançar                |
+| ArrowUpRight | Acessar página ou ação |
+| UserPlus     | Novo cadastro          |
+
+##### Formulários e dados
+
+Usados para representar campos e informações do cadastro.
+
+| Ícone     | Uso                |
+| --------- | ------------------ |
+| Check     | Confirmação        |
+| XCircle   | Erro ou reprovação |
+| Tag       | Tipo de cadastro   |
+| Building2 | Dados da empresa   |
+| Phone     | Telefone           |
+| FileText  | Documentação       |
+| MapPin    | Localização        |
+| Globe     | Portal             |
+| Mail      | E-mail             |
+| Filter    | Filtros            |
+
+##### Ações
+
+Usados para indicar funções que o usuário pode executar.
+
+| Ícone     | Uso                 |
+| --------- | ------------------- |
+| Download  | Baixar ou exportar  |
+| Plus      | Adicionar           |
+| History   | Histórico           |
+| RefreshCw | Atualizar ou limpar |
+| Edit3     | Editar              |
+| Send      | Enviar solicitação  |
+
+##### Status
+
+Usados para mostrar o estado de uma informação.
+
+| Ícone         | Uso                    |
+| ------------- | ---------------------- |
+| CheckCircle2  | Concluído ou aprovado  |
+| AlertCircle   | Pendente ou em análise |
+| AlertTriangle | Alerta                 |
+
+##### Outros ícones
+
+Usados em partes específicas do sistema.
+
+| Ícone      | Uso                                 |
+| ---------- | ----------------------------------- |
+| Users      | Usuários, parceiros ou fornecedores |
+| TrendingUp | Indicadores de crescimento          |
+| FileCheck  | Documento aprovado                  |
+| Clock      | Tempo ou movimentação recente       |
+| Landmark   | Fazenda ou instituição              |
+| Maximize2  | Expandir visualização               |
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-_posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
+Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
+
+As telas demonstram os principais fluxos de uso do sistema, desde o acesso inicial até o cadastro, consulta e acompanhamento de solicitações.
+
+### Telas demonstrativas do protótipo
+
+Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
+
+<div align="center">
+  <sub>Imagem 25 - Tela de login</sub><br>
+  <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+Essas telas seguem uma estrutura visual consistente, com barra lateral de navegação, cabeçalho superior, cards, tabelas, botões, campos de formulário e badges de status. A interface utiliza as cores institucionais da Atvos, com destaque para o laranja nas ações principais e o azul Atvos em elementos estruturais, como menus e cabeçalhos de seções.
+
+Durante a validação com o parceiro, o design foi aprovado principalmente por apresentar uma interface mais limpa, organizada e estruturada por cards, facilitando a leitura das informações e a navegação pelo sistema. O parceiro também demonstrou aprovação em relação às cores utilizadas e ao estilo visual da solução. No entanto, foram solicitados alguns ajustes referentes ao sistema de cadastros, que serão considerados e atendidos na próxima sprint.
+
+### Link para o protótipo completo
+
+O protótipo completo pode ser acessado publicamente pelo link abaixo:
+
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
@@ -2155,8 +2823,6 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - Testes de integração com Jest + Supertest cobrindo fluxos de aprovação, contratos, login, fornecedor e dashboard.
 - Estrutura de configuração via variáveis de ambiente (`.env`).
 
----
-
 ### (b) O que não foi concluído
 
 &emsp;Ao fim da Sprint 3, os seguintes itens planejados não foram entregues:
@@ -2167,17 +2833,13 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - **RF024 — Relatórios exportáveis:** o endpoint de relatório existe como estrutura, mas a exportação em PDF ou Excel não foi implementada.
 - **Frontend integrado:** as views EJS cobrem apenas fluxos de contratos, fornecedores, parceiros e usuários de forma parcial; não há interface para aprovações, dashboard, auditoria ou notificações.
 
----
-
 ### (c) Dificuldades técnicas enfrentadas
 
-_A ser preenchido._
-
----
+A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar a continuação das entregas depois do código.
 
 ### (d) Próximos passos
 
-_A ser preenchido._
+Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
@@ -2191,12 +2853,1204 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-_Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:_
+### 5.1.1. Estratégia de Testes
 
-- **_White-box_** _— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação)._
-- **_Black-box_** _— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna._
+#### Separação por camada
 
-_Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
+A estratégia de testes adota uma pirâmide de três camadas alinhada à arquitetura do projeto: **Repository → Service → Controller**.
+
+**Camada Service — caixa-branca (testes unitários)**
+
+A camada Service concentra toda a lógica de negócio: validações de entrada, controle de perfis autorizados, verificações de estado de entidades e coordenação transacional. Por isso, é testada via testes unitários de caixa-branca — o código interno é conhecido e cada ramificação de decisão é exercitada diretamente. O isolamento é garantido por injeção de dependência via construtor: `new AprovacaoService(repository)` permite substituir o repositório real por um dublê `jest.fn()` sem qualquer alteração no código de produção.
+
+**Camada Controller — caixa-preta (testes de integração)**
+
+A camada Controller é responsável exclusivamente pelo contrato HTTP: deserialização do payload, extração de headers, delegação ao Service e serialização da resposta. É testada como caixa-preta via **Supertest**, que despacha requisições HTTP reais contra a instância `app` sem levantar um servidor em porta de rede. O teste valida apenas o comportamento observável pelo cliente (status code, corpo da resposta) sem pressupor detalhes de implementação interna. O isolamento entre testes é garantido por `TRUNCATE ... RESTART IDENTITY` executado no `beforeEach` de cada suíte.
+
+**Camada Repository — opcional**
+
+Testes sobre o Repository são reservados para queries com lógica não trivial — filtros compostos, agrupamentos ou cálculos em SQL. Operações CRUD simples que apenas repassam parâmetros ao driver não são testadas isoladamente, pois já são exercitadas pelos testes de integração do Controller.
+
+---
+
+#### Padrão AAA (Arrange, Act, Assert)
+
+Todos os casos de teste, unitários ou de integração, seguem o padrão **AAA**:
+
+- **Arrange** — configuração do estado inicial: instanciação do objeto sob teste, definição dos retornos dos dublês (`mockResolvedValue`, `mockRejectedValue`) e inserção de fixtures no banco quando aplicável.
+- **Act** — execução da operação: chamada direta ao método do Service ou disparo da requisição HTTP via Supertest.
+- **Assert** — verificação do resultado: status code, corpo da resposta, estado persistido no banco ou exceção lançada (`rejects.toMatchObject`).
+
+O padrão é reforçado pela opção `clearMocks: true` no `jest.config.ts`, que reinicia o estado de todos os dublês entre casos automaticamente.
+
+---
+
+#### Determinismo e isolamento
+
+Os testes foram projetados para produzir o mesmo resultado independentemente de qualquer fator externo.
+
+**Independência de ordem de execução.** Cada caso de teste configura seu próprio estado via `beforeEach`, nunca dependendo de estado deixado por outro teste. Os testes de integração executam `TRUNCATE ... RESTART IDENTITY CASCADE` antes de cada caso, zerando dados e sequências de ID do banco.
+
+**Independência do relógio do sistema.** Nenhum teste acopla sua assertion a um valor absoluto de timestamp ou `Date.now()`. Campos de data são verificados apenas quanto à presença (`toBeDefined()`) ou comparados a valores inseridos pelo próprio teste.
+
+**Ausência de dependências de rede.** Na camada Service, o repositório é inteiramente substituído por dublês Jest, eliminando qualquer acesso ao banco ou a serviços externos. Os testes de integração utilizam exclusivamente o banco PostgreSQL do ambiente de desenvolvimento, sem dependência de APIs de terceiros.
+
+**Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
+
+### 5.1.3. Testes de Integração de Endpoints
+
+&emsp;Esta seção apresenta os testes de integração dos principais endpoints da aplicação.
+
+&emsp;Cada endpoint possui quatro testes diferentes, cada um cobrindo um cenário obrigatório entre sucesso(200/201), falha de validação(400/422), violação da regra de negócio (409) e recurso não encontrado (404). Os identificadores dos casos de teste são condizentes com a matriz de rastreabilidade da plataforma, estabelecendo rastreabilidade completa entre os testes e os requisitos do sistema.
+
+## POST `/usuarios`
+
+&emsp;Este endpoint tem como objetivo criar um novo usuário para a plataforma. Em caso de sucesso, o código `201 Created` é retornado, indicando que o usuário foi criado e está no banco de dados. Os  cenários abrangem o sucesso, falhas de validação de email e violações da regra de negócio. As regras de negócio RN02 e RN04 são as seguidas pelo endpoint.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de usuário com dados válidos e status inicial pendente
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o e-mail informado
+- **Entrada:** `{ "nome": "Usuario Novo", "email": "novo_usuario@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `user.status = "pendente"`; senha persistida como hash no banco
+- **RN Relacionada:** RN04, RN02
+- **RF Relacionado:** RF003
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar usuário sem campo obrigatório `email`
+- **Pré-condição:** N/A
+- **Entrada:** `{ "nome": "Usuario Sem Email", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando que `email` é obrigatório; nenhum usuário é persistido
+- **RN Relacionada:** RN04
+- **RF Relacionado:** RF003
+
+---
+
+**CT-EP-003**
+- **Cenário:** Falha de validação — tentativa de criar usuário com e-mail em formato inválido
+- **Pré-condição:** N/A
+- **Entrada:** `{ "nome": "Usuario Email Invalido", "email": "email-invalido", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando formato inválido para `email`; nenhum usuário é persistido
+- **RN Relacionada:** RN04
+- **RF Relacionado:** RF003
+
+---
+
+**CT-EP-004**
+- **Cenário:** Regra de negócio violada — tentativa de criar usuário com e-mail já cadastrado
+- **Pré-condição:** Usuário já cadastrado com o e-mail `usuario_existente@teste.com`
+- **Entrada:** `{ "nome": "Usuario Duplicado", "email": "usuario_existente@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém mensagem de erro indicando que o e-mail já está em uso; nenhum novo usuário é persistido
+- **RN Relacionada:** RN04, RN02
+- **RF Relacionado:** RF003
+
+---
+
+## GET `/parceiros`
+
+&emsp;A responsabilidade deste endpoint é de obter as informações dos parceiros para que possam ser listadas ao usuário, retornando `200 OK` em caso de sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jús às regras de negócio RN03 e RN13.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de parceiros com usuário autenticado
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` como array
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — tentativa de listar parceiros sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /parceiros` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar parceiros
+- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
+- **Entrada:** `GET /parceiros` com token de perfil não autorizado
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de parceiros sem registros disponíveis
+- **Pré-condição:** Não há parceiros ativos cadastrados
+- **Entrada:** `GET /parceiros`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhum parceiro foi encontrado
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF007
+
+---
+
+## POST `/parceiros`
+
+&emsp;A função deste endpoint é de cadastrar um parceiro, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação com campo obrigatório ausente, a tentativa de criar parceiro sem CPF/CNPJ e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de parceiro com dados válidos
+- **Pré-condição:** Token JWT válido; responsável cadastrado
+- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "telefone": "11999999999", "email": "parceiro@teste.com", "cidade": "Sao Paulo", "estado": "SP", "unidade": "Unidade 1", "fazenda": "Fazenda 1", "status": "ATIVO", "responsavel_id": 1 }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Parceiro cadastrado; rota não retorna 404
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar parceiro sem campo obrigatório `nome`
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "cnpj": "44444444000144", "email": "sem.nome@teste.com" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...nome..." }`
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar parceiro com CPF/CNPJ duplicado
+- **Pré-condição:** Parceiro já cadastrado com o mesmo CPF/CNPJ
+- **Entrada:** Payload de parceiro com CPF/CNPJ já existente
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** `{ "error": "ConflictError", "message": "...parceiro..." }`
+- **RN Relacionada:** RN06
+- **RF Relacionado:** RF005
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — responsável informado não existe
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
+- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "email": "parceiro@teste.com", "responsavel_id": 999999 }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF005
+
+---
+
+## PUT `/parceiros/:id`
+
+&emsp;Este endpoint tem como função a atualização de dados cadastrais de um parceiro, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de parceiro com um ID inválido, a duplicação de um CPF/CNPJ e a inexistência do parceiro. As regras de negócio seguidas são: RN06, RN07 e RN10. 
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de parceiro cadastrado
+- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
+- **Entrada:** `{ "nome": "Parceiro Atualizado", "email": "parceiro.atualizado@teste.com", "telefone": "11999999999" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
+- **RN Relacionada:** RN07, RN10
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar parceiro com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `PUT /parceiros/0` com `{ "nome": "Parceiro Invalido" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...id..." }`
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de atualizar parceiro para CPF/CNPJ duplicado
+- **Pré-condição:** Dois parceiros cadastrados; um deles já possui o CPF/CNPJ informado
+- **Entrada:** `PUT /parceiros/:id` com `{ "cnpj": "33333333000133" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CPF/CNPJ
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar parceiro inexistente
+- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
+- **Entrada:** `PUT /parceiros/999999` com `{ "nome": "Parceiro Atualizado" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+## DELETE `/parceiros/:id`
+
+&emsp;Este endpoint gerencia a exclusão lógica de um parceiro, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um parceiro com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um parceiro inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de parceiro
+- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
+- **Entrada:** `DELETE /parceiros/:id`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; parceiro não aparece na listagem padrão
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir parceiro com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `DELETE /parceiros/0`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir parceiro
+- **Pré-condição:** Parceiro cadastrado; usuário sem perfil autorizado
+- **Entrada:** `DELETE /parceiros/:id`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de excluir parceiro inexistente
+- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
+- **Entrada:** `DELETE /parceiros/999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+## GET `/fornecedores`
+
+&emsp;A responsabilidade deste endpoint é de obter as informações dos fornecedores para que possam ser listadas ao usuário, retornando `200 OK` se o usuário estiver autorizado, resultando em sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jus às regras de negócio RN03 e RN13 também.
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de fornecedores com usuário autenticado
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` como array
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — tentativa de listar fornecedores sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /fornecedores` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar fornecedores
+- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
+- **Entrada:** `GET /fornecedores` com token de perfil não autorizado
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF007
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de fornecedores sem registros disponíveis
+- **Pré-condição:** Não há fornecedores ativos cadastrados
+- **Entrada:** `GET /fornecedores`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhum fornecedor foi encontrado
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF007
+
+---
+
+
+## POST `/fornecedores`
+
+&emsp;A função deste endpoint é de cadastrar um fornecedor, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação sem um nome especificado, a tentativa de criar parceiro com dados duplicados a outro ja cadastrado e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de fornecedor com dados válidos
+- **Pré-condição:** Banco limpo
+- **Entrada:** `{ "nome": "Fornecedor de Tecnologia Brasil", "cnpj": "12345678000199", "email": "comercial@techbrasil.com" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `data.nome` e `data.cnpj` iguais aos enviados
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar fornecedor sem `nome`
+- **Pré-condição:** Banco limpo
+- **Entrada:** `{ "cnpj": "12345678000199", "email": "semnome@teste.com" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Payload rejeitado pelo controller
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar fornecedor com CNPJ duplicado
+- **Pré-condição:** Fornecedor já cadastrado com o mesmo CNPJ
+- **Entrada:** `{ "nome": "Fornecedor Clone Ltda", "cnpj": "99999999000199", "email": "clone@fornecedor.com" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém propriedade `error`
+- **RN Relacionada:** RN06
+- **RF Relacionado:** RF006
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — responsável informado não existe
+- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
+- **Entrada:** `{ "nome": "Fornecedor Teste", "cnpj": "12345678000199", "email": "fornecedor@teste.com", "responsavel_id": 999999 }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF006
+
+---
+
+## PUT `/fornecedores/:id`
+
+&emsp;Este endpoint tem como função a atualização de dados cadastrais de um fornecedor, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de fornecedor com um ID inválido, a duplicação de um CNPJ e a inexistência do fornecedor. As regras de negócio seguidas são a RN07 e a RN10.
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de fornecedor cadastrado
+- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
+- **Entrada:** `{ "nome": "Fornecedor Atualizado", "email": "fornecedor.atualizado@teste.com", "telefone": "11777770000" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
+- **RN Relacionada:** RN07, RN10
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar fornecedor com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `PUT /fornecedores/0` com `{ "nome": "Fornecedor Invalido" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de atualizar fornecedor para CNPJ duplicado
+- **Pré-condição:** Dois fornecedores cadastrados; um deles já possui o CNPJ informado
+- **Entrada:** `PUT /fornecedores/:id` com `{ "cnpj": "22222222000122" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CNPJ
+- **RN Relacionada:** RN06, RN07
+- **RF Relacionado:** RF008
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `PUT /fornecedores/999999` com `{ "nome": "Fornecedor Atualizado" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN07
+- **RF Relacionado:** RF008
+
+---
+
+## DELETE `/fornecedores/:id`
+
+&emsp;Este endpoint gerencia a exclusão lógica de um fornecedor, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um fornecedor com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um fornecedor inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de fornecedor
+- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
+- **Entrada:** `DELETE /fornecedores/:id`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; fornecedor não aparece na listagem padrão
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir fornecedor com ID inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `DELETE /fornecedores/0`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir fornecedor
+- **Pré-condição:** Fornecedor cadastrado; usuário sem perfil autorizado
+- **Entrada:** `DELETE /fornecedores/:id`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF009
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de excluir fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `DELETE /fornecedores/999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN08, RN10
+- **RF Relacionado:** RF009
+
+---
+
+## GET `/interacoes/:entidadeId/historico`
+
+&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
+
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /interacoes/0/historico`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
+- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
+- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
+- **Entrada:** `GET /interacoes/999999/historico`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+## POST `/interacoes`
+
+&emsp;A responsabilidade deste endpoint é testar o registro das interações dos usuários, retornando o código `201 Created` em caso de sucesso. Os testes também cobrem tentativa de registrar interação por parte de um usuário com ID inválido, violação da regra de negócio e entidade inexistente. O endpoint segue as regras de negócio RN03 e RN09.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — registro de interação vinculada a fornecedor
+- **Pré-condição:** Fornecedor cadastrado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Primeira reuniao", "data_interacao": "2026-05-01T10:00:00.000Z" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `entidade_tipo`, `entidade_id`, `autor_id`, `tipo` e `observacoes`
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de registrar interação com `entidadeId` inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 0, "tipo": "reuniao" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...entidadeId..." }`
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta registrar interação
+- **Pré-condição:** Entidade cadastrada; usuário autenticado sem perfil autorizado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Reunião sem permissão" }`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN09
+- **RF Relacionado:** RF010
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — entidade vinculada à interação não existe
+- **Pré-condição:** Nenhum fornecedor ou parceiro cadastrado com o ID informado
+- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 999999, "tipo": "reuniao", "descricao": "Entidade inexistente" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade não encontrada
+- **RN Relacionada:** RN09
+- **RF Relacionado:** RF010
+
+---
+
+## GET `/interacoes/:entidadeId/historico`
+
+&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta do histórico de interações em ordem decrescente
+- **Pré-condição:** Fornecedor cadastrado com duas interações registradas
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `data` com 2 itens; interação mais recente aparece primeiro
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /interacoes/0/historico`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
+- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
+- **Entrada:** `GET /interacoes/:entidadeId/historico`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
+- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
+- **Entrada:** `GET /interacoes/999999/historico`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
+- **RN Relacionada:** RN09, RN10
+- **RF Relacionado:** RF011
+
+---
+
+## GET `/auditoria`
+
+&emsp;O endpoint tem como responsabilidade realizar a listagem de eventos de auditoria de ações críticas, possuindo o status HTTP `200 OK` em caso de sucesso. Os testes, além do sucesso, cobrem filtros inválidos, regra de negócio violada e consulta para entidade inexistente, seuindo as regras de negócio RN03 e RN10.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta de eventos de auditoria gerados por operações críticas
+- **Pré-condição:** Parceiro atualizado e excluído
+- **Entrada:** `GET /auditoria`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém eventos com `acao = atualizacao` e `acao = exclusao`
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtros de auditoria em formato inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /auditoria?dataInicio=invalida`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação para filtro inválido
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar auditoria
+- **Pré-condição:** Usuário sem perfil autorizado
+- **Entrada:** `GET /auditoria`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** RF011
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — consulta de auditoria para entidade inexistente
+- **Pré-condição:** Nenhuma auditoria cadastrada para a entidade informada
+- **Entrada:** `GET /auditoria?entidade=parceiro&entidadeId=999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando registros de auditoria não encontrados
+- **RN Relacionada:** RN10
+- **RF Relacionado:** RF011
+
+---
+
+## GET `/dashboard/kpis`
+
+&emsp;Este endpoint realiza o cálculo e a listagem de KPIs do dashboard, retornando status `200 OK` em caso de sucesso. Seus testes cobrem situações de falha de validação, violação da regra de negócio e ausência de usuário do header.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta dos KPIs do dashboard por usuário autorizado
+- **Pré-condição:** Usuário gerente autenticado por headers
+- **Entrada:** Headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `totalFornecedores`, `totalCategorias`, `valorTotalContratos`, `ticketMedioContrato`
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — headers obrigatórios de usuário ausentes
+- **Pré-condição:** N/A
+- **Entrada:** `GET /dashboard/kpis` sem headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando dados de usuário ausentes ou inválidos
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — perfil não autorizado tenta acessar dashboard
+- **Pré-condição:** Usuário autenticado com perfil sem permissão
+- **Entrada:** `GET /dashboard/kpis` com `x-usuario-perfil: visitante`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF012
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — usuário dos headers não encontrado
+- **Pré-condição:** Nenhum usuário cadastrado com o ID informado
+- **Entrada:** `GET /dashboard/kpis` com `x-usuario-id: 999999`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF012
+
+---
+
+
+## GET `/aprovacoes`
+
+&emsp;Este endpoint possui a função de listar as solicitações de alterações de informações cadastrais, retorna um código `200 OK` em caso de sucesso. Seus testes, além do sucesso, cobrem filtro de status inválido, usuário sem autorização e ausência de solicitações cadastradas. As regras de negócio seguidas por este endpoint são a RN11 e a RN12.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — listagem de solicitações cadastradas
+- **Pré-condição:** Solicitações cadastradas no banco
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém solicitações com status `PENDENTE` e/ou `REJEITADA`
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtro de status inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /aprovacoes?status=INVALIDO`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando status inválido
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta listar aprovações
+- **Pré-condição:** Usuário autenticado sem perfil autorizado
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — não há solicitações cadastradas
+- **Pré-condição:** Tabela de solicitações vazia
+- **Entrada:** `GET /aprovacoes`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando que nenhuma solicitação foi encontrada
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+## PATCH `/aprovacoes/:id`
+
+&emsp;Este endpoint gerencia a decisão para uma solicitação, podendo ela ser aprovada ou rejeitada. Em caso de sucesso, o status HTTP é `200 OK` e as alterações propostas são devidamente executadas no sistema. Alem do sucesso, seus testes cobrem a ausência de uma justificativa, tentativa de decisão sob uma solicitação já processada e a tentativa de decisão sob uma solicitação inexistente. As regras de negócio seguidas são a RN11 e a RN12.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — aprovação de solicitação pendente por usuário autorizado
+- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
+- **Entrada:** `{ "decisao": "APROVAR" }` com headers `x-usuario-id: 10`, `x-usuario-perfil: APROVADOR`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `status = APROVADA` e `aprovador_id = 10`
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — rejeição sem justificativa obrigatória
+- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
+- **Entrada:** `{ "decisao": "REJEITAR" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "Justificativa e obrigatoria para rejeicao" }`
+- **RN Relacionada:** RN12
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de aprovar solicitação já processada
+- **Pré-condição:** Solicitação já rejeitada cadastrada
+- **Entrada:** `{ "decisao": "APROVAR" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** `{ "error": "Solicitacao ja processada" }`
+- **RN Relacionada:** RN11
+- **RF Relacionado:** RF013
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de processar solicitação inexistente
+- **Pré-condição:** Nenhuma solicitação cadastrada com o ID informado
+- **Entrada:** `PATCH /aprovacoes/999999` com `{ "decisao": "APROVAR" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando solicitação não encontrada
+- **RN Relacionada:** RN11, RN12
+- **RF Relacionado:** RF013
+
+---
+
+## GET `/relatorios`
+
+&emsp;A responsabilidade deste endpoint é retornar o resumo agregado das entidades ativas, sendo o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem filtros inválidos, tentativa de consulta por parte de usuário não autorizado e a ausência de dados disponíveis em um relatório. As regras RN03 e RN13 são as regras de negócio seguidas.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — consulta de relatório agregado das entidades ativas
+- **Pré-condição:** Parceiro e fornecedor cadastrados
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `parceiros`, `fornecedores`, `interacoes`, `aprovacoesPendentes`
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — filtros de relatório inválidos
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `GET /relatorios?periodo=invalido`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação para filtro inválido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar relatórios
+- **Pré-condição:** Usuário autenticado sem perfil autorizado
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
+- **RN Relacionada:** RN03, RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — relatório sem dados disponíveis
+- **Pré-condição:** Não há parceiros, fornecedores, interações ou aprovações cadastrados
+- **Entrada:** `GET /relatorios`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para relatório
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+## POST `/relatorios/export`
+
+&emsp;Este endpoint tem como responsabilidade exportar os dados de um relatório em um certo formato, obtendo o status `200 OK` em caso de sucesso. Seus testes cobrem também outros casos: formato de exportação ausente ou inválido, tentativa de exportar tipo não permitido e a exportação sem dados para o tipo especificado. O endpoint segue a regra de negócio RN13.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exportação de relatório no formato solicitado
+- **Pré-condição:** Fornecedor cadastrado
+- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `formato = csv`, `tipo = fornecedores`, `total = 1` e lista de dados exportados
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — formato de exportação ausente ou inválido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `{ "formato": "", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro indicando formato obrigatório ou inválido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de exportar tipo não permitido
+- **Pré-condição:** Usuário autenticado
+- **Entrada:** `{ "formato": "csv", "tipo": "tipo_invalido" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando tipo de relatório não permitido
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — exportação sem dados para o tipo solicitado
+- **Pré-condição:** Não há registros ativos do tipo solicitado
+- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para exportação
+- **RN Relacionada:** RN13
+- **RF Relacionado:** RF014
+
+---
+
+## POST `/notificacoes`
+
+&emsp;Este endpoint possui a função de criar notificações aos usuários, retornando o código `201 Created` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de criar uma com um destinatário inválido, a tentativa de criar uma para um fluxo de aprovação já encerrado e a inexistência de um destinatário. A regra de negócio seguida pelo endpoint é a RN14.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de notificação válida para destinatário
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Existe um contrato aguardando analise." }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `destinatario_id = 2`, `aprovacao_id = 1`, `mensagem` e `lida = false`
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar notificação com destinatário inválido
+- **Pré-condição:** Usuário gerente nos headers
+- **Entrada:** `{ "destinatarioId": 0, "mensagem": "Mensagem invalida" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...destinatarioId..." }`
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar notificação para fluxo de aprovação já encerrado
+- **Pré-condição:** Aprovação informada já está concluída ou inválida para notificação
+- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Notificação duplicada" }`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando conflito no envio da notificação
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — destinatário informado não existe
+- **Pré-condição:** Nenhum usuário cadastrado com o `destinatarioId` informado
+- **Entrada:** `{ "destinatarioId": 999999, "aprovacaoId": 1, "mensagem": "Mensagem para usuário inexistente" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando destinatário não encontrado
+- **RN Relacionada:** RN14
+- **RF Relacionado:** RF015
+
+---
+
+## POST `/auth/login`
+
+&emsp;A responsabilidade deste endpoint é gerenciar o login do usuário, retornando o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de autenticação com um um email inválido e uma ausência de senha, uma senha incorreta e um email não cadastrado. As regras de negócio seguidas são a RN01 e a RN02.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — login com credenciais válidas
+- **Pré-condição:** Usuário ativo cadastrado com senha persistida em hash
+- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha123" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `token`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de login com e-mail inválido e senha vazia
+- **Pré-condição:** N/A
+- **Entrada:** `{ "email": "nao-email", "senha": "" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém propriedade `errors`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de login com senha incorreta
+- **Pré-condição:** Usuário ativo cadastrado
+- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha-invalida" }`
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Body contém propriedade `message`
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de login com e-mail não cadastrado
+- **Pré-condição:** Nenhum usuário cadastrado com o e-mail informado
+- **Entrada:** `{ "email": "inexistente@teste.com", "senha": "senha123" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN01, RN02
+- **RF Relacionado:** RF001
+
+---
+
+## GET `/auth/validate`
+
+&emsp;Este endpoint tem a função de validar o token JWT, para assim garantir o acesso do usuário à plataforma. Os testes cobridos são: sucesso, requisição sem token, validação de um token inválido e referência de usuário inexistente. A regra de negócio seguida por este endpoint é a RN03.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — validação de token JWT válido
+- **Pré-condição:** Token JWT válido
+- **Entrada:** Header `Authorization: Bearer <token>`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Requisição não retorna 401 nem 403
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de autenticação — requisição sem token
+- **Pré-condição:** N/A
+- **Entrada:** `GET /auth/validate` sem header de autorização
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de validar token inválido
+- **Pré-condição:** Token inválido
+- **Entrada:** Header `Authorization: Bearer invalid-token`
+- **HTTP Status Esperado:** 401
+- **Resposta Esperada:** Requisição não autorizada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — token válido referencia usuário inexistente
+- **Pré-condição:** Token assinado com ID de usuário que não existe mais no banco
+- **Entrada:** Header `Authorization: Bearer <token_usuario_inexistente>`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF002
+
+---
+
+## PUT `/producao/:id`
+
+&emsp;Este endpoint tem a responsabilidade de gerenciar a atualização de produção de um parceiro, retornando código `200 OK` em caso de sucesso. Os testes cobrem, além do sucesso, tentativa de atualizar o campo id no payload, usuário não autorizado (visitante) tenta atualizar e a atualização de uma produção inexistente. As regras RN03 e RN10 são as regras de negócio seguidas pelo endpoint. 
+
+**CT-EP-001**
+- **Cenário:** Sucesso — atualização de produção por usuário autorizado
+- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
+- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `sucesso = true`; dados atualizados; banco contém `updated_at`
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de atualizar o campo `id` no payload
+- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
+- **Entrada:** `{ "id": 5, "quantidade": 100 }`
+- **HTTP Status Esperado:** 422
+- **Resposta Esperada:** Erro contém `id`; auditoria não é chamada
+- **RN Relacionada:** RN03
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — usuário visitante tenta atualizar produção
+- **Pré-condição:** Registro de produção cadastrado; usuário visitante nos headers
+- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
+- **HTTP Status Esperado:** 403
+- **Resposta Esperada:** Erro contém `autorizado`
+- **RN Relacionada:** RN03
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de atualizar produção inexistente
+- **Pré-condição:** Nenhum registro de produção cadastrado com o ID informado
+- **Entrada:** `PUT /producao/999999` com `{ "quantidade": 150, "status": "em_andamento", "observacao": "produção revisada" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando registro de produção não encontrado
+- **RN Relacionada:** RN03, RN10
+- **RF Relacionado:** Não identificado no WAD
+
+---
+
+## POST `/fornecedor/:id/contrato`
+
+&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, sendo no caso do processo ocorrer sucessivamente retornado o código `201 Created`. Além do sucesso, os testes cobrem falhas de validação, tentativa de criação com valores inválidos e inexistência de fornecedor. As regras de negócio seguidas pelo endpoint são: RN02, RN03 e RN04.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — criação de contrato com dados válidos
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "descricao": "Contrato de prestação de serviço", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 201
+- **Resposta Esperada:** Body contém `id`, `fornecedor_id`, `descricao`, `valor` e `excluido = false`
+- **RN Relacionada:** RN02, RN03, RN04
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de criar contrato sem `descricao`
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "valor": 2500, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** `{ "message": "descricao é obrigatório" }`
+- **RN Relacionada:** RN02
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de criar contrato com valor negativo
+- **Pré-condição:** Tabela de contratos disponível
+- **Entrada:** `{ "descricao": "Contrato com valor inválido", "valor": -100, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Mensagem contém `valor` e `maior que zero`
+- **RN Relacionada:** RN03
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — tentativa de criar contrato para fornecedor inexistente
+- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
+- **Entrada:** `POST /fornecedor/999999/contrato` com `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
+- **RN Relacionada:** RN02, RN03, RN04
+- **RF Relacionado:** RF026
+
+## DELETE `/fornecedor/:id/contrato`
+
+&emsp;Este endpoint possui a responsabilidade de realizar uma exclusão lógica de um contrato de um fornecedor, alterando o valor do seu atributo `excluido` para `true` e retornando o código `200 OK` em caso de sucesso. Os testes também cobrem a tentativa de exclusão para um fornecedor inválido, a tentativa de exclusão para um fornecedor já logicamente excluido e contrato inexistente. A regra de negócio seguida por este endpoint é a RN08.
+
+**CT-EP-001**
+- **Cenário:** Sucesso — exclusão lógica de contrato
+- **Pré-condição:** Contrato cadastrado para o fornecedor informado
+- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **HTTP Status Esperado:** 200
+- **Resposta Esperada:** Body contém `contrato.excluido = true`; banco mantém o contrato com exclusão lógica
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-002**
+- **Cenário:** Falha de validação — tentativa de excluir contrato com ID de fornecedor inválido
+- **Pré-condição:** N/A
+- **Entrada:** `DELETE /fornecedor/0/contrato`
+- **HTTP Status Esperado:** 400
+- **Resposta Esperada:** Body contém erro de validação indicando ID inválido
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-003**
+- **Cenário:** Regra de negócio violada — tentativa de excluir contrato já excluído logicamente
+- **Pré-condição:** Contrato do fornecedor já está com `excluido = true`
+- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **HTTP Status Esperado:** 409
+- **Resposta Esperada:** Body contém mensagem indicando que o contrato já foi excluído
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+**CT-EP-004**
+- **Cenário:** Recurso não encontrado — contrato inexistente para o fornecedor informado
+- **Pré-condição:** Nenhum contrato cadastrado para o fornecedor informado
+- **Entrada:** `DELETE /fornecedor/999999/contrato`
+- **HTTP Status Esperado:** 404
+- **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
+- **RN Relacionada:** RN08
+- **RF Relacionado:** RF026
+
+---
+
+&emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
+
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
