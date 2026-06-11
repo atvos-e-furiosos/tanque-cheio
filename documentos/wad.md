@@ -2198,6 +2198,26 @@ _Liste e descreva os testes automatizados dos endpoints criados e planejados par
 
 _Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
 
+### 5.1.2. Testes Unitários de Service (white-box)
+
+&emsp;Os testes unitários da camada Service exercitam os ramos internos de cada serviço com dependências substituídas por dublês (`jest.fn()`), sem acesso a banco de dados, rede ou relógio do sistema. Cada caso de teste (CT) está vinculado a uma Regra de Negócio (RN) priorizada no artefato 1 e segue rigorosamente o padrão AAA (Arrange, Act, Assert).
+
+#### Visão geral dos casos de teste
+
+| CT | Serviço | RN coberta | Arquivo | Descrição |
+|----|---------|------------|---------|-----------|
+| CT-U01 | `AprovacaoService` | RN09 | `aprovacao.unit.spec.ts` | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório |
+| CT-U02 | `AprovacaoService` | RN03 | `aprovacao.unit.spec.ts` | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.unit.spec.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
+| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
+| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
+| CT-U06 | `LoginService` | RN01 | `login.unit.spec.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
+| CT-U07 | `LoginService` | RN01 | `login.unit.spec.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
+| CT-U08 | `LoginService` | RN02 | `login.unit.spec.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
+
+> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80 % em todos os arquivos de `src/services/`. As evidências completas (output e percentual por arquivo) constam na seção 5.1.4.
+
+---
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
