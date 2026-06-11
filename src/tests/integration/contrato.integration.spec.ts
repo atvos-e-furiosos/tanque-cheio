@@ -161,15 +161,15 @@ describe('Fluxo de cadastro de contrato — integração', () => {
   // ---------------------------------------------------------------------------
   // Caso bônus — Exclusão lógica (RN-05)
   // ---------------------------------------------------------------------------
-  it('deve marcar excluido=true ao deletar contrato — exclusão lógica', async () => {
+  it('deve marcar excluido=true ao inativar contrato sem remover do banco', async () => {
     const res = await request(app)
-      .delete(`/api/fornecedores/${FORNECEDOR_ID}/contrato`)
+      .put(`/api/fornecedores/${FORNECEDOR_ID}/contrato/inativar`)
       .set(authHeaders);
 
     expect(res.status).toBe(200);
     expect(res.body.contrato.excluido).toBe(true);
 
-    // Verifica direto no banco: registro ainda existe, mas com excluido = true
+    // Verifica direto no banco: registro ainda existe, mas fica inativo para consultas.
     const { rows } = await pool.query(
       `SELECT excluido FROM contratos WHERE fornecedor_id = $1`,
       [FORNECEDOR_ID]

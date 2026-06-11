@@ -15,7 +15,7 @@ const runMigrations = async () => {
         senha_hash    VARCHAR(255) NOT NULL,
         perfil        VARCHAR(50)  NOT NULL,
         status        VARCHAR(50)  NOT NULL DEFAULT 'pendente',
-        aprovado_por  INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        aprovado_por  INTEGER REFERENCES usuario(id),
         aprovado_em   TIMESTAMP,
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
@@ -47,13 +47,13 @@ const runMigrations = async () => {
         data_nascimento     DATE,
         observacoes         TEXT,
         status              VARCHAR(50) NOT NULL DEFAULT 'ativo',
-        responsavel_id      INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
-        criado_por          INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        responsavel_id      INTEGER REFERENCES usuario(id),
+        criado_por          INTEGER REFERENCES usuario(id),
         criado_em           TIMESTAMP NOT NULL DEFAULT NOW(),
         atualizado_em       TIMESTAMP NOT NULL DEFAULT NOW(),
         deletado            BOOLEAN NOT NULL DEFAULT FALSE,
         deletado_em         TIMESTAMP,
-        deletado_por        INTEGER REFERENCES usuario(id) ON DELETE SET NULL
+        deletado_por        INTEGER REFERENCES usuario(id)
       )
     `);
     console.log('02 parceiro');
@@ -82,13 +82,13 @@ const runMigrations = async () => {
         meta_acordada       FLOAT,
         volume_fornecimento FLOAT,
         status              VARCHAR(50) NOT NULL DEFAULT 'ativo',
-        responsavel_id      INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
-        criado_por          INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        responsavel_id      INTEGER REFERENCES usuario(id),
+        criado_por          INTEGER REFERENCES usuario(id),
         criado_em           TIMESTAMP NOT NULL DEFAULT NOW(),
         atualizado_em       TIMESTAMP NOT NULL DEFAULT NOW(),
         deletado            BOOLEAN NOT NULL DEFAULT FALSE,
         deletado_em         TIMESTAMP,
-        deletado_por        INTEGER REFERENCES usuario(id) ON DELETE SET NULL
+        deletado_por        INTEGER REFERENCES usuario(id)
       )
     `);
     console.log('03 fornecedor');
@@ -98,7 +98,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS sessao (
         id            SERIAL PRIMARY KEY,
-        usuario_id    INTEGER NOT NULL REFERENCES usuario(id) ON DELETE CASCADE,
+        usuario_id    INTEGER NOT NULL REFERENCES usuario(id),
         session_token VARCHAR(512) NOT NULL UNIQUE,
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         expira_em     TIMESTAMP NOT NULL,
@@ -113,7 +113,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS auditoria (
         id              SERIAL PRIMARY KEY,
-        usuario_id      INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        usuario_id      INTEGER REFERENCES usuario(id),
         tabela_afetada  VARCHAR(100) NOT NULL,
         registro_id     INTEGER NOT NULL,
         campo_alterado  VARCHAR(100),
@@ -130,7 +130,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS historico_alteracao (
         id                 SERIAL PRIMARY KEY,
-        auditoria_id       INTEGER REFERENCES auditoria(id) ON DELETE SET NULL,
+        auditoria_id       INTEGER REFERENCES auditoria(id),
         entidade_tipo      VARCHAR(100) NOT NULL,
         entidade_id        INTEGER NOT NULL,
         descricao_resumida TEXT,
@@ -151,7 +151,7 @@ const runMigrations = async () => {
         data_inicio   DATE,
         data_fim      DATE,
         status        VARCHAR(50) NOT NULL DEFAULT 'ativo',
-        criado_por    INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        criado_por    INTEGER REFERENCES usuario(id),
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
       )
@@ -165,7 +165,7 @@ const runMigrations = async () => {
         id               SERIAL PRIMARY KEY,
         entidade_tipo    VARCHAR(100) NOT NULL,
         entidade_id      INTEGER NOT NULL,
-        solicitante_id   INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        solicitante_id   INTEGER REFERENCES usuario(id),
         campos_alterados JSON,
         status           VARCHAR(50) NOT NULL DEFAULT 'pendente',
         criado_em        TIMESTAMP NOT NULL DEFAULT NOW()
@@ -181,8 +181,8 @@ const runMigrations = async () => {
         tipo_solicitacao  VARCHAR(100),
         entidade_tipo     VARCHAR(100),
         entidade_id       INTEGER NOT NULL,
-        solicitante_id    INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
-        decisor_id        INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        solicitante_id    INTEGER REFERENCES usuario(id),
+        decisor_id        INTEGER REFERENCES usuario(id),
         dados_anteriores  JSON,
         dados_novos       JSON,
         status            VARCHAR(50) NOT NULL DEFAULT 'pendente',
@@ -198,8 +198,8 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS notificacao (
         id              SERIAL PRIMARY KEY,
-        destinatario_id INTEGER REFERENCES usuario(id) ON DELETE CASCADE,
-        aprovacao_id    INTEGER REFERENCES aprovacao(id) ON DELETE SET NULL,
+        destinatario_id INTEGER REFERENCES usuario(id),
+        aprovacao_id    INTEGER REFERENCES aprovacao(id),
         mensagem        TEXT NOT NULL,
         lida            BOOLEAN NOT NULL DEFAULT FALSE,
         criado_em       TIMESTAMP NOT NULL DEFAULT NOW(),
@@ -215,7 +215,7 @@ const runMigrations = async () => {
         id             SERIAL PRIMARY KEY,
         entidade_tipo  VARCHAR(100) NOT NULL,
         entidade_id    INTEGER NOT NULL,
-        autor_id       INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+        autor_id       INTEGER REFERENCES usuario(id),
         data_interacao TIMESTAMP NOT NULL,
         tipo           VARCHAR(100),
         observacoes    TEXT,
@@ -229,8 +229,8 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor_parceiro (
         id            SERIAL PRIMARY KEY,
-        fornecedor_id INTEGER NOT NULL REFERENCES fornecedor(id) ON DELETE CASCADE,
-        parceiro_id   INTEGER NOT NULL REFERENCES parceiro(id) ON DELETE CASCADE,
+        fornecedor_id INTEGER NOT NULL REFERENCES fornecedor(id),
+        parceiro_id   INTEGER NOT NULL REFERENCES parceiro(id),
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         UNIQUE (fornecedor_id, parceiro_id)
       )

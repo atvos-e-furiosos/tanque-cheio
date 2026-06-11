@@ -33,7 +33,7 @@ app.use((req, _res, next) => {
     ? req.body._method.toUpperCase()
     : '';
 
-  if (req.method === 'POST' && ['PATCH', 'DELETE'].includes(method)) {
+  if (req.method === 'POST' && method === 'PUT') {
     req.method = method;
     delete req.body._method;
   }

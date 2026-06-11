@@ -160,16 +160,16 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
   });
 
   describe('RF009 - Excluir parceiros e fornecedores', () => {
-    it('DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao', async () => {
+    it('PUT /parceiros/:id/inativar faz inativacao logica e remove da listagem padrao', async () => {
       const parceiro = await criarParceiro();
 
       const response = await request(app)
-        .delete(`/parceiros/${parceiro.id}`)
+        .put(`/parceiros/${parceiro.id}/inativar`)
         .set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body).toMatchObject({
-        mensagem: expect.stringContaining('exclu'),
+        mensagem: expect.stringContaining('inativado'),
         data: {
           id: parceiro.id,
           deletado: true,
@@ -182,11 +182,11 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       expect(listagem.body.data).toEqual([]);
     });
 
-    it('DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao', async () => {
+    it('PUT /fornecedores/:id/inativar faz inativacao logica e remove da listagem padrao', async () => {
       const fornecedor = await criarFornecedor();
 
       const response = await request(app)
-        .delete(`/fornecedores/${fornecedor.id}`)
+        .put(`/fornecedores/${fornecedor.id}/inativar`)
         .set(authHeaders());
 
       expect(response.status).toBe(200);
@@ -321,7 +321,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
         .expect(200);
 
       await request(app)
-        .delete(`/parceiros/${parceiro.id}`)
+        .put(`/parceiros/${parceiro.id}/inativar`)
         .set(authHeaders())
         .expect(200);
 
@@ -336,7 +336,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
             entidade_id: parceiro.id,
           }),
           expect.objectContaining({
-            acao: 'exclusao',
+            acao: 'inativacao',
             entidade: 'parceiro',
             entidade_id: parceiro.id,
             usuario_id: authUserId,

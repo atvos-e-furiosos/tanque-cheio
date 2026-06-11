@@ -125,7 +125,7 @@ router.get('/contratos/fornecedor/:id/editar', async (req, res) => {
   }
 });
 
-router.patch('/contratos/fornecedor/:id', async (req, res) => {
+router.put('/contratos/fornecedor/:id', async (req, res) => {
   const fornecedorId = parseFornecedorIdParam(req.params.id);
   if (!fornecedorId) {
     return res.render('contratos/form', {
@@ -149,7 +149,7 @@ router.patch('/contratos/fornecedor/:id', async (req, res) => {
   }
 });
 
-router.delete('/contratos/fornecedor/:id', async (req, res) => {
+router.put('/contratos/fornecedor/:id/inativar', async (req, res) => {
   const fornecedorId = parseFornecedorIdParam(req.params.id);
   if (!fornecedorId) {
     return res.redirect('/contratos?error=fornecedor-invalido');
@@ -157,7 +157,7 @@ router.delete('/contratos/fornecedor/:id', async (req, res) => {
 
   try {
     await ContratoService.excluirContrato(fornecedorId);
-    return res.redirect(`/contratos?fornecedorId=${fornecedorId}&success=excluido`);
+    return res.redirect(`/contratos?fornecedorId=${fornecedorId}&success=inativado`);
   } catch (error) {
     return res.render('contratos/index', {
       contrato: null,
@@ -170,7 +170,7 @@ router.delete('/contratos/fornecedor/:id', async (req, res) => {
 
 router.get('/api/fornecedores/:id/contrato', ContratoController.buscar);
 router.post('/api/fornecedores/:id/contrato', ContratoController.cadastrar);
-router.patch('/api/fornecedores/:id/contrato', ContratoController.atualizar);
-router.delete('/api/fornecedores/:id/contrato', ContratoController.excluir);
+router.put('/api/fornecedores/:id/contrato', ContratoController.atualizar);
+router.put('/api/fornecedores/:id/contrato/inativar', ContratoController.excluir);
 
 export default router;

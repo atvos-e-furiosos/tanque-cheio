@@ -14,7 +14,7 @@ function formatDatabaseError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-describe('PATCH /aprovacoes/:id', () => {
+describe('PUT /aprovacoes/:id', () => {
   let solicitacaoPendenteId: number;
   let solicitacaoProcessadaId: number;
   let bancoPreparado = false;
@@ -91,7 +91,7 @@ describe('PATCH /aprovacoes/:id', () => {
 
   it('Sucesso: aprova uma solicitacao pendente por um usuario autorizado', async () => {
     const response = await request(app)
-      .patch(`/aprovacoes/${solicitacaoPendenteId}`)
+      .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
       .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
@@ -129,7 +129,7 @@ describe('PATCH /aprovacoes/:id', () => {
 
   it('Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada', async () => {
     const response = await request(app)
-      .patch(`/aprovacoes/${solicitacaoProcessadaId}`)
+      .put(`/aprovacoes/${solicitacaoProcessadaId}`)
       .set('x-usuario-id', '10')
       .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
@@ -141,7 +141,7 @@ describe('PATCH /aprovacoes/:id', () => {
 
   it('Payload Invalido: retorna 400 quando rejeicao nao informa justificativa obrigatoria', async () => {
     const response = await request(app)
-      .patch(`/aprovacoes/${solicitacaoPendenteId}`)
+      .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
       .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
@@ -153,7 +153,7 @@ describe('PATCH /aprovacoes/:id', () => {
 
   it('Verificacao de Persistencia: confirma no banco que o status foi alterado para APROVADA', async () => {
     await request(app)
-      .patch(`/aprovacoes/${solicitacaoPendenteId}`)
+      .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
       .set('x-usuario-nome', 'Aprovador Teste')
       .set('x-usuario-perfil', 'APROVADOR')
