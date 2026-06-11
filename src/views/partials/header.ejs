@@ -10,20 +10,10 @@
   <header class="app-header">
     <nav class="nav">
       <a class="brand" href="/">Gestão Atvos</a>
-      <% if (typeof hideNav === 'undefined' || !hideNav) { %>
-        <div class="nav-links">
-          <a href="/">Início</a>
-          <a href="/contratos">Contratos</a>
-          <a href="/validacao-webapi">Validacao WebAPI</a>
-        </div>
-        <% if (typeof user !== 'undefined' && user) { %>
-          <div class="user-menu">
-            <span><%= user.nome %></span>
-            <form method="post" action="/logout">
-              <button class="nav-button" type="submit">Sair</button>
-            </form>
-          </div>
-        <% } %>
-      <% } %>
+      <div class="nav-links">
+        <a href="/">Início</a>
+        <a href="/contratos">Contratos</a>
+        <a href="/validacao-webapi">Validacao WebAPI</a>
+      </div>
     </nav>
   </header>
