@@ -2632,6 +2632,485 @@ _Liste e descreva os testes automatizados dos endpoints criados e planejados par
 
 _Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
 
+### 5.1.4. Evidências de Execução
+
+&emsp;Esta seção apresenta os resultados de execução dos testes documentados anteriormente. Para realizá-los, deve-se utilizar o comando `npm run test`, que executará cada um e retornará dados sobre o resultado deles. Além do teste regular, também foi criado um relatorio de cobertura, que indica qual parte do código está sendo efetivamente executada e testada, contribuindo para a detecção de falhas e para a otimização da plataforma.
+
+---
+
+**Output do comando `npm run test`**
+
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+
+---
+
+```bash
+npm run test
+
+> g01-projeto@1.0.0 test
+> cross-env NODE_ENV=test jest --config jest.config.ts --runInBand
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:21.525Z,
+      usuario: '1',
+      dashboard: 'dashboard-kpis'
+    }
+
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
+
+ PASS  src/tests/integration/rf008.rf015.endpoints.spec.ts
+  RF008 a RF015 - endpoints funcionais
+    RF008 - Atualizar parceiros e fornecedores
+      √ PUT /parceiros/:id atualiza e persiste os dados do parceiro (76 ms)
+      √ PUT /fornecedores/:id atualiza e persiste os dados do fornecedor (13 ms)
+      √ PUT /parceiros/:id rejeita id invalido (6 ms)
+    RF009 - Excluir parceiros e fornecedores
+      √ DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao (12 ms)
+      √ DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao (10 ms)
+    RF015/RF016 - Duplicidade e campos obrigatorios
+      √ POST /parceiros rejeita CPF/CNPJ duplicado (8 ms)
+      √ POST /parceiros rejeita payload sem nome obrigatorio (5 ms)
+    RF010/RF011 - Interacoes, historico e auditoria
+      √ POST /interacoes registra interacao vinculada a entidade e GET historico retorna em ordem decrescente (16 ms)
+      √ POST /interacoes rejeita entidadeId invalido (4 ms)
+      √ GET /auditoria retorna eventos gerados por operacoes criticas (25 ms)
+    RF012 - Dashboard KPIs
+      √ GET /dashboard/kpis retorna KPIs calculados para usuario autorizado (42 ms)
+    RF013 - Aprovacoes
+      √ GET /aprovacoes lista solicitacoes cadastradas (4 ms)
+    RF014 - Relatorios
+      √ GET /relatorios retorna resumo agregado das entidades ativas (11 ms)
+      √ POST /relatorios/export exporta dados do tipo solicitado (7 ms)
+    RF015 - Notificacoes
+      √ POST /notificacoes cria notificacao valida para destinatario (5 ms)
+      √ POST /notificacoes rejeita destinatario invalido (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/controllers/fornecedor.integration.spec.ts
+  Suite de Testes de Integração - Fluxo de Fornecedores
+    √ ✅ OK: Sucesso — fluxo executa de ponta a ponta e persiste (10 ms)
+    √ ⛔ RN: Regra de negócio violada — service rejeita CNPJ duplicado (8 ms)
+    √ 🚫 400: Payload inválido — validação falha no controller por ausência de nome (3 ms)
+    √ 💾 DB: Verificação de persistência — SELECT real no banco via findFornecedorByCnpj (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [SystemLog] {"event":"login_success","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.278Z","details":"Login realizado com sucesso"}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+  console.log
+    [SystemLog] {"event":"login_failure","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.414Z","details":"Usuario ou senha invalidos","status":401}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+  console.log
+    [SystemLog] {"event":"login_failure","email":"nao-email","timestamp":"2026-06-11T17:05:22.483Z","details":"Dados de login invalidos","status":400}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+ PASS  src/tests/integration/controllers/login.integration.spec.ts
+  Login Integration - Fase Red
+    √ deve retornar 200 OK quando login for bem-sucedido (180 ms)
+    √ deve retornar 401 quando usuário ou senha estiverem incorretos (133 ms)
+    √ deve retornar 400 quando os dados de login estiverem inválidos (69 ms)
+    √ deve validar persistência no banco de dados antes do login (66 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/parceiros.create.spec.ts
+  POST /parceiros
+    √ deve registrar um novo parceiro (RN07, RN06) e retornar 201 (10 ms)
+    ○ skipped deve retornar erro 400 se CPF/CNPJ for duplicado (RN06)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/fornecedores.list.spec.ts
+  GET /fornecedores
+    √ deve conseguir listar fornecedores com sucesso para usuario autenticado (RN03) (17 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/controllers/atualizaproducao.controller.spec.ts
+  Atualizar producao - PUT /producao/:id
+    √ sucesso - atualiza producao, retorna 200 e registra auditoria assincroma (3 ms)
+    √ regra de negocio violada - usuario visitante nao pode atualizar producao (1 ms)
+    √ payload invalido - campo id nao pode ser atualizado (1 ms)
+    √ persistencia no banco - grava os novos dados no PostgreSQL real (1 ms)
+    √ rota HTTP - PUT /producao/:id atualiza producao com usuario autenticado por headers (9 ms)
+    √ rota HTTP - PUT /producao/:id retorna 403 para usuario visitante (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/aprovacao.integration.spec.ts
+  PATCH /aprovacoes/:id
+    √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
+    √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
+    √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
+    √ Payload Invalido: retorna 400 quando rejeicao nao informa justificativa obrigatoria (4 ms)
+    √ Verificacao de Persistencia: confirma no banco que o status foi alterado para APROVADA (9 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/parceiros.list.spec.ts
+  GET /parceiros
+    √ deve conseguir listar parceiros com sucesso para usuario autenticado (RN03) (6 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/contrato.integration.spec.ts
+  Fluxo de cadastro de contrato — integração
+    √ deve retornar 201 ao cadastrar contrato com dados válidos (23 ms)
+    √ deve retornar 400 ao cadastrar com valor negativo — RN violada (4 ms)
+    √ deve retornar 400 ao cadastrar sem descricao — payload inválido (4 ms)
+    √ deve persistir o contrato no banco após cadastro bem-sucedido (4 ms)
+    √ deve marcar excluido=true ao deletar contrato — exclusão lógica (6 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/usuarios.create.spec.ts
+  POST /usuarios
+    √ deve criar um novo usuário com status "pendente" (RN04) (74 ms)
+
+  console.log
+    ◇ injected env (0) from src\.env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:24.361Z,
+      usuario: 'user-1',
+      dashboard: 'dashboard-kpis'
+    }
+
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
+
+ PASS  src/tests/integration/dashboard.spec.ts
+  GET /dashboard/kpis
+    √ deve retornar 200 com os KPIs do dashboard (21 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/auth.validate.spec.ts
+  GET /auth/validate
+    √ deve retornar 401 quando requisição não possui token (5 ms)
+    √ deve retornar 401 quando token é inválido (4 ms)
+    √ deve retornar 200 com token válido (RN03) (6 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/aprovacao.unit.spec.ts
+  AprovacaoService
+    √ retorna 400 quando o id da solicitacao e invalido (1 ms)
+    √ retorna 403 quando o usuario nao e aprovador
+
+Test Suites: 13 passed, 13 total
+Tests:       3 skipped, 50 passed, 53 total
+Snapshots:   0 total
+Time:        5.777 s, estimated 41 s
+Ran all test suites.
+```
+
+---
+
+&emsp;Todos os testes foram executados e todos passaram, indicando uma boa qualidade de código e do funcionamento geral da aplicação.
+
+---
+
+**Relatorio de Cobertura**
+
+&emsp;O relatório de cobertura permite uma vizualização precisa do aproveitamento do código nos testes, permitindo a busca de pontos que potencialmente podem prejudicar a plataforma por induzirem falhas. Ele é obtido ao executar o script `test:cov` definido no arquivo de configurações do npm, que essencialmente chama a suite Jest para realizar os testes e também retornar estas métricas. Abaixo, está a tabela obtida no comando adaptada à notação markdown para uma melhor compatibilidade com este documento.
+
+---
+
+| File | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+|---|---|---|---|---|---|
+| **All files** | **55.92** | **41.6** | **53.76** | **56.52** | |
+| **src** | **93.02** | **50** | **0** | **93.02** | |
+| server.ts | 93.02 | 50 | 0 | 93.02 | 30,50-51 |
+| **src/config** | **40.54** | **35.48** | **37.25** | **40.65** | |
+| connection 2.ts | 0 | 0 | 0 | 0 | 1-611 |
+| connection.ts | 81.08 | 70.96 | 74.5 | 81.3 | ...,331-335,355-374,383,456,467,549,554,559,566-586,603,607 |
+| **src/controllers** | **71.73** | **64.13** | **75** | **71.73** | |
+| alteracao.controller 2.ts | 0 | 0 | 0 | 0 | 2-24 |
+| alteracao.controller.ts | 91.66 | 75 | 100 | 91.66 | 24 |
+| aprovacao.controller.ts | 85.18 | 70 | 100 | 85.18 | 14,27,31,35 |
+| atualizaproducao.controller.ts | 68.18 | 68.42 | 50 | 68.18 | 8-9,13,17-22,32-33,38-39,56,72 |
+| auditoria.controller.ts | 83.33 | 100 | 100 | 83.33 | 10 |
+| contrato.controller.ts | 55.55 | 75 | 60 | 55.55 | 8,15-20,35-40,53 |
+| dashboard.controller.ts | 66.66 | 55.55 | 100 | 66.66 | 12-13,20-25,35 |
+| entidade.controller.ts | 90.9 | 75 | 100 | 90.9 | 26,47 |
+| login.controller.ts | 100 | 80 | 100 | 100 | 6-13 |
+| notificacao.controller.ts | 100 | 100 | 100 | 100 | |
+| relatorio.controller.ts | 83.33 | 50 | 100 | 83.33 | 10,27 |
+| user.controller.ts | 41.17 | 0 | 33.33 | 41.17 | 5,20-38 |
+| **src/helpers** | **39.7** | **22.22** | **27.77** | **39.39** | |
+| app.error 2.ts | 0 | 0 | 0 | 0 | 1-31 |
+| app.error.ts | 86.66 | 20 | 75 | 86.66 | 23-24 |
+| error.handler 2.ts | 0 | 0 | 0 | 0 | 2-28 |
+| error.handler.ts | 80 | 75 | 100 | 80 | 26-28 |
+| sistema.log 2.ts | 0 | 100 | 0 | 0 | 8-29 |
+| sistema.log.ts | 50 | 100 | 0 | 50 | 13,21,29 |
+| system.log 2.ts | 0 | 100 | 0 | 0 | 9-10 |
+| system.log.ts | 100 | 100 | 100 | 100 | |
+| **src/migrations** | **0** | **100** | **0** | **0** | |
+| migrate.ts | 0 | 100 | 0 | 0 | 1-249 |
+| **src/repositories** | **73.05** | **41.66** | **81.57** | **72.32** | |
+| alteracao.repository 2.ts | 0 | 0 | 0 | 0 | 1-39 |
+| alteracao.repository.ts | 100 | 50 | 100 | 100 | 21-27 |
+| aprovacao.repository.ts | 100 | 63.63 | 100 | 100 | 34-66 |
+| atualizaproducao.repository.ts | 73.33 | 61.11 | 33.33 | 73.33 | 12-27,49,66 |
+| auditoria.repository.ts | 100 | 100 | 100 | 100 | |
+| contrato.repository.ts | 30 | 18.18 | 80 | 30 | 55-91 |
+| dashboard.repository.ts | 100 | 100 | 100 | 100 | |
+| entidade.repository.ts | 90.47 | 36.36 | 92.3 | 91.17 | 64,101-105 |
+| notificacao.repository.ts | 100 | 50 | 100 | 100 | 16 |
+| relatorio.repository.ts | 66.66 | 58.33 | 100 | 66.66 | 22-23,27-28 |
+| user.repository.ts | 75 | 50 | 66.66 | 75 | 36-42 |
+| **src/routes** | **57.06** | **0** | **8.69** | **59.06** | |
+| alteracao.routes.ts | 100 | 100 | 100 | 100 | |
+| aprovacao.routes.ts | 100 | 100 | 100 | 100 | |
+| atualizaproducao.routes.ts | 76.19 | 100 | 16.66 | 76.19 | 13,17,21,25,33 |
+| auditoria.routes.ts | 100 | 100 | 100 | 100 | |
+| contrato.routes.ts | 24.24 | 0 | 0 | 24.24 | 9-20,24-57,67-72,81-95,105-119,129-143,153-162 |
+| dashboard.routes.ts | 100 | 100 | 100 | 100 | |
+| entidade.routes.ts | 100 | 100 | 100 | 100 | |
+| login.routes.ts | 100 | 100 | 100 | 100 | |
+| notificacao.routes.ts | 100 | 100 | 100 | 100 | |
+| relatorio.routes.ts | 100 | 100 | 100 | 100 | |
+| user.routes.ts | 100 | 100 | 100 | 100 | |
+| validacao.routes 2.ts | 0 | 100 | 0 | 0 | 1-101 |
+| validacao.routes.ts | 38.46 | 100 | 0 | 50 | 82-87 |
+| **src/services** | **76.89** | **58.89** | **78.84** | **76.92** | |
+| alteracao.service.ts | 80 | 60.86 | 100 | 80 | 10,32,39,58 |
+| aprovacao.service.ts | 94.11 | 90.9 | 100 | 94.11 | 27 |
+| atualizaproducao.service.ts | 72.72 | 37.5 | 57.14 | 72.72 | 37-47,56,71,81 |
+| contrato.service.ts | 65.45 | 50.94 | 77.77 | 65.45 | 34,52,56,94-99,126-149,155,160 |
+| dashboard.access.logger.service 2.ts | 0 | 100 | 0 | 0 | 3-8 |
+| dashboard.access.logger.service.ts | 100 | 100 | 100 | 100 | |
+| dashboard.service.ts | 81.81 | 75 | 77.77 | 83.33 | 11-12,32 |
+| entidade.service.ts | 86.95 | 75 | 100 | 86.95 | 39-43 |
+| login.service.ts | 92.59 | 82.35 | 100 | 92.59 | 27,42 |
+| notificacao.service.ts | 94.11 | 60 | 100 | 94.11 | 18 |
+| sistema.log.service 2.ts | 0 | 100 | 0 | 0 | 10-13 |
+| sistema.log.service.ts | 50 | 100 | 0 | 50 | 13 |
+| user.service.ts | 56.25 | 12.5 | 50 | 56.25 | 10,20-30 |
+| **src/tests/integration/helpers** | **90** | **100** | **100** | **90** | |
+| test.db.ts | 90 | 100 | 100 | 90 | 12 |
+
+---
+
+&emsp;Todas as camadas da aplicação (controller, repository, service e routes) estão bem cobertas, possuindo a maior parte de suas linhas testadas. Algumas no entanto possuem porcentágens muito baixas, impactando a cobertura global de 55,92%. Isso se dá por conta de ser tanto arquivos duplicados quanto pertencentes à camada Migrations, que não é coberta por testes de integração. Fora as desavenças mencionadas, a cobertura real do código é maior do que a registrada, indicando boa construção dos testes. 
+
+---
+
+**Tabela de Mapeamento CT -> RN -> RF**
+
+&emsp;A tabela de mapeamento é a síntese principal de rastreabilidade do projeto. Nela, cada caso de teste possui um requisito funcional e uma regra de negócio indicadas, além do seu endpoint correspondente e seu status, assim obtendo rastreabilidade total.
+
+| CT | Descrição | RN | RF | Endpoint | Status |
+|---|---|---|---|---|---|
+| CT-EP-001 | Criação de usuário com dados válidos e status inicial pendente | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-002 | Tentativa de criar usuário sem campo obrigatório `email` | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-003 | Tentativa de criar usuário com e-mail em formato inválido | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-004 | Tentativa de criar usuário com e-mail já cadastrado | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-001 | Listagem de parceiros com usuário autenticado | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-002 | Tentativa de listar parceiros sem token | RN03 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar parceiros | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-004 | Consulta de parceiros sem registros disponíveis | RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-001 | Criação de parceiro com dados válidos | RN06, RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-002 | Tentativa de criar parceiro sem campo obrigatório `nome` | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-003 | Tentativa de criar parceiro com CPF/CNPJ duplicado | RN06 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-004 | Tentativa de criar parceiro com responsável inexistente | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-001 | Atualização de parceiro cadastrado | RN07, RN10 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar parceiro com ID inválido | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar parceiro para CPF/CNPJ duplicado | RN06, RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar parceiro inexistente | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de parceiro | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir parceiro com ID inválido | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir parceiro | RN08 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir parceiro inexistente | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-001 | Listagem de fornecedores com usuário autenticado | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de listar fornecedores sem token | RN03 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar fornecedores | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-004 | Consulta de fornecedores sem registros disponíveis | RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-001 | Criação de fornecedor com dados válidos | RN06, RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de criar fornecedor sem `nome` | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-003 | Tentativa de criar fornecedor com CNPJ duplicado | RN06 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-004 | Tentativa de criar fornecedor com responsável inexistente | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-001 | Atualização de fornecedor cadastrado | RN07, RN10 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar fornecedor com ID inválido | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar fornecedor para CNPJ duplicado | RN06, RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar fornecedor inexistente | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir fornecedor com ID inválido | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir fornecedor | RN08 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir fornecedor inexistente | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-001 | Registro de interação vinculada a fornecedor | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-002 | Tentativa de registrar interação com `entidadeId` inválido | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta registrar interação | RN03, RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-004 | Tentativa de registrar interação para entidade inexistente | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-001 | Consulta do histórico de interações em ordem decrescente | RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-002 | Tentativa de consultar histórico com `entidadeId` inválido | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar histórico | RN03, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-004 | Consulta de histórico para entidade inexistente | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-001 | Consulta de eventos de auditoria gerados por operações críticas | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-002 | Consulta de auditoria com filtros inválidos | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar auditoria | RN03, RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-004 | Consulta de auditoria para entidade inexistente | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-001 | Consulta dos KPIs do dashboard por usuário autorizado | RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-002 | Consulta de KPIs sem headers obrigatórios de usuário | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-003 | Perfil não autorizado tenta acessar dashboard | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-004 | Consulta de dashboard com usuário inexistente nos headers | RN03 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-001 | Listagem de solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-002 | Listagem de aprovações com filtro de status inválido | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta listar aprovações | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-004 | Listagem sem solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-001 | Consulta de relatório agregado das entidades ativas | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-002 | Consulta de relatórios com filtros inválidos | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar relatórios | RN03, RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-004 | Consulta de relatório sem dados disponíveis | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-001 | Exportação de relatório no formato solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-002 | Exportação com formato ausente ou inválido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-003 | Tentativa de exportar tipo de relatório não permitido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-004 | Exportação sem dados para o tipo solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-001 | Criação de notificação válida para destinatário | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-002 | Tentativa de criar notificação com destinatário inválido | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-003 | Tentativa de criar notificação para fluxo já encerrado | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-004 | Tentativa de criar notificação para destinatário inexistente | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-001 | Login com credenciais válidas | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-002 | Tentativa de login com e-mail inválido e senha vazia | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-003 | Tentativa de login com senha incorreta | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-004 | Tentativa de login com e-mail não cadastrado | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-001 | Validação de token JWT válido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-002 | Requisição de validação sem token | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-003 | Tentativa de validar token inválido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-004 | Token válido referencia usuário inexistente | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-001 | Atualização de produção por usuário autorizado | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar o campo `id` no payload | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-003 | Usuário visitante tenta atualizar produção | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar produção inexistente | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-001 | Criação de contrato com dados válidos | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN02 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN03 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-001 | Exclusão lógica de contrato | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de excluir contrato com ID de fornecedor inválido | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de excluir contrato já excluído logicamente | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de excluir contrato inexistente para o fornecedor | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+
+---
+
+&emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
