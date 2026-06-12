@@ -2252,25 +2252,15 @@ A quarta tendência é a intensificação da agenda bioenergética. A elevação
 
 ## 6.3 Análise da Concorrência
 
-**Principais concorrentes**
+### 6.3.1 Principais concorrentes
 
-Entre os concorrentes diretos, três grupos se destacam. O primeiro é a Salesforce, que oferece CRM com módulos de vendas, atendimento, analytics, automação de fluxo, integração de dados, agentes de IA e ecossistema de parceiros. Seu posicionamento é de plataforma ampla e altamente escalável, adequada para grandes organizações, mas com custo, complexidade e escopo frequentemente superiores ao necessário para dores muito específicas de uma operação agroindustrial. 
+Para esta análise, foram considerados concorrentes diretos e soluções capazes de substituir total ou parcialmente a aplicação proposta. Entre eles, foram identificados três grupos principais. A Salesforce oferece uma plataforma ampla de CRM, dados, analytics, automação, integração e inteligência artificial, apoiada por um ecossistema de parceiros e aplicações (Salesforce, s.d.). Seu posicionamento favorece grandes organizações que precisam de escalabilidade e customização. Entretanto, para a gestão específica de parceiros, fornecedores e proprietários de terra, sua abrangência pode exigir maior parametrização, especialização técnica e esforço de implantação.
 
-O segundo é o Microsoft Dynamics 365, que combina CRM e ERP com vendas, customer service, field service, supply chain e automações orientadas por IA. O ponto forte é a integração com o ecossistema Microsoft e a robustez para empresas enterprise; o ponto fraco, no caso de uma dor muito específica como a da Atvos, é a necessidade de maior parametrização e implantação mais pesada. 
+O Microsoft Dynamics 365 reúne aplicações de vendas, atendimento, serviço de campo, finanças e cadeia de suprimentos, com recursos de inteligência artificial e integração ao ecossistema Microsoft (Microsoft, s.d.). Sua robustez favorece operações empresariais complexas, porém a amplitude dos módulos pode aumentar a dificuldade de configuração e adoção quando o objetivo é solucionar um fluxo delimitado.
 
-O terceiro é o ecossistema SAP, especialmente SAP Ariba Supplier Management e SAP Agribusiness. A SAP entrega gestão de ciclo de vida de fornecedores, risco, desempenho, grower engagement, contratos agrícolas e inteligência operacional. O posicionamento é fortemente corporativo e aderente a cadeias complexas, mas com maior sofisticação e custo de entrada. 
+No agronegócio, o ecossistema SAP apresenta maior aderência setorial. Suas soluções contemplam relacionamento com produtores, contratos agrícolas, gestão de fornecedores, risco, rastreabilidade, dados ESG e visibilidade operacional (SAP, s.d.-a, s.d.-b). Apesar dessa aderência, trata-se de um portfólio sofisticado, cuja implantação tende a exigir integração, capacitação e governança especializadas.
 
-Como concorrentes indiretos, aparecem as próprias planilhas, arquivos em SharePoint e controles descentralizados, além de ERPs genéricos adaptados de forma parcial. No caso da Atvos, esse modelo já foi identificado como origem do problema de negócio. 
-
-**Vantagens competitivas da aplicação web**
-
-A principal vantagem competitiva da aplicação é a aderência ao contexto real do projeto. A solução foi concebida para resolver a gestão de parceiros, proprietários de terra e fornecedores de cana dentro da rotina da Atvos, e não para atender genericamente qualquer processo comercial. Isso a torna mais objetiva, mais fácil de adotar e mais útil no dia a dia.
-
-Outro diferencial é a simplicidade orientada a valor. Enquanto plataformas como SAP, Salesforce e Dynamics oferecem uma grande quantidade de módulos, a aplicação concentra-se no que gera resultado imediato: cadastro estruturado, busca rápida, dashboards específicos, histórico de interações, auditoria, autenticação e aprovações. Em um ambiente que hoje sofre com dispersão de dados, isso é mais importante do que amplitude funcional excessiva.
-
-Há também uma vantagem de implementação. Por ser uma solução web modular, com API, banco estruturado e arquitetura separada por controllers, services e repositories, o projeto pode evoluir por etapas, com menor esforço de implantação e menor resistência dos usuários.
-
-Por fim, a aplicação cria uma base de dados limpa e governada para expansões futuras, como relatórios exportáveis, alertas, indicadores executivos e recursos de IA. Em termos estratégicos, ela não compete por abrangência; compete por foco, aderência e velocidade de captura de valor. 
+Como concorrentes indiretos, foram considerados planilhas, arquivos compartilhados, bases descentralizadas e módulos genéricos de ERP. Embora apresentem familiaridade e baixo custo inicial, essas alternativas dificultam padronização, auditoria, controle de versões e visão gerencial. Concluiu-se que a oportunidade da aplicação está em oferecer aderência específica com menor complexidade operacional.
 
 ## 6.4 Público-Alvo
 
