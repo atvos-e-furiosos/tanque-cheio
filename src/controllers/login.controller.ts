@@ -56,7 +56,7 @@ export class LoginController {
     
     try {
       const jwt = require('jsonwebtoken');
-      jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      jwt.verify(token, process.env.JWT_SECRET || 'jwt-secret-123');
       return res.status(200).json({ valid: true });
     } catch (error) {
       return res.status(401).json({ message: 'Token inválido' });

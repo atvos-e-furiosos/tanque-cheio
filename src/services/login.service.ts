@@ -42,6 +42,10 @@ export class LoginService {
       throw new ServiceError('Usuario ou senha invalidos', 401);
     }
 
+    if (user.status.toLowerCase() !== 'ativo') {
+      throw new ServiceError('Usuario sem acesso ativo', 403);
+    }
+
     const isValid = await bcrypt.compare(senha, user.senha_hash);
     if (!isValid) {
       throw new ServiceError('Usuario ou senha invalidos', 401);

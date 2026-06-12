@@ -27,7 +27,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'views', 'public')));
 
 app.get('/', (_req, res) => {
-  res.render('home');
+  res.redirect('/inicio');
 });
 
 app.use(loginRoutes);

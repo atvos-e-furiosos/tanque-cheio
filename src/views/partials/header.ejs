@@ -1,34 +1,27 @@
-<header class="global-cs-wrapper header">
-          <div class="gs-container-23">
-            <div class="gs-container-24">
-              <div class="gs-text-wrapper-31">Olá, Ana Beatriz</div>
-            </div>
-            <div class="gs-container-25"></div>
-          </div>
-          <div class="gs-container-26">
-            <div class="gs-button-9">
-              <div class="gs-icon-3">
-                <img class="gs-vector-27" src="/assets/icons/notificacao-icon.svg" />
-              </div>
-            </div>
-            <div class="gs-text-31">
-              <div class="gs-text-wrapper-12">3</div>
-            </div>
-            <div class="gs-button-10">
-              <div class="gs-container-27">
-                <div class="gs-text-wrapper-29">AB</div>
-              </div>
-              <div class="gs-container-28">
-                <div class="gs-container-8">
-                  <div class="gs-text-wrapper-32">Ana Beatriz</div>
-                </div>
-                <div class="gs-container-29">
-                  <div class="gs-text-wrapper-33">Analista Sênior</div>
-                </div>
-              </div>
-              <div class="gs-img-wrapper">
-                <img class="gs-vector-28" src="/assets/icons/more-icon.svg" />
-              </div>
-            </div>
-          </div>
-        </header>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= typeof title !== 'undefined' ? `${title} - Atvos` : 'Atvos' %></title>
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <nav class="nav" aria-label="Navegacao principal">
+        <a class="brand" href="/inicio">Atvos | Gestão</a>
+        <div class="nav-links">
+          <a href="/inicio">Início</a>
+          <a href="/novo-cadastro">Novo cadastro</a>
+          <a href="/consulta">Consulta</a>
+          <a href="/contratos">Contratos</a>
+        </div>
+        <% if (typeof usuario !== 'undefined' && usuario) { %>
+          <form action="/logout" method="post">
+            <button class="button button-secondary" type="submit">Sair</button>
+          </form>
+        <% } %>
+      </nav>
+    </header>

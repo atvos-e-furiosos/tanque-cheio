@@ -312,6 +312,19 @@
   gap: 26px;
 }
 
+.login .login-error {
+  width: calc(100% - 98px);
+  max-width: 568px;
+  margin-left: 49px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #fff3ed;
+  color: #b54708;
+  font-family: "Poppins-SemiBold", Helvetica;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
 .login .atvos-brand,
 .login .login-header,
 .login .form-group,
@@ -395,6 +408,7 @@
   .login .atvos-brand,
   .login .login-header,
   .login .form-group,
+  .login .login-error,
   .login .submit-button-wrapper {
     width: calc(100% - 32px);
     max-width: none;
