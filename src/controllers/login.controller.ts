@@ -21,9 +21,10 @@ function errorPayload(error: unknown): { message: string; errors?: string[] } {
 export class LoginController {
   static async login(req: Request, res: Response) {
     const loginService = new LoginService();
+    const senha = req.body.senha ?? req.body.password;
 
     try {
-      const token = await loginService.authenticate(req.body.email, req.body.senha);
+      const token = await loginService.authenticate(req.body.email, senha);
 
       res.cookie('access_token', token, {
         httpOnly: true,

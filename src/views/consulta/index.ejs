@@ -1,0 +1,102 @@
+<%- include('../partials/header', { title: 'Consulta', usuario }) %>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="eyebrow">Consulta</p>
+    <h1>Parceiros e fornecedores</h1>
+    <p>Busque registros cadastrados no banco e execute ações diretamente pela interface.</p>
+  </section>
+
+  <% if (success === 'cadastrado') { %>
+    <div class="alert alert-success">Cadastro realizado com sucesso.</div>
+  <% } %>
+  <% if (success === 'atualizado') { %>
+    <div class="alert alert-success">Cadastro atualizado com sucesso.</div>
+  <% } %>
+  <% if (success === 'excluido') { %>
+    <div class="alert alert-success">Registro excluído logicamente com sucesso.</div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <section class="panel">
+    <form class="toolbar" action="/consulta" method="get">
+      <div>
+        <label for="busca">Buscar</label>
+        <input id="busca" name="busca" value="<%= busca %>" placeholder="Nome, CPF, CNPJ, e-mail ou cidade" />
+      </div>
+      <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+          <option value="todos" <%= tipo === 'todos' ? 'selected' : '' %>>Todos</option>
+          <option value="parceiro" <%= tipo === 'parceiro' ? 'selected' : '' %>>Parceiros</option>
+          <option value="fornecedores" <%= tipo === 'fornecedores' ? 'selected' : '' %>>Fornecedores</option>
+        </select>
+      </div>
+      <button class="button button-primary" type="submit">Filtrar</button>
+    </form>
+
+    <div class="validation-summary">
+      <div>
+        <h2><%= entidades.length %> resultado(s)</h2>
+        <p>Dados carregados pelas rotas de backend de parceiros e fornecedores.</p>
+      </div>
+      <a class="button button-secondary" href="/novo-cadastro">Novo cadastro</a>
+    </div>
+
+    <% if (entidades.length === 0) { %>
+      <div class="empty-state">
+        <h2>Nenhum registro encontrado</h2>
+        <p class="muted">Ajuste os filtros ou cadastre um novo parceiro ou fornecedor.</p>
+      </div>
+    <% } else { %>
+      <div class="responsive-table">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Documento</th>
+              <th>Tipo</th>
+              <th>Local</th>
+              <th>Status</th>
+              <th>Atualização</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% entidades.forEach((entidade) => { %>
+              <tr>
+                <td>
+                  <strong><%= entidade.nome || '-' %></strong>
+                  <small><%= entidade.email || '' %></small>
+                </td>
+                <td><%= entidade.cnpj || entidade.cpf || '-' %></td>
+                <td>
+                  <span class="method-badge">
+                    <%= entidade.tipoCadastro === 'fornecedores' ? 'Fornecedor' : 'Parceiro' %>
+                  </span>
+                </td>
+                <td><%= [entidade.cidade, entidade.estado].filter(Boolean).join(' / ') || '-' %></td>
+                <td>
+                  <span class="status-pill status-coberto"><%= entidade.status || 'ativo' %></span>
+                </td>
+                <td><%= formatDate(entidade.atualizado_em) %></td>
+                <td>
+                  <div class="row-actions">
+                    <a class="button button-secondary" href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">Editar</a>
+                    <form action="/excluir/<%= entidade.tipoCadastro %>/<%= entidade.id %>" method="post">
+                      <button class="button button-danger" type="submit">Excluir</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

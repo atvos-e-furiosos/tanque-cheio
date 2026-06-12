@@ -42,7 +42,7 @@ app.use((req, _res, next) => {
 });
 
 app.get('/', (_req, res) => {
-  res.render('home');
+  res.redirect('/inicio');
 });
 
 app.use(loginRoutes);

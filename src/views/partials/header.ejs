@@ -1,19 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Gestão de Contratos' %></title>
-  <link rel="stylesheet" href="/css/site.css">
-</head>
-<body>
-  <header class="app-header">
-    <nav class="nav">
-      <a class="brand" href="/">Gestão Atvos</a>
-      <div class="nav-links">
-        <a href="/">Início</a>
-        <a href="/contratos">Contratos</a>
-        <a href="/validacao-webapi">Validacao WebAPI</a>
-      </div>
-    </nav>
-  </header>
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= typeof title !== 'undefined' ? `${title} - Atvos` : 'Atvos' %></title>
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <nav class="nav" aria-label="Navegacao principal">
+        <a class="brand" href="/inicio">Atvos | Gestão</a>
+        <div class="nav-links">
+          <a href="/inicio">Início</a>
+          <a href="/novo-cadastro">Novo cadastro</a>
+          <a href="/consulta">Consulta</a>
+          <a href="/contratos">Contratos</a>
+        </div>
+        <% if (typeof usuario !== 'undefined' && usuario) { %>
+          <form action="/logout" method="post">
+            <button class="button button-secondary" type="submit">Sair</button>
+          </form>
+        <% } %>
+      </nav>
+    </header>

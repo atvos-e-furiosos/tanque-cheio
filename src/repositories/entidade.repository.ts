@@ -105,7 +105,7 @@ export const EntidadeRepository = {
     const values: unknown[] = [];
     
     // Filtros básicos
-    const filterKeys = Object.keys(filtros).filter(k => allowedFields[tipo].includes(k));
+    const filterKeys = Object.keys(filtros).filter(k => k === 'id' || allowedFields[tipo].includes(k));
     filterKeys.forEach((key, index) => {
       values.push(filtros[key]);
       query += ` AND ${key} = $${index + 1}`;
