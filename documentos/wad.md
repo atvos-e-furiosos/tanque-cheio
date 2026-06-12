@@ -4809,6 +4809,95 @@ Ran all test suites.
 
 &emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
 
+### 5.1.2. Testes Unitários de Service (white-box)
+
+&emsp;Os testes unitários da camada Service exercitam os ramos internos de cada serviço com dependências substituídas por dublês (`jest.fn()`), sem acesso a banco de dados, rede ou relógio do sistema. Cada caso de teste (CT) está vinculado a uma Regra de Negócio (RN) priorizada no artefato 1 e segue rigorosamente o padrão AAA (Arrange, Act, Assert).
+
+#### Visão geral dos casos de teste
+
+| CT | Serviço | RN coberta | Arquivo | Descrição |
+|----|---------|------------|---------|-----------|
+| CT-U01 | `AprovacaoService` | RN09 | `aprovacao.unit.spec.ts` | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório |
+| CT-U02 | `AprovacaoService` | RN03 | `aprovacao.unit.spec.ts` | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.unit.spec.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
+| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
+| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
+| CT-U06 | `LoginService` | RN01 | `login.unit.spec.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
+| CT-U07 | `LoginService` | RN01 | `login.unit.spec.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
+| CT-U08 | `LoginService` | RN02 | `login.unit.spec.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
+
+> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80 % em todos os arquivos de `src/services/`. As evidências completas (output e percentual por arquivo) constam na seção 5.1.4.
+
+---
+
+#### Detalhamento dos 5 casos de teste prioritários
+
+---
+
+**CT-U01 — `AprovacaoService`: id de solicitação inválido**
+
+- **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas; `id ≤ 0` não representa um registro real.
+- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
+- **Padrão AAA:**
+  - *Arrange:* Cria-se um dublê de `AprovacaoRepository` com todos os métodos mockados via `jest.fn()`. Instancia-se `AprovacaoService` injetando o dublê pelo construtor.
+  - *Act:* Invoca-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
+  - *Assert:* A Promise rejeita com `{ statusCode: 400, message: 'Id da solicitacao invalido' }`; confirma-se que `repository.withTransaction` **não** foi chamado (`expect(repository.withTransaction).not.toHaveBeenCalled()`).
+- **Determinismo:** Sem I/O, rede ou relógio. O mock é reconfigurado em `beforeEach` via `jest.clearAllMocks()`, eliminando qualquer dependência de ordem de execução.
+- **Caminho de falha testado:** Ramo `if (!Number.isInteger(id) || id <= 0)` em `AprovacaoService.processar` — `id = 0` satisfaz a condição e encerra o fluxo antes de qualquer acesso ao repositório.
+
+---
+
+**CT-U02 — `AprovacaoService`: perfil não autorizado**
+
+- **RN coberta:** RN03 — cada ação protegida deve validar o perfil do usuário antes da execução (RBAC obrigatório).
+- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
+- **Padrão AAA:**
+  - *Arrange:* Mesmo dublê de CT-U01, reiniciado pelo `beforeEach`.
+  - *Act:* Invoca-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
+  - *Assert:* Rejeição com `{ statusCode: 403, message: 'Usuario nao autorizado a processar aprovacoes' }`; `repository.withTransaction` **não** chamado.
+- **Determinismo:** Idêntico a CT-U01. O mock não acumula estado entre casos.
+- **Caminho de falha testado:** Ramo `if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase()))` — `'SOLICITANTE'` não pertence ao conjunto `{APROVADOR, ADMIN, COORDENADOR}`, lançando antes de abrir transação.
+
+---
+
+**CT-U03 — `AtualizaproducaoService`: visitante não autorizado**
+
+- **RN coberta:** RN03 — RBAC obrigatório antes de operações de escrita.
+- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+- **Padrão AAA:**
+  - *Arrange:* Cria-se um dublê de `atualizaproducaoRepository` com `update: jest.fn()` e `findAll: jest.fn()`. Instancia-se `AtualizaproducaoService(repo)`. Define-se `usuarioVisitante = { id: 'u1', nome: 'Visitante', perfil: 'visitante' }`.
+  - *Act:* Invoca-se `service.atualizar(usuarioVisitante, 1, { quantidade: 10 })`.
+  - *Assert:* `await expect(...).rejects.toThrow(AuthorizationError)` com mensagem `'Usuario nao autorizado'`; `repo.update` **não** chamado.
+- **Determinismo:** Sem I/O real. O dublê é isolado e recriado a cada teste.
+- **Caminho de falha testado:** Ramo `if (usuario.perfil === 'visitante')` em `AtualizaproducaoService.atualizar` — perfil visitante dispara `AuthorizationError` antes de qualquer verificação de payload ou chamada ao repositório.
+
+---
+
+**CT-U04 — `AtualizaproducaoService`: campo proibido no payload**
+
+- **RN coberta:** RN09 — campos imutáveis (`id`, `created_at`) não podem ser alterados via payload externo.
+- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+- **Padrão AAA:**
+  - *Arrange:* Mesmo dublê de CT-U03. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
+  - *Act:* Invoca-se `service.atualizar(usuarioAdmin, 1, { id: 99, quantidade: 10 })`.
+  - *Assert:* `rejects.toThrow(ValidationError)` com mensagem contendo `'"id" nao pode ser atualizado'`; `repo.update` **não** chamado.
+- **Determinismo:** Sem I/O. O mock é redefinido entre os testes pelo `beforeEach`.
+- **Caminho de falha testado:** Loop `for (const campo of camposProibidos)` em `AtualizaproducaoService.atualizar` — `'id'` é encontrado no payload e `ValidationError` é lançado antes de chamar o repositório.
+
+---
+
+**CT-U05 — `LoginService`: usuário inativo bloqueado**
+
+- **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
+- **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
+- **Padrão AAA:**
+  - *Arrange:* Cria-se um dublê de `UserRepository` com `findByEmail: jest.fn().mockResolvedValue({ id: 1, email: 'a@b.com', senha_hash: '$2b$10$hash', status: 'inativo', nome: 'Ana', perfil: 'editor' })`. Injeta-se o dublê em `LoginService` substituindo `this.repository`.
+  - *Act:* Invoca-se `service.authenticate('a@b.com', 'qualquer_senha')`.
+  - *Assert:* `rejects.toMatchObject({ statusCode: 403, message: 'Usuario sem acesso ativo' })`; `bcrypt.compare` **não** é chamado (o fluxo aborta antes).
+- **Determinismo:** O mock retorna valor fixo; nenhuma chamada real a banco ou bcrypt. A ausência de I/O garante execução idêntica em qualquer ambiente e ordem.
+- **Caminho de falha testado:** Ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate` — `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
+
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
