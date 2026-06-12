@@ -42,7 +42,6 @@
                   <div class="text-input" style="width: 100%;">
                     <input type="text" name="busca" id="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>" placeholder="Buscar por nome, CPF ou CNPJ..." style="border: none; outline: none; width: 100%; height: 100%; background: transparent; font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--text-color, #000);" />
                   </div>
-                  <input type="hidden" name="tipo" value="<%= typeof tipo !== 'undefined' ? tipo : 'todos' %>" />
                   <button type="submit" style="display: none;">Buscar</button>
                 </form>
                 <div class="container-6">
@@ -55,18 +54,31 @@
                   <div class="text"></div>
                 </div>
               </div>
-              <div class="rectangle-2"></div>
-              <div class="text-wrapper-5">Tipo</div>
-              <div class="text-wrapper-5">Tipo</div>
-              <div class="text-wrapper-5">Tipo</div>
-              <div class="group">
-                <div class="text-wrapper-6">Tipo</div>
+              <div class="group" style="z-index: 100; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #ccc;">
+                <select name="tipo" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 14px; padding: 0 10px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                  <option value="todos" <%=tipo==='todos' ? 'selected' : '' %>>Tipo (Todos)</option>
+                  <option value="parceiro" <%=tipo==='parceiro' ? 'selected' : '' %>>Parceiros</option>
+                  <option value="fornecedores" <%=tipo==='fornecedores' ? 'selected' : '' %>>Fornecedores</option>
+                </select>
               </div>
-              <div class="group-2">
-                <div class="rectangle-3"></div>
-                <div class="rectangle-4"></div>
-                <div class="text-wrapper-7">UF</div>
-                <div class="text-wrapper-8">Status</div>
+              <div class="group-2" style="z-index: 100; border-radius: 4px; overflow: hidden; display: flex; gap: 5px;">
+                <div style="flex: 1; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
+                  <select name="uf" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 0 5px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                    <option value="">UF (Todas)</option>
+                    <option value="SP" <%= typeof uf !== 'undefined' && uf === 'SP' ? 'selected' : '' %>>SP</option>
+                    <option value="MT" <%= typeof uf !== 'undefined' && uf === 'MT' ? 'selected' : '' %>>MT</option>
+                    <option value="MS" <%= typeof uf !== 'undefined' && uf === 'MS' ? 'selected' : '' %>>MS</option>
+                    <option value="MG" <%= typeof uf !== 'undefined' && uf === 'MG' ? 'selected' : '' %>>MG</option>
+                  </select>
+                </div>
+                <div style="flex: 1; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
+                  <select name="status" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 0 5px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                    <option value="">Status (Todos)</option>
+                    <option value="Concluído" <%= typeof status !== 'undefined' && status === 'Concluído' ? 'selected' : '' %>>Concluído</option>
+                    <option value="Pendente" <%= typeof status !== 'undefined' && status === 'Pendente' ? 'selected' : '' %>>Pendente</option>
+                    <option value="Erro" <%= typeof status !== 'undefined' && status === 'Erro' ? 'selected' : '' %>>Erro</option>
+                  </select>
+                </div>
               </div>
             </div>
             <div class="container-7">
@@ -172,17 +184,6 @@
           <%- include('../partials/header') %>
       </div>
     </div>
-    <form action="/consulta" method="GET" style="display:flex; align-items:flex-end; gap: 10px; padding: 20px;">
-      <input type="hidden" name="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>" />
-      <div>
-        <label for="tipo">Tipo</label>
-      <select id="tipo" name="tipo">
-        <option value="todos" <%=tipo==='todos' ? 'selected' : '' %>>Todos</option>
-        <option value="parceiro" <%=tipo==='parceiro' ? 'selected' : '' %>>Parceiros</option>
-        <option value="fornecedores" <%=tipo==='fornecedores' ? 'selected' : '' %>>Fornecedores</option>
-      </select>
-    </div>
-    <button class="button button-primary" type="submit">Filtrar</button>
-    </form>
+
 
           <%- include('../partials/footer') %>
