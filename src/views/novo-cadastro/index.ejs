@@ -1,4 +1,5 @@
-<%- include('../partials/header', { title: 'Novo cadastro', usuario }) %>
+<!DOCTYPE html>
+<html>
 
 <head>
   <meta charset="utf-8" />
@@ -8,19 +9,84 @@
   <link rel="stylesheet" href="/css/novo-cadastro/styleguide.css" />
   <link rel="stylesheet" href="/css/novo-cadastro/style.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+  <style>
+    .nc-field {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #26343d;
+      font: inherit;
+    }
+
+    .nc-field::placeholder {
+      color: rgba(38, 52, 61, 0.5);
+    }
+
+    .nc-alert {
+      position: absolute;
+      top: 128px;
+      left: 32px;
+      z-index: 2;
+      width: 836px;
+      border: 1px solid #f2b8b5;
+      border-radius: 6px;
+      background: #fff1f0;
+      color: #9b1c1c;
+      padding: 10px 14px;
+      box-sizing: border-box;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .button,
+    .button7,
+    .button8,
+    .button4,
+    .button5,
+    .button6 {
+      border: 0;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .button4,
+    .button5,
+    .button6,
+    .button8 {
+      cursor: pointer;
+    }
+
+    .nc-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nc-radio:checked + .button4,
+    .nc-radio:checked + .button5,
+    .nc-radio:checked + .button6 {
+      background-color: #fef3e7;
+      border: 2px solid #f6811a;
+      color: #f6811a;
+      font-weight: 700;
+    }
+  </style>
 </head>
 
 <body>
+  <% const formValues = typeof values !== 'undefined' && values ? values : {}; %>
+  <% const selectedTipo = typeof tipo !== 'undefined' && tipo ? tipo : (formValues.tipo || 'fornecedores'); %>
   <div class="novo-cadastro">
     <div class="body">
       <div class="app">
         <div class="main-content">
-          <div class="formcadastro">
-            <div class="button" id="buttonContainer">
+          <form class="formcadastro" action="/novo-cadastro" method="post">
+            <a class="button" id="buttonContainer" href="/inicio">
               <img class="icon" alt="" src="/assets/icons/moreL-icon.svg" />
-
-              <div class="voltar-para-incio">Voltar para Início</div>
-            </div>
+              <div class="voltar-para-incio">Voltar para Inicio</div>
+            </a>
             <div class="container">
               <div class="container2">
                 <div class="heading-1">
@@ -28,41 +94,40 @@
                 </div>
                 <div class="paragraph">
                   <div class="preencha-os-dados">
-                    Preencha os dados para cadastrar um novo parceiro ou
-                    fornecedor
+                    Preencha os dados para cadastrar um novo parceiro ou fornecedor
                   </div>
                 </div>
               </div>
             </div>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+              <div class="nc-alert"><%= error %></div>
+            <% } %>
+
             <div class="container-parent">
               <div class="container3">
                 <div class="sectionheader">
                   <img class="icon2" alt="" src="/assets/icons/info-icon.svg" />
-
                   <div class="text">
-                    <b class="informaes-principais">INFORMAÇÕES PRINCIPAIS</b>
+                    <b class="informaes-principais">INFORMACOES PRINCIPAIS</b>
                   </div>
                 </div>
                 <div class="container4">
                   <div class="container5">
                     <div class="container6">
                       <div class="label">
-                        <div class="nome-contrato">Nome Contrato *</div>
+                        <label class="nome-contrato" for="nome_contrato">Nome Contrato *</label>
                       </div>
                       <div class="text-input">
-                        <div class="ex-fazenda-santa">
-                          Ex: Fazenda Santa Clara
-                        </div>
+                        <input class="nc-field" id="nome_contrato" name="nome_contrato" value="<%= formValues.nome_contrato || '' %>" placeholder="Ex: Fazenda Santa Clara" required />
                       </div>
                     </div>
                     <div class="container7">
                       <div class="label">
-                        <div class="nome-contrato">Nome Fantasia *</div>
+                        <label class="nome-contrato" for="nome">Nome Fantasia *</label>
                       </div>
                       <div class="text-input">
-                        <div class="ex-fazenda-santa">
-                          Ex: Santa Clara Agro
-                        </div>
+                        <input class="nc-field" id="nome" name="nome" value="<%= formValues.nome || '' %>" placeholder="Ex: Santa Clara Agro" required />
                       </div>
                     </div>
                   </div>
@@ -71,7 +136,6 @@
               <div class="container8">
                 <div class="sectionheader2">
                   <img class="icon2" alt="" src="/assets/icons/contato-icon.svg" />
-
                   <div class="text2">
                     <b class="informaes-principais">CONTATO</b>
                   </div>
@@ -81,38 +145,36 @@
                     <div class="container10">
                       <div class="container11">
                         <div class="label">
-                          <div class="nome-contrato">Telefone *</div>
+                          <label class="nome-contrato" for="telefone">Telefone *</label>
                         </div>
                         <div class="phone-input">
-                          <div class="ex-fazenda-santa">(00) 00000-0000</div>
+                          <input class="nc-field" id="telefone" name="telefone" value="<%= formValues.telefone || '' %>" placeholder="(00) 00000-0000" />
                         </div>
                       </div>
                       <div class="container12">
                         <div class="label">
-                          <div class="nome-contrato">E-mail *</div>
+                          <label class="nome-contrato" for="email">E-mail *</label>
                         </div>
                         <div class="text-input">
-                          <div class="ex-fazenda-santa">
-                            exemplo@email.com.br
-                          </div>
+                          <input class="nc-field" id="email" name="email" type="email" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
                         </div>
                       </div>
                       <div class="container13">
                         <div class="label">
-                          <div class="nome-contrato">Cidade</div>
+                          <label class="nome-contrato" for="cidade">Cidade</label>
                         </div>
                         <div class="phone-input">
-                          <div class="ex-fazenda-santa">
-                            Ex: Ribeirão Preto
-                          </div>
+                          <input class="nc-field" id="cidade" name="cidade" value="<%= formValues.cidade || '' %>" placeholder="Ex: Ribeirao Preto" />
                         </div>
                       </div>
                     </div>
                     <div class="container14">
                       <div class="dropdown-wrapper">
-                        <div class="dropdown"></div>
+                        <div class="dropdown">
+                          <input class="nc-field" id="estado" name="estado" maxlength="2" value="<%= formValues.estado || '' %>" placeholder="SP" />
+                        </div>
                       </div>
-                      <div class="estado">Estado</div>
+                      <label class="estado" for="estado">Estado</label>
                     </div>
                   </div>
                 </div>
@@ -120,35 +182,34 @@
               <div class="container15">
                 <div class="sectionheader">
                   <img class="icon2" alt="" src="/assets/icons/doc-icon.svg" />
-
                   <div class="text3">
-                    <b class="informaes-principais">DOCUMENTAÇÃO</b>
+                    <b class="informaes-principais">DOCUMENTACAO</b>
                   </div>
                 </div>
                 <div class="container4">
                   <div class="container5">
                     <div class="container18">
                       <div class="label">
-                        <div class="nome-contrato">Data de Nascimento</div>
+                        <label class="nome-contrato" for="codigo_fornecedor">Codigo fornecedor</label>
                       </div>
                       <div class="date-picker">
-                        <div class="div2">01/01/2000</div>
+                        <input class="nc-field" id="codigo_fornecedor" name="codigo_fornecedor" value="<%= formValues.codigo_fornecedor || '' %>" placeholder="Ex: 100245" />
                       </div>
                     </div>
                     <div class="container19">
                       <div class="label">
-                        <div class="nome-contrato">CPF</div>
+                        <label class="nome-contrato" for="cpf">CPF</label>
                       </div>
                       <div class="text-input4">
-                        <div class="ex-fazenda-santa">000.000.000-00</div>
+                        <input class="nc-field" id="cpf" name="cpf" value="<%= formValues.cpf || '' %>" placeholder="000.000.000-00" />
                       </div>
                     </div>
                     <div class="container20">
                       <div class="label">
-                        <div class="nome-contrato">CNPJ</div>
+                        <label class="nome-contrato" for="cnpj">CNPJ</label>
                       </div>
                       <div class="text-input4">
-                        <div class="ex-fazenda-santa">00.000.000/0000-00</div>
+                        <input class="nc-field" id="cnpj" name="cnpj" value="<%= formValues.cnpj || '' %>" placeholder="00.000.000/0000-00" />
                       </div>
                     </div>
                   </div>
@@ -157,45 +218,42 @@
               <div class="container21">
                 <div class="sectionheader">
                   <img class="icon2" alt="" src="/assets/icons/area-icon.svg" />
-
                   <div class="text4">
-                    <b class="informaes-principais">ÁREA</b>
+                    <b class="informaes-principais">AREA</b>
                   </div>
                 </div>
                 <div class="container4">
                   <div class="container5">
                     <div class="container11">
                       <div class="label">
-                        <div class="nome-contrato">Área (ha)</div>
+                        <label class="nome-contrato" for="area_contratada">Area (ha)</label>
                       </div>
                       <div class="phone-input">
-                        <div class="ex-fazenda-santa">Ex: 250</div>
+                        <input class="nc-field" id="area_contratada" name="area_contratada" type="number" step="0.01" value="<%= formValues.area_contratada || '' %>" placeholder="Ex: 250" />
                       </div>
                     </div>
                     <div class="container25">
                       <div class="label">
-                        <div class="nome-contrato">Nome Parceiro</div>
+                        <label class="nome-contrato" for="unidade">Unidade</label>
                       </div>
                       <div class="phone-input">
-                        <div class="ex-fazenda-santa">Ex: João Silva</div>
+                        <input class="nc-field" id="unidade" name="unidade" value="<%= formValues.unidade || '' %>" placeholder="Ex: Polo Ribeirao" />
                       </div>
                     </div>
                     <div class="container26">
                       <div class="label">
-                        <div class="nome-contrato">Nome Fazenda</div>
+                        <label class="nome-contrato" for="fazenda">Nome Fazenda</label>
                       </div>
                       <div class="phone-input">
-                        <div class="ex-fazenda-santa">
-                          Ex: Fazenda Boa Vista
-                        </div>
+                        <input class="nc-field" id="fazenda" name="fazenda" value="<%= formValues.fazenda || '' %>" placeholder="Ex: Fazenda Boa Vista" />
                       </div>
                     </div>
                     <div class="container27">
                       <div class="label">
-                        <div class="nome-contrato">Área Potencial</div>
+                        <label class="nome-contrato" for="area_potencial">Area Potencial</label>
                       </div>
                       <div class="phone-input">
-                        <div class="ex-fazenda-santa">Ex: 500</div>
+                        <input class="nc-field" id="area_potencial" name="area_potencial" type="number" step="0.01" value="<%= formValues.area_potencial || '' %>" placeholder="Ex: 500" />
                       </div>
                     </div>
                   </div>
@@ -204,7 +262,6 @@
               <div class="container28">
                 <div class="sectionheader">
                   <img class="icon2" alt="" src="/assets/icons/portal-icon.svg" />
-
                   <div class="text5">
                     <b class="informaes-principais">PORTAL</b>
                   </div>
@@ -212,19 +269,18 @@
                 <div class="container29">
                   <div class="container30">
                     <div class="text6">
-                      <div class="habilitar-acesso-ao">
-                        Habilitar acesso ao Portal?
-                      </div>
+                      <div class="habilitar-acesso-ao">Status do cadastro</div>
                     </div>
                     <div class="container31">
-                      <div class="button2">
+                      <label class="button2" for="status-ativo">
+                        <input class="nc-radio" id="status-ativo" type="radio" name="status" value="ativo" <%= formValues.status === 'ativo' || !formValues.status ? 'checked' : '' %> />
                         <img class="icon7" alt="" src="/assets/icons/aprova-icon.svg" />
-
-                        <div class="sim">Sim</div>
-                      </div>
-                      <div class="button3">
-                        <div class="no">Não</div>
-                      </div>
+                        <div class="sim">Ativo</div>
+                      </label>
+                      <label class="button3" for="status-pendente">
+                        <input class="nc-radio" id="status-pendente" type="radio" name="status" value="pendente" <%= formValues.status === 'pendente' ? 'checked' : '' %> />
+                        <div class="no">Pendente</div>
+                      </label>
                     </div>
                   </div>
                 </div>
@@ -232,7 +288,6 @@
               <div class="container32">
                 <div class="sectionheader">
                   <img class="icon2" alt="" src="/assets/icons/tipo-icon.svg" />
-
                   <div class="text7">
                     <b class="informaes-principais">TIPO DE CADASTRO</b>
                   </div>
@@ -243,72 +298,40 @@
                       <div class="nome-contrato">Selecione o tipo</div>
                     </div>
                     <div class="container35">
-                      <div class="button4">
+                      <input class="nc-radio" id="tipo-fornecedor" type="radio" name="tipo" value="fornecedores" <%= selectedTipo === 'fornecedores' ? 'checked' : '' %> />
+                      <label class="button4" for="tipo-fornecedor">
                         <img class="icon9" alt="" src="/assets/icons/seleciona-icon.svg" />
-
                         <b class="fornecedor">Fornecedor</b>
-                      </div>
-                      <div class="button5">
+                      </label>
+                      <input class="nc-radio" id="tipo-parceiro" type="radio" name="tipo" value="parceiro" <%= selectedTipo === 'parceiro' ? 'checked' : '' %> />
+                      <label class="button5" for="tipo-parceiro">
                         <div class="parceiro">Parceiro</div>
-                      </div>
-                      <div class="button6">
+                      </label>
+                      <input class="nc-radio" id="tipo-ambos" type="radio" name="tipo" value="ambos" <%= selectedTipo === 'ambos' ? 'checked' : '' %> />
+                      <label class="button6" for="tipo-ambos">
                         <div class="parceiro">Ambos</div>
-                      </div>
+                      </label>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="container36" id="container1">
-              <div class="button7">
+              <a class="button7" href="/consulta">
                 <div class="cancelar">Cancelar</div>
-              </div>
-              <div class="button8">
+              </a>
+              <button class="button8" type="submit">
                 <img class="icon10" alt="" src="/assets/icons/aprova-icon.svg" />
-
                 <b class="cadastrar">Cadastrar</b>
-              </div>
+              </button>
             </div>
-          </div>
+          </form>
         </div>
         <%- include('../partials/sidebar') %>
-          <%- include('../partials/header') %>
+        <%- include('../partials/header') %>
       </div>
     </div>
   </div>
-
-  <script>
-    var buttonContainer = document.getElementById("buttonContainer");
-    if (buttonContainer) {
-      buttonContainer.addEventListener("click", function (e) {
-        // Add your code here
-      });
-    }
-    var container1 = document.getElementById("container1");
-    if (container1) {
-      container1.addEventListener("click", function (e) {
-        // Add your code here
-      });
-    }
-    var groupContainer = document.getElementById("groupContainer");
-    if (groupContainer) {
-      groupContainer.addEventListener("click", function (e) {
-        // Add your code here
-      });
-    }
-    var buttonContainer1 = document.getElementById("buttonContainer1");
-    if (buttonContainer1) {
-      buttonContainer1.addEventListener("click", function (e) {
-        // Add your code here
-      });
-    }
-    var buttonIcon = document.getElementById("buttonIcon");
-    if (buttonIcon) {
-      buttonIcon.addEventListener("click", function (e) {
-        // Add your code here
-      });
-    }
-  </script>
 </body>
 
-<%- include('../partials/footer') %>
+</html>

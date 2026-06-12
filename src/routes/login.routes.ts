@@ -11,15 +11,14 @@ router.post('/logout', LoginController.logout);
 router.get('/login', WebController.loginPage);
 router.post('/login', WebController.login);
 router.post('/logout', WebController.logout);
+router.get('/novo-cadastro', WebController.novoCadastro);
+router.post('/novo-cadastro', WebController.cadastrar);
 
 router.get('/auth/login', (req, res) => {
     res.render('login');
 });
 router.get('/inicio', (req, res) => {
     res.render('inicio');
-});
-router.get('/novo-cadastro', (req, res) => {
-    res.render('novo-cadastro');
 });
 router.get('/notificacoes', (req, res) => {
     res.render('notificacoes');
