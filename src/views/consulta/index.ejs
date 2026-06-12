@@ -1,12 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consulta | ATVOS</title>
   <link rel="stylesheet" href="/css/consulta/global.css" />
   <link rel="stylesheet" href="/css/consulta/styleguide.css" />
   <link rel="stylesheet" href="/css/consulta/style.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 </head>
-
 <body>
   <div class="consulta">
     <div class="body">
@@ -209,4 +211,119 @@
     </div>
 
 
-          <%- include('../partials/footer') %>
+      <% if (success) { %>
+        <div class="cs-alert cs-alert--success">
+          <% if (success === 'cadastrado') { %>
+            Cadastro realizado com sucesso.
+          <% } else if (success === 'atualizado') { %>
+            Cadastro atualizado com sucesso.
+          <% } else if (success === 'excluido') { %>
+            Cadastro excluido com sucesso.
+          <% } else { %>
+            Operacao realizada com sucesso.
+          <% } %>
+        </div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="cs-alert cs-alert--error"><%= error %></div>
+      <% } %>
+
+      <form class="cs-filters" method="get" action="/consulta">
+        <label class="cs-search" for="busca">
+          <img src="/assets/icons/consultar-icon.svg" alt="" />
+          <input id="busca" name="busca" type="search" value="<%= busca || '' %>" placeholder="Buscar por nome, CPF, CNPJ ou e-mail" />
+        </label>
+
+        <label class="cs-select-label" for="tipo">
+          <span>Tipo</span>
+          <select id="tipo" name="tipo">
+            <option value="todos" <%= tipo === 'todos' ? 'selected' : '' %>>Todos</option>
+            <option value="parceiro" <%= tipo === 'parceiro' ? 'selected' : '' %>>Parceiros</option>
+            <option value="fornecedores" <%= tipo === 'fornecedores' ? 'selected' : '' %>>Fornecedores</option>
+          </select>
+        </label>
+
+        <button class="cs-filter-button" type="submit">Filtrar</button>
+      </form>
+
+      <section class="cs-table-card">
+        <div class="cs-table-summary">
+          <p><strong><%= entidades.length %></strong> resultado(s) encontrado(s)</p>
+          <span>Dados carregados pelo backend integrado ao Supabase.</span>
+        </div>
+
+        <% if (entidades.length === 0) { %>
+          <div class="cs-empty">
+            <h2>Nenhum registro encontrado</h2>
+            <p>Ajuste os filtros ou crie um novo cadastro.</p>
+            <a class="cs-primary" href="/novo-cadastro">Cadastrar agora</a>
+          </div>
+        <% } else { %>
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <thead>
+                <tr>
+                  <th>Parceiro / Fornecedor</th>
+                  <th>Documento</th>
+                  <th>Tipo</th>
+                  <th>Municipio / UF</th>
+                  <th>Status</th>
+                  <th>Responsavel</th>
+                  <th>Ultima alteracao</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% entidades.forEach((entidade) => { %>
+                  <% const nome = entidade.nome || entidade.nome_contrato || '-'; %>
+                  <% const documento = entidade.cnpj || entidade.cpf || '-'; %>
+                  <% const tipoLabel = entidade.tipoCadastro === 'fornecedores' ? 'Fornecedor' : 'Parceiro'; %>
+                  <% const local = [entidade.cidade, entidade.estado].filter(Boolean).join(' / ') || '-'; %>
+                  <% const statusLabel = entidade.status || 'ativo'; %>
+                  <% const initials = String(nome).split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AT'; %>
+                  <tr class="cs-clickable-row" data-href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
+                    <td>
+                      <a class="cs-name-cell cs-name-link" href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
+                        <strong><%= nome %></strong>
+                        <small><%= entidade.email || 'Sem e-mail cadastrado' %></small>
+                      </a>
+                    </td>
+                    <td class="cs-document"><%= documento %></td>
+                    <td><span class="cs-type"><%= tipoLabel %></span></td>
+                    <td><%= local %></td>
+                    <td><span class="cs-status"><%= statusLabel %></span></td>
+                    <td>
+                      <div class="cs-owner">
+                        <span><%= initials %></span>
+                        <small><%= entidade.responsavel_id ? 'ID ' + entidade.responsavel_id : 'Atvos' %></small>
+                      </div>
+                    </td>
+                    <td><%= formatDate(entidade.atualizado_em) %></td>
+                    <td>
+                      <div class="cs-actions">
+                        <a href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">Editar</a>
+                        <form action="/excluir/<%= entidade.tipoCadastro %>/<%= entidade.id %>" method="post" onsubmit="return confirm('Deseja excluir este cadastro?');">
+                          <button type="submit">Excluir</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('.cs-clickable-row').forEach((row) => {
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('a, button, form')) return;
+        window.location.href = row.dataset.href;
+      });
+    });
+  </script>
+</body>
+</html>

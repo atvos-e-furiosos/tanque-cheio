@@ -102,6 +102,12 @@ function sanitizeNumber(value: unknown): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+function sanitizeBoolean(value: unknown): boolean | undefined {
+  if (value === 'true' || value === 'sim' || value === 'on') return true;
+  if (value === 'false' || value === 'nao') return false;
+  return undefined;
+}
+
 function montarPayload(req: Request, usuario: UsuarioSessao): Record<string, unknown> {
   const body = req.body as Record<string, unknown>;
   return {
@@ -119,6 +125,9 @@ function montarPayload(req: Request, usuario: UsuarioSessao): Record<string, unk
     instancia: sanitizeText(body.instancia),
     nome_contrato: sanitizeText(body.nome_contrato),
     codigo_fornecedor: sanitizeText(body.codigo_fornecedor),
+    data_nascimento: sanitizeText(body.data_nascimento),
+    observacoes: sanitizeText(body.observacoes),
+    acesso_portal: sanitizeBoolean(body.acesso_portal),
     area_contratada: sanitizeNumber(body.area_contratada),
     area_potencial: sanitizeNumber(body.area_potencial),
     volume_fornecimento: sanitizeNumber(body.volume_fornecimento),
@@ -274,6 +283,7 @@ export const WebController = {
         values: req.body,
         tipo,
         error: getErrorMessage(error),
+        formatDate,
       });
     }
   },
@@ -299,6 +309,7 @@ export const WebController = {
         entidade,
         tipo,
         error: null,
+        formatDate,
       });
     } catch (error) {
       res.redirect(`/consulta?error=${encodeURIComponent(getErrorMessage(error))}`);
@@ -314,7 +325,7 @@ export const WebController = {
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      await EntidadeService.atualizar(tipo, id, payload);
+      await EntidadeService.atualizar(tipo, id, payload, usuario.id);
       res.redirect(`/consulta?tipo=${tipo}&success=atualizado`);
     } catch (error) {
       res.status(400).render('editar/index', {
@@ -322,6 +333,7 @@ export const WebController = {
         entidade: { ...req.body, id },
         tipo,
         error: getErrorMessage(error),
+        formatDate,
       });
     }
   },
