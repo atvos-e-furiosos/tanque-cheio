@@ -1,10 +1,8 @@
 import bcrypt from 'bcrypt';
-import jwt, { SignOptions } from 'jsonwebtoken';
 import { UserRepository } from '../repositories/user.repository';
+import { signJwtToken } from '../helpers/jwt';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const JWT_SECRET = process.env.JWT_SECRET ?? 'jwt-secret-123';
-const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN ?? '1h') as SignOptions['expiresIn'];
 
 class ServiceError extends Error {
   statusCode: number;
@@ -51,17 +49,11 @@ export class LoginService {
       throw new ServiceError('Usuario ou senha invalidos', 401);
     }
 
-    return jwt.sign(
-      {
-        sub: user.id,
-        name: user.nome,
-        email: user.email,
-        permissoes: user.perfil,
-      },
-      JWT_SECRET,
-      {
-        expiresIn: JWT_EXPIRES_IN,
-      },
-    );
+    return signJwtToken({
+      id: user.id,
+      nome: user.nome,
+      email: user.email,
+      perfil: user.perfil,
+    });
   }
 }

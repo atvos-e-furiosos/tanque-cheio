@@ -1,16 +1,20 @@
 import request from 'supertest';
 import { app } from '../../server';
-import jwt from 'jsonwebtoken';
+import { signJwtToken } from '../../helpers/jwt';
 
 describe('GET /parceiros', () => {
-  const JWT_SECRET = process.env.JWT_SECRET || 'secret';
   let validToken: string;
 
   beforeAll(() => {
-    validToken = jwt.sign({ id: 1, perfil: 'admin' }, JWT_SECRET, { expiresIn: '1h' });
+    validToken = signJwtToken({
+      id: 1,
+      nome: 'Admin Teste',
+      email: 'admin@teste.local',
+      perfil: 'admin',
+    });
   });
 
-  it.skip('deve retornar 401 sem token (RN03)', async () => {
+  it('deve retornar 401 sem token (RN03)', async () => {
     const response = await request(app).get('/parceiros');
     expect(response.status).toBe(401);
   });

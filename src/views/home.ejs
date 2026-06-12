@@ -1,10 +1,12 @@
-<%- include('partials/header', { title: 'Início', usuario }) %>
+<%- include('partials/header', { title: 'Inicio', usuario }) %>
 
 <main class="container">
   <section class="page-heading">
     <p class="eyebrow">Painel operacional</p>
-    <h1>Olá, <%= usuario.nome %></h1>
-    <p>Consulte, cadastre e atualize parceiros e fornecedores usando as telas conectadas ao backend.</p>
+    <h1>Ola, <%= usuario.nome %></h1>
+    <p>
+      Consulte, cadastre, atualize e inative parceiros, fornecedores e contratos usando as telas conectadas ao backend.
+    </p>
   </section>
 
   <% if (typeof error !== 'undefined' && error) { %>
@@ -31,8 +33,8 @@
   </section>
 
   <section class="panel">
-    <h2>Fluxos disponíveis</h2>
-    <p class="muted">As ações abaixo já passam pelo backend e exibem retorno visual ao usuário.</p>
+    <h2>Fluxos disponiveis</h2>
+    <p class="muted">As acoes abaixo ja passam pelo backend e exibem retorno visual ao usuario.</p>
     <div class="actions-row">
       <a class="button button-primary" href="/novo-cadastro">Cadastrar parceiro ou fornecedor</a>
       <a class="button button-secondary" href="/consulta">Consultar cadastros</a>

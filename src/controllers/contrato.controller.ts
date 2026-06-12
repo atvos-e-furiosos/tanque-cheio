@@ -46,7 +46,7 @@ export const ContratoController = {
       const fornecedorId = parseFornecedorId(req);
       const contrato = await ContratoService.excluirContrato(fornecedorId);
       res.status(200).json({
-        mensagem: 'Contrato excluído logicamente',
+        mensagem: 'Contrato inativado logicamente',
         contrato,
       });
     } catch (err) {

@@ -99,7 +99,7 @@ describe('GET /dashboard/kpis', () => {
     const response = await request(app)
       .get('/dashboard/kpis')
       .set({
-        'x-usuario-id': 'user-1',
+        'x-usuario-id': '1',
         'x-usuario-nome': 'Marcelo Oliveira',
         'x-usuario-perfil': 'gerente',
       });
