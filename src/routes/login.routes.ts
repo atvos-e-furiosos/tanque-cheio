@@ -11,6 +11,12 @@ router.post('/logout', LoginController.logout);
 router.get('/login', WebController.loginPage);
 router.post('/login', WebController.login);
 router.post('/logout', WebController.logout);
+router.get('/novo-cadastro', WebController.novoCadastro);
+router.post('/novo-cadastro', WebController.cadastrar);
+router.get('/consulta', WebController.consulta);
+router.get('/editar/:tipo/:id', WebController.editar);
+router.post('/editar/:tipo/:id', WebController.atualizar);
+router.post('/excluir/:tipo/:id', WebController.excluir);
 
 router.get('/auth/login', (req, res) => {
     res.render('login');
@@ -18,18 +24,8 @@ router.get('/auth/login', (req, res) => {
 router.get('/inicio', (req, res) => {
     res.render('inicio');
 });
-router.get('/novo-cadastro', (req, res) => {
-    res.render('novo-cadastro');
-});
 router.get('/notificacoes', (req, res) => {
     res.render('notificacoes');
-});
-router.get('/consulta', (req, res) => {
-    res.render('consulta/index', {
-        tipo: 'todos',
-        entidades: [],
-        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
-    });
 });
 router.get('/contrato', (req, res) => {
     res.render('contrato');

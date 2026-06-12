@@ -29,6 +29,8 @@ type EntidadeView = Record<string, unknown> & {
   tipoCadastro?: EntidadeTipo;
 };
 
+type CadastroTipo = EntidadeTipo | 'ambos';
+
 function wantsHtml(req: Request): boolean {
   return req.accepts(['html', 'json']) === 'html';
 }
@@ -82,6 +84,11 @@ function asTipo(value: unknown): EntidadeTipo {
   return value === 'fornecedores' ? 'fornecedores' : 'parceiro';
 }
 
+function asCadastroTipo(value: unknown): CadastroTipo {
+  if (value === 'ambos') return 'ambos';
+  return asTipo(value);
+}
+
 function sanitizeText(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();
@@ -93,6 +100,12 @@ function sanitizeNumber(value: unknown): number | undefined {
   if (!text) return undefined;
   const parsed = Number(text.replace(',', '.'));
   return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function sanitizeBoolean(value: unknown): boolean | undefined {
+  if (value === 'true' || value === 'sim' || value === 'on') return true;
+  if (value === 'false' || value === 'nao') return false;
+  return undefined;
 }
 
 function montarPayload(req: Request, usuario: UsuarioSessao): Record<string, unknown> {
@@ -112,6 +125,9 @@ function montarPayload(req: Request, usuario: UsuarioSessao): Record<string, unk
     instancia: sanitizeText(body.instancia),
     nome_contrato: sanitizeText(body.nome_contrato),
     codigo_fornecedor: sanitizeText(body.codigo_fornecedor),
+    data_nascimento: sanitizeText(body.data_nascimento),
+    observacoes: sanitizeText(body.observacoes),
+    acesso_portal: sanitizeBoolean(body.acesso_portal),
     area_contratada: sanitizeNumber(body.area_contratada),
     area_potencial: sanitizeNumber(body.area_potencial),
     volume_fornecimento: sanitizeNumber(body.volume_fornecimento),
@@ -254,18 +270,20 @@ export const WebController = {
     const usuario = requireUsuario(req, res);
     if (!usuario) return;
 
-    const tipo = asTipo(req.body.tipo);
+    const tipo = asCadastroTipo(req.body.tipo);
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      await EntidadeService.cadastrar(tipo, payload);
-      res.redirect(`/consulta?tipo=${tipo}&success=cadastrado`);
+      const tipos: EntidadeTipo[] = tipo === 'ambos' ? ['parceiro', 'fornecedores'] : [tipo];
+      await Promise.all(tipos.map((tipoCadastro) => EntidadeService.cadastrar(tipoCadastro, payload)));
+      res.redirect(`/consulta?tipo=${tipo === 'ambos' ? 'todos' : tipo}&success=cadastrado`);
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
         usuario,
         values: req.body,
         tipo,
         error: getErrorMessage(error),
+        formatDate,
       });
     }
   },
@@ -291,6 +309,7 @@ export const WebController = {
         entidade,
         tipo,
         error: null,
+        formatDate,
       });
     } catch (error) {
       res.redirect(`/consulta?error=${encodeURIComponent(getErrorMessage(error))}`);
@@ -306,7 +325,7 @@ export const WebController = {
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      await EntidadeService.atualizar(tipo, id, payload);
+      await EntidadeService.atualizar(tipo, id, payload, usuario.id);
       res.redirect(`/consulta?tipo=${tipo}&success=atualizado`);
     } catch (error) {
       res.status(400).render('editar/index', {
@@ -314,6 +333,7 @@ export const WebController = {
         entidade: { ...req.body, id },
         tipo,
         error: getErrorMessage(error),
+        formatDate,
       });
     }
   },
