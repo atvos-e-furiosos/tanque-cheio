@@ -13,9 +13,11 @@ router.get('/notificacoes', (req, res) => {
     res.render('notificacoes');
 });
 router.get('/consulta', (req, res) => {
-    // Assuming consulta loads parceiros or fornecedores, pointing to parceiros as default
-    // or maybe the user meant fornecedores. We'll let it be fornecedores/index
-    res.render('consulta');
+    res.render('consulta/index', {
+        tipo: 'todos',
+        entidades: [],
+        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
+    });
 });
 router.get('/contrato', (req, res) => {
     res.render('contrato');

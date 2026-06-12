@@ -25,9 +25,11 @@ router.get('/notificacoes', (req, res) => {
     res.render('notificacoes');
 });
 router.get('/consulta', (req, res) => {
-    // Assuming consulta loads parceiros or fornecedores, pointing to parceiros as default
-    // or maybe the user meant fornecedores. We'll let it be fornecedores/index
-    res.render('consulta');
+    res.render('consulta/index', {
+        tipo: 'todos',
+        entidades: [],
+        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
+    });
 });
 router.get('/contrato', (req, res) => {
     res.render('contrato');
@@ -55,22 +57,22 @@ router.get('/avaliar', (req, res) => {
 
 
 router.get('/notificacoes', (_req, res) => {
-  res.render('notificacoes');
+    res.render('notificacoes');
 });
 router.get('/contrato', (_req, res) => {
-  res.render('contrato');
+    res.render('contrato');
 });
 router.get('/historico', (_req, res) => {
-  res.render('historico');
+    res.render('historico');
 });
 router.get('/admin', (_req, res) => {
-  res.render('admin');
+    res.render('admin');
 });
 router.get('/solicitacoes', (_req, res) => {
-  res.render('solicitacoes');
+    res.render('solicitacoes');
 });
 router.get('/avaliar', (_req, res) => {
-  res.render('avaliar');
+    res.render('avaliar');
 });
 
 export default router;
