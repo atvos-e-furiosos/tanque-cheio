@@ -75,7 +75,6 @@
 .sb-sidebar .sb-nav-btn {
   all: unset;
   box-sizing: border-box;
-  display: block;
   cursor: pointer;
   position: relative;
   align-self: stretch;
