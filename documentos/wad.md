@@ -2274,7 +2274,7 @@ Por fim, a centralização cria uma base de dados mais limpa e rastreável para 
 
 ## 6.4 Público-Alvo
 
-**Segmentação de mercado**
+### 6.4.1 Segmentação de mercado
 
 O segmento prioritário é composto por empresas agroindustriais e bioenergéticas de médio e grande porte que operam com múltiplas unidades, relacionamento intenso com fornecedores e parceiros rurais e necessidade de controle contratual, histórico de interações e governança de dados. Esse recorte é coerente com o comportamento do mercado de CRM, no qual grandes empresas concentraram 59,9% da receita em 2024, e com o fato de soluções em nuvem já liderarem a implantação. 
 
@@ -2284,7 +2284,7 @@ Em uma expansão futura, a solução pode atender também empresas de trading ag
 
 Assim, a segmentação mais consistente é B2B enterprise verticalizada: grandes operações agroindustriais que valorizam eficiência, auditabilidade, baixa dependência de controles manuais e capacidade de expansão digital.
 
-**Perfil do público-alvo**
+### 6.4.2 Perfil do público-alvo
 
 O decisor econômico tende a ser um gerente ou diretor ligado a operações, suprimentos, estratégia de terras, relacionamento agrícola, transformação digital ou TI corporativa. Já o usuário principal é mais tático-operacional: coordenadores de parceiros, coordenadores de fornecedores e gerentes de operações. Esse recorte está totalmente alinhado às personas documentadas no projeto. 
 
@@ -2296,7 +2296,7 @@ Comportamentalmente, o problema atual mostra um usuário acostumado a conviver c
 
 ## 6.5 Posicionamento
 
-**Proposta de valor única**
+### 6.5.1 Proposta de valor
 
 A proposta de valor da aplicação pode ser sintetizada assim: transformar a gestão de parceiros e fornecedores do setor sucroenergético em um processo centralizado, rastreável e acionável, reduzindo a dependência de planilhas e acelerando a tomada de decisão.
 
@@ -2304,7 +2304,7 @@ O que torna a solução única não é apenas o fato de ser um sistema web, mas 
 
 Em vez de disputar o mercado pela promessa genérica de “transformação digital”, a aplicação se posiciona como uma ferramenta de governança operacional. Seu valor vem de organizar o que hoje está descentralizado, preservar conhecimento que antes ficava pulverizado entre pessoas e arquivos e permitir que a gestão atue com mais clareza. Esse posicionamento é particularmente forte em um setor que combina escala, pressão por eficiência, exigências de compliance e relevância crescente da agenda de sustentabilidade. 
 
-**Estratégia de diferenciação**
+### 6.5.2 **Estratégia de diferenciação**
 
 A diferenciação será construída por foco, e não por excesso de funcionalidades. Enquanto CRMs generalistas entregam uma plataforma ampla para múltiplos setores, a aplicação se diferencia por ser verticalizada para a lógica de relacionamento agrícola e fornecimento do setor bioenergético.
 
@@ -2315,6 +2315,8 @@ Na prática, a lógica do posicionamento é clara: menos generalismo, mais ader�
 
 ## 6.6 Business Model Canvas
 
+O Business Model Canvas foi utilizado para organizar, de forma visual e integrada, os elementos necessários para o desenvolvimento, a implantação e a continuidade da aplicação. O modelo evidencia como os recursos, atividades e parcerias do projeto se conectam à proposta de valor e aos públicos atendidos.
+
 <div align="center">
   <sub>Imagem 31 - Canvas - ATVOS</sub>
   <img src="assets/canvas.png">
@@ -2323,16 +2325,17 @@ Na prática, a lógica do posicionamento é clara: menos generalismo, mais ader�
 
 </div>
 
+Observou-se que a sustentabilidade da solução não depende inicialmente da geração de receita direta, mas do valor produzido para a Atvos por meio da redução de retrabalho, do aumento da confiabilidade dos dados e da melhoria dos processos de consulta e aprovação. Também foi identificada a importância da participação contínua das áreas de negócio e tecnologia, pois a evolução da aplicação depende da validação dos usuários, da qualidade das informações e da integração com o ambiente corporativo. Assim, o Canvas demonstra que o projeto combina viabilidade técnica, aderência operacional e potencial de expansão gradual.
 
 ## 6.7 Estratégia de Marketing
 
-**Produto/Seriço**
+### 6.7.1 Produto/Seriço
 
 A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
 O principal benefício funcional é consolidar, em um único ambiente, informações hoje dispersas em planilhas e arquivos. O benefício gerencial é reduzir o tempo de busca, melhorar a confiabilidade da base e apoiar decisões com mais rastreabilidade. Já o diferencial competitivo do serviço está na especialização para o contexto da Atvos e de empresas semelhantes do agroindustrial, evitando a rigidez e o excesso de complexidade de plataformas generalistas. Em suma, trata-se de um produto de governança operacional com vocação para evoluir para inteligência de negócio. 
 
-**Preço**
+### 6.7.2 Preço
 
 Para o contexto atual da Atvos, a adoção inicial faz mais sentido como solução corporativa interna validada por projeto. Porém, considerando sua escalabilidade, o modelo mais coerente para comercialização futura é SaaS B2B enterprise com implantação + assinatura anual.
 
@@ -2340,7 +2343,7 @@ A cobrança de implantação remuneraria parametrização, migração de base, t
 
 A justificativa do modelo é simples: o cliente não compra apenas software, mas redução de retrabalho, padronização de dados e ganho de velocidade decisória. Em um ambiente corporativo, preço baseado em valor entregue e complexidade operacional é mais adequado do que cobrança puramente transacional. Para entrada comercial, um piloto pago ou patrocinado por uma unidade também é recomendável, porque reduz barreira de adoção e facilita prova de ROI.
 
-**Praça**
+### 6.7.3 Praça
 
 A distribuição da aplicação deve ocorrer prioritariamente por canal digital próprio, como plataforma web acessada via navegador, com hospedagem em nuvem e credenciais corporativas. Esse formato é o mais aderente ao público-alvo, que precisa de acesso rápido em ambiente administrativo e, eventualmente, em contexto híbrido escritório-campo. O próprio mercado de CRM e software agro aponta preferência crescente por modelos cloud e web-based. 
 
@@ -2348,7 +2351,8 @@ No caso da Atvos, a entrega acontece via ambiente corporativo, com apoio de TI i
 
 Ou seja, a “praça” não é física; é um modelo de distribuição digital enterprise. O produto chega ao cliente por meio de implantação assistida, treinamento, documentação e suporte contínuo, com foco em adoção real e não apenas em disponibilização técnica.
 
-**Promoção**
+### 6.7.4 Promoção
+
 Como se trata de uma solução B2B de nicho, a promoção deve ser menos massiva e mais precisa. A estratégia mais eficaz é combinar account-based marketing, conteúdo técnico e prova de valor. O primeiro eixo é produzir estudos de caso com métricas de ganho operacional, mostrando redução de dispersão de dados, melhoria de rastreabilidade e ganho de velocidade de consulta. O segundo é marketing de conteúdo em LinkedIn, blog e webinars sobre temas como governança de fornecedores no agro, gestão de parceiros rurais, LGPD aplicada a bases operacionais e digitalização no setor bioenergético. 
 
 O terceiro eixo é SEO e mídia paga de intenção, com foco em termos específicos como “gestão de fornecedores agro”, “CRM para usinas”, “controle de parceiros rurais” e “software de relacionamento agrícola”. O quarto é presença em eventos setoriais, ecossistemas agtech e redes de inovação corporativa. O quinto é relacionamento: criar usuários-embaixadores dentro da operação, pois em produtos enterprise a recomendação interna tem alto peso na adoção.
@@ -2379,9 +2383,13 @@ Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei
 
 Microsoft. (2026). Dynamics 365 products. https://www.microsoft.com/en-us/dynamics-365/products
 
+Salesforce. (s.d.). Salesforce CRM: Try the world’s number one agentic CRM. Recuperado em 12 de junho de 2026, de https://www.salesforce.com/crm/
+
 Salesforce. (2026). Agentforce 360 Platform. https://www.salesforce.com/platform/
 
 SAP. (2026). Agribusiness industry software. https://www.sap.com/industries/agribusiness.html
+
+SAP. (s.d.-b). SAP Ariba Supplier Lifecycle and Performance. Recuperado em 12 de junho de 2026, de https://www.sap.com/products/spend-management/supplier-lifecycle.html
 
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
