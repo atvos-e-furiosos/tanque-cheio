@@ -584,82 +584,89 @@
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
+&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados e validações de endpoint a partir da Sprint 3.
+
+&emsp;Nesta revisão, as regras foram atualizadas para refletir o estado atual da aplicação e diferenciar regras já contempladas na implementação de regras planejadas ou parcialmente atendidas. Essa distinção é necessária porque alguns mecanismos, como autenticação, hash de senha, cadastro, consulta, atualização, exclusão lógica, auditoria e fluxos de aprovação, já possuem suporte no backend, enquanto outros pontos, como autorização completa por perfil em todas as rotas, logout, paginação e exportação de relatórios, ainda devem ser tratados como evolução técnica do MVP.
 
 <div align="center">
 
 <sub>Tabela 14 - Regras de Negócio do Projeto</sub>
 
-| ID   | Descrição                                                                                 | RF associado              |
-| ---- | ----------------------------------------------------------------------------------------- | ------------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                           | RF001, RF004             |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                 | RF001                    |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).             | RF002                    |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                 | RF003, RF004             |
-| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                     | RF004                    |
-| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.          | RF005, RF006             |
-| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.     | RF007, RF008, RF015      |
-| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.          | RF007, RF008, RF013      |
-| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                     | RF016                    |
-| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.      | RF014                    |
-| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.        | RF009, RF014             |
-| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.           | RF017, RF018             |
-| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                       | RF019                    |
-| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.           | RF020                    |
-| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.         | RF009, RF021, RF024      |
-| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.             | RF010                    |
-| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                     | RF022                    |
-| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.               | RF023                    |
-| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022      |
-| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                   | RF018, RF022             |
-| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.            | RF021, RF024             |
-| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                  | RF024                    |
-| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                   | RF019                    |
-| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.              | RF006                    |
-| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.      | RF025                    |
+| ID   | Descrição                                                                                                                | RF associado        | Situação no MVP                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                                                          | RF001, RF004        | Implementada/validável no fluxo de autenticação.                                                          |
+| RN02 | A senha informada no login deve corresponder ao hash persistido do usuário.                                              | RF001               | Implementada com comparação segura de senha.                                                              |
+| RN03 | Ações protegidas devem validar autenticação e, quando aplicável, perfil de acesso antes da execução.                     | RF002               | Parcial: autenticação existe, mas RBAC completo em todas as rotas permanece como evolução.                |
+| RN04 | Novo usuário deve iniciar com status pendente até decisão de aprovação.                                                  | RF003, RF004        | Implementada/prevista no fluxo de usuários.                                                               |
+| RN05 | Apenas usuários com perfil autorizado devem aprovar ou reprovar usuários pendentes.                                      | RF004               | Parcial: regra modelada, dependente da consolidação de autorização por perfil.                            |
+| RN06 | Usuários autenticados devem possuir token ou sessão válida para acessar funcionalidades protegidas.                      | RF005, RF006        | Parcial: autenticação/token existe; proteção integral das rotas ainda deve ser consolidada.               |
+| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.                                    | RF007, RF008, RF015 | Implementada/validável nos fluxos de cadastro e conflito.                                                 |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável interno associado no cadastro, quando exigido pelo fluxo.           | RF007, RF008, RF013 | Implementada ou prevista na modelagem dos responsáveis.                                                   |
+| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                                                    | RF016               | Implementada por validações de entrada e regras de service.                                               |
+| RN10 | Exclusão de parceiro ou fornecedor deve ser lógica, preservando histórico do registro.                                   | RF014               | Implementada com campos de soft delete.                                                                   |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.                                      | RF009, RF014        | Implementada/validável nas consultas que filtram registros ativos.                                        |
+| RN12 | Toda interação deve ser vinculada a uma entidade válida e ao usuário autor da ação.                                      | RF017, RF018        | Implementada/prevista no modelo de interações.                                                            |
+| RN13 | Toda alteração relevante de cadastro deve gerar trilha de auditoria ou histórico de alteração.                           | RF019               | Implementada/prevista por tabelas de auditoria e histórico.                                               |
+| RN14 | Eventos relevantes de autenticação e operações críticas devem ser registrados quando aplicável.                          | RF020               | Parcial: registros e auditoria existem, mas logs de autenticação podem depender da consolidação do fluxo. |
+| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e não deletados.                                 | RF009, RF021, RF024 | Implementada/prevista nas consultas e relatórios.                                                         |
+| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.                                            | RF010               | Pendente/parcial, conforme evolução dos endpoints de listagem.                                            |
+| RN17 | Alterações críticas devem passar por fluxo de solicitação e decisão antes da consolidação definitiva, quando aplicável.  | RF022               | Implementada/prevista por tabelas de alteração e aprovação.                                               |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autenticados e, futuramente, autorizados por perfil.      | RF023               | Parcial: depende da consolidação do RBAC.                                                                 |
+| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora, status e justificativa quando exigida.          | RF004, RF018, RF022 | Implementada/prevista no fluxo de aprovação.                                                              |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa registrada.                                                   | RF018, RF022        | Implementada/prevista no fluxo de aprovação.                                                              |
+| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.                                           | RF021, RF024        | Parcial/prevista, conforme evolução dos relatórios e KPIs.                                                |
+| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                                                 | RF024               | Pendente, pois exportação ainda deve ser consolidada.                                                     |
+| RN23 | O sistema deve registrar histórico completo de alterações por entidade relevante.                                        | RF019               | Implementada/prevista por auditoria e histórico de alteração.                                             |
+| RN24 | Sessões expiradas, tokens inválidos ou ausência de autenticação não devem acessar funcionalidades protegidas.            | RF006               | Parcial: autenticação existe; proteção integral das rotas ainda deve ser consolidada.                     |
+| RN25 | Notificações devem ser enviadas ou registradas ao solicitante após conclusão do fluxo de aprovação, quando implementado. | RF025               | Planejada/parcial, conforme evolução do módulo de notificações.                                           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;Com essa estrutura, cada RN pode ser convertido em ao menos um teste automatizado de service ou endpoint, garantindo rastreabilidade entre especificação, implementação e validação.
+&emsp;Com essa estrutura, cada regra de negócio pode ser vinculada a testes automatizados de service, repository ou endpoint, respeitando o estado atual da implementação. As regras classificadas como parciais ou pendentes não devem ser tratadas como funcionalidades plenamente concluídas, mas como pontos de evolução técnica que precisam ser mantidos rastreáveis no WAD, na matriz RF-RN-endpoint e na documentação da WebAPI.
+
+&emsp;Essa revisão também melhora a coerência entre requisitos, arquitetura, banco de dados e implementação, pois evita que regras planejadas sejam documentadas como se estivessem totalmente aplicadas no código. Dessa forma, a seção passa a diferenciar regras já validáveis no MVP de regras que ainda dependem da consolidação de autenticação, autorização, paginação, exportação ou notificações.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo e às prioridades do parceiro, agrupados segundo os oito eixos da ISO/IEC 25010. Cada eixo contém métricas verificáveis que servirão como critérios de aceite técnico e base para os testes de validação durante as sprints.
+&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo da ATVOS, às prioridades do parceiro e ao estado atual da aplicação desenvolvida. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite do MVP.
 
-| Eixo                     | ID RNF      | Requisito                                                                                                        | Métrica / Critério verificável                                                                                                          | Evidência esperada                       |
-| ------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                 | Relatório de teste de usabilidade e SUS  |
-| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                            | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.             | Testes de integração e logs de transação |
-| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                 | Relatório de benchmark local             |
-| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
-| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
-| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
-| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
+&emsp;Nesta revisão, os RNFs foram atualizados para refletir a implementação atual do projeto, composta por frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, arquitetura Controller-Service-Repository e banco de dados PostgreSQL hospedado no Supabase. Quando alguma capacidade ainda não está completamente implementada, como a autorização por perfil em todas as rotas, ela é tratada como ponto de evolução, evitando que a documentação apresente como concluído algo que ainda está pendente no código.
+
+| Eixo                     | ID RNF      | Requisito                                                                                                             | Métrica / Critério verificável                                                                                                                                                          | Evidência esperada                                                               |
+| ------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                     | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                                                                 | Relatório de teste de usabilidade e SUS                                          |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência e rastreabilidade após falhas ou alterações de estado.                   | Operações de cadastro, atualização e exclusão lógica devem preservar dados e registrar histórico/auditoria quando aplicável.                                                            | Testes de integração, registros de auditoria e validação das migrations          |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência em ambiente de homologação.                          | Listagens e consultas principais devem responder sem erro com base de teste; benchmarks devem ser registrados quando houver base ampliada.                                              | Relatório de benchmark local e execução dos testes de integração                 |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento entre camadas.                           | Novas funcionalidades devem seguir o fluxo Controller-Service-Repository, com testes e baixo impacto em módulos existentes.                                                             | Histórico de PR/MR, estrutura de pastas e execução de testes                     |
+| SEG — Segurança          | RNF-SEG-01  | Credenciais devem ser armazenadas de forma segura e o acesso deve evoluir para autenticação e autorização por perfil. | 0 senha em texto plano no banco; login com hash e token; rotas sensíveis devem ser protegidas progressivamente por autenticação/RBAC.                                                   | Testes de autenticação, revisão do login e pendências sinalizadas de autorização |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                         | Consultas críticas devem permanecer estáveis com volume crescente de parceiros, fornecedores, contratos e interações.                                                                   | Testes de carga controlados ou simulações progressivas                           |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar a stack definida e evitar dependência de integrações corporativas externas no fluxo central. | Aderência a frontend web/EJS, API Node.js + Express.js + TypeScript e PostgreSQL/Supabase; ausência de dependência obrigatória de SharePoint, ERP ou APIs financeiras no fluxo central. | Revisão técnica da arquitetura, ambiente e documentação                          |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                          | 100% dos artefatos obrigatórios por sprint devem ser entregues com checklist do grupo e evidências rastreáveis.                                                                         | Checklist de entrega, WAD atualizado, testes, commits e apresentação             |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
-&emsp;**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
+&emsp;**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na ATVOS de permitir que coordenadores operacionais realizem consultas, cadastros e visualizações sem depender de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização precisa ser simples, pois esses usuários interagem com o sistema em atividades operacionais recorrentes. O impacto arquitetural desse requisito aparece na separação entre frontend web/EJS, rotas da API e endpoints de consulta. Sua validação deve ocorrer por testes de usabilidade, tempo de execução das tarefas e coleta de percepção dos usuários.
 
-&emsp;**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
+&emsp;**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade dos dados cadastrais, contratuais e relacionais utilizados pela ATVOS. A perda ou inconsistência de informações sobre parceiros, fornecedores, contratos ou interações comprometeria a continuidade operacional e a rastreabilidade das decisões. Na arquitetura atual, esse requisito impacta diretamente o uso de PostgreSQL/Supabase, migrations DDL, chaves primárias, chaves estrangeiras, soft delete e tabelas de auditoria/histórico. Sua validação ocorre por testes de integração, verificação de persistência e análise dos registros de auditoria quando operações críticas são realizadas.
 
-&emsp;**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
+&emsp;**RNF-DES-01 (Desempenho):** Foi derivado da necessidade de consultar registros de parceiros, fornecedores e dados operacionais sem lentidão perceptível para o usuário. Como o sistema possui endpoints de listagem, consulta detalhada e dashboard, o desempenho depende da organização das consultas, da estrutura relacional e da camada Repository. Na implementação, esse requisito se conecta aos endpoints de leitura e às consultas SQL executadas sobre o PostgreSQL/Supabase. Sua validação deve ocorrer por benchmark local, testes de integração e simulações com aumento gradual da base de dados.
 
-&emsp;**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
+&emsp;**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manter o projeto evoluindo ao longo das sprints sem gerar alto acoplamento entre módulos. A arquitetura Controller-Service-Repository contribui diretamente para esse requisito, pois separa entrada HTTP, regras de negócio e persistência. O impacto no código aparece na organização dos controllers, services, repositories, models, routes e middlewares. A validação desse RNF ocorre pela análise da estrutura do repositório, histórico de PR/MR, facilidade de inclusão de novas entidades e execução dos testes sem regressões críticas.
 
-&emsp;**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
+&emsp;**RNF-SEG-01 (Segurança):** Foi derivado da criticidade dos dados comerciais e operacionais tratados pela aplicação. A versão atual contempla autenticação com e-mail e senha, armazenamento de senha em hash e geração de token de acesso. Entretanto, a autorização por perfil em todas as rotas ainda deve ser tratada como evolução técnica, pois o controle completo de RBAC não pode ser documentado como plenamente concluído enquanto não estiver aplicado e testado em todos os endpoints protegidos. O impacto arquitetural desse requisito envolve login, validação de token, middleware de autenticação, regras de autorização e proteção de rotas sensíveis. Sua validação deve considerar testes de autenticação já existentes e testes futuros de autorização por perfil.
 
-&emsp;**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
+&emsp;**RNF-CAP-01 (Capacidade):** Foi derivado do crescimento esperado da base de dados do minimundo da ATVOS, considerando parceiros, fornecedores, contratos, interações, alterações e registros históricos. A utilização de PostgreSQL/Supabase permite maior aderência à evolução da base em comparação com uma estrutura local simplificada. Esse requisito impacta a modelagem relacional, o uso de chaves, consultas SQL e organização da camada Repository. Sua validação deve ocorrer por testes de carga controlados, simulações com massa de dados e acompanhamento da taxa de erro em consultas críticas.
 
-&emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
+&emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico e da política de MVP do parceiro, priorizando uma solução web modular, documentada e aderente ao escopo implementado na sprint. O requisito está conectado às funcionalidades RF001-RF015, pois a arquitetura da aplicação precisa manter coerência entre frontend, backend, persistência de dados e documentação técnica. Na versão atual, a solução adota frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, e banco de dados PostgreSQL hospedado no Supabase. A aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras, para executar seu fluxo central. Essa restrição favorece maior controle sobre o MVP, simplifica a validação acadêmica da solução e mantém a arquitetura compatível com a evolução incremental do projeto.
 
-&emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
+&emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico e de critérios operacionais específicos do parceiro ATVOS. Esse requisito garante que os artefatos obrigatórios, como WAD, backlog, protótipo, MVP, testes e apresentação, sejam mantidos atualizados e coerentes entre si. O impacto organizacional aparece na rastreabilidade entre requisitos, regras de negócio, endpoints, diagramas, testes e evidências de implementação. Sua validação ocorre por checklist de entrega, revisão do WAD, execução dos testes, análise dos commits e demonstração funcional ao parceiro e à banca acadêmica.
 
-&emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade que orientarão o desenvolvimento, os planos de teste e os critérios de aceite do parceiro. As métricas e evidências propostas serão verificadas por meio de testes automatizados, benchmarks controlados e demonstrações de sprint, garantindo que os requisitos de qualidade sejam validados em ambiente de homologação antes do aceite final.
+&emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos já atendidos, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios verificáveis de arquitetura, implementação, validação e evolução do MVP.
+
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
@@ -1378,7 +1385,7 @@ flowchart TD
 
 <div align="center">
 
-<sub>Tabela X – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
+<sub>Tabela 26 – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
 
 | Padrão / princípio                           | Aplicação concreta no projeto                                                                                                                                                 | Justificativa arquitetural                                                                                                                         |
 | :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2259,97 +2266,157 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 &emsp;Com essa atualização, a seção passa a apresentar uma visão mais consistente, rastreável e aderente ao estado atual do MVP, reduzindo contradições entre diagrama, texto, banco de dados e arquitetura da aplicação.
 
-
-
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
 ### Modelo Relacional
 
-&emsp;O modelo relacional fundamenta-se na teoria dos conjuntos e na lógica de predicados de primeira ordem para representar dados como relações. Estruturalmente, estas relações são representadas como tabelas compostas por tuplas (linhas) e atributos (colunas), onde cada atributo é restrito por um domínio específico.
+ O modelo relacional representa a organização lógica dos dados da aplicação a partir de tabelas, atributos, chaves primárias, chaves estrangeiras e restrições de integridade. No contexto do sistema desenvolvido para a ATVOS, essa modelagem é responsável por transformar as entidades descritas no MER e no DER em estruturas relacionais capazes de sustentar os fluxos de autenticação, cadastro, consulta, atualização, interações, auditoria, contratos, aprovações e relacionamento entre parceiros e fornecedores.
 
-&emsp;No contexto do projeto desenvolvido para a Atvos, o modelo relacional é incorporado para estruturar e organizar os dados operacionais relacionados à gestão de parceiros, fornecedores, usuários, interações, aprovações e registros de auditoria. A partir da modelagem conceitual previamente definida no MER e no DER, cada entidade do domínio foi convertida em tabelas relacionais interligadas por chaves primárias e estrangeiras, permitindo representar de forma consistente os vínculos existentes entre os diferentes elementos do sistema.
+ A versão atual do modelo relacional foi revisada para refletir o estado da implementação do backend, que utiliza PostgreSQL hospedado no Supabase como banco de dados principal. Dessa forma, a seção não descreve apenas o planejamento inicial da modelagem, mas também a forma como as entidades foram materializadas nas tabelas do banco, considerando as migrations DDL e os fluxos de persistência implementados na WebAPI.
 
-&emsp;Essa abordagem possibilita garantir integridade referencial, controle de redundância e rastreabilidade das operações realizadas na plataforma, além de assegurar maior confiabilidade no armazenamento e recuperação das informações. Dessa forma, o modelo relacional sustenta a centralização dos dados da organização em uma única base estruturada, substituindo o cenário anterior baseado em planilhas dispersas e controles manuais, contribuindo diretamente para a eficiência operacional, auditoria das alterações e suporte à tomada de decisão gerencial.
+ A estrutura relacional contempla tabelas voltadas aos usuários internos do sistema, aos agentes externos acompanhados pela ATVOS, aos vínculos contratuais, aos registros de interação, às alterações solicitadas, às decisões de aprovação e aos mecanismos de auditoria e histórico. Essa organização permite garantir integridade referencial, reduzir duplicidades, preservar rastreabilidade e apoiar consultas operacionais e gerenciais.
 
-Abaixo temos o modelo com todas as descrições citadas:
+ No modelo físico implementado, algumas entidades aparecem com nomes ou estruturas diferentes da modelagem conceitual apresentada no MER e no DER. Essas diferenças ocorrem porque o modelo físico reflete a implementação concreta do banco e das migrations. Assim, entidades conceituais como solicitações e histórico de validação são materializadas por tabelas como **ALTERACAO**, **APROVACAO**, **AUDITORIA** e **HISTORICO_ALTERACAO**, enquanto informações de desempenho de fornecedores aparecem incorporadas à tabela **FORNECEDOR** por meio de campos como `meta_acordada` e `volume_fornecimento`.
 
-**Figura 20.** Modelo Relacional.  
-![Modelo Relacional](../documentos/assets/modelo.relacional.png)  
-Fonte. Elaboração própria (2026).
+ Portanto, o modelo relacional atua como ponte entre a visão conceitual do domínio e a estrutura efetivamente utilizada pela aplicação. Ele evidencia quais dados são persistidos, como se relacionam e quais regras de integridade sustentam o funcionamento do sistema.
+
+<div align="center">
+  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub><br>
+  <img src="../documentos/assets/modelo.relacional.png" width="90%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### Modelo Físico
 
-&emsp;O Modelo Físico constitui a etapa final da modelagem, na qual o esquema lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada ao SGBD SQLite, permitindo a conversão de entidades e atributos em tabelas e colunas operacionais que sustentam os requisitos de negócio da Atvos.
+ O modelo físico representa a etapa em que a modelagem relacional é convertida em uma estrutura técnica de banco de dados. Nesta versão do projeto, o modelo físico está vinculado ao PostgreSQL hospedado no Supabase, utilizando migrations DDL para criação e evolução das tabelas, definição de tipos de dados, chaves primárias, chaves estrangeiras, restrições de unicidade, campos de auditoria e mecanismos de exclusão lógica.
 
-&emsp;Esse processo envolve a configuração de restrições de integridade, como o uso de chaves primárias e estrangeiras para garantir a rastreabilidade e o vínculo obrigatório entre usuários e registros, além de parâmetros de armazenamento que asseguram uma estrutura performática alinhada às métricas de latência do projeto. A aplicação prática desta camada traduz os requisitos de segurança e governança ao persistir credenciais por meio de hashes criptográficos e adotar o padrão de soft delete para auditoria imutável, transformando as definições acadêmicas em uma infraestrutura de dados funcional e segura para a gestão de parceiros e fornecedores.
+ A implementação física prioriza a persistência segura e rastreável das informações operacionais. Para isso, o banco utiliza identificadores inteiros como chaves primárias, campos de relacionamento como chaves estrangeiras e atributos de controle como `criado_em`, `atualizado_em`, `deletado`, `deletado_em` e `deletado_por`, quando aplicável. Esses campos permitem acompanhar o ciclo de vida dos registros e preservar histórico mesmo quando uma entidade é removida logicamente da aplicação.
 
-**Figura 21.** Modelo Físico Usuário.  
-![Modelo Físico Usuário](../documentos/assets/modelo.fisico.usuario.png)  
-Fonte. Elaboração própria (2026).
+ Outro ponto importante do modelo físico é a presença de tabelas voltadas à governança dos dados. A tabela **AUDITORIA** registra alterações granulares realizadas em registros do sistema, enquanto **HISTORICO_ALTERACAO** consolida uma visão resumida dessas modificações. Já as tabelas **ALTERACAO** e **APROVACAO** sustentam o fluxo de solicitação, revisão e decisão sobre mudanças operacionais. Essa separação contribui para maior rastreabilidade e controle sobre operações sensíveis.
 
-&emsp;Representa os operadores e administradores do sistema. Ela controla o acesso através de credenciais (e-mail e senha) e gerencia o ciclo de vida da conta, que exige aprovação de um administrador para passar do status "pendente" para ativo.
+ A seguir, são descritas as principais tabelas do modelo físico implementado.
 
-**Figura 22.** Modelo Físico Parceiro.  
-![Modelo Físico Parceiro](../documentos/assets/modelo.fisico.parceiro.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Armazena os dados dos produtores rurais atendidos, incluindo informações cadastrais (CPF/CNPJ), localização e detalhes operacionais como área de fazenda e modalidades de contrato. Utiliza um sistema de "soft delete" (campo deletado) para preservar o histórico sem excluir os dados fisicamente.
-
-**Figura 23.** Modelo Físico Fornecedor.  
-![Modelo Físico Fornecedor](../documentos/assets/modelo.fisico.fornecedor.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Registra as empresas que fornecem insumos ou serviços, contendo dados corporativos, metas acordadas e volumes de fornecimento. Assim como a entidade Parceiro, mantém vínculos com usuários responsáveis e utiliza sinalizadores para exclusão lógica.
-
-**Figura 24.** Modelo Físico Auditoria.  
-![Modelo Físico Auditoria](../documentos/assets/modelo.fisico.auditoria.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Funciona como um log técnico detalhado que registra todas as mudanças granulares nos dados do banco. Ela captura exatamente qual campo foi alterado, o valor anterior e o novo valor, permitindo o rastreamento total de quem realizou cada operação.
-
-**Figura 25.** Modelo Físico Histórico Alteração.  
-![Modelo Físico Histórico Alteração](../documentos/assets/modelo.fisico.historico.alteracao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Atua como uma camada de visualização simplificada da auditoria para o usuário final. Enquanto a tabela de auditoria é técnica, esta entidade armazena descrições resumidas em texto legível sobre o que foi modificado em cada registro.
-
-**Figura 26.** Modelo Físico Contrato.  
-![Modelo Físico Contrato](../documentos/assets/modelo.fisico.contrato.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
-
-**Figura 27.** Modelo Físico Alteração.  
-![Modelo Físico Alteracao](../documentos/assets/modelo.fisico.alteracao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Serve como uma área de "rascunho" ou solicitação para modificações cadastrais. Quando um usuário propõe uma mudança, os novos dados são armazenados aqui em formato JSON até que o processo de aprovação seja concluído.
-
-**Figura 28.** Modelo Físico Aprovação.  
-![Modelo Físico Aprovação](../documentos/assets/modelo.fisico.aprovacao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Gerencia o fluxo de governança do sistema, registrando solicitações de mudanças, a decisão tomada (aprovado/recusado) por um coordenador e a justificativa. Ela armazena o "antes" e "depois" dos dados para permitir a comparação antes da decisão.
-
-**Figura 29.** Modelo Físico Interação.  
-![Modelo Físico Interação](../documentos/assets/modelo.fisico.interacao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
-
----
 <div align="center">
-  <sub>Imagem 30 - Modelo Físico Fornecedor-Parceiro </sub><br>
-  <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 22 - Modelo Físico Usuário</sub><br>
+  <img src="../documentos/assets/modelo.fisico.usuario.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-<br>
 
----
+ A tabela **USUARIO** representa os operadores internos da aplicação. Ela armazena informações como nome, e-mail, senha em formato de hash, perfil, status da conta, usuário aprovador, data de aprovação, data de criação e data de atualização. Essa estrutura sustenta o fluxo de autenticação e permite registrar o estado da conta do usuário, incluindo situações em que o cadastro ainda depende de aprovação administrativa.
 
-&emsp;Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
+<div align="center">
+  <sub>Imagem 23 - Modelo Físico Parceiro</sub><br>
+  <img src="../documentos/assets/modelo.fisico.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
----
+ A tabela **PARCEIRO** armazena os dados cadastrais e operacionais dos parceiros agrícolas acompanhados pela ATVOS. Entre seus atributos estão nome, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, fazenda, área contratada, área potencial, modalidade de contrato, acesso ao portal, observações, status, responsável e dados de controle temporal. A tabela também possui campos de exclusão lógica, como `deletado`, `deletado_em` e `deletado_por`, permitindo que registros sejam desativados sem perda do histórico.
+
+<div align="center">
+  <sub>Imagem 24 - Modelo Físico Fornecedor</sub><br>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **FORNECEDOR** registra empresas e agentes vinculados ao fornecimento de cana-de-açúcar. Ela contém informações como nome da empresa, sigla, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, instância, embarcador, contrato, código do fornecedor, data de nascimento, modalidade contratual, meta acordada, volume de fornecimento, status, responsável e campos de controle. No modelo físico atual, dados de desempenho operacional do fornecedor, como `meta_acordada` e `volume_fornecimento`, estão materializados diretamente nessa tabela, diferentemente da separação conceitual apresentada no DER.
+
+<div align="center">
+  <sub>Imagem 25 - Modelo Físico Auditoria</sub><br>
+  <img src="../documentos/assets/modelo.fisico.auditoria.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **AUDITORIA** funciona como registro técnico das modificações realizadas nos dados do sistema. Ela armazena o usuário responsável, a tabela afetada, o identificador do registro, o campo alterado, o valor anterior, o novo valor, a operação realizada e a data de criação do evento. Essa tabela permite rastrear alterações granulares e contribui para a confiabilidade e transparência das operações executadas na plataforma.
+
+<div align="center">
+  <sub>Imagem 26 - Modelo Físico Histórico Alteração</sub><br>
+  <img src="../documentos/assets/modelo.fisico.historico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **HISTORICO_ALTERACAO** atua como camada de histórico resumido das alterações relevantes. Enquanto **AUDITORIA** registra dados técnicos e granulares, **HISTORICO_ALTERACAO** organiza informações de forma mais sintética, associando uma alteração a uma entidade, ao identificador do registro e a uma descrição resumida. Essa estrutura facilita a consulta de alterações relevantes para acompanhamento operacional.
+
+<div align="center">
+  <sub>Imagem 27 - Modelo Físico Contrato</sub><br>
+  <img src="../documentos/assets/modelo.fisico.contrato.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **CONTRATO** centraliza informações contratuais relacionadas aos registros operacionais da aplicação. Ela contém atributos como tipo, modalidade, tipo da entidade associada, identificador da entidade, datas de início e fim, status, usuário responsável pela criação e campos de controle temporal. A presença dos campos `entidade_tipo` e `entidade_id` permite representar vínculos contratuais de forma flexível, associando contratos a diferentes entidades do domínio conforme a necessidade da aplicação.
+
+<div align="center">
+  <sub>Imagem 28 - Modelo Físico Alteração</sub><br>
+  <img src="../documentos/assets/modelo.fisico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **ALTERACAO** representa solicitações ou propostas de mudança em registros do sistema. Ela armazena o tipo da entidade afetada, o identificador da entidade, o usuário solicitante, os campos alterados em formato JSON, o status da alteração e a data de criação. Essa estrutura funciona como uma área de controle para alterações sensíveis, permitindo que mudanças sejam acompanhadas antes de sua consolidação definitiva.
+
+<div align="center">
+  <sub>Imagem 29 - Modelo Físico Aprovação</sub><br>
+  <img src="../documentos/assets/modelo.fisico.aprovacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **APROVACAO** registra o fluxo de decisão sobre alterações submetidas. Ela contém atributos como identificador da alteração, tipo de solicitação, entidade afetada, dados anteriores, dados novos, status, justificativa, usuário solicitante, usuário decisor, data de solicitação e data de decisão. Essa estrutura permite rastrear aprovações e reprovações, mantendo histórico das decisões e dos dados envolvidos no processo.
+
+<div align="center">
+  <sub>Imagem 30 - Modelo Físico Interação</sub><br>
+  <img src="../documentos/assets/modelo.fisico.interacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **INTERACAO** registra contatos, reuniões, visitas, observações e demais eventos de relacionamento associados a parceiros ou fornecedores. Ela armazena o tipo da entidade, o identificador da entidade, o autor da interação, a data, o tipo de interação, observações e data de criação. Essa estrutura preserva o histórico de relacionamento e apoia a continuidade operacional da equipe.
+
+<div align="center">
+  <sub>Imagem 31 - Modelo Físico Fornecedor-Parceiro</sub><br>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A tabela **FORNECEDOR_PARCEIRO** funciona como tabela associativa entre fornecedores e parceiros. Ela permite representar relacionamentos muitos-para-muitos, indicando quais fornecedores estão vinculados a quais parceiros. Essa modelagem evita duplicidade de associações e permite consultas mais precisas sobre vínculos operacionais entre agentes externos.
+
+### Migrations DDL
+
+ As migrations DDL são responsáveis por materializar o modelo físico no banco de dados PostgreSQL/Supabase. Elas definem a criação das tabelas, os tipos dos campos, as chaves primárias, as chaves estrangeiras, as restrições de unicidade e os atributos utilizados para controle histórico e exclusão lógica. No backend, essas migrations ficam associadas ao processo de evolução da base de dados e permitem que a estrutura do banco seja recriada ou atualizada de forma controlada.
+
+ No estado atual do projeto, as migrations representam a passagem do modelo planejado para a implementação efetiva da WebAPI. Por meio delas, tabelas como **USUARIO**, **PARCEIRO**, **FORNECEDOR**, **CONTRATO**, **INTERACAO**, **ALTERACAO**, **APROVACAO**, **AUDITORIA**, **HISTORICO_ALTERACAO** e **FORNECEDOR_PARCEIRO** são criadas com suas respectivas colunas e relacionamentos.
+
+ As migrations também incorporam decisões importantes de arquitetura de dados, como o uso de campos de controle temporal, a adoção de soft delete em tabelas operacionais, o armazenamento de campos alterados em JSON nos fluxos de alteração e aprovação, e o registro de auditoria para rastreabilidade das operações executadas pelos usuários.
+
+ Durante a revisão desta seção, é importante destacar que as migrations devem manter numeração padronizada e coerente com a ordem de criação das tabelas. Caso existam arquivos com prefixos inconsistentes ou duplicados, a organização deve ser revisada para facilitar manutenção, leitura histórica da evolução do banco e execução controlada da estrutura em novos ambientes.
+
+### Confronto entre modelagem e implementação
+
+ A comparação entre o MER, o DER e o modelo físico mostra que a estrutura conceitual do sistema foi preservada em seus principais objetivos, mas sofreu adaptações durante a implementação. Essas adaptações são esperadas em projetos reais, pois o modelo físico precisa considerar necessidades técnicas, decisões de persistência, consultas da WebAPI e organização das migrations.
+
+ Uma das principais diferenças está na representação dos fluxos de solicitação e aprovação. Enquanto o DER conceitual pode apresentar essas responsabilidades como **SOLICITACOES** e **APROVACOES**, o modelo físico implementa parte desse fluxo por meio das tabelas **ALTERACAO** e **APROVACAO**. Dessa forma, a tabela **ALTERACAO** armazena a proposta de mudança e os campos alterados, enquanto **APROVACAO** registra a decisão, a justificativa e os dados envolvidos no processo.
+
+ Outra diferença está na representação da auditoria. Conceitualmente, a auditoria aparece como histórico de alterações. No modelo físico, esse mecanismo é dividido entre **AUDITORIA**, voltada ao registro técnico e granular das modificações, e **HISTORICO_ALTERACAO**, voltada à consolidação resumida de alterações relevantes. Essa separação aumenta a rastreabilidade e permite diferentes níveis de consulta sobre o histórico operacional.
+
+ Também há diferença na representação das metas de fornecedores. No DER, metas podem aparecer como entidade própria para evidenciar o conceito de acompanhamento de desempenho. No modelo físico atual, parte dessas informações está materializada diretamente na tabela **FORNECEDOR**, por meio de campos como `meta_acordada` e `volume_fornecimento`. Essa decisão simplifica a persistência do MVP e reduz complexidade relacional nesta etapa do projeto.
+
+ Por fim, a tabela **FORNECEDOR_PARCEIRO** aparece no modelo físico para representar vínculos muitos-para-muitos entre fornecedores e parceiros. Essa tabela torna explícita uma associação operacional relevante e permite que um fornecedor esteja relacionado a múltiplos parceiros e que um parceiro esteja relacionado a múltiplos fornecedores, sem duplicação de dados nas tabelas principais.
+
+### Considerações finais
+
+ O modelo relacional e o modelo físico apresentados consolidam a estrutura de dados necessária para sustentar o MVP da aplicação ATVOS. A modelagem permite armazenar usuários, parceiros, fornecedores, contratos, interações, alterações, aprovações, auditoria, histórico de alterações e vínculos entre fornecedores e parceiros, mantendo integridade e rastreabilidade das operações.
+
+ A atualização desta seção corrige a coerência com o estado atual do código, substituindo a referência anterior ao SQLite pela persistência em PostgreSQL/Supabase e explicitando o papel das migrations DDL na criação e evolução do banco. Além disso, a seção diferencia a modelagem conceitual da implementação física, evitando tratar decisões técnicas como contradições e tornando claro como o sistema foi efetivamente materializado no backend.
+
+ Dessa forma, a documentação passa a refletir com maior precisão o estado atual da aplicação, reduzindo divergências entre WAD, banco de dados, migrations e WebAPI.
+
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
 &emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
