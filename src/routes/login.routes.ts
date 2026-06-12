@@ -7,7 +7,7 @@ router.post('/auth/login', LoginController.login);
 router.get('/auth/validate', LoginController.validate);
 
 
-router.get('/login', (req, res) => {
+router.get('/auth/login', (req, res) => {
     res.render('login');
 });
 router.get('/inicio', (req, res) => {
@@ -36,6 +36,9 @@ router.get('/editar', (req, res) => {
 });
 router.get('/admin', (req, res) => {
     res.render('admin');
+});
+router.get('/perfil', (req, res) => {
+    res.render('perfil');
 });
 router.get('/solicitacoes', (req, res) => {
     res.render('solicitacoes');
