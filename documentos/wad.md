@@ -2262,6 +2262,16 @@ No agronegócio, o ecossistema SAP apresenta maior aderência setorial. Suas sol
 
 Como concorrentes indiretos, foram considerados planilhas, arquivos compartilhados, bases descentralizadas e módulos genéricos de ERP. Embora apresentem familiaridade e baixo custo inicial, essas alternativas dificultam padronização, auditoria, controle de versões e visão gerencial. Concluiu-se que a oportunidade da aplicação está em oferecer aderência específica com menor complexidade operacional.
 
+### 6.3.2 Vantagens competitivas da aplicação web
+
+A principal vantagem competitiva da aplicação está na aderência ao contexto operacional da Atvos. A solução foi concebida para organizar o relacionamento com parceiros, fornecedores de cana-de-açúcar e proprietários de terra, utilizando campos, permissões e fluxos alinhados à rotina da empresa. Diferentemente de plataformas corporativas generalistas, não será necessário adaptar um conjunto extenso de módulos a uma necessidade claramente delimitada.
+
+Outro diferencial está na simplicidade orientada à geração de valor. Foram priorizadas funcionalidades diretamente relacionadas ao problema identificado: cadastro estruturado, consulta rápida, dashboards específicos, histórico de interações, trilha de auditoria, autenticação e aprovação de alterações. Essa concentração reduz a sobrecarga funcional, simplifica o treinamento e favorece a adoção pelos usuários.
+
+Também foi identificada uma vantagem de implementação. A aplicação utiliza interface web, API, banco de dados estruturado e separação entre controllers, services e repositories. Essa arquitetura permite evolução gradual, manutenção organizada e inclusão de novas funcionalidades sem reconstrução integral do sistema. Entretanto, reconheceu-se que essa vantagem depende da continuidade de testes, documentação, segurança e governança técnica.
+
+Por fim, a centralização cria uma base de dados mais limpa e rastreável para expansões futuras, como alertas, relatórios exportáveis, indicadores executivos e recursos de inteligência artificial. Concluiu-se que a aplicação não pretende superar Salesforce, Dynamics 365 ou SAP em abrangência. Sua diferenciação está em oferecer foco, menor fricção de adoção, evolução incremental e captura mais rápida de valor para uma necessidade específica da Atvos.
+
 ## 6.4 Público-Alvo
 
 **Segmentação de mercado**
