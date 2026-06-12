@@ -1316,20 +1316,59 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 &emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
 
-
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
+&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados SQLite.
+
+&emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com serviços externos, como SharePoint, ERP ou APIs corporativas. O fluxo central da solução ocorre entre o usuário, o frontend, a API e o banco de dados local, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Implantação - ATVOS</sub><br>
-  <img src="../documentos/assets/diagrama de implantaçao.png" width="75%">
+  <sub>Imagem 19 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
+  <br>
+
+```mermaid
+flowchart TD
+    U[Usuário interno ATVOS<br>Administrador / Editor / Aprovador]
+
+    B[Navegador Web<br>Cliente da aplicação]
+
+    F[Frontend Web<br>HTML / CSS / JavaScript<br>Interface de login, dashboards,<br>cadastros, consultas e aprovações]
+
+    A[Servidor Backend<br>Node.js + Express.js<br>API REST]
+
+    C[Controllers<br>Recebem requisições HTTP<br>validam parâmetros básicos<br>e retornam respostas]
+
+    S[Services<br>Aplicam regras de negócio<br>validações, permissões,<br>aprovações e auditoria]
+
+    R[Repositories<br>Executam operações de persistência<br>e consultas ao banco]
+
+    DB[(Banco de Dados SQLite<br>Usuários, parceiros, fornecedores,<br>contratos, interações, solicitações,<br>aprovações, metas e auditoria)]
+
+    U -->|Interação com o sistema| B
+    B -->|Renderização da interface| F
+    F -->|Requisições HTTP/REST em JSON| A
+    A --> C
+    C --> S
+    S --> R
+    R -->|Consultas SQL| DB
+```
+
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da solução ATVOS. Nele, o usuário acessa o sistema por meio de um navegador web, que se comunica com a aplicação frontend responsável pela interface e pela interação com as funcionalidades do sistema. As requisições realizadas pelo frontend são enviadas à API REST desenvolvida em Node.js com Express, onde ficam concentradas as rotas, os controllers, os services e os repositories responsáveis pelo processamento das regras de negócio e pelo acesso aos dados.
+&emsp;O nó de usuário representa os perfis internos que interagem com a solução, como administradores, editores e aprovadores. Esses usuários acessam o sistema por meio de um navegador web, responsável por carregar a interface da aplicação e permitir ações como autenticação, consulta de registros, cadastro de parceiros e fornecedores, visualização de dashboards, gerenciamento de solicitações e acompanhamento de dados operacionais.
 
-&emsp;A camada de backend realiza a autenticação, a autorização e a validação das operações antes de consultar ou persistir informações no banco de dados SQLite. Esse banco armazena os dados de usuários, parceiros, fornecedores, contratos, interações, auditorias e solicitações de alteração. Dessa forma, o diagrama evidencia a separação entre cliente, servidor e persistência, demonstrando como os componentes se conectam por canais de comunicação HTTP/JSON e consultas SQL para garantir organização, rastreabilidade e manutenção da aplicação.
+&emsp;O frontend web corresponde ao artefato responsável pela camada de apresentação da aplicação. Ele concentra as telas utilizadas pelo usuário e se comunica com o backend por meio de requisições HTTP para os endpoints da WebAPI. Essa separação permite que a interface seja responsável pela experiência do usuário, enquanto as regras de negócio, permissões e persistência permanecem centralizadas no backend.
+
+&emsp;O servidor backend é executado em ambiente Node.js com Express.js e expõe a API REST da aplicação. Nele estão organizadas as camadas Controller, Service e Repository. Os Controllers recebem as requisições HTTP, validam dados básicos de entrada e encaminham o processamento para os Services. Os Services concentram as regras de negócio, como validação de permissões, bloqueio de duplicidade, exclusão lógica, aprovação de solicitações, registro de alterações e tratamento dos fluxos operacionais. Já os Repositories encapsulam o acesso ao banco de dados, isolando a lógica de persistência das demais camadas da aplicação.
+
+&emsp;O banco de dados SQLite representa o nó de persistência do MVP. Nele são armazenadas as informações estruturadas da aplicação, como usuários, perfis de acesso, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas, auditoria e demais registros necessários ao funcionamento do sistema. A estrutura física da base é definida por migrations DDL, responsáveis por criar e manter as tabelas, chaves primárias, chaves estrangeiras, restrições de integridade e campos utilizados para controle histórico.
+
+&emsp;A comunicação entre o frontend e o backend ocorre por meio de requisições HTTP/REST com troca de dados em formato JSON. A comunicação entre backend e banco de dados ocorre internamente, por meio dos Repositories, que executam operações de leitura e escrita no SQLite utilizando consultas SQL. Durante operações sensíveis, como autenticação, alterações cadastrais e aprovações, o sistema registra informações de auditoria na própria camada de persistência, garantindo rastreabilidade das ações realizadas.
+
+&emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura simples, modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
+
 
 ### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
