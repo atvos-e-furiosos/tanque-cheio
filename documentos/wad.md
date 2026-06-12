@@ -1318,9 +1318,9 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados SQLite.
+&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados PostgreSQL hospedada no Supabase.
 
-&emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com serviços externos, como SharePoint, ERP ou APIs corporativas. O fluxo central da solução ocorre entre o usuário, o frontend, a API e o banco de dados local, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
+&emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras. O fluxo central da solução ocorre entre o usuário, o frontend, a API backend e o banco de dados, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
 
 <div align="center">
   <sub>Imagem 19 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
@@ -1332,17 +1332,17 @@ flowchart TD
 
     B[Navegador Web<br>Cliente da aplicação]
 
-    F[Frontend Web<br>HTML / CSS / JavaScript<br>Interface de login, dashboards,<br>cadastros, consultas e aprovações]
+    F[Frontend Web<br>HTML / CSS / JavaScript / EJS<br>Interface de login, dashboards,<br>cadastros, consultas e aprovações]
 
     A[Servidor Backend<br>Node.js + Express.js<br>API REST]
 
     C[Controllers<br>Recebem requisições HTTP<br>validam parâmetros básicos<br>e retornam respostas]
 
-    S[Services<br>Aplicam regras de negócio<br>validações, permissões,<br>aprovações e auditoria]
+    S[Services<br>Aplicam regras de negócio<br>validações, autenticação,<br>aprovações e auditoria]
 
     R[Repositories<br>Executam operações de persistência<br>e consultas ao banco]
 
-    DB[(Banco de Dados SQLite<br>Usuários, parceiros, fornecedores,<br>contratos, interações, solicitações,<br>aprovações, metas e auditoria)]
+    DB[(Banco de Dados PostgreSQL / Supabase<br>Usuários, parceiros, fornecedores,<br>contratos, interações, solicitações,<br>aprovações, metas e auditoria)]
 
     U -->|Interação com o sistema| B
     B -->|Renderização da interface| F
@@ -1361,13 +1361,14 @@ flowchart TD
 
 &emsp;O frontend web corresponde ao artefato responsável pela camada de apresentação da aplicação. Ele concentra as telas utilizadas pelo usuário e se comunica com o backend por meio de requisições HTTP para os endpoints da WebAPI. Essa separação permite que a interface seja responsável pela experiência do usuário, enquanto as regras de negócio, permissões e persistência permanecem centralizadas no backend.
 
-&emsp;O servidor backend é executado em ambiente Node.js com Express.js e expõe a API REST da aplicação. Nele estão organizadas as camadas Controller, Service e Repository. Os Controllers recebem as requisições HTTP, validam dados básicos de entrada e encaminham o processamento para os Services. Os Services concentram as regras de negócio, como validação de permissões, bloqueio de duplicidade, exclusão lógica, aprovação de solicitações, registro de alterações e tratamento dos fluxos operacionais. Já os Repositories encapsulam o acesso ao banco de dados, isolando a lógica de persistência das demais camadas da aplicação.
+&emsp;O servidor backend é executado em ambiente Node.js com Express.js e expõe a API REST da aplicação. Nele estão organizadas as camadas Controller, Service e Repository. Os Controllers recebem as requisições HTTP, validam dados básicos de entrada e encaminham o processamento para os Services. Os Services concentram as regras de negócio, como validação de dados, autenticação, bloqueio de duplicidade, exclusão lógica, aprovação de solicitações, registro de alterações e tratamento dos fluxos operacionais. Já os Repositories encapsulam o acesso ao banco de dados, isolando a lógica de persistência das demais camadas da aplicação.
 
-&emsp;O banco de dados SQLite representa o nó de persistência do MVP. Nele são armazenadas as informações estruturadas da aplicação, como usuários, perfis de acesso, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas, auditoria e demais registros necessários ao funcionamento do sistema. A estrutura física da base é definida por migrations DDL, responsáveis por criar e manter as tabelas, chaves primárias, chaves estrangeiras, restrições de integridade e campos utilizados para controle histórico.
+&emsp;O banco de dados PostgreSQL, hospedado no Supabase, representa o nó de persistência do MVP. Nele são armazenadas as informações estruturadas da aplicação, como usuários, perfis de acesso, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas, auditoria e demais registros necessários ao funcionamento do sistema. A estrutura física da base é definida por migrations DDL, responsáveis por criar e manter tabelas, chaves primárias, chaves estrangeiras, restrições de integridade e campos utilizados para controle histórico.
 
-&emsp;A comunicação entre o frontend e o backend ocorre por meio de requisições HTTP/REST com troca de dados em formato JSON. A comunicação entre backend e banco de dados ocorre internamente, por meio dos Repositories, que executam operações de leitura e escrita no SQLite utilizando consultas SQL. Durante operações sensíveis, como autenticação, alterações cadastrais e aprovações, o sistema registra informações de auditoria na própria camada de persistência, garantindo rastreabilidade das ações realizadas.
+&emsp;A comunicação entre o frontend e o backend ocorre por meio de requisições HTTP/REST com troca de dados em formato JSON. A comunicação entre backend e banco de dados ocorre internamente, por meio dos Repositories, que executam operações de leitura e escrita no PostgreSQL utilizando consultas SQL. Durante operações sensíveis, como autenticação, alterações cadastrais e aprovações, o sistema registra informações de auditoria na camada de persistência, garantindo rastreabilidade das ações realizadas.
 
-&emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura simples, modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
+&emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
+
 
 ### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
 
@@ -1383,10 +1384,10 @@ flowchart TD
 | :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Arquitetura em Camadas**                   | A aplicação foi organizada em camadas de apresentação, controle, regra de negócio e persistência, separando frontend, API, services, repositories e banco de dados.           | Permite separar responsabilidades, reduzir acoplamento entre partes do sistema e facilitar manutenção, testes e evolução do MVP.                   |
 | **Controller-Service-Repository**            | As requisições HTTP são recebidas pelos controllers, processadas pelos services e persistidas ou consultadas por meio dos repositories.                                       | Evita que controllers concentrem regras de negócio ou comandos SQL, tornando o fluxo da aplicação mais claro, modular e rastreável.                |
-| **Service Layer Pattern**                    | A camada Service centraliza validações, permissões, regras de negócio e fluxos operacionais, como autenticação, cadastro, edição, exclusão lógica, solicitações e aprovações. | Garante que a lógica principal do sistema fique isolada da camada de rotas, facilitando reaproveitamento e manutenção das regras de negócio.       |
-| **Repository Pattern**                       | A camada Repository encapsula o acesso ao banco SQLite, concentrando consultas SQL e operações de leitura e escrita das entidades do domínio.                                 | Desacopla a lógica de negócio da tecnologia de persistência, permitindo alterações no banco ou nas consultas com menor impacto nas demais camadas. |
+| **Service Layer Pattern** | A camada Service centraliza validações, autenticação, regras de negócio e fluxos operacionais, como cadastro, edição, exclusão lógica, solicitações e aprovações. | Garante que a lógica principal do sistema fique isolada da camada de rotas, facilitando reaproveitamento e manutenção das regras de negócio. |
+| **Repository Pattern**                       | A camada Repository encapsula o acesso ao banco PostgreSQL hospedado no Supabase, concentrando consultas SQL e operações de leitura e escrita das entidades do domínio.                                 | Desacopla a lógica de negócio da tecnologia de persistência, permitindo alterações no banco ou nas consultas com menor impacto nas demais camadas. |
 | **Separação de Responsabilidades**           | Controllers lidam com requisições e respostas; services lidam com regras de negócio; repositories lidam com persistência; o frontend lida com a interface.                    | Reduz duplicidade de lógica, melhora a organização do código e facilita a identificação de erros durante testes, revisões e manutenção.            |
-| **Padronização de Entrada e Saída de Dados** | As rotas da API trabalham com payloads em JSON e retornos HTTP padronizados para sucesso, erro de validação, não autorização, registro não encontrado e falhas internas.      | Melhora a comunicação entre frontend e backend, torna os endpoints mais previsíveis e facilita a documentação da WebAPI.                           |
+| **Padronização de Entrada e Saída de Dados** | As rotas da API trabalham com payloads em JSON e retornos HTTP padronizados para sucesso, erro de validação, erro de autenticação, conflito, registro não encontrado e falhas internas. | Melhora a comunicação entre frontend e backend, torna os endpoints mais previsíveis e facilita a documentação da WebAPI. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1398,7 +1399,7 @@ flowchart TD
 
 ##### Single Responsibility Principle (SRP)
 
-&emsp;O princípio da responsabilidade única é aplicado na divisão entre Controllers, Services e Repositories. Os Controllers concentram a entrada e saída das requisições HTTP; os Services concentram as regras de negócio, validações e permissões; e os Repositories concentram o acesso ao banco de dados. Dessa forma, cada camada possui uma função principal bem definida, evitando que a lógica da aplicação fique concentrada em um único arquivo ou componente.
+&emsp;O princípio da responsabilidade única é aplicado na divisão entre Controllers, Services e Repositories. Os Controllers concentram a entrada e saída das requisições HTTP; os Services concentram as regras de negócio, validações e autenticação; e os Repositories concentram o acesso ao banco de dados.
 
 &emsp;Na prática, essa separação permite que alterações em uma regra de negócio sejam realizadas na camada Service sem modificar diretamente a rota exposta pela API ou a consulta SQL responsável pela persistência. Da mesma forma, ajustes em consultas ao banco podem ser feitos nos Repositories sem alterar a estrutura de resposta dos Controllers.
 
@@ -1410,7 +1411,7 @@ flowchart TD
 
 ##### Dependency Inversion Principle (DIP)
 
-&emsp;A aplicação reduz a dependência direta entre regras de negócio e persistência ao concentrar o acesso ao banco na camada Repository. Assim, a camada Service não precisa executar diretamente todas as consultas SQL nem conhecer todos os detalhes de implementação da base de dados. Embora o MVP utilize SQLite, essa separação torna a lógica de negócio menos dependente da forma como os dados são armazenados.
+&emsp;A aplicação reduz a dependência direta entre regras de negócio e persistência ao concentrar o acesso ao banco na camada Repository. Assim, a camada Service não precisa executar diretamente todas as consultas SQL nem conhecer todos os detalhes de implementação da base de dados.Embora o MVP utilize PostgreSQL hospedado no Supabase, essa separação torna a lógica de negócio menos dependente da forma como os dados são armazenados.
 
 &emsp;Com essa organização, os Services passam a depender do comportamento oferecido pelos Repositories para consultar, criar, atualizar ou remover registros, em vez de depender diretamente da estrutura física do banco. Isso contribui para uma arquitetura mais flexível e facilita futuras alterações na camada de persistência, caso o projeto evolua para outro banco de dados ou para uma estrutura mais robusta.
 
@@ -1943,6 +1944,8 @@ O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nív
 O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
 
 A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio.
+
+&emsp;Além da modelagem conceitual, esta seção foi revisada para refletir o estado atual do código entregue na sprint. Dessa forma, as entidades descritas não representam apenas o planejamento inicial do banco, mas também os elementos efetivamente considerados na implementação, nas migrations e nos fluxos de persistência da aplicação. Quando houver diferença entre o modelo inicialmente pensado e o implementado, essa diferença deve ser registrada nas seções seguintes, especialmente no DER, no modelo físico e nas migrations DDL.
 
  ### Estrutura conceitual das entidades e relacionamentos
 
