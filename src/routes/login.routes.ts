@@ -58,7 +58,13 @@ router.get('/consulta', async (req, res) => {
         });
     } catch (error) {
         console.error("Erro ao buscar registros da consulta:", error);
-        res.status(500).send("Erro no servidor");
+        res.render('consulta/index', {
+            tipo: tipoValor,
+            busca: buscaValor,
+            entidades: [],
+            realizouBusca: realizouBusca,
+            formatDate: (date: string | Date | undefined | null) => date ? new Date(date).toLocaleDateString('pt-BR') : '-'
+        });
     }
 });
 router.get('/contrato', (req, res) => {
