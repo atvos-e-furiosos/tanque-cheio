@@ -1,0 +1,423 @@
+.login {
+  background-color: #ffffff;
+  width: 100%;
+  min-width: 1440px;
+  min-height: 1024px;
+  display: flex;
+}
+
+.login .login-card {
+  margin-top: 179px;
+  width: 666px;
+  height: 666px;
+  margin-left: 387px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 0.67px solid;
+  border-color: #d8dfe3;
+  box-shadow:
+    0px 1px 4px #3f5b700f,
+    0px 4px 24px #3f5b7014;
+}
+
+.login .atvos-brand {
+  display: flex;
+  margin-left: 49px;
+  width: 568px;
+  height: 92.8px;
+  position: relative;
+  margin-top: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0px 136.8px 0px 136.8px;
+  background-color: #3f5b70;
+}
+
+.login .logonegativo-alta {
+  position: relative;
+  width: 236px;
+  height: 64px;
+  aspect-ratio: 3.68;
+  object-fit: cover;
+}
+
+.login .login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-left: 49px;
+  width: 568px;
+  height: 92.8px;
+  position: relative;
+}
+
+.login .login-title-wrapper {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 28.59px;
+}
+
+.login .login-title {
+  position: absolute;
+  top: 0;
+  left: calc(50.00% - 87px);
+  font-family: "Poppins-Bold", Helvetica;
+  font-weight: 700;
+  color: #26343d;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 28.6px;
+  white-space: nowrap;
+}
+
+.login .login-subtitle-wrapper {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 19.5px;
+}
+
+.login .login-subtitle {
+  position: absolute;
+  top: 2px;
+  left: calc(50.00% - 113px);
+  font-family: "Poppins-Regular", Helvetica;
+  font-weight: 400;
+  color: #8fa0ad;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 19.5px;
+  white-space: nowrap;
+}
+
+.login .form-group {
+  margin-left: 49px;
+  width: 568px;
+  height: 92.8px;
+  position: relative;
+}
+
+.login .form-label {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  font-family: "Poppins-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #3f5b70;
+  font-size: 12px;
+  letter-spacing: 0.24px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.login .email-input-group {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  padding: 0px 14px 0px 42px;
+  position: absolute;
+  top: 24px;
+  left: 0;
+  background-color: #fafbfc;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 0.67px solid;
+  border-color: #d8dfe3;
+}
+
+.login .form-input {
+  position: relative;
+  width: fit-content;
+  font-family: "Poppins-Regular", Helvetica;
+  font-weight: 400;
+  color: #b8c5ce;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.login .text {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  position: absolute;
+  top: 38px;
+  left: 14px;
+}
+
+.login .icon {
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+  height: 16px;
+}
+
+.login .vector {
+  position: absolute;
+  width: 95.31%;
+  height: 86.98%;
+  top: 13.02%;
+  left: 4.69%;
+}
+
+.login .img {
+  position: absolute;
+  width: 95.31%;
+  height: 74.48%;
+  top: 25.52%;
+  left: 4.69%;
+}
+
+.login .password-input-group {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  padding: 0px 44px 0px 42px;
+  position: absolute;
+  top: 24px;
+  left: 0;
+  background-color: #fafbfc;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 0.67px solid;
+  border-color: #d8dfe3;
+}
+
+.login .vector-2 {
+  position: absolute;
+  width: 91.15%;
+  height: 57.81%;
+  top: 42.19%;
+  left: 8.85%;
+}
+
+.login .vector-3 {
+  position: absolute;
+  width: 74.48%;
+  height: 95.31%;
+  top: 4.69%;
+  left: 25.52%;
+}
+
+.login .button {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  position: absolute;
+  top: 34px;
+  right: 14px;
+  left: auto;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.login .vector-4 {
+  position: absolute;
+  width: 95.32%;
+  height: 82.81%;
+  top: 17.19%;
+  left: 4.68%;
+}
+
+.login .vector-5 {
+  position: absolute;
+  width: 66.15%;
+  height: 66.15%;
+  top: 33.85%;
+  left: 33.85%;
+}
+
+.login .forgot-password-link {
+  position: absolute;
+  top: 76px;
+  left: 264px;
+  width: 128px;
+  height: 18px;
+  display: flex;
+}
+
+.login .forgot-password-text {
+  margin-top: 0.7px;
+  width: 129px;
+  height: 18px;
+  font-family: "Poppins-Regular", Helvetica;
+  font-weight: 400;
+  color: #f6811a;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.login .submit-button-wrapper {
+  margin-left: 49px;
+  width: 568px;
+  height: 92.8px;
+  position: relative;
+  justify-content: center;
+  gap: 8px;
+  background-color: #f6811a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.login .submit-button-text {
+  position: relative;
+  width: fit-content;
+  font-family: "Poppins-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0.39px;
+  line-height: 19.5px;
+  white-space: nowrap;
+}
+/* Original CSS code should be injected above */
+
+.login {
+  min-width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 179px 24px 40px;
+  background-color: #ffffff;
+}
+
+.login .login-card {
+  margin-top: 0;
+  margin-left: 0;
+  max-width: 666px;
+  width: 100%;
+  height: auto;
+  padding-bottom: 34px;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.login .atvos-brand,
+.login .login-header,
+.login .form-group,
+.login .submit-button-wrapper {
+  width: calc(100% - 98px);
+  max-width: 568px;
+}
+
+.login .login-title-wrapper,
+.login .login-subtitle-wrapper {
+  height: auto;
+}
+
+.login .login-title {
+  position: static;
+  display: block;
+}
+
+.login .login-subtitle {
+  position: static;
+  margin: 0;
+}
+
+.login .form-group {
+  height: 92.8px;
+}
+
+.login .email-input-group,
+.login .password-input-group {
+  width: 100%;
+  max-width: 100%;
+}
+
+.login .email-input-group .form-input,
+.login .password-input-group .form-input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font-family: "Poppins-Regular", Helvetica;
+  font-weight: 400;
+  color: #26343d;
+  font-size: 13px;
+  line-height: normal;
+}
+
+.login .email-input-group .form-input::placeholder,
+.login .password-input-group .form-input::placeholder {
+  color: #b8c5ce;
+  opacity: 1;
+}
+
+.login .button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.login .submit-button-wrapper {
+  border: 0;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.login .forgot-password-link {
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .login {
+    padding: 40px 16px 24px;
+    align-items: flex-start;
+  }
+
+  .login .login-card {
+    max-width: 666px;
+  }
+
+  .login .atvos-brand,
+  .login .login-header,
+  .login .form-group,
+  .login .submit-button-wrapper {
+    width: calc(100% - 32px);
+    max-width: none;
+    margin-left: 16px;
+  }
+
+  .login .atvos-brand {
+    padding: 0 24px;
+  }
+
+  .login .email-input-group,
+  .login .password-input-group {
+    width: 100%;
+    max-width: none;
+  }
+
+  .login .button {
+    left: auto;
+    right: 12px;
+  }
+
+  .login .forgot-password-link {
+    left: auto;
+    right: 0;
+  }
+}

@@ -1,0 +1,30 @@
+:root {
+  --x-1: rgba(246, 129, 26, 1);
+  --cole-o-de-vari-veis-3: rgba(246, 129, 26, 1);
+  --cole-o-de-vari-veis-ativo: rgba(246, 129, 26, 1);
+  --cole-o-de-vari-veis-ativvado: rgba(254, 243, 231, 1);
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-cole-o-de-vari-veis-mode="mode-1">
+    <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-cole-o-de-vari-veis-mode="mode-1"] {
+  --cole-o-de-vari-veis-3: rgba(246, 129, 26, 1);
+}
+
+[data-cole-o-de-vari-veis-mode="mode-2"] {
+  --cole-o-de-vari-veis-3: rgba(246, 129, 26, 1);
+}
+
+[data-cole-o-de-vari-veis-mode="mode-3"] {
+  --cole-o-de-vari-veis-3: rgba(0, 0, 0, 1);
+}
