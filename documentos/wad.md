@@ -1369,48 +1369,61 @@ flowchart TD
 
 &emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura simples, modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
 
+### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
 
-### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
+&emsp;Durante o desenvolvimento do backend do sistema ATVOS, foram adotados padrões arquiteturais e princípios de projeto com o objetivo de organizar o código, separar responsabilidades, reduzir acoplamento entre componentes e facilitar a manutenção da aplicação. A estrutura implementada segue uma arquitetura em camadas, baseada no fluxo Controller-Service-Repository, coerente com a arquitetura descrita nas seções anteriores do WAD.
 
-&emsp;Durante o desenvolvimento do backend do sistema ATVOS foram adotados padrões arquiteturais e princípios de engenharia de software com o objetivo de promover modularidade, baixo acoplamento, alta coesão e facilidade de manutenção. A seleção dessas abordagens foi motivada por necessidades reais identificadas durante a implementação dos módulos de autenticação, gerenciamento de parceiros, fornecedores, contratos, interações, auditoria e fluxos de aprovação.
+&emsp;A adoção desses padrões está diretamente relacionada às necessidades do projeto, que envolve autenticação de usuários, controle de permissões, cadastro e consulta de parceiros e fornecedores, gerenciamento de contratos, registro de interações, solicitações de alteração, aprovações e auditoria. Dessa forma, a aplicação evita concentrar regras de negócio diretamente nas rotas ou no acesso ao banco de dados, tornando o sistema mais organizado e mais fácil de evoluir ao longo das sprints.
 
 <div align="center">
 
-<sub>Tabela X – Padrões Arquiteturais e de Distribuição de Dados Aplicados</sub>
+<sub>Tabela X – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
 
-| Padrão | Aplicação Concreta no Projeto | Justificativa Arquitetural |
-| :--- | :--- | :--- |
-| **Repository Pattern** | Implementado nos componentes responsáveis pela persistência de Usuários, Parceiros, Fornecedores, Contratos, Solicitações e demais entidades do domínio. | Centraliza o acesso aos dados e desacopla as regras de negócio das consultas e da tecnologia de persistência utilizada, facilitando testes e manutenções isoladas. |
-| **Service Layer Pattern** | Implementado na camada Service para processamento das regras de negócio, validações corporativas e fluxos operacionais. | Evita a concentração de lógica transacional nos Controllers, promovendo separação de responsabilidades e maior coesão entre os componentes. |
-| **Data Transfer Object (DTO)** | Utilizado para validação de payloads e transferência de dados entre a API e as camadas internas da aplicação. | Isola as entidades persistidas das estruturas expostas externamente, reduzindo acoplamento e mitigando vulnerabilidades de segurança (como *Mass Assignment*). |
-| **Dependency Injection** | Aplicada na injeção automática via construtor de Repositories em Services e de Services em Controllers. | Elimina dependências rígidas entre componentes e facilita manutenção, testes unitários com o uso de objetos simulados (*mocks*) e evolução arquitetural da solução. |
+| Padrão / princípio                           | Aplicação concreta no projeto                                                                                                                                                 | Justificativa arquitetural                                                                                                                         |
+| :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Arquitetura em Camadas**                   | A aplicação foi organizada em camadas de apresentação, controle, regra de negócio e persistência, separando frontend, API, services, repositories e banco de dados.           | Permite separar responsabilidades, reduzir acoplamento entre partes do sistema e facilitar manutenção, testes e evolução do MVP.                   |
+| **Controller-Service-Repository**            | As requisições HTTP são recebidas pelos controllers, processadas pelos services e persistidas ou consultadas por meio dos repositories.                                       | Evita que controllers concentrem regras de negócio ou comandos SQL, tornando o fluxo da aplicação mais claro, modular e rastreável.                |
+| **Service Layer Pattern**                    | A camada Service centraliza validações, permissões, regras de negócio e fluxos operacionais, como autenticação, cadastro, edição, exclusão lógica, solicitações e aprovações. | Garante que a lógica principal do sistema fique isolada da camada de rotas, facilitando reaproveitamento e manutenção das regras de negócio.       |
+| **Repository Pattern**                       | A camada Repository encapsula o acesso ao banco SQLite, concentrando consultas SQL e operações de leitura e escrita das entidades do domínio.                                 | Desacopla a lógica de negócio da tecnologia de persistência, permitindo alterações no banco ou nas consultas com menor impacto nas demais camadas. |
+| **Separação de Responsabilidades**           | Controllers lidam com requisições e respostas; services lidam com regras de negócio; repositories lidam com persistência; o frontend lida com a interface.                    | Reduz duplicidade de lógica, melhora a organização do código e facilita a identificação de erros durante testes, revisões e manutenção.            |
+| **Padronização de Entrada e Saída de Dados** | As rotas da API trabalham com payloads em JSON e retornos HTTP padronizados para sucesso, erro de validação, não autorização, registro não encontrado e falhas internas.      | Melhora a comunicação entre frontend e backend, torna os endpoints mais previsíveis e facilita a documentação da WebAPI.                           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-### Aplicação dos Princípios SOLID
+#### Aplicação dos princípios SOLID no projeto
 
-&emsp;Além dos padrões arquiteturais adotados, a implementação do sistema foi estruturada com base nos princípios da metodologia SOLID, visando aumentar a qualidade do código, a flexibilidade da solução e a facilidade de evolução ao longo do ciclo de vida do projeto.
+&emsp;Os princípios SOLID foram utilizados como referência para orientar a organização do backend, especialmente na separação entre responsabilidades de controle, regra de negócio e persistência. Como o projeto corresponde a um MVP acadêmico, a aplicação desses princípios ocorre principalmente na estruturação das camadas, na redução de dependências diretas entre componentes e na manutenção de um fluxo padronizado para novas funcionalidades.
 
-#### Single Responsibility Principle (SRP)
-&emsp;Cada componente da arquitetura possui uma única responsabilidade claramente definida e fortemente coesa. No módulo de parceiros agrícolas, por exemplo, o `ParceiroController` possui a responsabilidade exclusiva de gerenciar o protocolo HTTP (interceptar requisições e serializar respostas); o `ParceiroService` concentra exclusivamente as regras de negócio associadas ao gerenciamento e checagens de elegibilidade corporativas; enquanto o `ParceiroRepository` limita-se a executar as operações transacionais de persistência no banco de dados.
+##### Single Responsibility Principle (SRP)
 
-#### Open/Closed Principle (OCP)
-&emsp;A arquitetura foi projetada para permitir a extensão de comportamentos sem a necessidade de modificar componentes já consolidados e homologados. No motor de processamento analítico e nos módulos de validação, regras de cálculo complexas ou dinâmicas podem ser incorporadas por meio de herança ou polimorfismo a partir de abstrações compartilhadas, permitindo que novas diretrizes de negócio estendam o comportamento do sistema sem alterar a estrutura core existente, minimizando riscos de regressão.
+&emsp;O princípio da responsabilidade única é aplicado na divisão entre Controllers, Services e Repositories. Os Controllers concentram a entrada e saída das requisições HTTP; os Services concentram as regras de negócio, validações e permissões; e os Repositories concentram o acesso ao banco de dados. Dessa forma, cada camada possui uma função principal bem definida, evitando que a lógica da aplicação fique concentrada em um único arquivo ou componente.
 
-#### Liskov Substitution Principle (LSP)
-&emsp;As abstrações utilizadas na comunicação entre as camadas garantem que implementações concretas possam substituir seus contratos originais sem comprometer a corretude esperada pelos componentes consumidores. No fluxo de autenticação, o `UsuarioService` consome operações definidas por uma interface de dados; qualquer implementação derivada que assine este contrato pode substituir o mecanismo interno de persistência de forma completamente transparente para a lógica de login da aplicação.
+&emsp;Na prática, essa separação permite que alterações em uma regra de negócio sejam realizadas na camada Service sem modificar diretamente a rota exposta pela API ou a consulta SQL responsável pela persistência. Da mesma forma, ajustes em consultas ao banco podem ser feitos nos Repositories sem alterar a estrutura de resposta dos Controllers.
 
-#### Interface Segregation Principle (ISP)
-&emsp;Os contratos de interface que regem o sistema ATVOS foram definidos de forma granular e específica para cada contexto operacional, evitando a criação de interfaces infladas que forcem componentes a depender de métodos que não utilizam. Como reflexo prático, componentes assíncronos voltados apenas à leitura de métricas para os dashboards de KPIs consomem contratos de consulta especializados, mantendo-se totalmente segregados das assinaturas transacionais críticas de escrita e mutação de registros.
+##### Open/Closed Principle (OCP)
 
-#### Dependency Inversion Principle (DIP)
-&emsp;Os módulos de alto nível (camada *Service*) dependem estritamente de abstrações, e não de implementações concretas de baixo nível (infraestrutura). O `ContratoService` interage de forma exclusiva com a interface abstrata `IContratoRepository`. Essa inversão garante total imunidade tecnológica à aplicação, permitindo que alterações nos frameworks de acesso aos dados ou mesmo a substituição do SGBD subjacente ocorram sem a necessidade de refatorar nenhuma linha da camada intelectual de negócio.
+&emsp;A organização em camadas favorece a extensão do sistema sem a necessidade de alterar toda a estrutura existente. Novos módulos, como novas entidades, filtros, endpoints ou regras de validação, podem seguir o mesmo padrão de criação de Controller, Service e Repository. Com isso, a aplicação pode evoluir de forma incremental, mantendo a estrutura arquitetural já adotada.
 
-### Benefícios Arquiteturais Obtidos
+&emsp;Esse princípio é observado, por exemplo, quando novas funcionalidades são adicionadas ao backend seguindo o fluxo já estabelecido: uma rota recebe a requisição, um controller direciona a operação, um service aplica as regras de negócio e um repository executa a persistência ou consulta no banco de dados. Assim, a arquitetura permanece aberta para extensão, mas protegida contra alterações desorganizadas no fluxo principal da aplicação.
 
-&emsp;A aplicação conjunta desses padrões e princípios permitiu a construção de uma arquitetura organizada segundo o padrão Controller-Service-Repository, favorecendo a separação de responsabilidades, a testabilidade isolada dos componentes por meio de testes unitários, a manutenção evolutiva do código e a escalabilidade da solução. Essa abordagem contribui diretamente para a sustentabilidade do sistema ATVOS, permitindo que novos requisitos, entidades e fluxos operacionais sejam incorporados de forma contínua sem comprometer a estabilidade e a confiabilidade da aplicação.
+##### Dependency Inversion Principle (DIP)
+
+&emsp;A aplicação reduz a dependência direta entre regras de negócio e persistência ao concentrar o acesso ao banco na camada Repository. Assim, a camada Service não precisa executar diretamente todas as consultas SQL nem conhecer todos os detalhes de implementação da base de dados. Embora o MVP utilize SQLite, essa separação torna a lógica de negócio menos dependente da forma como os dados são armazenados.
+
+&emsp;Com essa organização, os Services passam a depender do comportamento oferecido pelos Repositories para consultar, criar, atualizar ou remover registros, em vez de depender diretamente da estrutura física do banco. Isso contribui para uma arquitetura mais flexível e facilita futuras alterações na camada de persistência, caso o projeto evolua para outro banco de dados ou para uma estrutura mais robusta.
+
+#### Benefícios arquiteturais obtidos
+
+&emsp;A aplicação desses padrões contribui para uma arquitetura mais simples, modular e coerente com o estado atual do MVP. A separação entre frontend, API, controllers, services, repositories e banco de dados facilita a manutenção, melhora a rastreabilidade das funcionalidades e reduz o risco de alterações em uma parte do sistema afetarem indevidamente outras camadas.
+
+&emsp;Além disso, a padronização do fluxo Controller-Service-Repository torna a documentação mais alinhada ao código implementado e facilita a continuidade do desenvolvimento nas próximas sprints. Com essa organização, novas funcionalidades podem ser incorporadas ao sistema seguindo a mesma estrutura, mantendo consistência entre arquitetura, implementação e documentação da WebAPI.
+
+&emsp;Outro benefício importante é a melhora na testabilidade do sistema. Como as responsabilidades estão distribuídas entre camadas, torna-se mais simples validar regras de negócio nos Services, verificar respostas nos Controllers e conferir operações de persistência nos Repositories. Essa divisão apoia a evolução incremental do projeto, permitindo que ajustes sejam realizados com menor risco de regressão.
+
+&emsp;Portanto, os padrões e princípios aplicados no sistema ATVOS não foram utilizados apenas como referência teórica, mas como diretrizes práticas para organizar o backend, sustentar a evolução do MVP e garantir maior coerência entre arquitetura, código e documentação técnica.
+
 ## 3.3. Wireframes (sprint 2)
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
