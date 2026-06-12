@@ -2313,11 +2313,20 @@ Isso aparece em quatro frentes. A primeira é a linguagem do produto: campos, fl
 Na prática, a lógica do posicionamento é clara: menos generalismo, mais aderência. A aplicação não tenta ser “o SAP da empresa”; ela quer ser a melhor solução possível para uma dor operacional específica, com curva de adoção menor, implantação mais ágil e valor percebido mais rápido. Esse é um posicionamento coerente, defensável e competitivo.
 
 
-## 6.5 Business Model Canvas
+## 6.6 Business Model Canvas
 
-## 6.6 Estratégia de Marketing
+<div align="center">
+  <sub>Imagem 31 - Canvas - ATVOS</sub>
+  <img src="assets/canvas.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 
-**Produto/Serviço**
+</div>
+
+
+## 6.7 Estratégia de Marketing
+
+**Produto/Seriço**
 
 A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
