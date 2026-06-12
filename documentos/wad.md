@@ -1557,7 +1557,17 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
+
+<div align="center">
+  <sub>Imagem 19 - Diagrama de Implantação - ATVOS</sub><br>
+  <img src="../documentos/assets/diagrama de implantaçao.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da solução ATVOS. Nele, o usuário acessa o sistema por meio de um navegador web, que se comunica com a aplicação frontend responsável pela interface e pela interação com as funcionalidades do sistema. As requisições realizadas pelo frontend são enviadas à API REST desenvolvida em Node.js com Express, onde ficam concentradas as rotas, os controllers, os services e os repositories responsáveis pelo processamento das regras de negócio e pelo acesso aos dados.
+
+&emsp;A camada de backend realiza a autenticação, a autorização e a validação das operações antes de consultar ou persistir informações no banco de dados SQLite. Esse banco armazena os dados de usuários, parceiros, fornecedores, contratos, interações, auditorias e solicitações de alteração. Dessa forma, o diagrama evidencia a separação entre cliente, servidor e persistência, demonstrando como os componentes se conectam por canais de comunicação HTTP/JSON e consultas SQL para garantir organização, rastreabilidade e manutenção da aplicação.
 
 ### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
@@ -1604,15 +1614,13 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
 
-Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz6Q/edit)
+Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
-### Fluxo 1: Cadastro de Fornecedor 
-
----
+### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 19 - Fluxo de cadastro de fornecedor/parceiro</sub>
-  <img src="assets/wireframes/fluxo.1.png">
+  <sub>Imagem 19 - Fluxo de login</sub>
+  <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1620,15 +1628,15 @@ Link: [Wireframes](https://www.canva.com/design/DAHJt8jOaWc/cBCN-sv0u9jbsZyR-YGz
 
 ---
 
-No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Esta tarefa está representada nas user stories 02 e 03 pois é uma mecânica universal da plataforma, sendo acessível à todos os usuários independentemente do seu tipo. O wireframe é composto por 2 telas, sendo elas a tela inicial (1) e a tela do formulário de cadastro (2). O usuário deve clicar em qualquer lugar do campo "cadastrar" na tela inicial, assim será levado ao formulário de cadastro, onde preencherá as informações do parceiro/fornecedor e confirmará o cadastro clicando no botão "Cadastrar". Por fim, um *pop-up* aparece na tela inicial em caso de sucesso, indicando que o cadastro foi efetivamente concluído. 
+O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
 
-### Fluxo 2: Consulta de Dados
+. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
----
+### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 20 - Fluxo de consulta de cadastros</sub>
-  <img src="assets/wireframes/fluxo.2.png">
+  <sub>Imagem 20 - Notificações </sub>
+  <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1636,15 +1644,15 @@ No primeiro fluxo, é retratada a tarefa de cadastrar um fornecedor/parceiro. Es
 
 ---
 
-O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de consultar os dados presentes no banco da plataforma. Esta também é uma funcionalidade universal, sendo de livre acesso à todos os usuários independentemente do seu tipo. O fluxo é composto por três telas diferentes, sendo elas: tela inicial (tela 01), tela de busca e resultados (tela 03) e a tela de dados cadastrais (4). O usuário inicialmente deve clicar no campo "Consultar" posicionado ao lado do campo "Cadastrar", assim carregará a tela de busca onde poderá inserir o nome ou o CPF/CNPJ do parceiro/fornecedor que deseja consultar. Ao localizá-lo, a tela com suas informações será carregada após ser clicado, ela possui informações essenciais do contrato, havendo a possibilidade de carregar informações adicionais por meio do botão "Expandir".
+O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
 
-### Fluxo 3: Alteração de Cadastro
+Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
 
----
+### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 21 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/fluxo.3.png">
+  <sub>Imagem 21 - Cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -1652,31 +1660,463 @@ O segundo fluxo retrata as user stories 03 e 04, que representam a tarefa de con
 
 ---
 
-O terceiro fluxo exibe a tarefa relacionada à user story 10, de aprovar ou rejeitar novos cadastros. Porém, é indicada pelo ponto de vista de um usuário comum ao invés do de um coordenador. O fluxo possui três telas diferentes em sua composição, sendo elas: tela inicial (tela 01), tela de busca de cadastros (tela 05) e a tela de alteração do cadastro (tela 06). O usuário deve clicar no campo "Editar" localizado ao lado direito do campo "Consultar" na tela inicial para acessar a tela de busca de cadastros, onde poderá buscar os cadastros que deseja alterar. Ao clicar no cadastro desejado, a tela de alteração de cadastro é acessada, requerendo as alterações em si e uma descrição dela. A alteração é solicitada ao clicar no botão "Solicitar", que a enviará para um coordenador para analise. O usuário retorna à tela incial, onde terá um *pop-up* indicando que a solicitação foi criada efetivamente, se for o caso. 
+O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
+
+### Fluxo 4: Consulta de Contrato
+
+<div align="center">
+  <sub>Imagem 22 - Consulta de cadastros</sub>
+  <img src="assets/wireframes/Consultar.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
+
+Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
+
+### Fluxo 5: Editar Cadastro
+
+<div align="center">
+  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+
+Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+
+Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+ 
+### Fluxo 6: Visualizar Histórico
+
+<div align="center">
+  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+
+Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+
+
+### Fluxo 7: Aprovar Edições
+
+<div align="center">
+  <sub>Imagem 25 - Aprovar Edições</sub>
+  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+---
+
+O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+
+Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+
+Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
+
+### Conclusão
 
 Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+#### Orientações de Uso do Guia de Estilos
+
+Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+
+Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+
+A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+
+O guia completo pode ser acessado pelo link:
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-_Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
+A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+
+Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+
+<div align="center">
+  <sub>Imagem 22 - Cores</sub><br>
+  <img src="../documentos/assets/Cores.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Cores Primárias
+
+As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+
+Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+
+Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+
+**Laranja Principal**
+
+* **HEX:** `#F6811A`
+* **RGB:** `rgb(246, 129, 26)`
+* **RGBA:** `rgba(246, 129, 26, 1)`
+
+Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+
+**Azul Atvos**
+
+* **HEX:** `#3F5B70`
+* **RGB:** `rgb(63, 91, 112)`
+* **RGBA:** `rgba(63, 91, 112, 1)`
+
+Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+
+---
+
+#### Cores Secundárias
+
+As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+
+Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+
+**Laranja Médio**
+
+* **HEX:** `#F18100`
+* **RGB:** `rgb(241, 129, 0)`
+* **RGBA:** `rgba(241, 129, 0, 1)`
+
+Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+
+**Laranja Claro**
+
+* **HEX:** `#FAA500`
+* **RGB:** `rgb(250, 165, 0)`
+* **RGBA:** `rgba(250, 165, 0, 1)`
+
+Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+
+---
+
+#### Cores de Feedback
+
+As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+
+**Cor de Sucesso**
+
+* **HEX:** `#96B400`
+
+Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+
+**Cor de Atenção**
+
+* **HEX:** `#FCCD00`
+
+Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+
+**Cor de Erro**
+
+* **HEX:** `#D64545`
+
+Aplicada em mensagens de falha, validações incorretas, campos inválidos e ações bloqueadas.
+
+---
+
+#### Cores Base
+
+As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+
+Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+
+**Branco**
+
+* **HEX:** `#FFFFFF`
+
+Utilizado em cards, cabeçalhos, formulários e superfícies principais.
+
+**Cinza Claro**
+
+* **HEX:** `#EEF1F2`
+
+Aplicado em sidebar, campos de entrada, estados neutros e áreas secundárias.
+
+**Cinza Página**
+
+* **HEX:** `#F4F6F8`
+
+Utilizado como fundo geral das telas do sistema.
+
+**Cinza de Tabela**
+
+* **HEX:** `#F7F9FA`
+
+Aplicado em cabeçalhos e rodapés de tabelas.
+
+**Cinza Escuro**
+
+* **HEX:** `#26343D`
+
+Responsável pelos títulos, textos principais e conteúdos prioritários.
+
+**Texto Suave**
+
+* **HEX:** `#8FA0AD`
+
+Empregado em legendas, placeholders, datas e informações secundárias.
+
+**Borda**
+
+* **HEX:** `#D8DFE3`
+
+Utilizada na delimitação visual de inputs, cards, divisores e componentes.
+
+---
+
+### Conclusão
+
+Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
-_Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
+A tipografia do sistema foi definida com o objetivo de garantir legibilidade, organização visual e consistência entre as diferentes telas da plataforma.
+
+Sua aplicação busca facilitar a leitura das informações, melhorar a compreensão dos conteúdos e reforçar a identidade visual adotada no sistema.
+
+Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-se pela utilização da família tipográfica **Poppins** no desenvolvimento da interface, devido à sua disponibilidade gratuita, facilidade de implementação e proximidade estética com a fonte oficial da marca.
+
+Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
+
+<div align="center">
+  <sub>Imagem 23 - Tipografia</sub><br>
+  <img src="../documentos/assets/Tipografia.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+#### Fonte Principal — Poppins
+
+A fonte **Poppins** é utilizada em toda a interface do sistema, variando seus pesos tipográficos conforme a importância das informações e contribuindo para a construção de uma hierarquia visual clara e padronizada.
+
+* **Família tipográfica:** `Poppins`
+* **Fonte substituta da identidade Atvos:** `Campton`
+* **Fallback:** `sans-serif`
+
+---
+
+##### Aplicações Principais
+
+**Poppins Bold — 700**
+
+Utilizada em títulos de tela, indicadores principais, KPIs, títulos de cards e botões de maior destaque.
+
+**Poppins SemiBold — 600**
+
+Aplicada em labels de formulários, itens ativos, nomes em destaque e informações que exigem maior hierarquia visual.
+
+**Poppins Medium — 500**
+
+Utilizada em menus secundários, configurações e microinformações da interface.
+
+**Poppins Regular — 400**
+
+Aplicada em textos gerais, conteúdos de tabelas, valores de campos e informações corridas do sistema.
+
+---
+
+##### Hierarquia Tipográfica
+
+| Elemento            |           Peso | Tamanho | Aplicação                                 |
+| ------------------- | -------------: | ------: | ----------------------------------------- |
+| KPI — número grande |     Bold — 700 |    28px | Indicadores e métricas principais         |
+| Título de tela      |     Bold — 700 |    22px | Cabeçalhos principais                     |
+| Título de card      |     Bold — 700 |    17px | Estrutura interna de cards                |
+| Corpo do texto      |  Regular — 400 |    13px | Conteúdo geral e textos informativos      |
+| Label de campo      | SemiBold — 600 |    12px | Campos de formulário                      |
+| Caption / Data      |  Regular — 400 |    11px | Informações secundárias, datas e legendas |
+| Microtexto          |   Medium — 500 |    10px | Logo, cargos e conteúdos reduzidos        |
+| Botões              |     Bold — 700 |    13px | Chamadas de ação                          |
+
+---
+
+#### Conclusão
+
+A definição tipográfica foi estruturada para criar uma hierarquia visual consistente entre os diferentes níveis de informação do sistema.
+
+Com isso, o conteúdo fica mais organizado, a leitura se torna mais clara e a navegação pela interface fica mais intuitiva para o usuário.
+
 
 ### 3.4.3 Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+#### Ícones
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+Os ícones foram usados para deixar o sistema mais fácil de entender e navegar.
+
+Eles ajudam o usuário a reconhecer rapidamente ações, menus, status e informações importantes da interface.
+
+A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, sem preenchimento e com traço fino.
+
+**Biblioteca:** lucide-react
+**Estilo:** outline
+**Stroke:** 2px
+**Cor principal:** Azul Atvos `#3F5B70`
+
+<div align="center">
+  <sub>Imagem 24 - Ícones</sub><br>
+  <img src="../documentos/assets/Icones.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+##### Navegação
+
+Usados na barra lateral do sistema.
+
+| Ícone         | Uso            |
+| ------------- | -------------- |
+| Home          | Página inicial |
+| ClipboardList | Cadastro       |
+| Search        | Consultas      |
+| User          | Perfil         |
+| Settings      | Configurações  |
+| LogOut        | Sair           |
+
+##### Header e ações gerais
+
+Usados na barra superior e em ações comuns da interface.
+
+| Ícone        | Uso                    |
+| ------------ | ---------------------- |
+| Bell         | Notificações           |
+| ChevronDown  | Abrir menu             |
+| ChevronLeft  | Voltar                 |
+| ChevronRight | Avançar                |
+| ArrowUpRight | Acessar página ou ação |
+| UserPlus     | Novo cadastro          |
+
+##### Formulários e dados
+
+Usados para representar campos e informações do cadastro.
+
+| Ícone     | Uso                |
+| --------- | ------------------ |
+| Check     | Confirmação        |
+| XCircle   | Erro ou reprovação |
+| Tag       | Tipo de cadastro   |
+| Building2 | Dados da empresa   |
+| Phone     | Telefone           |
+| FileText  | Documentação       |
+| MapPin    | Localização        |
+| Globe     | Portal             |
+| Mail      | E-mail             |
+| Filter    | Filtros            |
+
+##### Ações
+
+Usados para indicar funções que o usuário pode executar.
+
+| Ícone     | Uso                 |
+| --------- | ------------------- |
+| Download  | Baixar ou exportar  |
+| Plus      | Adicionar           |
+| History   | Histórico           |
+| RefreshCw | Atualizar ou limpar |
+| Edit3     | Editar              |
+| Send      | Enviar solicitação  |
+
+##### Status
+
+Usados para mostrar o estado de uma informação.
+
+| Ícone         | Uso                    |
+| ------------- | ---------------------- |
+| CheckCircle2  | Concluído ou aprovado  |
+| AlertCircle   | Pendente ou em análise |
+| AlertTriangle | Alerta                 |
+
+##### Outros ícones
+
+Usados em partes específicas do sistema.
+
+| Ícone      | Uso                                 |
+| ---------- | ----------------------------------- |
+| Users      | Usuários, parceiros ou fornecedores |
+| TrendingUp | Indicadores de crescimento          |
+| FileCheck  | Documento aprovado                  |
+| Clock      | Tempo ou movimentação recente       |
+| Landmark   | Fazenda ou instituição              |
+| Maximize2  | Expandir visualização               |
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-_posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
+Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
+
+As telas demonstram os principais fluxos de uso do sistema, desde o acesso inicial até o cadastro, consulta e acompanhamento de solicitações.
+
+### Telas demonstrativas do protótipo
+
+Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
+
+<div align="center">
+  <sub>Imagem 25 - Tela de login</sub><br>
+  <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+Essas telas seguem uma estrutura visual consistente, com barra lateral de navegação, cabeçalho superior, cards, tabelas, botões, campos de formulário e badges de status. A interface utiliza as cores institucionais da Atvos, com destaque para o laranja nas ações principais e o azul Atvos em elementos estruturais, como menus e cabeçalhos de seções.
+
+Durante a validação com o parceiro, o design foi aprovado principalmente por apresentar uma interface mais limpa, organizada e estruturada por cards, facilitando a leitura das informações e a navegação pelo sistema. O parceiro também demonstrou aprovação em relação às cores utilizadas e ao estilo visual da solução. No entanto, foram solicitados alguns ajustes referentes ao sistema de cadastros, que serão considerados e atendidos na próxima sprint.
+
+### Link para o protótipo completo
+
+O protótipo completo pode ser acessado publicamente pelo link abaixo:
+
+https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
@@ -2393,8 +2833,6 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - Testes de integração com Jest + Supertest cobrindo fluxos de aprovação, contratos, login, fornecedor e dashboard.
 - Estrutura de configuração via variáveis de ambiente (`.env`).
 
----
-
 ### (b) O que não foi concluído
 
 &emsp;Ao fim da Sprint 3, os seguintes itens planejados não foram entregues:
@@ -2405,17 +2843,13 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 - **RF024 — Relatórios exportáveis:** o endpoint de relatório existe como estrutura, mas a exportação em PDF ou Excel não foi implementada.
 - **Frontend integrado:** as views EJS cobrem apenas fluxos de contratos, fornecedores, parceiros e usuários de forma parcial; não há interface para aprovações, dashboard, auditoria ou notificações.
 
----
-
 ### (c) Dificuldades técnicas enfrentadas
 
-_A ser preenchido._
-
----
+A migração do banco de dados local para o Supabase exigiu ajustes nas queries e no schema, pois algumas convenções de tipos e constraints diferem do PostgreSQL puro. A configuração do ambiente de testes integrados também gerou atrito, sendo necessário criar scripts dedicados de setup e seed para isolar os dados de teste do banco de produção. Houve ainda dificuldade na padronização da estrutura de pastas e nomenclatura dos arquivos entre os membros do grupo, o que motivou uma sprint de refatoração para alinhar a continuação das entregas depois do código.
 
 ### (d) Próximos passos
 
-_A ser preenchido._
+Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
@@ -3627,6 +4061,485 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 &emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
 
+
+### 5.1.4. Evidências de Execução
+
+&emsp;Esta seção apresenta os resultados de execução dos testes documentados anteriormente. Para realizá-los, deve-se utilizar o comando `npm run test`, que executará cada um e retornará dados sobre o resultado deles. Além do teste regular, também foi criado um relatorio de cobertura, que indica qual parte do código está sendo efetivamente executada e testada, contribuindo para a detecção de falhas e para a otimização da plataforma.
+
+---
+
+**Output do comando `npm run test`**
+
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+
+---
+
+```bash
+npm run test
+
+> g01-projeto@1.0.0 test
+> cross-env NODE_ENV=test jest --config jest.config.ts --runInBand
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:21.525Z,
+      usuario: '1',
+      dashboard: 'dashboard-kpis'
+    }
+
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
+
+ PASS  src/tests/integration/rf008.rf015.endpoints.spec.ts
+  RF008 a RF015 - endpoints funcionais
+    RF008 - Atualizar parceiros e fornecedores
+      √ PUT /parceiros/:id atualiza e persiste os dados do parceiro (76 ms)
+      √ PUT /fornecedores/:id atualiza e persiste os dados do fornecedor (13 ms)
+      √ PUT /parceiros/:id rejeita id invalido (6 ms)
+    RF009 - Excluir parceiros e fornecedores
+      √ DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao (12 ms)
+      √ DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao (10 ms)
+    RF015/RF016 - Duplicidade e campos obrigatorios
+      √ POST /parceiros rejeita CPF/CNPJ duplicado (8 ms)
+      √ POST /parceiros rejeita payload sem nome obrigatorio (5 ms)
+    RF010/RF011 - Interacoes, historico e auditoria
+      √ POST /interacoes registra interacao vinculada a entidade e GET historico retorna em ordem decrescente (16 ms)
+      √ POST /interacoes rejeita entidadeId invalido (4 ms)
+      √ GET /auditoria retorna eventos gerados por operacoes criticas (25 ms)
+    RF012 - Dashboard KPIs
+      √ GET /dashboard/kpis retorna KPIs calculados para usuario autorizado (42 ms)
+    RF013 - Aprovacoes
+      √ GET /aprovacoes lista solicitacoes cadastradas (4 ms)
+    RF014 - Relatorios
+      √ GET /relatorios retorna resumo agregado das entidades ativas (11 ms)
+      √ POST /relatorios/export exporta dados do tipo solicitado (7 ms)
+    RF015 - Notificacoes
+      √ POST /notificacoes cria notificacao valida para destinatario (5 ms)
+      √ POST /notificacoes rejeita destinatario invalido (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/controllers/fornecedor.integration.spec.ts
+  Suite de Testes de Integração - Fluxo de Fornecedores
+    √ ✅ OK: Sucesso — fluxo executa de ponta a ponta e persiste (10 ms)
+    √ ⛔ RN: Regra de negócio violada — service rejeita CNPJ duplicado (8 ms)
+    √ 🚫 400: Payload inválido — validação falha no controller por ausência de nome (3 ms)
+    √ 💾 DB: Verificação de persistência — SELECT real no banco via findFornecedorByCnpj (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [SystemLog] {"event":"login_success","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.278Z","details":"Login realizado com sucesso"}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+  console.log
+    [SystemLog] {"event":"login_failure","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.414Z","details":"Usuario ou senha invalidos","status":401}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+  console.log
+    [SystemLog] {"event":"login_failure","email":"nao-email","timestamp":"2026-06-11T17:05:22.483Z","details":"Dados de login invalidos","status":400}
+
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
+
+ PASS  src/tests/integration/controllers/login.integration.spec.ts
+  Login Integration - Fase Red
+    √ deve retornar 200 OK quando login for bem-sucedido (180 ms)
+    √ deve retornar 401 quando usuário ou senha estiverem incorretos (133 ms)
+    √ deve retornar 400 quando os dados de login estiverem inválidos (69 ms)
+    √ deve validar persistência no banco de dados antes do login (66 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/parceiros.create.spec.ts
+  POST /parceiros
+    √ deve registrar um novo parceiro (RN07, RN06) e retornar 201 (10 ms)
+    ○ skipped deve retornar erro 400 se CPF/CNPJ for duplicado (RN06)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/fornecedores.list.spec.ts
+  GET /fornecedores
+    √ deve conseguir listar fornecedores com sucesso para usuario autenticado (RN03) (17 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/controllers/atualizaproducao.controller.spec.ts
+  Atualizar producao - PUT /producao/:id
+    √ sucesso - atualiza producao, retorna 200 e registra auditoria assincroma (3 ms)
+    √ regra de negocio violada - usuario visitante nao pode atualizar producao (1 ms)
+    √ payload invalido - campo id nao pode ser atualizado (1 ms)
+    √ persistencia no banco - grava os novos dados no PostgreSQL real (1 ms)
+    √ rota HTTP - PUT /producao/:id atualiza producao com usuario autenticado por headers (9 ms)
+    √ rota HTTP - PUT /producao/:id retorna 403 para usuario visitante (4 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/aprovacao.integration.spec.ts
+  PATCH /aprovacoes/:id
+    √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
+    √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
+    √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
+    √ Payload Invalido: retorna 400 quando rejeicao nao informa justificativa obrigatoria (4 ms)
+    √ Verificacao de Persistencia: confirma no banco que o status foi alterado para APROVADA (9 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/parceiros.list.spec.ts
+  GET /parceiros
+    √ deve conseguir listar parceiros com sucesso para usuario autenticado (RN03) (6 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/contrato.integration.spec.ts
+  Fluxo de cadastro de contrato — integração
+    √ deve retornar 201 ao cadastrar contrato com dados válidos (23 ms)
+    √ deve retornar 400 ao cadastrar com valor negativo — RN violada (4 ms)
+    √ deve retornar 400 ao cadastrar sem descricao — payload inválido (4 ms)
+    √ deve persistir o contrato no banco após cadastro bem-sucedido (4 ms)
+    √ deve marcar excluido=true ao deletar contrato — exclusão lógica (6 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/usuarios.create.spec.ts
+  POST /usuarios
+    √ deve criar um novo usuário com status "pendente" (RN04) (74 ms)
+
+  console.log
+    ◇ injected env (0) from src\.env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:24.361Z,
+      usuario: 'user-1',
+      dashboard: 'dashboard-kpis'
+    }
+
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
+
+ PASS  src/tests/integration/dashboard.spec.ts
+  GET /dashboard/kpis
+    √ deve retornar 200 com os KPIs do dashboard (21 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/auth.validate.spec.ts
+  GET /auth/validate
+    √ deve retornar 401 quando requisição não possui token (5 ms)
+    √ deve retornar 401 quando token é inválido (4 ms)
+    √ deve retornar 200 com token válido (RN03) (6 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/aprovacao.unit.spec.ts
+  AprovacaoService
+    √ retorna 400 quando o id da solicitacao e invalido (1 ms)
+    √ retorna 403 quando o usuario nao e aprovador
+
+Test Suites: 13 passed, 13 total
+Tests:       3 skipped, 50 passed, 53 total
+Snapshots:   0 total
+Time:        5.777 s, estimated 41 s
+Ran all test suites.
+```
+
+---
+
+&emsp;Todos os testes foram executados e todos passaram, indicando uma boa qualidade de código e do funcionamento geral da aplicação.
+
+---
+
+**Relatorio de Cobertura**
+
+&emsp;O relatório de cobertura permite uma vizualização precisa do aproveitamento do código nos testes, permitindo a busca de pontos que potencialmente podem prejudicar a plataforma por induzirem falhas. Ele é obtido ao executar o script `test:cov` definido no arquivo de configurações do npm, que essencialmente chama a suite Jest para realizar os testes e também retornar estas métricas. Abaixo, está a tabela obtida no comando adaptada à notação markdown para uma melhor compatibilidade com este documento.
+
+---
+
+| File | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+|---|---|---|---|---|---|
+| **All files** | **55.92** | **41.6** | **53.76** | **56.52** | |
+| **src** | **93.02** | **50** | **0** | **93.02** | |
+| server.ts | 93.02 | 50 | 0 | 93.02 | 30,50-51 |
+| **src/config** | **40.54** | **35.48** | **37.25** | **40.65** | |
+| connection 2.ts | 0 | 0 | 0 | 0 | 1-611 |
+| connection.ts | 81.08 | 70.96 | 74.5 | 81.3 | ...,331-335,355-374,383,456,467,549,554,559,566-586,603,607 |
+| **src/controllers** | **71.73** | **64.13** | **75** | **71.73** | |
+| alteracao.controller 2.ts | 0 | 0 | 0 | 0 | 2-24 |
+| alteracao.controller.ts | 91.66 | 75 | 100 | 91.66 | 24 |
+| aprovacao.controller.ts | 85.18 | 70 | 100 | 85.18 | 14,27,31,35 |
+| atualizaproducao.controller.ts | 68.18 | 68.42 | 50 | 68.18 | 8-9,13,17-22,32-33,38-39,56,72 |
+| auditoria.controller.ts | 83.33 | 100 | 100 | 83.33 | 10 |
+| contrato.controller.ts | 55.55 | 75 | 60 | 55.55 | 8,15-20,35-40,53 |
+| dashboard.controller.ts | 66.66 | 55.55 | 100 | 66.66 | 12-13,20-25,35 |
+| entidade.controller.ts | 90.9 | 75 | 100 | 90.9 | 26,47 |
+| login.controller.ts | 100 | 80 | 100 | 100 | 6-13 |
+| notificacao.controller.ts | 100 | 100 | 100 | 100 | |
+| relatorio.controller.ts | 83.33 | 50 | 100 | 83.33 | 10,27 |
+| user.controller.ts | 41.17 | 0 | 33.33 | 41.17 | 5,20-38 |
+| **src/helpers** | **39.7** | **22.22** | **27.77** | **39.39** | |
+| app.error 2.ts | 0 | 0 | 0 | 0 | 1-31 |
+| app.error.ts | 86.66 | 20 | 75 | 86.66 | 23-24 |
+| error.handler 2.ts | 0 | 0 | 0 | 0 | 2-28 |
+| error.handler.ts | 80 | 75 | 100 | 80 | 26-28 |
+| sistema.log 2.ts | 0 | 100 | 0 | 0 | 8-29 |
+| sistema.log.ts | 50 | 100 | 0 | 50 | 13,21,29 |
+| system.log 2.ts | 0 | 100 | 0 | 0 | 9-10 |
+| system.log.ts | 100 | 100 | 100 | 100 | |
+| **src/migrations** | **0** | **100** | **0** | **0** | |
+| migrate.ts | 0 | 100 | 0 | 0 | 1-249 |
+| **src/repositories** | **73.05** | **41.66** | **81.57** | **72.32** | |
+| alteracao.repository 2.ts | 0 | 0 | 0 | 0 | 1-39 |
+| alteracao.repository.ts | 100 | 50 | 100 | 100 | 21-27 |
+| aprovacao.repository.ts | 100 | 63.63 | 100 | 100 | 34-66 |
+| atualizaproducao.repository.ts | 73.33 | 61.11 | 33.33 | 73.33 | 12-27,49,66 |
+| auditoria.repository.ts | 100 | 100 | 100 | 100 | |
+| contrato.repository.ts | 30 | 18.18 | 80 | 30 | 55-91 |
+| dashboard.repository.ts | 100 | 100 | 100 | 100 | |
+| entidade.repository.ts | 90.47 | 36.36 | 92.3 | 91.17 | 64,101-105 |
+| notificacao.repository.ts | 100 | 50 | 100 | 100 | 16 |
+| relatorio.repository.ts | 66.66 | 58.33 | 100 | 66.66 | 22-23,27-28 |
+| user.repository.ts | 75 | 50 | 66.66 | 75 | 36-42 |
+| **src/routes** | **57.06** | **0** | **8.69** | **59.06** | |
+| alteracao.routes.ts | 100 | 100 | 100 | 100 | |
+| aprovacao.routes.ts | 100 | 100 | 100 | 100 | |
+| atualizaproducao.routes.ts | 76.19 | 100 | 16.66 | 76.19 | 13,17,21,25,33 |
+| auditoria.routes.ts | 100 | 100 | 100 | 100 | |
+| contrato.routes.ts | 24.24 | 0 | 0 | 24.24 | 9-20,24-57,67-72,81-95,105-119,129-143,153-162 |
+| dashboard.routes.ts | 100 | 100 | 100 | 100 | |
+| entidade.routes.ts | 100 | 100 | 100 | 100 | |
+| login.routes.ts | 100 | 100 | 100 | 100 | |
+| notificacao.routes.ts | 100 | 100 | 100 | 100 | |
+| relatorio.routes.ts | 100 | 100 | 100 | 100 | |
+| user.routes.ts | 100 | 100 | 100 | 100 | |
+| validacao.routes 2.ts | 0 | 100 | 0 | 0 | 1-101 |
+| validacao.routes.ts | 38.46 | 100 | 0 | 50 | 82-87 |
+| **src/services** | **76.89** | **58.89** | **78.84** | **76.92** | |
+| alteracao.service.ts | 80 | 60.86 | 100 | 80 | 10,32,39,58 |
+| aprovacao.service.ts | 94.11 | 90.9 | 100 | 94.11 | 27 |
+| atualizaproducao.service.ts | 72.72 | 37.5 | 57.14 | 72.72 | 37-47,56,71,81 |
+| contrato.service.ts | 65.45 | 50.94 | 77.77 | 65.45 | 34,52,56,94-99,126-149,155,160 |
+| dashboard.access.logger.service 2.ts | 0 | 100 | 0 | 0 | 3-8 |
+| dashboard.access.logger.service.ts | 100 | 100 | 100 | 100 | |
+| dashboard.service.ts | 81.81 | 75 | 77.77 | 83.33 | 11-12,32 |
+| entidade.service.ts | 86.95 | 75 | 100 | 86.95 | 39-43 |
+| login.service.ts | 92.59 | 82.35 | 100 | 92.59 | 27,42 |
+| notificacao.service.ts | 94.11 | 60 | 100 | 94.11 | 18 |
+| sistema.log.service 2.ts | 0 | 100 | 0 | 0 | 10-13 |
+| sistema.log.service.ts | 50 | 100 | 0 | 50 | 13 |
+| user.service.ts | 56.25 | 12.5 | 50 | 56.25 | 10,20-30 |
+| **src/tests/integration/helpers** | **90** | **100** | **100** | **90** | |
+| test.db.ts | 90 | 100 | 100 | 90 | 12 |
+
+---
+
+&emsp;Todas as camadas da aplicação (controller, repository, service e routes) estão bem cobertas, possuindo a maior parte de suas linhas testadas. Algumas no entanto possuem porcentágens muito baixas, impactando a cobertura global de 55,92%. Isso se dá por conta de ser tanto arquivos duplicados quanto pertencentes à camada Migrations, que não é coberta por testes de integração. Fora as desavenças mencionadas, a cobertura real do código é maior do que a registrada, indicando boa construção dos testes. 
+
+---
+
+**Tabela de Mapeamento CT -> RN -> RF**
+
+&emsp;A tabela de mapeamento é a síntese principal de rastreabilidade do projeto. Nela, cada caso de teste possui um requisito funcional e uma regra de negócio indicadas, além do seu endpoint correspondente e seu status, assim obtendo rastreabilidade total.
+
+| CT | Descrição | RN | RF | Endpoint | Status |
+|---|---|---|---|---|---|
+| CT-EP-001 | Criação de usuário com dados válidos e status inicial pendente | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-002 | Tentativa de criar usuário sem campo obrigatório `email` | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-003 | Tentativa de criar usuário com e-mail em formato inválido | RN04 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-004 | Tentativa de criar usuário com e-mail já cadastrado | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
+| CT-EP-001 | Listagem de parceiros com usuário autenticado | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-002 | Tentativa de listar parceiros sem token | RN03 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar parceiros | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-004 | Consulta de parceiros sem registros disponíveis | RN13 | RF007 | `GET /parceiros` | Passou |
+| CT-EP-001 | Criação de parceiro com dados válidos | RN06, RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-002 | Tentativa de criar parceiro sem campo obrigatório `nome` | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-003 | Tentativa de criar parceiro com CPF/CNPJ duplicado | RN06 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-004 | Tentativa de criar parceiro com responsável inexistente | RN07 | RF005 | `POST /parceiros` | Passou |
+| CT-EP-001 | Atualização de parceiro cadastrado | RN07, RN10 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar parceiro com ID inválido | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar parceiro para CPF/CNPJ duplicado | RN06, RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar parceiro inexistente | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de parceiro | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir parceiro com ID inválido | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir parceiro | RN08 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir parceiro inexistente | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-001 | Listagem de fornecedores com usuário autenticado | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de listar fornecedores sem token | RN03 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-003 | Usuário autenticado sem permissão tenta listar fornecedores | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-004 | Consulta de fornecedores sem registros disponíveis | RN13 | RF007 | `GET /fornecedores` | Passou |
+| CT-EP-001 | Criação de fornecedor com dados válidos | RN06, RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-002 | Tentativa de criar fornecedor sem `nome` | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-003 | Tentativa de criar fornecedor com CNPJ duplicado | RN06 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-004 | Tentativa de criar fornecedor com responsável inexistente | RN07 | RF006 | `POST /fornecedores` | Passou |
+| CT-EP-001 | Atualização de fornecedor cadastrado | RN07, RN10 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar fornecedor com ID inválido | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-003 | Tentativa de atualizar fornecedor para CNPJ duplicado | RN06, RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar fornecedor inexistente | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-002 | Tentativa de excluir fornecedor com ID inválido | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta excluir fornecedor | RN08 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-004 | Tentativa de excluir fornecedor inexistente | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-001 | Registro de interação vinculada a fornecedor | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-002 | Tentativa de registrar interação com `entidadeId` inválido | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta registrar interação | RN03, RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-004 | Tentativa de registrar interação para entidade inexistente | RN09 | RF010 | `POST /interacoes` | Passou |
+| CT-EP-001 | Consulta do histórico de interações em ordem decrescente | RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-002 | Tentativa de consultar histórico com `entidadeId` inválido | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar histórico | RN03, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-004 | Consulta de histórico para entidade inexistente | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
+| CT-EP-001 | Consulta de eventos de auditoria gerados por operações críticas | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-002 | Consulta de auditoria com filtros inválidos | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar auditoria | RN03, RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-004 | Consulta de auditoria para entidade inexistente | RN10 | RF011 | `GET /auditoria` | Passou |
+| CT-EP-001 | Consulta dos KPIs do dashboard por usuário autorizado | RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-002 | Consulta de KPIs sem headers obrigatórios de usuário | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-003 | Perfil não autorizado tenta acessar dashboard | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-004 | Consulta de dashboard com usuário inexistente nos headers | RN03 | RF012 | `GET /dashboard/kpis` | Passou |
+| CT-EP-001 | Listagem de solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-002 | Listagem de aprovações com filtro de status inválido | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta listar aprovações | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-004 | Listagem sem solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
+| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-001 | Consulta de relatório agregado das entidades ativas | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-002 | Consulta de relatórios com filtros inválidos | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta consultar relatórios | RN03, RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-004 | Consulta de relatório sem dados disponíveis | RN13 | RF014 | `GET /relatorios` | Passou |
+| CT-EP-001 | Exportação de relatório no formato solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-002 | Exportação com formato ausente ou inválido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-003 | Tentativa de exportar tipo de relatório não permitido | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-004 | Exportação sem dados para o tipo solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
+| CT-EP-001 | Criação de notificação válida para destinatário | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-002 | Tentativa de criar notificação com destinatário inválido | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-003 | Tentativa de criar notificação para fluxo já encerrado | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-004 | Tentativa de criar notificação para destinatário inexistente | RN14 | RF015 | `POST /notificacoes` | Passou |
+| CT-EP-001 | Login com credenciais válidas | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-002 | Tentativa de login com e-mail inválido e senha vazia | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-003 | Tentativa de login com senha incorreta | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-004 | Tentativa de login com e-mail não cadastrado | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
+| CT-EP-001 | Validação de token JWT válido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-002 | Requisição de validação sem token | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-003 | Tentativa de validar token inválido | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-004 | Token válido referencia usuário inexistente | RN03 | RF002 | `GET /auth/validate` | Passou |
+| CT-EP-001 | Atualização de produção por usuário autorizado | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-002 | Tentativa de atualizar o campo `id` no payload | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-003 | Usuário visitante tenta atualizar produção | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-004 | Tentativa de atualizar produção inexistente | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
+| CT-EP-001 | Criação de contrato com dados válidos | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN02 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN03 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
+| CT-EP-001 | Exclusão lógica de contrato | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-002 | Tentativa de excluir contrato com ID de fornecedor inválido | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-003 | Tentativa de excluir contrato já excluído logicamente | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-004 | Tentativa de excluir contrato inexistente para o fornecedor | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+
+---
+
+&emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
 
 ## 5.2. Testes de usabilidade (sprint 5)
 

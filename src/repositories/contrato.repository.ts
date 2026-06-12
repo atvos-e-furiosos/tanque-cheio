@@ -92,7 +92,7 @@ export const ContratoRepository = {
   },
 
   /**
-   * RN-05: Exclusão é sempre lógica — nunca DELETE físico no banco.
+   * RN-05: Inativacao é sempre lógica; registros permanecem preservados no banco.
    */
   async excluirContrato(id: number): Promise<Contrato | null> {
     const { rows } = await pool.query(

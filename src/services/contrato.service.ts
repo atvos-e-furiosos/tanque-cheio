@@ -19,49 +19,73 @@ interface DadosCadastro {
  * Em criação, todos os campos são obrigatórios.
  * Em atualização (parcial), valida apenas o que foi enviado.
  */
-function validarDados(dados: DadosCadastro, parcial = false): void {
-  // RN-02: descricao é obrigatório
-  if (!parcial || dados.descricao !== undefined) {
-    if (
-      dados.descricao === undefined ||
-      dados.descricao === null ||
-      (typeof dados.descricao === 'string' && dados.descricao.trim() === '')
-    ) {
-      throw new ValidationError('descricao é obrigatório');
-    }
+function validarDescricao(descricao: unknown): void {
+  if (
+    descricao === undefined ||
+    descricao === null ||
+    (typeof descricao === 'string' && descricao.trim() === '')
+  ) {
+    throw new ValidationError('descricao é obrigatório');
+  }
+}
+
+function validarValor(valor: unknown): void {
+  if (valor === undefined || valor === null) {
+    throw new ValidationError('valor é obrigatório');
   }
 
-  // RN-03: valor deve ser maior que zero
-  if (!parcial || dados.valor !== undefined) {
-    if (dados.valor === undefined || dados.valor === null) {
-      throw new ValidationError('valor é obrigatório');
-    }
-    const valorNum = Number(dados.valor);
-    if (Number.isNaN(valorNum) || valorNum <= 0) {
-      throw new ValidationError('valor deve ser maior que zero');
-    }
+  const valorNum = Number(valor);
+
+  if (Number.isNaN(valorNum) || valorNum <= 0) {
+    throw new ValidationError('valor deve ser maior que zero');
+  }
+}
+
+function validarDatas(
+  dataInicio: unknown,
+  dataFim: unknown,
+): void {
+  const inicio = new Date(String(dataInicio));
+  const fim = new Date(String(dataFim));
+
+  if (Number.isNaN(inicio.getTime()) || Number.isNaN(fim.getTime())) {
+    throw new ValidationError('Formato de data inválido');
   }
 
-  // datas obrigatórias em criação
+  if (fim <= inicio) {
+    throw new ValidationError('data_fim deve ser posterior a data_inicio');
+  }
+}
+
+function validarDados(
+  dados: DadosCadastro,
+  parcial = false,
+): void {
+  const deveValidarDescricao = parcial ? dados.descricao !== undefined : true;
+  const deveValidarValor = parcial ? dados.valor !== undefined : true;
+
+  if (deveValidarDescricao) {
+    validarDescricao(dados.descricao);
+  }
+
+  if (deveValidarValor) {
+    validarValor(dados.valor);
+  }
+
   if (!parcial) {
-    if (!dados.data_inicio) {
-      throw new ValidationError('data_inicio é obrigatório');
-    }
-    if (!dados.data_fim) {
-      throw new ValidationError('data_fim é obrigatório');
-    }
+    validarDescricao(dados.data_inicio);
+    validarDescricao(dados.data_fim);
   }
 
-  // RN-04: data_fim deve ser posterior a data_inicio
-  if (dados.data_inicio && dados.data_fim) {
-    const inicio = new Date(String(dados.data_inicio));
-    const fim = new Date(String(dados.data_fim));
-    if (Number.isNaN(inicio.getTime()) || Number.isNaN(fim.getTime())) {
-      throw new ValidationError('Formato de data inválido');
-    }
-    if (fim <= inicio) {
-      throw new ValidationError('data_fim deve ser posterior a data_inicio');
-    }
+  validarDatasSeAplicavel(dados.data_inicio, dados.data_fim);
+}
+
+function validarDatasSeAplicavel(
+  dataInicio: unknown,
+  dataFim: unknown,
+): void {
+  if (dataInicio && dataFim) {
+    validarDatas(dataInicio, dataFim);
   }
 }
 

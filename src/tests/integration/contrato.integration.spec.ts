@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { app } from '../../server';
 import { pool } from '../../config/connection';
+import { signJwtToken } from '../../helpers/jwt';
 
 // SistemaLog é integração externa assíncrona — mockamos para não bater no console
 // real e poder validar que as funções foram chamadas pelo service.
@@ -12,6 +13,14 @@ import {
 } from '../../helpers/sistema.log';
 
 const FORNECEDOR_ID = 1;
+const authHeaders = {
+  Authorization: `Bearer ${signJwtToken({
+    id: 1,
+    nome: 'Admin Teste',
+    email: 'admin@teste.local',
+    perfil: 'admin',
+  })}`,
+};
 
 describe('Fluxo de cadastro de contrato — integração', () => {
   beforeAll(async () => {
@@ -57,7 +66,8 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     };
 
     const res = await request(app)
-      .post(`/fornecedor/${novoFornecedor}/contrato`)
+      .post(`/api/fornecedores/${novoFornecedor}/contrato`)
+      .set(authHeaders)
       .send(payload);
 
     expect(res.status).toBe(201);
@@ -82,7 +92,8 @@ describe('Fluxo de cadastro de contrato — integração', () => {
   // ---------------------------------------------------------------------------
   it('deve retornar 400 ao cadastrar com valor negativo — RN violada', async () => {
     const res = await request(app)
-      .post(`/fornecedor/${FORNECEDOR_ID}/contrato`)
+      .post(`/api/fornecedores/${FORNECEDOR_ID}/contrato`)
+      .set(authHeaders)
       .send({
         descricao: 'Contrato com valor inválido',
         valor: -100,
@@ -102,7 +113,8 @@ describe('Fluxo de cadastro de contrato — integração', () => {
   // ---------------------------------------------------------------------------
   it('deve retornar 400 ao cadastrar sem descricao — payload inválido', async () => {
     const res = await request(app)
-      .post(`/fornecedor/${FORNECEDOR_ID}/contrato`)
+      .post(`/api/fornecedores/${FORNECEDOR_ID}/contrato`)
+      .set(authHeaders)
       .send({
         valor: 2500,
         data_inicio: '2026-06-01',
@@ -127,7 +139,8 @@ describe('Fluxo de cadastro de contrato — integração', () => {
     };
 
     const res = await request(app)
-      .post(`/fornecedor/${novoFornecedor}/contrato`)
+      .post(`/api/fornecedores/${novoFornecedor}/contrato`)
+      .set(authHeaders)
       .send(payload);
 
     expect(res.status).toBe(201);
@@ -148,13 +161,15 @@ describe('Fluxo de cadastro de contrato — integração', () => {
   // ---------------------------------------------------------------------------
   // Caso bônus — Exclusão lógica (RN-05)
   // ---------------------------------------------------------------------------
-  it('deve marcar excluido=true ao deletar contrato — exclusão lógica', async () => {
-    const res = await request(app).delete(`/fornecedor/${FORNECEDOR_ID}/contrato`);
+  it('deve marcar excluido=true ao inativar contrato sem remover do banco', async () => {
+    const res = await request(app)
+      .put(`/api/fornecedores/${FORNECEDOR_ID}/contrato/inativar`)
+      .set(authHeaders);
 
     expect(res.status).toBe(200);
     expect(res.body.contrato.excluido).toBe(true);
 
-    // Verifica direto no banco: registro ainda existe, mas com excluido = true
+    // Verifica direto no banco: registro ainda existe, mas fica inativo para consultas.
     const { rows } = await pool.query(
       `SELECT excluido FROM contratos WHERE fornecedor_id = $1`,
       [FORNECEDOR_ID]

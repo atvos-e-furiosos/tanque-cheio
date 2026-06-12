@@ -1,9 +1,11 @@
-<!DOCTYPE html>
-<html>
+<%- include('../partials/header', { title: 'Editar cadastro', usuario }) %>
 
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="initial-scale=1, width=device-width" />
+<main class="container">
+  <section class="page-heading">
+    <p class="eyebrow">Edição</p>
+    <h1>Editar cadastro</h1>
+    <p>Atualize os dados principais do registro selecionado.</p>
+  </section>
 
     <link rel="stylesheet" href="/css/editar/style.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
@@ -368,36 +370,14 @@
             </div>
           </div>
         </div>
-        <%- include('../partials/sidebar') %>
       </div>
-    </div>
 
-    <script>
-      var buttonContainer = document.getElementById("buttonContainer");
-      if (buttonContainer) {
-        buttonContainer.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-      var container = document.getElementById("container");
-      if (container) {
-        container.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-      var groupContainer = document.getElementById("groupContainer");
-      if (groupContainer) {
-        groupContainer.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-      var buttonContainer1 = document.getElementById("buttonContainer1");
-      if (buttonContainer1) {
-        buttonContainer1.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-    </script>
-  </body>
+      <div class="actions-row">
+        <button class="button button-primary" type="submit">Salvar alterações</button>
+        <a class="button button-secondary" href="/consulta">Voltar</a>
+      </div>
+    </form>
+  </section>
+</main>
 
-</html>
+<%- include('../partials/footer') %>

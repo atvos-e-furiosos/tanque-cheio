@@ -29,7 +29,7 @@ function controllerFor(tipo: EntidadeTipo) {
 
     async atualizar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body);
+        const data = await EntidadeService.atualizar(tipo, Number(req.params.id), req.body, usuarioId(req));
         res.status(200).json({ data });
       } catch (error) {
         next(error);
@@ -40,7 +40,7 @@ function controllerFor(tipo: EntidadeTipo) {
       try {
         const data = await EntidadeService.excluir(tipo, Number(req.params.id), usuarioId(req));
         res.status(200).json({
-          mensagem: 'Registro excluído logicamente',
+          mensagem: 'Registro inativado logicamente',
           data,
         });
       } catch (error) {
