@@ -1,383 +1,130 @@
-<%- include('../partials/header', { title: 'Editar cadastro', usuario }) %>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editar cadastro | ATVOS</title>
+  <link rel="stylesheet" href="/css/editar/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+</head>
+<body>
+  <% const row = entidade || {}; %>
+  <% const tipoAtual = tipo === 'fornecedores' ? 'fornecedores' : 'parceiro'; %>
+  <% const tipoLabel = tipoAtual === 'fornecedores' ? 'Fornecedor' : 'Parceiro'; %>
+  <% const portalValue = row.acesso_portal === false || row.acesso_portal === 'false' || row.acesso_portal === 'nao' ? 'nao' : 'sim'; %>
+  <% const pageTitle = row.nome_contrato || row.nome || row.nome_empresa || 'Cadastro'; %>
+  <% const dateValue = row.data_nascimento ? String(row.data_nascimento).slice(0, 10) : ''; %>
 
-<main class="container">
-  <section class="page-heading">
-    <p class="eyebrow">Edição</p>
-    <h1>Editar cadastro</h1>
-    <p>Atualize os dados principais do registro selecionado.</p>
-  </section>
+  <div class="editar-page">
+    <%- include('../partials/sidebar') %>
+    <%- include('../partials/header') %>
 
-    <link rel="stylesheet" href="/css/editar/style.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-  </head>
+    <main class="ed-main">
+      <a class="ed-back" href="/consulta">
+        <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
+        <span>Voltar para Consulta</span>
+      </a>
 
-  <body>
-    <div class="editar">
-      <div class="body">
-        <div class="app">
-          <div class="container">
-            <div class="container2">
-              <div class="container3">
-                <div class="button" id="buttonContainer">
-                  <img class="icon" alt="" src="/assets/icons/moreL-laranja-icon.svg" />
+      <header class="ed-heading">
+        <h1><%= pageTitle %></h1>
+      </header>
 
-                  <div class="text">
-                    <div class="voltar-para-consulta">Voltar para Consulta</div>
-                  </div>
-                </div>
-                <div class="heading-1">
-                  <b class="fazenda-santa-clara">Fazenda Santa Clara Ltda</b>
-                </div>
-              </div>
-              <div class="container4">
-                <div class="dadosatuaiscard">
-                  <div class="container5">
-                    <img class="icon" alt="" src="/assets/icons/dados-atuais-icon.svg" />
+      <% if (error) { %>
+        <div class="ed-alert"><%= error %></div>
+      <% } %>
 
-                    <div class="text2">
-                      <b class="dados-atuais-do">DADOS ATUAIS DO CADASTRO</b>
-                    </div>
-                  </div>
-                  <div class="container6">
-                    <div class="container7">
-                      <div class="datafield">
-                        <div class="label">
-                          <div class="tipo">Tipo</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">Fornecedor</div>
-                        </div>
-                      </div>
-                      <div class="datafield2">
-                        <div class="label">
-                          <div class="tipo">Nome contrato</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">Fazenda Santa Clara</div>
-                        </div>
-                      </div>
-                      <div class="datafield3">
-                        <div class="label">
-                          <div class="tipo">Nome fantasia</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">Santa Clara Agro</div>
-                        </div>
-                      </div>
-                      <div class="datafield4">
-                        <div class="label">
-                          <div class="tipo">Telefone</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">(00) 00000-0000</div>
-                        </div>
-                      </div>
-                      <div class="datafield5">
-                        <div class="label">
-                          <div class="tipo">E-mail</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">exemplo@email.com.br</div>
-                        </div>
-                      </div>
-                      <div class="datafield6">
-                        <div class="label">
-                          <div class="tipo">Cidade</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">Ribeirão Preto</div>
-                        </div>
-                      </div>
-                      <div class="datafield7">
-                        <div class="label">
-                          <div class="tipo">Estado</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">SP</div>
-                        </div>
-                      </div>
-                      <div class="datafield8">
-                        <div class="label">
-                          <div class="tipo">Data de nascimento</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">01/01/2000</div>
-                        </div>
-                      </div>
-                      <div class="datafield9">
-                        <div class="label">
-                          <div class="tipo">CPF</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">000.000.000-00</div>
-                        </div>
-                      </div>
-                      <div class="datafield10">
-                        <div class="label">
-                          <div class="tipo">CNPJ</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">00.000.000/0000-00</div>
-                        </div>
-                      </div>
-                      <div class="datafield11">
-                        <div class="label">
-                          <div class="tipo">Área (ha)</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">250</div>
-                        </div>
-                      </div>
-                      <div class="datafield12">
-                        <div class="label">
-                          <div class="tipo">Nome parceiro</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">João Silva</div>
-                        </div>
-                      </div>
-                      <div class="datafield13">
-                        <div class="label">
-                          <div class="tipo">Nome fazenda</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">Fazenda Boa Vista</div>
-                        </div>
-                      </div>
-                      <div class="datafield14">
-                        <div class="label">
-                          <div class="tipo">Área potencial</div>
-                        </div>
-                        <div class="container9">
-                          <div class="fornecedor">500</div>
-                        </div>
-                      </div>
-                      <div class="datafield15">
-                        <div class="possui-acesso-ao">
-                          Possui acesso ao portal?
-                        </div>
-                        <div class="text3">
-                          <b class="sim">Sim</b>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="alteracoescard">
-                  <div class="container5">
-                    <img class="icon" alt="" src="/assets/icons/alteracoes-solicitadas-icon.svg" />
-
-                    <div class="text4">
-                      <b class="dados-atuais-do">ALTERAÇÕES SOLICITADAS</b>
-                    </div>
-                  </div>
-                  <div class="container37">
-                    <div class="sectionblock">
-                      <div class="label">
-                        <div class="tipo-de-cadastro">TIPO DE CADASTRO</div>
-                      </div>
-                      <div class="alteracoescard2">
-                        <div class="button2">
-                          <b class="fornecedor2">Fornecedor</b>
-                        </div>
-                        <div class="button3">
-                          <b class="parceiro">Parceiro</b>
-                        </div>
-                        <div class="button4">
-                          <b class="parceiro">Ambos</b>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="divider"></div>
-                    <div class="sectionblock2">
-                      <div class="label">
-                        <div class="tipo-de-cadastro">PORTAL</div>
-                      </div>
-                      <div class="alteracoescard3">
-                        <div class="button5">
-                          <b class="sim2">Sim</b>
-                        </div>
-                        <div class="button6">
-                          <b class="no">Não</b>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="divider2"></div>
-                    <div class="formfield">
-                      <div class="label">
-                        <div class="nome-contrato2">Nome contrato *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          Fazenda Santa Clara
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield2">
-                      <div class="label">
-                        <div class="nome-contrato2">Nome fantasia *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          Santa Clara Agro
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield3">
-                      <div class="label">
-                        <div class="nome-contrato2">Telefone *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          (11) 98765-4321
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield4">
-                      <div class="label">
-                        <div class="nome-contrato2">E-mail *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          contato@santaclara.com.br
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield5">
-                      <div class="label">
-                        <div class="nome-contrato2">Cidade *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">Ribeirão Preto</div>
-                      </div>
-                    </div>
-                    <div class="formfield6">
-                      <div class="label">
-                        <div class="nome-contrato2">Estado *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">SP</div>
-                      </div>
-                    </div>
-                    <div class="formfield7">
-                      <div class="label">
-                        <div class="nome-contrato2">CPF *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">000.000.000-00</div>
-                      </div>
-                    </div>
-                    <div class="formfield8">
-                      <div class="label">
-                        <div class="nome-contrato2">CNPJ *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          00.000.000/0000-00
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield9">
-                      <div class="label">
-                        <div class="nome-contrato2">Área (ha) *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">250</div>
-                      </div>
-                    </div>
-                    <div class="formfield10">
-                      <div class="label">
-                        <div class="nome-contrato2">Nome parceiro *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">João Silva</div>
-                      </div>
-                    </div>
-                    <div class="formfield11">
-                      <div class="label">
-                        <div class="nome-contrato2">Nome fazenda *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">
-                          Fazenda Boa Vista
-                        </div>
-                      </div>
-                    </div>
-                    <div class="formfield12">
-                      <div class="label">
-                        <div class="nome-contrato2">Área potencial *</div>
-                      </div>
-                      <div class="text-input">
-                        <div class="contatosantaclaracombr">750</div>
-                      </div>
-                    </div>
-                    <div class="divider3"></div>
-                    <div class="sectionblock3">
-                      <div class="label">
-                        <div class="tipo-de-cadastro">
-                          DESCRIÇÃO DA ALTERAÇÃO *
-                        </div>
-                      </div>
-                      <div class="alteracoescard4">
-                        <div class="text-area"></div>
-                        <div class="label">
-                          <div class="div12">61/500</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="divider4"></div>
-                    <div class="container42" id="container">
-                      <div class="button7">
-                        <b class="cancelar">Cancelar</b>
-                      </div>
-                      <div class="button8">
-                        <b class="solicitar-alterao">Solicitar alteração</b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="header">
-              <div class="container43">
-                <div class="container44">
-                  <b class="ol-ana-beatriz">Olá, Ana Beatriz</b>
-                </div>
-                <div class="container45"></div>
-              </div>
-              <div class="container46">
-                <div class="button9">
-                  <img class="icon4" alt="" />
-                </div>
-                <div class="text5">
-                  <b class="b">3</b>
-                </div>
-                <div class="button10">
-                  <div class="container47">
-                    <b class="ab">AB</b>
-                  </div>
-                  <div class="container48">
-                    <div class="container49">
-                      <div class="ana-beatriz">Ana Beatriz</div>
-                    </div>
-                    <div class="container50">
-                      <div class="analista-snior">Analista Sênior</div>
-                    </div>
-                  </div>
-                  <img class="icon" alt="" />
-                </div>
-              </div>
-            </div>
+      <div class="ed-layout">
+        <section class="ed-card ed-current">
+          <div class="ed-card__header">
+            <img src="/assets/icons/dados-atuais-icon.svg" alt="" />
+            <strong>DADOS ATUAIS DO CADASTRO</strong>
           </div>
-        </div>
-      </div>
 
-      <div class="actions-row">
-        <button class="button button-primary" type="submit">Salvar alterações</button>
-        <a class="button button-secondary" href="/consulta">Voltar</a>
-      </div>
-    </form>
-  </section>
-</main>
+          <div class="ed-current-grid">
+            <div class="ed-data"><span>Tipo</span><strong><%= tipoLabel %></strong></div>
+            <div class="ed-data"><span>Nome contrato</span><strong><%= row.nome_contrato || row.nome_empresa || '-' %></strong></div>
+            <div class="ed-data"><span>Nome fantasia</span><strong><%= row.nome || '-' %></strong></div>
+            <div class="ed-data"><span>Telefone</span><strong><%= row.telefone || '-' %></strong></div>
+            <div class="ed-data"><span>E-mail</span><strong><%= row.email || '-' %></strong></div>
+            <div class="ed-data"><span>Cidade</span><strong><%= row.cidade || '-' %></strong></div>
+            <div class="ed-data"><span>Estado</span><strong><%= row.estado || '-' %></strong></div>
+            <div class="ed-data"><span>Data de nascimento</span><strong><%= formatDate(row.data_nascimento) %></strong></div>
+            <div class="ed-data"><span>CPF</span><strong><%= row.cpf || '-' %></strong></div>
+            <div class="ed-data"><span>CNPJ</span><strong><%= row.cnpj || '-' %></strong></div>
+            <div class="ed-data"><span>Area (ha)</span><strong><%= row.area_contratada || row.volume_fornecimento || '-' %></strong></div>
+            <div class="ed-data"><span>Nome parceiro</span><strong><%= row.unidade || '-' %></strong></div>
+            <div class="ed-data"><span>Nome fazenda</span><strong><%= row.fazenda || row.instancia || '-' %></strong></div>
+            <div class="ed-data"><span>Area potencial</span><strong><%= row.area_potencial || row.meta_acordada || '-' %></strong></div>
+            <div class="ed-data ed-data--portal"><span>Possui acesso ao portal?</span><strong><%= portalValue === 'sim' ? 'Sim' : 'Nao' %></strong></div>
+          </div>
+        </section>
 
-<%- include('../partials/footer') %>
+        <section class="ed-card ed-change">
+          <div class="ed-card__header">
+            <img src="/assets/icons/alteracoes-solicitadas-icon.svg" alt="" />
+            <strong>ALTERACOES SOLICITADAS</strong>
+          </div>
+
+          <form class="ed-form" action="/editar/<%= tipoAtual %>/<%= row.id %>" method="post">
+            <div class="ed-section">
+              <span class="ed-label-title">Tipo de cadastro</span>
+              <div class="ed-segments" aria-label="Tipo de cadastro atual">
+                <label class="<%= tipoAtual === 'fornecedores' ? 'is-active' : '' %>">
+                  <input type="radio" name="tipo_visual" value="fornecedores" <%= tipoAtual === 'fornecedores' ? 'checked' : '' %> disabled />
+                  Fornecedor
+                </label>
+                <label class="<%= tipoAtual === 'parceiro' ? 'is-active' : '' %>">
+                  <input type="radio" name="tipo_visual" value="parceiro" <%= tipoAtual === 'parceiro' ? 'checked' : '' %> disabled />
+                  Parceiro
+                </label>
+              </div>
+            </div>
+
+            <div class="ed-section">
+              <span class="ed-label-title">Portal</span>
+              <div class="ed-segments ed-segments--portal">
+                <label class="<%= portalValue === 'sim' ? 'is-active' : '' %>">
+                  <input type="radio" name="acesso_portal" value="sim" <%= portalValue === 'sim' ? 'checked' : '' %> />
+                  Sim
+                </label>
+                <label class="<%= portalValue === 'nao' ? 'is-active' : '' %>">
+                  <input type="radio" name="acesso_portal" value="nao" <%= portalValue === 'nao' ? 'checked' : '' %> />
+                  Nao
+                </label>
+              </div>
+            </div>
+
+            <div class="ed-fields">
+              <label>Nome contrato *<input name="nome_contrato" value="<%= row.nome_contrato || row.nome_empresa || '' %>" /></label>
+              <label>Nome fantasia *<input name="nome" value="<%= row.nome || '' %>" required /></label>
+              <label>Telefone *<input name="telefone" value="<%= row.telefone || '' %>" /></label>
+              <label>E-mail *<input name="email" type="email" value="<%= row.email || '' %>" /></label>
+              <label>Cidade *<input name="cidade" value="<%= row.cidade || '' %>" /></label>
+              <label>Estado *<input name="estado" maxlength="2" value="<%= row.estado || '' %>" /></label>
+              <label>Data de nascimento<input name="data_nascimento" type="date" value="<%= dateValue %>" /></label>
+              <label>CPF *<input name="cpf" value="<%= row.cpf || '' %>" /></label>
+              <label>CNPJ *<input name="cnpj" value="<%= row.cnpj || '' %>" /></label>
+              <label>Area (ha) *<input name="area_contratada" type="number" step="0.01" value="<%= row.area_contratada || row.volume_fornecimento || '' %>" /></label>
+              <label>Nome parceiro *<input name="unidade" value="<%= row.unidade || '' %>" /></label>
+              <label>Nome fazenda *<input name="fazenda" value="<%= row.fazenda || row.instancia || '' %>" /></label>
+              <label>Area potencial *<input name="area_potencial" type="number" step="0.01" value="<%= row.area_potencial || row.meta_acordada || '' %>" /></label>
+              <label>Status<input name="status" value="<%= row.status || 'ativo' %>" /></label>
+            </div>
+
+            <label class="ed-textarea-label">
+              Descricao da alteracao
+              <textarea name="observacoes" maxlength="500" rows="4"><%= row.observacoes || '' %></textarea>
+              <small>Maximo de 500 caracteres</small>
+            </label>
+
+            <div class="ed-actions">
+              <a href="/consulta">Cancelar</a>
+              <button type="submit">Salvar alteracao</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
