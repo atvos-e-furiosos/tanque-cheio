@@ -9,61 +9,15 @@ router.get('/inicio', (req, res) => {
 router.get('/novo-cadastro', (req, res) => {
     res.render('novo-cadastro');
 });
-import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
-
-router.get('/consulta', async (req, res) => {
-    const busca = req.query.busca as string;
-    const tipoQuery = req.query.tipo as string;
-    const ufQuery = req.query.uf as string;
-    const statusQuery = req.query.status as string;
-    const realizouBusca = typeof busca !== 'undefined' || typeof tipoQuery !== 'undefined' || typeof ufQuery !== 'undefined' || typeof statusQuery !== 'undefined';
-    
-    const buscaValor = busca || '';
-    const tipoValor = tipoQuery || 'todos';
-
-    try {
-        let entidadesCarregadas: any[] = [];
-        
-        const filtros: Record<string, unknown> = {};
-        if (ufQuery) filtros.estado = ufQuery;
-        if (statusQuery) filtros.status = statusQuery;
-
-        if (realizouBusca) {
-            if (tipoValor === 'todos') {
-                const parceiros = await EntidadeRepository.listar('parceiro', filtros, buscaValor);
-                const fornecedores = await EntidadeRepository.listar('fornecedores', filtros, buscaValor);
-                
-                entidadesCarregadas = [
-                    ...parceiros.map(p => ({ ...p, tipoCadastro: 'parceiro' })),
-                    ...fornecedores.map(f => ({ ...f, tipoCadastro: 'fornecedores' }))
-                ];
-            } else {
-                const dados = await EntidadeRepository.listar(tipoValor as EntidadeTipo, filtros, buscaValor);
-                entidadesCarregadas = dados.map(d => ({ ...d, tipoCadastro: tipoValor }));
-            }
-        }
-
-        res.render('consulta/index', {
-            tipo: tipoValor,
-            busca: buscaValor,
-            uf: ufQuery || '',
-            status: statusQuery || '',
-            entidades: entidadesCarregadas,
-            realizouBusca: realizouBusca,
-            formatDate: (date: string | Date | undefined | null) => date ? new Date(date).toLocaleDateString('pt-BR') : '-'
-        });
-    } catch (error) {
-        console.error("Erro ao buscar registros da consulta:", error);
-        res.render('consulta/index', {
-            tipo: tipoValor,
-            busca: buscaValor,
-            uf: ufQuery || '',
-            status: statusQuery || '',
-            entidades: [],
-            realizouBusca: realizouBusca,
-            formatDate: (date: string | Date | undefined | null) => date ? new Date(date).toLocaleDateString('pt-BR') : '-'
-        });
-    }
+router.get('/notificacoes', (req, res) => {
+    res.render('notificacoes');
+});
+router.get('/consulta', (req, res) => {
+    res.render('consulta/index', {
+        tipo: 'todos',
+        entidades: [],
+        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
+    });
 });
 router.get('/contrato', (req, res) => {
     res.render('contrato');
