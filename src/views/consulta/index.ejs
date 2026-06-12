@@ -35,14 +35,16 @@
             <div class="container-3">
               <div class="container-4">
                 <div class="text-wrapper-3">Voltar para Início</div>
-                <div class="container-5">
+                <form class="container-5" action="/consulta" method="GET" id="searchForm">
                   <div class="icon-2">
                     <img class="img" src="/assets/icons/consultar-icon.svg" />
                   </div>
-                  <div class="text-input">
-                    <p class="p">Buscar por nome, CPF ou CNPJ...</p>
+                  <div class="text-input" style="width: 100%;">
+                    <input type="text" name="busca" id="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>" placeholder="Buscar por nome, CPF ou CNPJ..." style="border: none; outline: none; width: 100%; height: 100%; background: transparent; font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--text-color, #000);" />
                   </div>
-                </div>
+                  <input type="hidden" name="tipo" value="<%= typeof tipo !== 'undefined' ? tipo : 'todos' %>" />
+                  <button type="submit" style="display: none;">Buscar</button>
+                </form>
                 <div class="container-6">
                   <div class="vector-wrapper">
                     <img class="vector-3" src="/assets/icons/filtro-icon.svg" />
@@ -318,8 +320,10 @@
           <%- include('../partials/header') %>
       </div>
     </div>
-    <div>
-      <label for="tipo">Tipo</label>
+    <form action="/consulta" method="GET" style="display:flex; align-items:flex-end; gap: 10px; padding: 20px;">
+      <input type="hidden" name="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>" />
+      <div>
+        <label for="tipo">Tipo</label>
       <select id="tipo" name="tipo">
         <option value="todos" <%=tipo==='todos' ? 'selected' : '' %>>Todos</option>
         <option value="parceiro" <%=tipo==='parceiro' ? 'selected' : '' %>>Parceiros</option>
@@ -339,12 +343,17 @@
       <a class="button button-secondary" href="/novo-cadastro">Novo cadastro</a>
     </div>
 
-    <% if (entidades.length===0) { %>
+    <% if (!realizouBusca) { %>
       <div class="empty-state">
-        <h2>Nenhum registro encontrado</h2>
-        <p class="muted">Ajuste os filtros ou cadastre um novo parceiro ou fornecedor.</p>
+        <h2 style="font-family: 'Poppins', sans-serif;">Faça uma consulta...</h2>
+        <p class="muted">Preencha o campo de busca ou aplique os filtros acima para encontrar parceiros e fornecedores.</p>
       </div>
-      <% } else { %>
+    <% } else if (entidades.length === 0) { %>
+      <div class="empty-state">
+        <h2 style="font-family: 'Poppins', sans-serif;">Nenhum registro encontrado</h2>
+        <p class="muted">Ajuste a pesquisa ou cadastre um novo parceiro ou fornecedor.</p>
+      </div>
+    <% } else { %>
         <div class="responsive-table">
           <table class="data-table">
             <thead>

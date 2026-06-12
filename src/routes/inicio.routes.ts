@@ -9,15 +9,45 @@ router.get('/inicio', (req, res) => {
 router.get('/novo-cadastro', (req, res) => {
     res.render('novo-cadastro');
 });
-router.get('/notificacoes', (req, res) => {
-    res.render('notificacoes');
-});
-router.get('/consulta', (req, res) => {
-    res.render('consulta/index', {
-        tipo: 'todos',
-        entidades: [],
-        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
-    });
+import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
+
+router.get('/consulta', async (req, res) => {
+    const busca = req.query.busca as string;
+    const tipoQuery = req.query.tipo as string;
+    const realizouBusca = typeof busca !== 'undefined' || typeof tipoQuery !== 'undefined';
+    
+    const buscaValor = busca || '';
+    const tipoValor = tipoQuery || 'todos';
+
+    try {
+        let entidadesCarregadas: any[] = [];
+
+        if (realizouBusca) {
+            if (tipoValor === 'todos') {
+                const parceiros = await EntidadeRepository.listar('parceiro', {}, buscaValor);
+                const fornecedores = await EntidadeRepository.listar('fornecedores', {}, buscaValor);
+                
+                entidadesCarregadas = [
+                    ...parceiros.map(p => ({ ...p, tipoCadastro: 'parceiro' })),
+                    ...fornecedores.map(f => ({ ...f, tipoCadastro: 'fornecedores' }))
+                ];
+            } else {
+                const dados = await EntidadeRepository.listar(tipoValor as EntidadeTipo, {}, buscaValor);
+                entidadesCarregadas = dados.map(d => ({ ...d, tipoCadastro: tipoValor }));
+            }
+        }
+
+        res.render('consulta/index', {
+            tipo: tipoValor,
+            busca: buscaValor,
+            entidades: entidadesCarregadas,
+            realizouBusca: realizouBusca,
+            formatDate: (date: string | Date | undefined | null) => date ? new Date(date).toLocaleDateString('pt-BR') : '-'
+        });
+    } catch (error) {
+        console.error("Erro ao buscar registros da consulta:", error);
+        res.status(500).send("Erro no servidor");
+    }
 });
 router.get('/contrato', (req, res) => {
     res.render('contrato');
