@@ -2169,56 +2169,97 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 &emsp;Além disso, a revisão do MER garante maior alinhamento com o estado atual do MVP, evitando omissão de entidades relevantes e reduzindo inconsistências entre requisitos, regras de negócio, banco de dados e documentação técnica da WebAPI.
 
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprints 2 a 5)
 
-&emsp;O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
+&emsp;O Diagrama Entidade-Relacionamento (DER) representa graficamente a estrutura lógica dos dados da aplicação web desenvolvida para a ATVOS. Diferentemente do Modelo Entidade-Relacionamento (MER), que apresenta uma visão conceitual do domínio, o DER aproxima essa modelagem da estrutura lógica do banco de dados, evidenciando entidades, atributos, chaves primárias, chaves estrangeiras e relacionamentos entre tabelas.
 
-**Figura 19.** Diagrama Entidade-Relacionamento (DER).  
-![Diagrama Entidade-Relacionamento (DER)](../documentos/assets/diagrama.deratvos.png)  
-Fonte. Elaboração própria (2026).
+&emsp;Nesta revisão, o DER foi atualizado para refletir o estado atual do MVP e sua implementação com banco de dados PostgreSQL hospedado no Supabase. Dessa forma, a modelagem busca manter coerência entre as entidades descritas no MER, os relacionamentos necessários para os fluxos da aplicação, as migrations DDL e a persistência utilizada pela WebAPI.
 
-### Descrição de estrutura
+<div align="center">
+  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub><br>
+  <img src="assets/diagrama.deratvos.png" width="85%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
-&emsp;A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
+&emsp;A imagem apresentada foi atualizada para refletir as entidades consideradas no estado atual do projeto, mantendo alinhamento com o MER, com o modelo relacional e com as migrations DDL. Dessa forma, o DER evita representar componentes apenas planejados e prioriza as tabelas e relações necessárias aos fluxos documentados e implementados na aplicação.
 
-&emsp;Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
+### Descrição da estrutura
 
-&emsp;A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
+&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
 
-&emsp;As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
+&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
 
-&emsp;A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
+&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
 
-&emsp;A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
+&emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
 
-&emsp;Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
+&emsp;A modelagem dessas entidades considera a necessidade de unicidade cadastral de CPF/CNPJ entre registros ativos, reduzindo duplicidades e inconsistências na base. Além disso, parceiros e fornecedores possuem campos de exclusão lógica, como `deletado` e `data_exclusao`, permitindo que registros sejam desativados sem remoção física imediata do banco de dados. Essa decisão preserva histórico, integridade e rastreabilidade das operações.
 
-&emsp;Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
+&emsp;A entidade **INTERACOES** registra contatos, visitas, reuniões, observações e demais eventos de relacionamento entre usuários internos e parceiros ou fornecedores. Essa entidade permite consolidar o histórico de comunicação e acompanhamento operacional, evitando que informações relevantes fiquem dispersas em planilhas, e-mails ou registros individuais. Cada interação está associada a um usuário responsável e pode estar vinculada a um parceiro ou a um fornecedor, conforme o tipo de relacionamento registrado.
 
-&emsp;Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
+&emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
 
-&emsp;Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
+&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
 
-&emsp;Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
+&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
 
-&emsp;A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
+&emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
 
-&emsp;Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
+&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
 
-&emsp;A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
+### Relacionamentos representados no DER
 
-&emsp;Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
+&emsp;O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
 
-&emsp;Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
+| Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
+| :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
+| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
+| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
+| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
+| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
+| **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
+| **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
+| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
+| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
+| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
+| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
+| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
+| **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
 
-&emsp;Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
+### Decisões de modelagem refletidas no DER
 
+&emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
+
+&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+
+&emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
+
+&emsp;A quarta decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
+
+&emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
+
+&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
+
+&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+
+### Confronto entre modelagem e implementação
+
+&emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
+
+&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+
+&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
 
 ### Conclusão
 
-&emsp;Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
+&emsp;Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no MER aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, solicitações, aprovações, metas e histórico de alterações sejam representados de maneira estruturada.
 
-&emsp;Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
+&emsp;A revisão desta seção também contribui para corrigir a coerência entre documentação e implementação, deixando claro que a persistência atual utiliza PostgreSQL hospedado no Supabase e que a modelagem deve refletir tanto o planejamento inicial quanto os elementos efetivamente considerados no código e nas migrations. Assim, o DER serve como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
+
+&emsp;Com essa atualização, a seção passa a apresentar uma visão mais consistente, rastreável e aderente ao estado atual do MVP, reduzindo contradições entre diagrama, texto, banco de dados e arquitetura da aplicação.
+
+
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
