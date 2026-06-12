@@ -1,90 +1,177 @@
-<%- include('../partials/header', { title: 'Novo cadastro', usuario }) %>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-<main class="container">
-  <section class="page-heading">
-    <p class="eyebrow">Cadastro</p>
-    <h1>Novo parceiro ou fornecedor</h1>
-    <p>Preencha os dados principais. O envio é validado pelo backend antes de gravar no banco.</p>
-  </section>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width" />
+  <link rel="stylesheet" href="/css/novo-cadastro/global.css" />
+  <link rel="stylesheet" href="/css/novo-cadastro/styleguide.css" />
+  <link rel="stylesheet" href="/css/novo-cadastro/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+</head>
 
-  <section class="panel">
-    <% if (error) { %>
-      <div class="alert alert-error"><%= error %></div>
-    <% } %>
+<body>
+  <% const formValues = typeof values !== 'undefined' && values ? values : {}; %>
+  <% const selectedTipo = typeof tipo !== 'undefined' && tipo ? tipo : (formValues.tipo || 'fornecedores'); %>
+  <% const portalValue = formValues.acesso_portal === 'nao' || formValues.acesso_portal === false ? 'nao' : 'sim'; %>
 
-    <form class="contract-form" action="/novo-cadastro" method="post">
-      <div class="form-grid">
-        <div>
-          <label for="tipo">Tipo de cadastro</label>
-          <select id="tipo" name="tipo">
-            <option value="parceiro" <%= tipo === 'parceiro' ? 'selected' : '' %>>Parceiro</option>
-            <option value="fornecedores" <%= tipo === 'fornecedores' ? 'selected' : '' %>>Fornecedor</option>
-          </select>
-        </div>
-        <div>
-          <label for="status">Status</label>
-          <select id="status" name="status">
-            <option value="ativo" <%= values.status === 'ativo' || !values.status ? 'selected' : '' %>>Ativo</option>
-            <option value="pendente" <%= values.status === 'pendente' ? 'selected' : '' %>>Pendente</option>
-            <option value="inativo" <%= values.status === 'inativo' ? 'selected' : '' %>>Inativo</option>
-          </select>
-        </div>
-        <div>
-          <label for="nome">Nome *</label>
-          <input id="nome" name="nome" value="<%= values.nome || '' %>" required />
-        </div>
-        <div>
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" value="<%= values.email || '' %>" />
-        </div>
-        <div>
-          <label for="cpf">CPF</label>
-          <input id="cpf" name="cpf" value="<%= values.cpf || '' %>" />
-        </div>
-        <div>
-          <label for="cnpj">CNPJ</label>
-          <input id="cnpj" name="cnpj" value="<%= values.cnpj || '' %>" />
-        </div>
-        <div>
-          <label for="telefone">Telefone</label>
-          <input id="telefone" name="telefone" value="<%= values.telefone || '' %>" />
-        </div>
-        <div>
-          <label for="cidade">Cidade</label>
-          <input id="cidade" name="cidade" value="<%= values.cidade || '' %>" />
-        </div>
-        <div>
-          <label for="estado">Estado</label>
-          <input id="estado" name="estado" maxlength="2" value="<%= values.estado || '' %>" />
-        </div>
-        <div>
-          <label for="unidade">Unidade</label>
-          <input id="unidade" name="unidade" value="<%= values.unidade || '' %>" />
-        </div>
-        <div>
-          <label for="fazenda">Fazenda</label>
-          <input id="fazenda" name="fazenda" value="<%= values.fazenda || '' %>" />
-        </div>
-        <div>
-          <label for="area_contratada">Área contratada</label>
-          <input id="area_contratada" name="area_contratada" type="number" step="0.01" value="<%= values.area_contratada || '' %>" />
-        </div>
-        <div>
-          <label for="area_potencial">Área potencial</label>
-          <input id="area_potencial" name="area_potencial" type="number" step="0.01" value="<%= values.area_potencial || '' %>" />
-        </div>
-        <div>
-          <label for="codigo_fornecedor">Código do fornecedor</label>
-          <input id="codigo_fornecedor" name="codigo_fornecedor" value="<%= values.codigo_fornecedor || '' %>" />
-        </div>
+  <div class="novo-cadastro">
+    <%- include('../partials/sidebar') %>
+    <%- include('../partials/header') %>
+
+    <main class="nc-main">
+      <div class="nc-topbar">
+        <a class="nc-back" href="/inicio">
+          <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
+          Voltar para Inicio
+        </a>
+        <button class="nc-submit nc-submit--top" type="submit" form="novoCadastroForm">Cadastrar</button>
       </div>
 
-      <div class="actions-row">
-        <button class="button button-primary" type="submit">Salvar cadastro</button>
-        <a class="button button-secondary" href="/consulta">Cancelar</a>
-      </div>
-    </form>
-  </section>
-</main>
+      <header class="nc-heading">
+        <h1>Novo Cadastro</h1>
+        <p>Preencha os dados para cadastrar um novo parceiro ou fornecedor.</p>
+      </header>
 
-<%- include('../partials/footer') %>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="nc-alert"><%= error %></div>
+      <% } %>
+
+      <form id="novoCadastroForm" class="nc-form" action="/novo-cadastro" method="post">
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/tipo-icon.svg" alt="" />
+            <span>Tipo de cadastro</span>
+          </div>
+          <div class="nc-card__body">
+            <label class="nc-label">Tipo</label>
+            <div class="nc-segmented">
+              <input id="tipo-fornecedor" type="radio" name="tipo" value="fornecedores" <%= selectedTipo === 'fornecedores' ? 'checked' : '' %> />
+              <label for="tipo-fornecedor">Fornecedor</label>
+              <input id="tipo-parceiro" type="radio" name="tipo" value="parceiro" <%= selectedTipo === 'parceiro' ? 'checked' : '' %> />
+              <label for="tipo-parceiro">Parceiro</label>
+              <input id="tipo-ambos" type="radio" name="tipo" value="ambos" <%= selectedTipo === 'ambos' ? 'checked' : '' %> />
+              <label for="tipo-ambos">Ambos</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/info-icon.svg" alt="" />
+            <span>Informacoes principais</span>
+          </div>
+          <div class="nc-card__body nc-grid nc-grid--2">
+            <label class="nc-field">
+              <span>Nome contrato *</span>
+              <input name="nome_contrato" value="<%= formValues.nome_contrato || '' %>" placeholder="Fazenda Santa Clara" required />
+            </label>
+            <label class="nc-field">
+              <span>Nome fantasia *</span>
+              <input name="nome" value="<%= formValues.nome || '' %>" placeholder="Santa Clara Agro" required />
+            </label>
+          </div>
+        </section>
+
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/contato-icon.svg" alt="" />
+            <span>Contato</span>
+          </div>
+          <div class="nc-card__body nc-grid nc-grid--4">
+            <label class="nc-field">
+              <span>Telefone *</span>
+              <input name="telefone" value="<%= formValues.telefone || '' %>" placeholder="(00) 00000-0000" />
+            </label>
+            <label class="nc-field nc-field--wide">
+              <span>E-mail *</span>
+              <input name="email" type="email" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
+            </label>
+            <label class="nc-field">
+              <span>Cidade</span>
+              <input name="cidade" value="<%= formValues.cidade || '' %>" placeholder="Ribeirao Preto" />
+            </label>
+            <label class="nc-field">
+              <span>Estado</span>
+              <select name="estado">
+                <% const estadoAtual = formValues.estado || 'SP'; %>
+                <% ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'].forEach((uf) => { %>
+                  <option value="<%= uf %>" <%= estadoAtual === uf ? 'selected' : '' %>><%= uf %></option>
+                <% }) %>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/doc-icon.svg" alt="" />
+            <span>Documentacao</span>
+          </div>
+          <div class="nc-card__body nc-grid nc-grid--3">
+            <label class="nc-field">
+              <span>Data de nascimento</span>
+              <input name="data_nascimento" value="<%= formValues.data_nascimento || '' %>" placeholder="01/01/2000" />
+            </label>
+            <label class="nc-field">
+              <span>CPF</span>
+              <input name="cpf" value="<%= formValues.cpf || '' %>" placeholder="000.000.000-00" />
+            </label>
+            <label class="nc-field">
+              <span>CNPJ</span>
+              <input name="cnpj" value="<%= formValues.cnpj || '' %>" placeholder="00.000.000/0000-00" />
+            </label>
+          </div>
+        </section>
+
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/area-icon.svg" alt="" />
+            <span>Area</span>
+          </div>
+          <div class="nc-card__body nc-grid nc-grid--4">
+            <label class="nc-field">
+              <span>Area (ha)</span>
+              <input name="area_contratada" type="number" step="0.01" value="<%= formValues.area_contratada || '' %>" placeholder="250" />
+            </label>
+            <label class="nc-field">
+              <span>Nome parceiro</span>
+              <input name="unidade" value="<%= formValues.unidade || '' %>" placeholder="Joao Silva" />
+            </label>
+            <label class="nc-field">
+              <span>Nome fazenda</span>
+              <input name="fazenda" value="<%= formValues.fazenda || '' %>" placeholder="Fazenda Boa Vista" />
+            </label>
+            <label class="nc-field">
+              <span>Area potencial</span>
+              <input name="area_potencial" type="number" step="0.01" value="<%= formValues.area_potencial || '' %>" placeholder="500" />
+            </label>
+          </div>
+        </section>
+
+        <section class="nc-card">
+          <div class="nc-card__header">
+            <img src="/assets/icons/portal-icon.svg" alt="" />
+            <span>Portal</span>
+          </div>
+          <div class="nc-card__body nc-portal-row">
+            <span>Possui acesso ao Portal?</span>
+            <div class="nc-segmented nc-segmented--portal">
+              <input id="portal-sim" type="radio" name="acesso_portal" value="sim" <%= portalValue === 'sim' ? 'checked' : '' %> />
+              <label for="portal-sim">Sim</label>
+              <input id="portal-nao" type="radio" name="acesso_portal" value="nao" <%= portalValue === 'nao' ? 'checked' : '' %> />
+              <label for="portal-nao">Nao</label>
+            </div>
+          </div>
+        </section>
+
+        <div class="nc-actions">
+          <a class="nc-cancel" href="/consulta">Cancelar</a>
+          <button class="nc-submit" type="submit">Cadastrar</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+
+</html>

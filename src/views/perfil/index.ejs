@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Helvetica, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #26343d;
+    }
+
+    .perfil-page {
+      min-width: 1440px;
+      min-height: 100vh;
+      background: #f4f6f8;
+    }
+
+    .perfil-main {
+      position: absolute;
+      top: var(--gs-header-height, 72px);
+      left: var(--sb-sidebar-width, 240px);
+      width: calc(100% - var(--sb-sidebar-width, 240px));
+      min-width: calc(1440px - var(--sb-sidebar-width, 240px));
+      padding: 32px;
+      box-sizing: border-box;
+    }
+
+    .perfil-title {
+      margin: 0 0 4px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .perfil-subtitle {
+      margin: 0 0 24px;
+      color: #8fa0ad;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .perfil-card {
+      width: 520px;
+      padding: 24px;
+      box-sizing: border-box;
+      background: #ffffff;
+      border: 1px solid #d8dfe3;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px #0000000f;
+    }
+
+    .perfil-field {
+      margin-bottom: 18px;
+    }
+
+    .perfil-label {
+      margin-bottom: 4px;
+      color: #8fa0ad;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.33px;
+      text-transform: uppercase;
+    }
+
+    .perfil-value {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+</head>
+
+<body>
+  <div class="perfil-page">
+    <%- include('../partials/sidebar') %>
+    <%- include('../partials/header') %>
+
+    <main class="perfil-main">
+      <h1 class="perfil-title">Perfil</h1>
+      <p class="perfil-subtitle">Dados do usuario logado no sistema.</p>
+
+      <section class="perfil-card">
+        <div class="perfil-field">
+          <div class="perfil-label">Nome</div>
+          <div class="perfil-value">Ana Beatriz</div>
+        </div>
+        <div class="perfil-field">
+          <div class="perfil-label">Cargo</div>
+          <div class="perfil-value">Analista Senior</div>
+        </div>
+        <div class="perfil-field">
+          <div class="perfil-label">Iniciais</div>
+          <div class="perfil-value">AB</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

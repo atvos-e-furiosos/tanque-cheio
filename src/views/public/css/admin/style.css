@@ -451,11 +451,9 @@
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: linear-gradient(
-    117deg,
-    rgba(246, 129, 26, 1) 0%,
-    rgba(250, 165, 0, 1) 100%
-  );
+  background: linear-gradient(117deg,
+      rgba(246, 129, 26, 1) 0%,
+      rgba(250, 165, 0, 1) 100%);
 }
 
 .admin .container-5 {
@@ -515,6 +513,7 @@
   position: relative;
   background-color: #fef3e7;
   border-radius: 8px;
+  margin-left: auto;
 }
 
 .admin .icon-3 {
@@ -1715,11 +1714,9 @@
   padding: 0px 15px;
   position: relative;
   border-radius: 12px;
-  background: linear-gradient(
-    117deg,
-    rgba(246, 129, 26, 1) 0%,
-    rgba(250, 165, 0, 1) 100%
-  );
+  background: linear-gradient(117deg,
+      rgba(246, 129, 26, 1) 0%,
+      rgba(250, 165, 0, 1) 100%);
 }
 
 .admin .icon-6 {
@@ -1882,11 +1879,9 @@
   justify-content: center;
   position: relative;
   border-radius: 17px;
-  background: linear-gradient(
-    117deg,
-    rgba(63, 91, 112, 1) 0%,
-    rgba(246, 129, 26, 1) 100%
-  );
+  background: linear-gradient(117deg,
+      rgba(63, 91, 112, 1) 0%,
+      rgba(246, 129, 26, 1) 100%);
 }
 
 .admin .container-29 {

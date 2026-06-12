@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+
+    <link rel="stylesheet" href="/css/solicitacoes/style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+  </head>
+
+  <body>
+    <div class="solicitaes">
+      <div class="body">
+        <div class="app">
+          <div class="container">
+            <%- include('../partials/sidebar') %>
+            <div class="container2">
+              <div class="main-content">
+                <div class="container3">
+                  <div class="link" id="linkContainer">
+                    <img class="icon" alt="" src="/assets/icons/moreL-icon.svg" />
+
+                    <div class="voltar-para-incio">Voltar para Início</div>
+                  </div>
+                </div>
+                <div class="container4">
+                  <div class="paragraph">
+                    <b class="solicitaes-para-anlise">Solicitações para análise</b>
+                  </div>
+                  <div class="paragraph-margin">
+                    <div class="paragraph">
+                      <div class="voltar-para-incio">
+                        Selecione uma solicitação para revisar, aprovar ou
+                        reprovar.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="filterbar">
+                  <div class="container5">
+                    <img class="icon2" alt="" src="/assets/icons/consultar-icon.svg" />
+
+                    <div class="text-input">
+                      <div class="buscar-por-solicitante">
+                        Buscar por solicitante, contrato ou protocolo
+                      </div>
+                    </div>
+                  </div>
+                  <div class="container6">
+                    <div class="paragraph">
+                      <div class="status">Status</div>
+                    </div>
+                    <div class="container7">
+                      <div class="text">
+                        <div class="todos">Todos</div>
+                      </div>
+                      <img class="icon" alt="" src="/assets/icons/more-icon.svg" />
+                    </div>
+                  </div>
+                  <div class="container8">
+                    <div class="paragraph">
+                      <div class="status">Tipo</div>
+                    </div>
+                    <div class="container7">
+                      <div class="text">
+                        <div class="todos">Todos</div>
+                      </div>
+                      <img class="icon" alt="" src="/assets/icons/more-icon.svg" />
+                    </div>
+                  </div>
+                  <div class="container10">
+                    <div class="paragraph">
+                      <div class="status">Período</div>
+                    </div>
+                    <div class="container11">
+                      <img class="icon" alt="" src="/assets/icons/calendar-icon.svg" />
+
+                      <div class="text">
+                        <div class="todos">Últimos 30 dias</div>
+                      </div>
+                      <img class="icon" alt="" src="/assets/icons/more-icon.svg" />
+                    </div>
+                  </div>
+                  <div class="container12">
+                    <div class="paragraph">
+                      <div class="div">.</div>
+                    </div>
+                    <div class="button">
+                      <img class="icon7" alt="" src="/assets/icons/timeline-icon.svg" />
+
+                      <b class="voltar-para-incio">Limpar filtros</b>
+                    </div>
+                  </div>
+                </div>
+                <div class="requeststable">
+                  <div class="container13">
+                    <div class="text4">
+                      <b class="lista-de-solicitaes">LISTA DE SOLICITAÇÕES</b>
+                    </div>
+                    <div class="text5">
+                      <div class="solicitaes2">14 solicitações</div>
+                    </div>
+                  </div>
+                  <div class="container14">
+                    <div class="table-row">
+                      <div class="solicitante">SOLICITANTE</div>
+                      <div class="tipo2">TIPO</div>
+                      <div class="contrato">CONTRATO</div>
+                      <div class="data-da-solicitao">DATA DA SOLICITAÇÃO</div>
+                      <div class="status2">STATUS</div>
+                      <div class="responsvel">RESPONSÁVEL</div>
+                      <div class="ao">AÇÃO</div>
+                    </div>
+                    <div class="table-row2" id="tableRowContainer1">
+                      <div class="joo-silva">João Silva</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Fazenda Santa Clara Ltda
+                      </div>
+                      <div class="div2">28/05/2026 09:15</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row3" id="tableRowContainer2">
+                      <div class="joo-silva">Maria Santos</div>
+                      <div class="alterao-cadastral">Novo cadastro</div>
+                      <div class="fazenda-santa-clara">
+                        Agro Fornecimentos do Cerrado
+                      </div>
+                      <div class="div2">27/05/2026 14:32</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row4" id="tableRowContainer3">
+                      <div class="joo-silva">Pedro Costa</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Cooperativa Vale Verde
+                      </div>
+                      <div class="div2">26/05/2026 11:08</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row5" id="tableRowContainer4">
+                      <div class="joo-silva">Ana Lima</div>
+                      <div class="alterao-cadastral">
+                        Atualização de contato
+                      </div>
+                      <div class="fazenda-santa-clara">
+                        Distribuidora Cerrado Oeste
+                      </div>
+                      <div class="div2">25/05/2026 16:45</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row6" id="tableRowContainer5">
+                      <div class="joo-silva">Carlos Pereira</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Fazenda Boa Esperança
+                      </div>
+                      <div class="div2">24/05/2026 10:27</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row7" id="tableRowContainer6">
+                      <div class="joo-silva">João Silva</div>
+                      <div class="alterao-cadastral">
+                        Atualização de contato
+                      </div>
+                      <div class="fazenda-santa-clara">
+                        Fazenda Santa Clara Ltda
+                      </div>
+                      <div class="div2">23/05/2026 08:50</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row8" id="tableRowContainer7">
+                      <div class="joo-silva">Maria Santos</div>
+                      <div class="alterao-cadastral">Novo cadastro</div>
+                      <div class="fazenda-santa-clara">
+                        Agro Fornecimentos do Cerrado
+                      </div>
+                      <div class="div2">22/05/2026 15:12</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row9" id="tableRowContainer8">
+                      <div class="joo-silva">Pedro Costa</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Cooperativa Vale Verde
+                      </div>
+                      <div class="div2">21/05/2026 09:40</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row10" id="tableRowContainer9">
+                      <div class="joo-silva">Ana Lima</div>
+                      <div class="alterao-cadastral">
+                        Atualização de contato
+                      </div>
+                      <div class="fazenda-santa-clara">
+                        Distribuidora Cerrado Oeste
+                      </div>
+                      <div class="div2">20/05/2026 13:22</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row11" id="tableRowContainer10">
+                      <div class="joo-silva">Carlos Pereira</div>
+                      <div class="alterao-cadastral">Novo cadastro</div>
+                      <div class="fazenda-santa-clara">
+                        Fazenda Boa Esperança
+                      </div>
+                      <div class="div2">19/05/2026 11:55</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row12" id="tableRowContainer11">
+                      <div class="joo-silva">Lucas Almeida</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Grupo Agrícola Planalto
+                      </div>
+                      <div class="div2">18/05/2026 14:10</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row13">
+                      <div class="joo-silva">Fernanda Reis</div>
+                      <div class="alterao-cadastral">Novo cadastro</div>
+                      <div class="fazenda-santa-clara">
+                        Cerealista Central do Brasil
+                      </div>
+                      <div class="div2">17/05/2026 09:30</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row14">
+                      <div class="joo-silva">Roberto Mendes</div>
+                      <div class="alterao-cadastral">
+                        Atualização de contato
+                      </div>
+                      <div class="fazenda-santa-clara">
+                        Cooperativa Agropecuária Sul
+                      </div>
+                      <div class="div2">16/05/2026 16:00</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                    <div class="table-row15">
+                      <div class="joo-silva">Juliana Moraes</div>
+                      <div class="alterao-cadastral">Alteração cadastral</div>
+                      <div class="fazenda-santa-clara">
+                        Fazenda São Benedito
+                      </div>
+                      <div class="div2">15/05/2026 10:45</div>
+                      <div class="statusbadge">
+                        <div class="status">Pendente</div>
+                      </div>
+                      <div class="responsavelcell">
+                        <div class="container15">
+                          <div class="text6">
+                            <b class="ab">AB</b>
+                          </div>
+                        </div>
+                        <div class="text7">
+                          <div class="todos">Ana Beatriz</div>
+                        </div>
+                      </div>
+                      <div class="analisarbutton">
+                        <b class="analisar">Analisar</b>
+                        <img class="icon8" alt="" src="/assets/icons/redirect-icon.svg" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="container29">
+                    <div class="text34">
+                      <div class="mostrando-114-de">
+                        Mostrando 1–14 de 14 solicitações
+                      </div>
+                    </div>
+                    <div class="container30">
+                      <div class="button2">
+                        <img class="icon" alt="" />
+                      </div>
+                      <div class="button3">
+                        <b class="voltar-para-incio">1</b>
+                      </div>
+                      <div class="button2">
+                        <div class="voltar-para-incio">2</div>
+                      </div>
+                      <div class="button2">
+                        <div class="voltar-para-incio">3</div>
+                      </div>
+                      <div class="button2">
+                        <img class="icon" alt="" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="header">
+            <div class="container31">
+              <div class="container32">
+                <b class="ol-ana-beatriz">Olá, Ana Beatriz</b>
+              </div>
+              <div class="container33"></div>
+            </div>
+            <div class="container34">
+              <div class="button7">
+                <img class="icon24" alt="" />
+              </div>
+              <div class="text35">
+                <b class="b2">3</b>
+              </div>
+              <div class="button8">
+                <div class="container35">
+                  <b class="analisar">AB</b>
+                </div>
+                <div class="container36">
+                  <div class="container37">
+                    <div class="ana-beatriz15">Ana Beatriz</div>
+                  </div>
+                  <div class="container38">
+                    <div class="div">Analista Sênior</div>
+                  </div>
+                </div>
+                <img class="icon" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var linkContainer = document.getElementById("linkContainer");
+      if (linkContainer) {
+        linkContainer.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer1 = document.getElementById("tableRowContainer1");
+      if (tableRowContainer1) {
+        tableRowContainer1.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer2 = document.getElementById("tableRowContainer2");
+      if (tableRowContainer2) {
+        tableRowContainer2.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer3 = document.getElementById("tableRowContainer3");
+      if (tableRowContainer3) {
+        tableRowContainer3.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer4 = document.getElementById("tableRowContainer4");
+      if (tableRowContainer4) {
+        tableRowContainer4.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer5 = document.getElementById("tableRowContainer5");
+      if (tableRowContainer5) {
+        tableRowContainer5.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer6 = document.getElementById("tableRowContainer6");
+      if (tableRowContainer6) {
+        tableRowContainer6.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer7 = document.getElementById("tableRowContainer7");
+      if (tableRowContainer7) {
+        tableRowContainer7.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer8 = document.getElementById("tableRowContainer8");
+      if (tableRowContainer8) {
+        tableRowContainer8.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer9 = document.getElementById("tableRowContainer9");
+      if (tableRowContainer9) {
+        tableRowContainer9.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer10 = document.getElementById("tableRowContainer10");
+      if (tableRowContainer10) {
+        tableRowContainer10.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+      var tableRowContainer11 = document.getElementById("tableRowContainer11");
+      if (tableRowContainer11) {
+        tableRowContainer11.addEventListener("click", function(e) {
+          // Add your code here
+        });
+      }
+    </script>
+  </body>
+
+</html>
