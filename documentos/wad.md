@@ -533,54 +533,59 @@
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio do CRM da ATVOS, permitindo rastreabilidade entre requisitos, regras de negócio, entidades, endpoints, testes e funcionalidades do sistema.
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
+&emsp;Nesta revisão, os requisitos funcionais foram atualizados para refletir o estado atual da implementação do MVP. Dessa forma, a coluna de status diferencia funcionalidades implementadas, parcialmente implementadas e pendentes, evitando que itens planejados sejam documentados como concluídos. Essa distinção é importante porque alguns módulos, como autenticação, usuários, parceiros, fornecedores, contratos, interações, auditoria, dashboard, aprovações e parte dos relatórios, já possuem suporte no backend, enquanto outros pontos, como RBAC completo, logout, paginação, ordenação e exportação de relatórios, ainda permanecem como evolução técnica.
 
 <div align="center">
 
 <sub>Tabela 13 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição | Prioridade | Status |
-| ----- | ---------- | ---------- | ------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
-| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
-| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
-| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
-| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
-| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
-| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
-| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
-| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
-| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
-| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
-| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
-| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
-| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
-| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
-| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
-| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
-| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
-| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
-| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
-| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
-| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
+| ID    | Descrição                                                                                                                 | Prioridade | Status       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------ |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                                                                    | Alta       | Implementado |
+| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC).                                   | Alta       | Parcial      |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.                                                              | Alta       | Implementado |
+| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes.                                                    | Alta       | Implementado |
+| RF005 | O sistema deve permitir consulta ou validação dos dados do usuário autenticado.                                           | Média      | Implementado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout).                                                                  | Média      | Pendente     |
+| RF007 | O sistema deve permitir cadastro de parceiros agrícolas.                                                                  | Alta       | Implementado |
+| RF008 | O sistema deve permitir cadastro de fornecedores de cana.                                                                 | Alta       | Implementado |
+| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros.                                                  | Alta       | Implementado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros.                                                 | Média      | Pendente     |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas.                                                    | Alta       | Implementado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores.                                                           | Alta       | Implementado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores.                                                               | Alta       | Implementado |
+| RF014 | O sistema deve permitir exclusão lógica de registros.                                                                     | Média      | Implementado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.                                                       | Alta       | Implementado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados.                                               | Alta       | Implementado |
+| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores.                                                | Alta       | Implementado |
+| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada.                                                    | Média      | Implementado |
+| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros.                                       | Alta       | Implementado |
+| RF020 | O sistema deve registrar eventos relevantes de operações críticas realizadas pelos usuários.                              | Média      | Parcial      |
+| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados.                                  | Média      | Implementado |
+| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais.                 | Alta       | Implementado |
+| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação.                              | Alta       | Implementado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional.                      | Média      | Parcial      |
+| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média      | Implementado |
+| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores ou entidades operacionais.        | Média      | Implementado |
+| RF027 | O sistema deve permitir consulta de contratos por entidade, período e status contratual.                                  | Média      | Implementado |
+| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores.                      | Média      | Parcial      |
+| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação.                       | Alta       | Implementado |
+| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes.                                                | Alta       | Implementado |
+| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação.                                | Média      | Implementado |
+| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema.                         | Média      | Implementado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
+&emsp;A classificação dos status foi definida com base na implementação atual do MVP. O status **Implementado** indica que a funcionalidade possui suporte no backend e pode ser validada por endpoint, teste ou fluxo funcional. O status **Parcial** indica que parte da funcionalidade está presente, mas ainda depende de consolidação técnica, ajuste de cobertura ou ampliação do comportamento esperado. O status **Pendente** indica funcionalidades planejadas que ainda não foram concluídas no estado atual da aplicação.
+
+&emsp;Entre os principais pontos parcialmente implementados ou pendentes, destacam-se o controle completo de autorização por perfil em todas as rotas, o encerramento de sessão por logout, a paginação e ordenação nas listagens e a exportação de relatórios. Esses itens permanecem rastreados no WAD para orientar a evolução técnica das próximas entregas, sem serem apresentados como funcionalidades plenamente concluídas.
+
+&emsp;Dessa forma, a lista de Requisitos Funcionais passa a refletir com maior precisão o estado atual do projeto, mantendo coerência entre requisitos, regras de negócio, endpoints, testes, arquitetura e documentação da WebAPI.
+
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -670,45 +675,59 @@
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-&emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
+&emsp;A matriz de rastreabilidade consolida a relação entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas, os endpoints da WebAPI e o estado atual de implementação no MVP. Essa matriz tem como objetivo garantir coerência entre especificação, código, testes e documentação, evitando que funcionalidades apenas planejadas sejam apresentadas como totalmente implementadas.
+
+&emsp;Nesta revisão, a matriz foi atualizada para refletir o estado atual do backend desenvolvido em Node.js, Express.js e TypeScript, com persistência em PostgreSQL/Supabase. Também foram sinalizados os casos em que a funcionalidade está parcialmente implementada ou pendente, como autorização completa por perfil, logout, paginação/ordenação e exportação de relatórios.
 
 <div align="center">
 
 <sub>Tabela 15 - Matriz de Rastreabilidade RF → RN → Endpoint</sub>
 
-| RF    | RN associadas           | Endpoint                                                          | Método        |
-| ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
-| RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
-| RF002 | RN03                   | `/auth/me`                                                         | GET            |
-| RF003 | RN04                   | `/usuarios`                                                        | POST           |
-| RF004 | RN01, RN05, RN19       | `/usuarios/{id}/aprovacao`                                         | PATCH          |
-| RF005 | RN06, RN24             | `/auth/logout`                                                     | POST           |
-| RF006 | RN06, RN24             | `/auth/logout` ; `/auth/session`                                   | POST ; GET     |
-| RF007 | RN07, RN08             | `/parceiros`                                                       | POST           |
-| RF008 | RN07, RN08             | `/fornecedores`                                                    | POST           |
-| RF009 | RN11, RN15             | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF010 | RN16                   | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF011 | RN15                   | `/parceiros/{id}`                                                  | GET            |
-| RF012 | RN15                   | `/fornecedores/{id}`                                               | GET            |
-| RF013 | RN08, RN13             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | PUT            |
-| RF014 | RN10, RN11             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | DELETE         |
-| RF015 | RN07                   | `/parceiros` ; `/fornecedores`                                     | POST           |
-| RF016 | RN09                   | `/parceiros` ; `/fornecedores`                                     | POST ; PUT     |
-| RF017 | RN12                   | `/interacoes`                                                      | POST           |
-| RF018 | RN12                   | `/interacoes/{entidadeId}/historico`                               | GET            |
-| RF019 | RN13, RN23             | `/auditoria` ; `/auditoria/{entidade}/{id}`                        | GET            |
-| RF020 | RN14                   | `/logs/autenticacao`                                               | GET            |
-| RF021 | RN21                   | `/dashboard/kpis`                                                  | GET            |
-| RF022 | RN17, RN19, RN20       | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
-| RF023 | RN18                   | `/aprovacoes/pendentes`                                            | GET            |
-| RF024 | RN21, RN22             | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET ; POST |
-| RF025 | RN25                   | `/notificacoes`                                                    | POST           |
+| RF    | RN associadas    | Endpoint / rota relacionada                                | Método         | Status               | Observação                                                                                                         |
+| ----- | ---------------- | ---------------------------------------------------------- | -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| RF001 | RN01, RN02       | `/auth/login`                                              | POST           | Implementado         | Autenticação por e-mail e senha, com validação de credenciais.                                                     |
+| RF002 | RN03             | Rotas protegidas da API                                    | —              | Parcial              | A regra de autorização por perfil está modelada, mas o RBAC completo ainda deve ser consolidado em todas as rotas. |
+| RF003 | RN04             | `/usuarios`                                                | POST           | Implementado         | Cadastro de novos usuários internos.                                                                               |
+| RF004 | RN01, RN05, RN19 | `/usuarios/{id}/aprovacao`                                 | PATCH          | Implementado/Parcial | Fluxo de aprovação de usuários existe, mas a restrição por perfil depende da consolidação completa do RBAC.        |
+| RF005 | RN06, RN24       | `/auth/validate`                                           | GET            | Implementado         | Rota utilizada para validação do usuário/token autenticado. Substitui a referência anterior a `/auth/me`.          |
+| RF006 | RN06, RN24       | `/auth/logout`                                             | POST           | Pendente             | Encerramento formal de sessão/logout ainda deve ser consolidado.                                                   |
+| RF007 | RN07, RN08, RN09 | `/parceiros`                                               | POST           | Implementado         | Cadastro de parceiros agrícolas.                                                                                   |
+| RF008 | RN07, RN08, RN09 | `/fornecedores`                                            | POST           | Implementado         | Cadastro de fornecedores de cana-de-açúcar.                                                                        |
+| RF009 | RN11, RN15       | `/parceiros`; `/fornecedores`                              | GET            | Implementado         | Listagem e consulta de parceiros e fornecedores.                                                                   |
+| RF010 | RN16             | `/parceiros`; `/fornecedores`                              | GET            | Pendente/Parcial     | Paginação e ordenação ainda devem ser consolidadas nos endpoints de listagem.                                      |
+| RF011 | RN15             | `/parceiros/{id}`                                          | GET            | Implementado         | Visualização detalhada de parceiro agrícola.                                                                       |
+| RF012 | RN15             | `/fornecedores/{id}`                                       | GET            | Implementado         | Visualização detalhada de fornecedor.                                                                              |
+| RF013 | RN08, RN09, RN13 | `/parceiros/{id}`; `/fornecedores/{id}`                    | PUT/PATCH      | Implementado         | Edição de parceiros e fornecedores, com validações e possibilidade de auditoria/histórico.                         |
+| RF014 | RN10, RN11       | `/parceiros/{id}`; `/fornecedores/{id}`                    | DELETE         | Implementado         | Exclusão lógica por marcação de registro como deletado, preservando histórico.                                     |
+| RF015 | RN07             | `/parceiros`; `/fornecedores`                              | POST           | Implementado         | Bloqueio de duplicidade de CPF/CNPJ em registros ativos.                                                           |
+| RF016 | RN09             | `/parceiros`; `/fornecedores`; `/usuarios`; `/contratos`   | POST/PUT/PATCH | Implementado         | Validação de campos obrigatórios antes da persistência.                                                            |
+| RF017 | RN12             | `/interacoes`                                              | POST           | Implementado         | Registro de interações vinculadas a parceiros ou fornecedores.                                                     |
+| RF018 | RN12             | `/interacoes`; `/interacoes/{entidadeTipo}/{entidadeId}`   | GET            | Implementado         | Consulta do histórico de interações por entidade cadastrada.                                                       |
+| RF019 | RN13, RN23       | `/auditoria`; `/historico-alteracoes`                      | GET            | Implementado         | Consulta de auditoria e histórico de alterações.                                                                   |
+| RF020 | RN14             | `/auditoria`; logs internos do backend                     | GET/Interno    | Parcial              | Operações críticas possuem suporte de auditoria; logs específicos de autenticação podem evoluir.                   |
+| RF021 | RN21             | `/dashboard/kpis`; `/dashboard`                            | GET            | Implementado         | Consulta de indicadores e informações consolidadas para dashboard.                                                 |
+| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/alteracoes`; `/aprovacoes/{id}`           | GET/PATCH      | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
+| RF023 | RN18             | `/aprovacoes/pendentes`; `/alteracoes/pendentes`           | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
+| RF024 | RN21, RN22       | `/relatorios`                                              | GET            | Parcial              | Relatórios filtráveis podem existir, mas exportação PDF/Excel permanece pendente.                                  |
+| RF025 | RN25             | `/notificacoes`                                            | POST/GET       | Parcial              | Notificações ou registros relacionados ao fluxo de aprovação dependem de consolidação funcional.                   |
+| RF026 | —                | `/contratos`                                               | POST           | Implementado         | Cadastro e gerenciamento de contratos.                                                                             |
+| RF027 | —                | `/contratos`; `/contratos/{id}`                            | GET            | Implementado         | Consulta de contratos por entidade, período ou status, conforme filtros disponíveis.                               |
+| RF028 | RN21             | `/dashboard/kpis`; campos de desempenho em `/fornecedores` | GET            | Parcial              | Indicadores/metas aparecem associados ao fornecedor e ao dashboard; cadastro isolado de metas pode evoluir.        |
+| RF029 | RN17             | `/alteracoes`; `/aprovacoes`                               | POST           | Implementado         | Abertura de solicitação/alteração para registros críticos.                                                         |
+| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}/aprovar`; `/aprovacoes/{id}/reprovar`    | PATCH          | Implementado         | Aprovação ou reprovação de solicitações pendentes.                                                                 |
+| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PATCH          | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
+| RF032 | RN19, RN23       | `/aprovacoes`; `/alteracoes`; `/historico-alteracoes`      | GET            | Implementado         | Consulta do histórico de solicitações, decisões e alterações registradas.                                          |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;Observações importantes sobre a matriz: (1) Cada RF possui ao menos uma RN associada, garantindo que todas as funcionalidades sejam reguladas por regras de negócio explícitas. (2) Cada endpoint implementa um ou mais RFs, permitindo reutilização de rotas em operações CRUD (Create, Read, Update, Delete). (3) Métodos HTTP foram padronizados conforme convenção RESTful (POST para criação, GET para leitura, PUT/PATCH para atualização, DELETE para exclusão). (4) Esta matriz será validada durante a Sprint 3 quando a implementação dos endpoints iniciar, e mantida atualizada conforme novos RFs ou endpoints forem adicionados nas sprints subsequentes.
+&emsp;A matriz foi ajustada para diferenciar endpoints implementados, parcialmente implementados e pendentes. Essa distinção é necessária porque a aplicação já possui suporte para autenticação, usuários, parceiros, fornecedores, contratos, interações, auditoria, dashboard e aprovações, mas ainda apresenta pontos de evolução relacionados a RBAC completo, logout, paginação, ordenação e exportação de relatórios.
+
+&emsp;A referência anterior ao endpoint `/auth/me` foi substituída por `/auth/validate`, pois essa rota corresponde ao fluxo real de validação de autenticação documentado no estado atual do backend. Da mesma forma, endpoints como `/auth/logout`, exportação de relatórios em PDF/Excel e paginação/ordenação foram mantidos na matriz apenas como itens pendentes ou parciais, evitando apresentá-los como funcionalidades plenamente concluídas.
+
+&emsp;Com essa atualização, a matriz passa a refletir melhor a relação entre requisitos, regras de negócio, endpoints e implementação real. Assim, ela funciona como instrumento de rastreabilidade técnica e também como guia para as próximas evoluções do MVP.
+
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -1211,117 +1230,147 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 &emsp;O principal fator para essa decisão foi a existência de cenários híbridos, nos quais uma mesma entidade pode atuar simultaneamente como fornecedora e parceira comercial. Para representar corretamente essa situação, optou-se pela criação explícita da classe `FornecedorParceiro`.
 
 &emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
+
 &emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-&emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
-&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas tracejadas e chamadas assíncronas para registro de logs.
-&emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
-&emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
+&emsp;Esta seção apresenta os diagramas de sequência UML utilizados para representar fluxos prioritários do sistema desenvolvido para a ATVOS. Os diagramas evidenciam a interação entre usuário, Controller, Service, Repository e Banco de Dados, refletindo a arquitetura em camadas adotada no backend da aplicação.
 
-<div align="center"> <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagrama.umllogin.png"> <sub>Fonte: Elaboração própria (2026).</sub> </div>
+&emsp;A modelagem considera os principais fluxos do MVP: autenticação de usuário, cadastro de fornecedor, atualização de registro operacional, consulta de fornecedores, aprovação ou reprovação de solicitações, visualização de dashboard e gerenciamento de contratos. Esses fluxos foram selecionados por representarem operações centrais da aplicação e por envolverem validações, persistência, tratamento de erros e rastreabilidade.
 
-&emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
-&emsp;O Service realiza a validação inicial dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam válidos, o Service consulta o Repository para recuperar as informações do usuário no banco de dados.
-&emsp;Se o usuário não for encontrado ou as credenciais estiverem incorretas, o sistema retorna erro de autenticação (401 Unauthorized). Caso as credenciais sejam válidas, o Service gera um token de autenticação (como JWT) e retorna ao Controller.
-&emsp;O Controller, por sua vez, responde ao usuário com status 200 OK, incluindo o token de acesso, que será utilizado nas requisições subsequentes para controle de autorização.
-&emsp;De forma paralela, é realizada uma chamada assíncrona para o sistema de logs, registrando a tentativa de autenticação (sucesso ou falha), garantindo rastreabilidade e apoio a auditorias de segurança sem impactar o desempenho da aplicação.
-O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle de acesso por meio de validação de credenciais e emissão de token seguro, além de contribuir para o RNF-CONF-01 (confiabilidade) com o registro auditável das tentativas de login.
+&emsp;Os diagramas utilizam linhas de vida verticais para representar os participantes do processo, mensagens síncronas para chamadas entre camadas, retornos para indicar respostas e blocos alternativos para representar cenários de erro, como falhas de validação, ausência de registro, conflito de estado e falhas internas. Quando aplicável, também são representadas chamadas assíncronas para auditoria ou registro de operações, sem bloqueio da resposta principal ao usuário.
+
+&emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. Assim, a autorização por perfil é tratada como validação prevista ou parcial quando aplicável, uma vez que o controle completo de RBAC ainda depende de consolidação em todas as rotas protegidas. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br>
+  <img src="../documentos/assets/diagrama.umllogin.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;O diagrama de login representa o fluxo de autenticação de usuário no sistema. O processo inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pelo Controller, que encaminha os dados ao Service responsável pela autenticação.
+
+&emsp;O Service valida inicialmente a presença dos campos obrigatórios. Caso existam inconsistências, o fluxo alternativo retorna erro de validação (`400 Bad Request`). Quando os dados estão completos, o Service aciona o Repository para buscar o usuário correspondente no banco de dados. Se o usuário não for encontrado, estiver inativo, pendente ou possuir credenciais inválidas, o sistema retorna erro de autenticação (`401 Unauthorized`).
+
+&emsp;Quando as credenciais são válidas, o Service realiza a comparação segura da senha informada com o hash armazenado, gera o token de autenticação e retorna o resultado ao Controller. Em seguida, o Controller responde ao usuário com sucesso (`200 OK`), disponibilizando as informações necessárias para as próximas requisições autenticadas.
+
+&emsp;Esse fluxo contribui para o RNF-SEG-01, pois protege o acesso por autenticação, hash de senha e token. Também contribui para o RNF-CONF-01, uma vez que falhas e respostas são tratadas de forma controlada, evitando exposição indevida de dados internos.
 
 ---
 
 <div align="center">
   <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
   <img src="../documentos/assets/diagrama.umlcadastro.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama apresenta o fluxo de cadastro de fornecedor. O processo inicia com o envio de dados pelo usuário ao Controller, que repassa a requisição ao Service.
-&emsp;O Service realiza a validação dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam corretos, o fluxo segue para o Repository, que realiza a persistência no banco de dados.
-&emsp;Após a confirmação da operação, a resposta retorna ao usuário com status 201 Created. De forma paralela, um log é registrado de forma assíncrona para o SistemaLog, garantindo rastreabilidade das operações.
+
+&emsp;O diagrama de cadastro de fornecedor representa o fluxo de criação de um novo registro operacional no sistema. O processo inicia quando o usuário envia os dados do fornecedor ao Controller, que repassa a requisição ao Service responsável pela regra de negócio.
+
+&emsp;O Service realiza validações de campos obrigatórios, consistência dos dados e verificação de duplicidade de CPF/CNPJ, quando aplicável. Caso os dados estejam incompletos ou inválidos, o sistema retorna erro de validação (`400 Bad Request`). Caso exista conflito com um registro ativo já persistido, o fluxo alternativo retorna erro de conflito (`409 Conflict`).
+
+&emsp;Quando os dados são considerados válidos, o Service encaminha a operação ao Repository, que realiza a persistência no banco de dados PostgreSQL/Supabase. Após a confirmação da criação do registro, o resultado retorna ao Service e ao Controller, que responde ao usuário com sucesso (`201 Created`).
+
+&emsp;Esse fluxo evidencia a separação de responsabilidades entre validação de entrada, regra de negócio e persistência. Além disso, reforça a rastreabilidade do cadastro, pois operações críticas podem ser registradas em auditoria ou histórico conforme a necessidade da aplicação.
 
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub><br>
   <img src="../documentos/assets/diagrama.uml.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de atualização de dados de produção. Inicialmente, o usuário envia uma requisição ao Controller, que a encaminha ao Service. O sistema verifica a autorização do usuário antes de qualquer processamento.
-&emsp;Caso o usuário não possua permissão, o fluxo é interrompido com retorno de erro (403 Forbidden). Caso esteja autorizado, os dados são validados e enviados ao Repository, responsável pela comunicação com o banco de dados.
-&emsp;Após a atualização, o Repository retorna o resultado ao Service, que o encaminha ao Controller, responsável por responder ao usuário com status 200 OK. Em paralelo, é realizada uma chamada assíncrona para registro de log, garantindo auditabilidade sem impactar o tempo de resposta.
+
+&emsp;O diagrama de atualização de registro operacional representa o fluxo de alteração de dados de parceiros, fornecedores ou registros relacionados ao domínio da aplicação. O processo inicia quando o usuário envia uma requisição de atualização ao Controller, informando o identificador do registro e os campos que deseja alterar.
+
+&emsp;O Controller encaminha a requisição ao Service, que realiza validações de existência, consistência e integridade dos dados. Caso o registro não exista, o sistema retorna erro (`404 Not Found`). Caso os dados sejam inválidos, o fluxo alternativo retorna erro de validação (`400 Bad Request`).
+
+&emsp;Quando a alteração envolve informações críticas, o Service pode encaminhar a operação para o fluxo de alteração/aprovação, em vez de aplicar a mudança diretamente no registro final. Nesse caso, a alteração fica registrada como solicitação pendente, aguardando decisão posterior. Quando a alteração pode ser aplicada diretamente, o Service aciona o Repository, que atualiza os dados no banco.
+
+&emsp;Após a atualização ou abertura da solicitação, o sistema retorna sucesso ao usuário (`200 OK` ou `201 Created`, conforme o fluxo). De forma complementar, a operação pode gerar registro em auditoria ou histórico de alterações, preservando rastreabilidade sobre o que foi alterado, por quem e em qual momento.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
   <img src="../documentos/assets/diagrama.umlconsulta.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de consulta de fornecedores. O processo inicia com uma requisição do usuário ao Controller, que encaminha a solicitação ao Service. O Service delega ao Repository a recuperação dos dados no banco.
-&emsp;O fluxo principal retorna a lista de fornecedores com status 200 OK. O diagrama contempla ainda dois cenários alternativos: erro de acesso ao banco (500 Internal Server Error) e ausência de registros (204 No Content).
-&emsp;Após a obtenção do resultado, o Repository retorna os dados ao Service, que os encaminha ao Controller, responsável por responder ao usuário. De forma paralela, é realizada uma chamada assíncrona para o sistema de monitoramento, permitindo o acompanhamento das consultas sem impactar o desempenho da aplicação.
+
+&emsp;O diagrama de consulta de fornecedores representa o fluxo de leitura dos registros cadastrados no sistema. O processo inicia quando o usuário solicita uma listagem ou consulta ao Controller. A requisição pode conter filtros, busca textual ou parâmetros relacionados aos dados operacionais disponíveis.
+
+&emsp;O Controller encaminha a solicitação ao Service, que organiza os critérios de busca e repassa a consulta ao Repository. O Repository é responsável por acessar o banco de dados e recuperar apenas os registros válidos, considerando regras como exclusão lógica e filtros definidos pelo usuário.
+
+&emsp;No fluxo principal, o banco retorna os dados encontrados ao Repository, que os encaminha ao Service. O Service organiza a resposta e a envia ao Controller, que retorna sucesso ao usuário (`200 OK`). Quando não houver registros compatíveis com os filtros, o sistema pode retornar uma lista vazia ou resposta equivalente, sem caracterizar falha da aplicação.
+
+&emsp; diagrama também considera cenários de erro, como falha de comunicação com o banco ou erro interno de processamento, que resultam em resposta `500 Internal Server Error`. Esse fluxo contribui para os requisitos de desempenho e confiabilidade, pois concentra a lógica de consulta no Service e a comunicação com o banco no Repository.
 
 ---
 
 <div align="center">
-    <sub>Imagem 19 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
-        <img src="../documentos/assets/diagrama.umlsolicitacao.png">
-    <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub><br>
+  <img src="../documentos/assets/diagrama.umlsolicitacao.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa os fluxos de aprovação ou reprovação de solicitações pendentes de alterações de informações, o fluxo é composto de três operações distintas que podem ocorrer no decorrer da ação. Na primeira operação, o usuário envia uma requisição ao controller, que logo requisita ao Service uma listagem das solicitações baseada nos critérios especificados. O Service então analisará se o usuário possui a permissão de lidar com solicitações, sendo no caso contrário retornado um erro 403: Forbidden, indicando que ele não pode realizar tal ação.  O Repository buscará as solicitações pendentes que se encaixam no filtro especificado, logo em seguida requisitará ao banco de dados que selecione todas as solicitações com status “pendente”. O banco retornará o que foi selecionado e a listagem estará disponível ao usuário, terminando o processo um código 200 OK, indicando que não houveram falhas. 
-&emsp;A segunda operação permite uma análise mais detalhada de uma solicitação específica. De início, o usuário envia ao Controller uma requisição de uma solicitação, porém agora especificando seu ID, a mesma validação de permissão será realizada, retornando o código 403 no caso de inibição. Em seguida, o Repository recebe a requisição de buscar a solicitação pelo ID especificado, requerendo ao banco de dados uma seleção de todas as solicitações em que o ID corresponde ao especificado na busca. Ele retornará tal solicitação e o Service lidará com uma possível ausência dela, que se comprovada retorna o erro 404 que indica justamente isto. Caso contrário, a solicitação será detalhadamente exibida ao usuário com retorno 200, sem erros.
-&emsp;A terceira operação é a própria decisão de fato. O usuário envia ao Service a solicitação com seu ID, sua decisão e sua justificativa. O service realiza a mesma validação de permissões já realizada em outras operações e retorna o código 403 caso o usuário não possua a permissão correta para a ação. Manda uma requisição ao Repository para buscar a requisição, que ordena o banco de dados à selecionar todas as que condizem com o ID especificado. Ele retornará os dados da solicitação e o Repository a solicitação em si. A verificação do status da solicitação será realizada pelo Service, que retorna um código 409: Conflict no caso de se ela já tiver sido resolvida por outra pessoa. No caso de aprovação, aplicará as alterações diretamente na tabela de fornecedores ou de parceiros. Caso contrário aplicará a decisão com sua respectiva justificativa na tabela de solicitações, sendo nenhum dado além destes alterado no banco. Em ambos os casos o status da solicitação é alterado para o resultado da decisão, registrando também um log assíncrono que não bloqueia a resposta do usuário por ser paralelo, retornando um código 200 OK.     
+
+&emsp;O diagrama de aprovação ou reprovação de solicitações representa o fluxo de decisão sobre alterações críticas realizadas no sistema. Esse fluxo envolve a consulta de solicitações pendentes, a visualização detalhada de uma solicitação e a decisão de aprovação ou reprovação.
+
+&emsp;Na primeira etapa, o usuário solicita ao Controller a listagem de solicitações pendentes. O Controller encaminha a requisição ao Service, que valida os critérios da consulta e aciona o Repository para recuperar as solicitações armazenadas no banco de dados. No fluxo principal, as solicitações são retornadas ao usuário com sucesso (`200 OK`).
+
+&emsp;Na segunda etapa, o usuário solicita a visualização detalhada de uma solicitação específica. O Service verifica a existência do registro por meio do Repository. Caso a solicitação não exista, o sistema retorna erro (`404 Not Found`). Caso exista, os dados da solicitação são retornados para análise do usuário.
+
+&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente.
+
+&emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é uma regra prevista para esse fluxo, mas deve ser tratada como ponto de consolidação técnica enquanto o RBAC não estiver plenamente aplicado em todas as rotas.
 
 ---
+
 <div align="center">
-    <sub>Imagem 20 - Diagrama de Sequência UML - Vizualizar Dashboard e KPIs</sub><br>
-        <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
-    <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub><br>
+  <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;O fluxo consiste de cinco camadas: Controller, Service, Repository, Banco e SistemaLog. De início, o usuário envia uma requisição GET ao controller, com o endpoint `/dashboard/apis`, o controller irá enviar uma requisição ao service para obter os KPIs do dashboard de acordo com os filtros especificados, o service irá realizar uma validação das permissões do usuário, que no caso de ausência das permissões adequadas irá retornar um `ForbiddenError` ao controller, que retornará um erro `403: Forbidden`. No caso canônico o service requisitará uma busca dos KPIs com os filtros especificados ao Repository, que enviará uma requisição ao banco para selecionar todos os parceiros/fornecedores que estão ativos e não excluidos. O banco retornará os dados brutos dos KPIs, assim como o repository, sendo o Service o responsável pelos cálculos. No caso de erro de processamento, o Service retornará um InternalError e o controller, um 500: Internal Server Error. Caso contrário, os KPIs serão sucetivamente retornados ao usuário com um código 200 OK. O acesso será logado em todas as ocasiões.
+
+&emsp;O diagrama de visualização do dashboard representa o fluxo de recuperação e consolidação de indicadores operacionais do sistema. O processo inicia quando o usuário solicita os KPIs ao Controller, por meio da rota de dashboard correspondente, como `/dashboard/kpis`.
+
+&emsp;O Controller encaminha a requisição ao Service, responsável por coordenar a consulta e o cálculo dos indicadores. O Service solicita ao Repository os dados necessários, como informações de parceiros, fornecedores, contratos, interações ou registros operacionais relevantes. O Repository realiza a consulta no banco de dados, considerando apenas registros válidos e não excluídos logicamente.
+
+&emsp;Após receber os dados brutos, o Service realiza a consolidação e o cálculo dos indicadores. Caso ocorra erro de processamento ou falha de consulta, o fluxo alternativo retorna erro interno (`500 Internal Server Error`). Caso o processamento seja concluído corretamente, os KPIs são retornados ao Controller, que responde ao usuário com sucesso (`200 OK`).
+
+&emsp;Esse fluxo reforça a centralização da lógica analítica na camada Service e o desacoplamento entre cálculo de indicadores e persistência de dados. Também contribui para os requisitos de desempenho, confiabilidade e rastreabilidade, uma vez que consultas relevantes podem ser monitoradas ou registradas sem impactar o fluxo principal da resposta.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub><br>
   <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de visualização do dashboard e dos indicadores de desempenho (KPIs) do sistema. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, demonstrando o processo de recuperação, consolidação e apresentação das informações analíticas ao usuário.
 
-&emsp;O fluxo inicia quando o usuário solicita a visualização do dashboard ao Controller, responsável por encaminhar a requisição ao Service da funcionalidade. Antes do processamento dos dados, o Service realiza a validação das permissões do usuário, garantindo que apenas usuários autorizados possam acessar informações estratégicas do sistema. Caso a validação falhe, o fluxo alternativo retorna erro de acesso (`403 Forbidden`).
+&emsp;O diagrama de gerenciamento de contratos representa os fluxos relacionados à consulta, cadastro, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem evidencia a interação entre Controller, Service, Repository e Banco de Dados, mantendo a separação de responsabilidades adotada na arquitetura do backend.
 
-&emsp;Após a validação, o Service solicita ao Repository a recuperação dos dados operacionais necessários para composição dos indicadores. O Repository realiza a comunicação com o banco de dados e retorna as informações ao Service, responsável pela consolidação, processamento e cálculo dos KPIs apresentados no dashboard.
+&emsp;No fluxo de consulta, o usuário solicita a visualização de contratos ao Controller. A requisição é encaminhada ao Service, que aciona o Repository para recuperar as informações no banco. Caso o contrato não seja encontrado, o fluxo alternativo retorna erro (`404 Not Found`). Caso exista, os dados são retornados ao usuário com sucesso (`200 OK`).
 
-&emsp;O diagrama contempla ainda cenários alternativos relacionados a falhas de processamento ou indisponibilidade de dados. Nessas situações, o sistema retorna erro interno (`500 Internal Server Error`), preservando a integridade das operações e evitando exposição de informações inconsistentes ao usuário.
+&emsp;No fluxo de cadastro, o usuário envia os dados do contrato ao Controller. O Service realiza validações de consistência, obrigatoriedade de campos e vínculo com a entidade correspondente. Se houver inconsistências, o sistema retorna erro de validação (`400 Bad Request`). Quando os dados são válidos, o Repository persiste o contrato no banco de dados e o Controller retorna sucesso (`201 Created`).
 
-&emsp;Concluído o processamento, os indicadores calculados são encaminhados ao Controller, que retorna a resposta ao usuário com sucesso (`200 OK`). Paralelamente, o sistema registra de forma assíncrona informações de monitoramento e auditoria, permitindo rastreabilidade das consultas realizadas sem impactar o desempenho da aplicação.
+&emsp;No fluxo de atualização, o usuário solicita a alteração de informações de um contrato existente. O Service verifica a existência do contrato e valida os dados recebidos antes de acionar o Repository. Caso o contrato não exista, o sistema retorna erro (`404 Not Found`). Caso os dados sejam inválidos, retorna erro de validação (`400 Bad Request`). Com as validações concluídas, as alterações são persistidas e a operação retorna sucesso (`200 OK`).
 
-&emsp;O fluxo reforça os requisitos não funcionais relacionados à segurança, confiabilidade e desempenho do sistema, além de evidenciar a centralização da lógica analítica na camada Service e o desacoplamento entre processamento de indicadores e persistência de dados.
+&emsp;No fluxo de exclusão lógica, o Service verifica a existência do contrato e atualiza seu estado lógico sem removê-lo fisicamente do banco de dados. Essa decisão preserva a rastreabilidade histórica e mantém coerência com o padrão de soft delete adotado em outros registros do sistema.
+
+&emsp;De forma complementar, operações críticas podem gerar registros de auditoria ou histórico de alteração. Esse fluxo contribui para os requisitos de confiabilidade, integridade e rastreabilidade, além de reforçar o desacoplamento entre regras de negócio e persistência.
 
 ---
 
-<div align="center">
-  <sub>Imagem 21 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
-</div>
-&emsp;Este diagrama representa os fluxos relacionados ao gerenciamento de contratos no sistema, contemplando operações de consulta, cadastro, atualização e exclusão lógica de contratos vinculados a fornecedores. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, reforçando a separação de responsabilidades adotada pela arquitetura da aplicação.
+ &emsp;Os diagramas apresentados demonstram como os principais processos do sistema são executados entre as camadas da aplicação, evidenciando a separação de responsabilidades entre Controller, Service, Repository e Banco de Dados. Essa organização favorece a manutenção do backend, concentra regras de negócio na camada Service e mantém a persistência isolada na camada Repository.
 
-&emsp;O fluxo de consulta inicia quando o usuário solicita a visualização de um contrato específico ao Controller. A requisição é encaminhada ao Service, responsável por coordenar a operação e solicitar ao Repository a recuperação das informações armazenadas no banco de dados. Caso o contrato não seja encontrado, o fluxo alternativo retorna erro (404 Not Found). Caso exista, os dados são retornados ao usuário com sucesso (200 OK).
-
-&emsp;No processo de cadastro, o usuário envia ao sistema as informações necessárias para criação de um novo contrato. O Controller encaminha os dados ao Service, que realiza as validações de consistência e integridade antes de prosseguir com a persistência. Em caso de inconsistências nos dados informados, o sistema retorna erro de validação (400 Bad Request). Quando os dados são considerados válidos, o Repository realiza a persistência das informações no banco de dados, retornando sucesso ao usuário (201 Created).
-
-&emsp;O diagrama contempla também o fluxo de atualização de contratos. Nesse cenário, o usuário solicita a alteração das informações de um contrato existente. O Service realiza a validação dos dados recebidos e verifica a existência do contrato antes de coordenar a atualização das informações persistidas. Caso o contrato não exista, o sistema retorna erro (404 Not Found). Caso os dados sejam inválidos, o fluxo alternativo retorna erro de validação (400 Bad Request). Quando todas as verificações são concluídas com sucesso, as alterações são persistidas e a operação é concluída com retorno (200 OK).
-
-&emsp;Por fim, o fluxo de exclusão lógica permite desativar contratos sem remoção física dos registros armazenados, preservando a rastreabilidade histórica das informações. Após a solicitação do usuário, o Service verifica a existência do contrato e coordena a atualização de seu estado lógico no sistema. Caso o contrato não seja localizado, o sistema retorna erro (404 Not Found). Em caso de sucesso, a operação é concluída com retorno (200 OK).
-
-&emsp;De forma assíncrona, todas as operações realizam registros de auditoria e monitoramento no sistema de logs, garantindo rastreabilidade das alterações sem impactar diretamente o desempenho da aplicação. O fluxo contribui para requisitos não funcionais relacionados à confiabilidade, integridade e segurança das informações, além de reforçar o desacoplamento entre regras de negócio e mecanismos de persistência de dados.
-
----
-
-&emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
+ &emsp;Além disso, os fluxos modelados reforçam aspectos essenciais do MVP, como autenticação, validação de dados, persistência, tratamento de erros, auditoria e rastreabilidade das operações. Dessa forma, os diagramas de sequência contribuem para documentar o comportamento esperado da aplicação e apoiar a evolução incremental dos módulos implementados.
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
