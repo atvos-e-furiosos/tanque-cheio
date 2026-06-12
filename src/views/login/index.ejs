@@ -1,67 +1,84 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-    <title>Login</title>
-    <link rel="stylesheet" href="/css/login/global.css" />
-    <link rel="stylesheet" href="/css/login/styleguide.css" />
-    <link rel="stylesheet" href="/css/login/style.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <title>Login - Atvos</title>
+  <link rel="stylesheet" href="/css/login/global.css" />
+  <link rel="stylesheet" href="/css/login/styleguide.css" />
+  <link rel="stylesheet" href="/css/login/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 </head>
 
-  <body>
-    <main class="login">
-      <section class="login-card" aria-labelledby="login-title">
-        <div class="atvos-brand">
-          <img class="logonegativo-alta" src="/assets/atvos-logo.png" alt="AtvosLogo" />
+<body>
+  <main class="login">
+    <section class="login-card">
+      <div class="atvos-brand">
+        <img class="logonegativo-alta" src="/assets/atvos-logo.png" alt="Atvos" />
+      </div>
+
+      <div class="login-header">
+        <div class="login-title-wrapper">
+          <h1 class="login-title">Entrar na plataforma</h1>
         </div>
-        <header class="login-header">
-          <div class="login-title-wrapper">
-            <h1 class="login-title" id="login-title">Bem-vindo(a)!</h1>
+        <div class="login-subtitle-wrapper">
+          <p class="login-subtitle">Acesse com seu e-mail e senha cadastrados</p>
+        </div>
+      </div>
+
+      <% if (error) { %>
+        <div class="login-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="post">
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <div class="email-input-group">
+            <input
+              id="email"
+              class="form-input"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="email@empresa.com"
+              value="<%= email || '' %>"
+              required
+            />
           </div>
-          <div class="login-subtitle-wrapper">
-            <p class="login-subtitle">Faça login para acessar o sistema</p>
-          </div>
-        </header>
-        <form action="#" method="post" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="email">E-mail</label>
-            <div class="email-input-group">
-              <input id="email" name="email" type="email" class="form-input" placeholder="Digite seu e-mail" autocomplete="email" inputmode="email" aria-label="Digite seu e-mail" />
-            </div>
-            <div class="text" aria-hidden="true">
-              <div class="icon">
-                <img class="vector" src="/assets/icons/email-icon.svg" alt="" />
-              </div>
+          <div class="text">
+            <div class="icon">
+              <img class="vector" src="/assets/icons/email-icon.svg" alt="" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="password">Senha</label>
-            <div class="password-input-group">
-              <input id="password" name="password" type="password" class="form-input" placeholder="Digite sua senha" autocomplete="current-password" aria-label="Digite sua senha" />
-            </div>
-            <div class="text" aria-hidden="true">
-              <div class="icon">
-                <img class="vector-3" src="/assets/icons/senha-icon.svg" alt="" />
-              </div>
-            </div>
-            <button class="button" type="button" aria-label="Mostrar senha">
-              <span class="icon" aria-hidden="true">
-                <img class="vector-4" src="/assets/icons/mostrar-icon.svg" alt="" />
-              </span>
-            </button>
-            <a class="forgot-password-link" href="#" aria-label="Esqueci minha senha">
-              <span class="forgot-password-text">Esqueci minha senha</span>
-            </a>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="senha">Senha</label>
+          <div class="password-input-group">
+            <input
+              id="senha"
+              class="form-input"
+              name="senha"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+              required
+            />
           </div>
-          <button class="submit-button-wrapper" type="submit">
-            <span class="submit-button-text">Entrar</span>
-          </button>
-        </form>
-      </section>
-    </main>
-  </body>
+          <div class="text">
+            <div class="icon">
+              <img class="vector-2" src="/assets/icons/senha-icon.svg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <button class="submit-button-wrapper" type="submit">
+          <span class="submit-button-text">Entrar</span>
+        </button>
+      </form>
+    </section>
+  </main>
+</body>
 
 </html>

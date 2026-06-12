@@ -5,6 +5,7 @@ const config: Config = {
   testEnvironment: 'node',
   testMatch: ['**/__tests__/**/*.spec.ts', '**/tests/**/*.spec.ts', '**/tests/**/*.test.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
+  modulePathIgnorePatterns: ['<rootDir>/src/package.json'],
   collectCoverageFrom: ['src/**/*.ts', '!**/*.spec.ts', '!**/*.test.ts', '!**/node_modules/**'],
   transform: {
     '^.+\\.tsx?$': [
@@ -22,6 +23,12 @@ const config: Config = {
   verbose: true,
   forceExit: true,
   clearMocks: true,
+  coverageThreshold: {
+    global: {
+      branches: 70,
+      lines: 80,
+    },
+  },
 };
 
 export default config;

@@ -1,34 +1,27 @@
-<header class="hd-header">
-  <div class="hd-greeting">
-    <div class="hd-greeting__name-row">
-      <div class="hd-greeting__name">Olá, Ana Beatriz</div>
-    </div>
-    <div class="hd-greeting__sub"></div>
-  </div>
-  <div class="hd-actions">
-    <div class="hd-notif-btn">
-      <div class="hd-notif-btn__icon">
-        <img class="hd-notif-btn__icon-img" src="/assets/icons/notificacao-icon.svg" />
-      </div>
-    </div>
-    <div class="hd-notif-badge">
-      <div class="hd-notif-badge__count">3</div>
-    </div>
-    <div class="hd-user-btn">
-      <div class="hd-user-btn__avatar">
-        <div class="hd-user-btn__initials">AB</div>
-      </div>
-      <div class="hd-user-btn__info">
-        <div class="hd-user-btn__name-row">
-          <div class="hd-user-btn__name">Ana Beatriz</div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= typeof title !== 'undefined' ? `${title} - Atvos` : 'Atvos' %></title>
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <nav class="nav" aria-label="Navegacao principal">
+        <a class="brand" href="/inicio">Atvos | Gestão</a>
+        <div class="nav-links">
+          <a href="/inicio">Início</a>
+          <a href="/novo-cadastro">Novo cadastro</a>
+          <a href="/consulta">Consulta</a>
+          <a href="/contratos">Contratos</a>
         </div>
-        <div class="hd-user-btn__role-row">
-          <div class="hd-user-btn__role">Analista Sênior</div>
-        </div>
-      </div>
-      <div class="hd-user-btn__more">
-        <img class="hd-user-btn__more-icon" src="/assets/icons/more-icon.svg" />
-      </div>
-    </div>
-  </div>
-</header>
+        <% if (typeof usuario !== 'undefined' && usuario) { %>
+          <form action="/logout" method="post">
+            <button class="button button-secondary" type="submit">Sair</button>
+          </form>
+        <% } %>
+      </nav>
+    </header>
