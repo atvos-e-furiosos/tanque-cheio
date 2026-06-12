@@ -29,6 +29,8 @@ type EntidadeView = Record<string, unknown> & {
   tipoCadastro?: EntidadeTipo;
 };
 
+type CadastroTipo = EntidadeTipo | 'ambos';
+
 function wantsHtml(req: Request): boolean {
   return req.accepts(['html', 'json']) === 'html';
 }
@@ -80,6 +82,11 @@ function requireUsuario(req: Request, res: Response): UsuarioSessao | null {
 
 function asTipo(value: unknown): EntidadeTipo {
   return value === 'fornecedores' ? 'fornecedores' : 'parceiro';
+}
+
+function asCadastroTipo(value: unknown): CadastroTipo {
+  if (value === 'ambos') return 'ambos';
+  return asTipo(value);
 }
 
 function sanitizeText(value: unknown): string | undefined {
@@ -254,12 +261,13 @@ export const WebController = {
     const usuario = requireUsuario(req, res);
     if (!usuario) return;
 
-    const tipo = asTipo(req.body.tipo);
+    const tipo = asCadastroTipo(req.body.tipo);
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      await EntidadeService.cadastrar(tipo, payload);
-      res.redirect(`/consulta?tipo=${tipo}&success=cadastrado`);
+      const tipos: EntidadeTipo[] = tipo === 'ambos' ? ['parceiro', 'fornecedores'] : [tipo];
+      await Promise.all(tipos.map((tipoCadastro) => EntidadeService.cadastrar(tipoCadastro, payload)));
+      res.redirect(`/consulta?tipo=${tipo === 'ambos' ? 'todos' : tipo}&success=cadastrado`);
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
         usuario,
