@@ -24,13 +24,6 @@ router.get('/inicio', (req, res) => {
 router.get('/notificacoes', (req, res) => {
     res.render('notificacoes');
 });
-router.get('/consulta', (req, res) => {
-    res.render('consulta/index', {
-        tipo: 'todos',
-        entidades: [],
-        formatDate: (date: string | Date) => new Date(date).toLocaleDateString('pt-BR')
-    });
-});
 
 router.get('/novo-cadastro', (req, res) => {
     res.render('novo-cadastro');
