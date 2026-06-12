@@ -645,7 +645,8 @@
 }
 .text7 {
   	height: 19.5px;
-  	width: 129.5px;
+  	width: auto;
+  	white-space: nowrap;
   	position: relative;
 }
 .container33 {
