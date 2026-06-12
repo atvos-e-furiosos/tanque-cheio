@@ -11,22 +11,205 @@
 </head>
 <body>
   <div class="consulta">
-    <%- include('../partials/sidebar') %>
-    <%- include('../partials/header') %>
+    <div class="body">
+      <div class="app">
+        <%- include('../partials/sidebar') %>
+          <div class="div">
+            <div class="button">
+              <div class="icon">
+                <img class="vector" src="/assets/icons/moreL-icon.svg" />
+              </div>
+              <div class="text-wrapper">Voltar para Início</div>
+            </div>
+            <div class="container">
+              <div class="container-2">
+                <div class="heading">
+                  <div class="text-wrapper-2">Parceiros e Fornecedores</div>
+                </div>
+                <div class="div-wrapper">
+                  <p class="consulte-filtre-e">
+                    Busque e realizelize ações nos cadastros existentes de
+                    parceiros e fornecedores
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="container-3">
+              <div class="container-4">
+                <div class="text-wrapper-3">Voltar para Início</div>
+                <form class="container-5" action="/consulta" method="GET" id="searchForm">
+                  <div class="icon-2">
+                    <img class="img" src="/assets/icons/consultar-icon.svg" />
+                  </div>
+                  <div class="text-input" style="width: 100%;">
+                    <input type="text" name="busca" id="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>" placeholder="Buscar por nome, CPF ou CNPJ..." style="border: none; outline: none; width: 100%; height: 100%; background: transparent; font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--text-color, #000);" />
+                  </div>
+                  <button type="submit" style="display: none;">Buscar</button>
+                </form>
+                <div class="container-6">
+                  <div class="vector-wrapper">
+                    <img class="vector-3" src="/assets/icons/filtro-icon.svg" />
+                  </div>
+                  <div class="text">
+                    <div class="text-wrapper-4">FILTROS:</div>
+                  </div>
+                  <div class="text"></div>
+                </div>
+              </div>
+              <div class="group-2" style="z-index: 100; border-radius: 4px; overflow: hidden; display: flex; gap: 5px;">
+                <div style="flex: 1; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
+                  <select name="tipo" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 0 5px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                    <option value="todos" <%=tipo==='todos' ? 'selected' : '' %>>Tipo (Todos)</option>
+                    <option value="parceiro" <%=tipo==='parceiro' ? 'selected' : '' %>>Parceiros</option>
+                    <option value="fornecedores" <%=tipo==='fornecedores' ? 'selected' : '' %>>Fornecedores</option>
+                  </select>
+                </div>
+                <div style="flex: 1; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
+                  <select name="uf" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 0 5px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                    <option value="">UF (Todas)</option>
+                    <option value="AC" <%= typeof uf !== 'undefined' && uf === 'AC' ? 'selected' : '' %>>AC</option>
+                    <option value="AL" <%= typeof uf !== 'undefined' && uf === 'AL' ? 'selected' : '' %>>AL</option>
+                    <option value="AP" <%= typeof uf !== 'undefined' && uf === 'AP' ? 'selected' : '' %>>AP</option>
+                    <option value="AM" <%= typeof uf !== 'undefined' && uf === 'AM' ? 'selected' : '' %>>AM</option>
+                    <option value="BA" <%= typeof uf !== 'undefined' && uf === 'BA' ? 'selected' : '' %>>BA</option>
+                    <option value="CE" <%= typeof uf !== 'undefined' && uf === 'CE' ? 'selected' : '' %>>CE</option>
+                    <option value="DF" <%= typeof uf !== 'undefined' && uf === 'DF' ? 'selected' : '' %>>DF</option>
+                    <option value="ES" <%= typeof uf !== 'undefined' && uf === 'ES' ? 'selected' : '' %>>ES</option>
+                    <option value="GO" <%= typeof uf !== 'undefined' && uf === 'GO' ? 'selected' : '' %>>GO</option>
+                    <option value="MA" <%= typeof uf !== 'undefined' && uf === 'MA' ? 'selected' : '' %>>MA</option>
+                    <option value="MT" <%= typeof uf !== 'undefined' && uf === 'MT' ? 'selected' : '' %>>MT</option>
+                    <option value="MS" <%= typeof uf !== 'undefined' && uf === 'MS' ? 'selected' : '' %>>MS</option>
+                    <option value="MG" <%= typeof uf !== 'undefined' && uf === 'MG' ? 'selected' : '' %>>MG</option>
+                    <option value="PA" <%= typeof uf !== 'undefined' && uf === 'PA' ? 'selected' : '' %>>PA</option>
+                    <option value="PB" <%= typeof uf !== 'undefined' && uf === 'PB' ? 'selected' : '' %>>PB</option>
+                    <option value="PR" <%= typeof uf !== 'undefined' && uf === 'PR' ? 'selected' : '' %>>PR</option>
+                    <option value="PE" <%= typeof uf !== 'undefined' && uf === 'PE' ? 'selected' : '' %>>PE</option>
+                    <option value="PI" <%= typeof uf !== 'undefined' && uf === 'PI' ? 'selected' : '' %>>PI</option>
+                    <option value="RJ" <%= typeof uf !== 'undefined' && uf === 'RJ' ? 'selected' : '' %>>RJ</option>
+                    <option value="RN" <%= typeof uf !== 'undefined' && uf === 'RN' ? 'selected' : '' %>>RN</option>
+                    <option value="RS" <%= typeof uf !== 'undefined' && uf === 'RS' ? 'selected' : '' %>>RS</option>
+                    <option value="RO" <%= typeof uf !== 'undefined' && uf === 'RO' ? 'selected' : '' %>>RO</option>
+                    <option value="RR" <%= typeof uf !== 'undefined' && uf === 'RR' ? 'selected' : '' %>>RR</option>
+                    <option value="SC" <%= typeof uf !== 'undefined' && uf === 'SC' ? 'selected' : '' %>>SC</option>
+                    <option value="SP" <%= typeof uf !== 'undefined' && uf === 'SP' ? 'selected' : '' %>>SP</option>
+                    <option value="SE" <%= typeof uf !== 'undefined' && uf === 'SE' ? 'selected' : '' %>>SE</option>
+                    <option value="TO" <%= typeof uf !== 'undefined' && uf === 'TO' ? 'selected' : '' %>>TO</option>
+                  </select>
+                </div>
+                <div style="flex: 1; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
+                  <select name="status" form="searchForm" onchange="this.form.submit()" style="width: 100%; height: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 0 5px; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                    <option value="">Status (Todos)</option>
+                    <option value="Concluído" <%= typeof status !== 'undefined' && status === 'Concluído' ? 'selected' : '' %>>Concluído</option>
+                    <option value="Pendente" <%= typeof status !== 'undefined' && status === 'Pendente' ? 'selected' : '' %>>Pendente</option>
+                    <option value="Erro" <%= typeof status !== 'undefined' && status === 'Erro' ? 'selected' : '' %>>Erro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="container-7">
+              <div class="container-8">
+                <div class="element-resultados-wrapper">
+                  <p class="element-resultados">
+                    <span class="span"><%= realizouBusca ? entidades.length : 0 %></span>
+                    <span class="text-wrapper-9"> resultados encontrados</span>
+                  </p>
+                </div>
+                <div class="text-2">
+                  <p class="text-wrapper-10">
+                    Clique em uma linha para ver o detalhe
+                  </p>
+                </div>
+              </div>
+              <div class="table-header">
+                <div class="table-row">
+                  <div class="parceiro-fornecedor">PARCEIRO / FORNECEDOR</div>
+                  <div class="text-wrapper-11">CNPJ</div>
+                  <div class="tipo">TIPO</div>
+                  <div class="munic-pio-UF">MUNICÍPIO / UF</div>
+                  <div class="status">STATUS</div>
+                  <div class="respons-vel">RESPONSÁVEL</div>
+                  <div class="ltima-altera-o">ÚLTIMA ALTERAÇÃO</div>
+                </div>
+              </div>
+              <% if (!realizouBusca) { %>
+                <div class="table-row-2" style="justify-content: center; padding: 40px; text-align: center;">
+                  <div class="text-wrapper-12" style="font-family: 'Poppins', sans-serif;">Faça uma consulta...<br><span style="font-size: 14px; font-weight: normal;">Preencha o campo de busca ou aplique os filtros acima para encontrar parceiros e fornecedores.</span></div>
+                </div>
+              <% } else if (entidades.length === 0) { %>
+                <div class="table-row-2" style="justify-content: center; padding: 40px; text-align: center;">
+                  <div class="text-wrapper-12" style="font-family: 'Poppins', sans-serif;">Nenhum registro encontrado<br><span style="font-size: 14px; font-weight: normal;">Ajuste a pesquisa ou cadastre um novo parceiro ou fornecedor.</span></div>
+                </div>
+              <% } else { %>
+                <% entidades.forEach((entidade) => { %>
+                  <div class="table-row-2" style="cursor: pointer;" onclick="window.location.href='/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>'">
+                    <div class="container-9">
+                      <div class="text-wrapper-12"><%= entidade.nome || '-' %></div>
+                    </div>
+                    <div class="text-wrapper-13"><%= entidade.cnpj || entidade.cpf || '-' %></div>
+                    <div class="text-3">
+                      <div class="text-wrapper-14"><%= entidade.tipoCadastro === 'fornecedores' ? 'Fornecedor' : 'Parceiro' %></div>
+                    </div>
+                    <p class="ribeir-o-preto-SP">
+                      <span class="text-wrapper-15"><%= entidade.cidade || '-' %></span>
+                      <span class="text-wrapper-16"> / <%= entidade.estado || '-' %></span>
+                    </p>
+                    <div class="text-4">
+                      <% if (entidade.status === 'Concluído') { %>
+                        <div class="icon-3">
+                          <img class="vector-4" src="/assets/icons/concluido-icon.svg" />
+                        </div>
+                      <% } else if (entidade.status === 'Pendente') { %>
+                        <div class="icon-3">
+                          <img class="vector-4" src="/assets/icons/pendente-icon.svg" />
+                        </div>
+                      <% } else { %>
+                        <div class="icon-3">
+                          <img class="vector-4" src="/assets/icons/rejeitado-icon.svg" />
+                        </div>
+                      <% } %>
+                      <div class="text-wrapper-17"><%= entidade.status || 'ativo' %></div>
+                    </div>
+                    <div class="container-10">
+                      <div class="container-11">
+                        <div class="text-wrapper-18"><%= (entidade.nome ? entidade.nome.substring(0, 2).toUpperCase() : '--') %></div>
+                      </div>
+                      <div class="text-5">
+                        <div class="text-wrapper-19"><%= entidade.email || '-' %></div>
+                      </div>
+                    </div>
+                    <div class="text-wrapper-20"><%= formatDate(entidade.atualizado_em) %></div>
+                  </div>
+                <% }) %>
+              <% } %>
+              <div class="container-16">
+                <div class="text-21">
+                  <p class="text-wrapper-34">Mostrando 1–7 de 11 registros</p>
+                </div>
+                <div class="container-17">
+                  <div class="icon-wrapper">
+                    <div class="vector-wrapper">
+                      <img class="vector-9" src="/assets/icons/moreL-icon.svg" />
+                    </div>
+                  </div>
+                  <button class="button-2">
+                    <div class="text-wrapper-35">1</div>
+                  </button>
+                  <button class="button-3">
+                    <div class="text-wrapper-36">2</div>
+                  </button>
+                  <div class="button-4">
+                    <div class="vector-wrapper">
+                      <img class="vector-9" src="/assets/icons/moreR-icon.svg" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <%- include('../partials/header') %>
+      </div>
+    </div>
 
-    <main class="cs-main">
-      <a class="cs-back" href="/inicio">
-        <img src="/assets/icons/moreL-icon.svg" alt="" />
-        <span>Voltar para Inicio</span>
-      </a>
-
-      <header class="cs-heading">
-        <div>
-          <h1>Parceiros e Fornecedores</h1>
-          <p>Busque, filtre e gerencie os cadastros existentes.</p>
-        </div>
-        <a class="cs-primary" href="/novo-cadastro">Novo cadastro</a>
-      </header>
 
       <% if (success) { %>
         <div class="cs-alert cs-alert--success">
