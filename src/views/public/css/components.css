@@ -1492,8 +1492,15 @@
    HEADER — classes exclusivas com prefixo .hd-
    ============================================================ */
 
-.hd-header {
+/* ============================================================
+   SIDEBAR E HEADER — Proteção global de layout (box-sizing)
+   ============================================================ */
+.sb-sidebar, .sb-sidebar *, .sb-sidebar *::before, .sb-sidebar *::after,
+.hd-header, .hd-header *, .hd-header *::before, .hd-header *::after {
   box-sizing: border-box;
+}
+
+.hd-header {
   position: fixed;
   top: 0;
   left: var(--sb-sidebar-width);
