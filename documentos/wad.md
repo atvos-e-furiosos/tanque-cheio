@@ -5,7 +5,6 @@
 #### Nomes dos integrantes do grupo
 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
 - <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
@@ -59,7 +58,7 @@
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="documentos/assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -745,7 +744,7 @@
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+    <sub>Imagem 9 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
 
 <pre>
 ┌─────────────────────────────────────────────┐
@@ -857,8 +856,6 @@
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
-
-</div>
 
 ---
 
@@ -3119,9 +3116,76 @@ A migração do banco de dados local para o Supabase exigiu ajustes nas queries 
 
 Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
+
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+A segunda versão da aplicação web consolidou a evolução do sistema a partir da primeira versão funcional desenvolvida nas sprints anteriores. Nesta etapa, o foco esteve na integração entre as telas da interface web, as rotas da aplicação e os fluxos de comunicação com o backend, permitindo que o sistema deixasse de funcionar apenas como protótipo visual e passasse a operar de forma mais integrada.
+
+Entre os principais avanços, destacam-se a implementação e o ajuste do fluxo web de autenticação, com tela de login, envio de credenciais, criação de sessão por cookie e redirecionamento para a página inicial protegida. Também foram ajustadas as rotas principais da aplicação, incluindo início, cadastro, consulta, edição e exclusão, centralizando parte dos fluxos web no controller responsável. Além disso, a interface passou a utilizar views e estilos já existentes no projeto, garantindo maior consistência visual entre as páginas.
+
+A tela inicial foi protegida para permitir acesso apenas a usuários autenticados. Dessa forma, usuários sem sessão válida são redirecionados para a tela de login, enquanto usuários autenticados conseguem acessar a página inicial do sistema. Também foi incluída a funcionalidade de logout pelo menu lateral, removendo o cookie de sessão e redirecionando o usuário novamente para o login.
+
+No fluxo de cadastro, consulta e edição, a segunda versão avançou na integração com o backend. A tela de cadastro passou a enviar os dados preenchidos no formulário para processamento, permitindo cadastrar fornecedores, parceiros ou registros com ambos os perfis. A tela de consulta deixou de exibir dados estáticos e passou a renderizar registros retornados pelo backend, aproximando a aplicação do comportamento esperado para o uso real. Também foram ajustadas rotas e ações relacionadas à edição, atualização e exclusão de registros.
+
+A navegação lateral também foi revisada para utilizar links reais, permitindo o acesso às principais áreas do sistema, como Início, Novo cadastro, Consulta e Admin/Perfil. Esse ajuste contribuiu para transformar o sistema em uma aplicação navegável, com páginas conectadas entre si e com fluxo mais próximo da experiência final esperada.
+
+**Prints sugeridos para esta seção:**
+
+* Tela de login da aplicação.
+* Tela inicial acessada após autenticação.
+* Tela de novo cadastro.
+* Tela de consulta com registros carregados.
+* Tela de edição de registro.
+* Menu lateral com links de navegação e opção de logout.
+
+### O que foi implementado
+
+Na segunda versão da aplicação web, foram implementados e consolidados os seguintes pontos:
+
+* Fluxo de login web com renderização da tela `/login`;
+* Autenticação por e-mail e senha;
+* Criação de cookie de sessão após login bem-sucedido;
+* Redirecionamento pós-login para `/inicio`;
+* Proteção da página inicial contra acesso sem sessão;
+* Redirecionamento de usuários não autenticados para `/login?error=sessao`;
+* Logout pelo menu lateral, com remoção do cookie de sessão;
+* Uso da view visual existente para a página inicial;
+* Ajuste da tela de login para utilizar layout e CSS padronizados do projeto;
+* Exibição de mensagens de erro na tela de login;
+* Navegação por links reais no menu lateral;
+* Integração das telas de cadastro, consulta e edição com rotas do backend;
+* Renderização de registros reais na tela de consulta;
+* Ajustes nas rotas de cadastro, edição, atualização e exclusão;
+* Centralização de fluxos web no controller responsável;
+* Atualizações em arquivos de configuração relacionados ao frontend e backend.
+
+### O que não foi concluído
+
+Apesar dos avanços, alguns pontos ainda não foram totalmente finalizados ou precisam de validação complementar nas próximas etapas:
+
+* Validação completa de todos os fluxos com diferentes perfis de usuário;
+* Tratamento mais robusto de erros em operações de cadastro, edição e exclusão;
+* Padronização final das mensagens de erro e sucesso exibidas ao usuário;
+* Validação visual completa da responsividade das telas;
+* Ampliação dos testes automatizados para os fluxos web integrados;
+* Revisão final de permissões e controle de acesso para páginas administrativas;
+* Garantia de que todas as funcionalidades estejam totalmente conectadas aos dados reais esperados pelo sistema.
+
+### Dificuldades técnicas enfrentadas
+
+Durante o desenvolvimento da segunda versão, uma das principais dificuldades foi alinhar a interface já construída com o comportamento real esperado pelo backend. Algumas telas inicialmente tinham caráter mais visual ou estático, exigindo ajustes para receber dados reais, enviar formulários e responder corretamente às rotas implementadas.
+
+Também houve desafios relacionados à organização das rotas web e à centralização dos fluxos no controller. Como diferentes funcionalidades passaram a depender de autenticação, sessão, redirecionamento e integração com dados, foi necessário estruturar melhor o fluxo de navegação para evitar inconsistências entre páginas públicas e protegidas.
+
+Outro ponto de atenção foi a manutenção da documentação e dos arquivos do projeto em paralelo ao desenvolvimento. Como várias partes do sistema estavam sendo alteradas ao mesmo tempo, tornou-se necessário reforçar a prática de atualizar a branch com frequência, revisar alterações antes do merge e garantir que conteúdos recentes não fossem sobrescritos.
+
+### Próximos passos
+
+Como próximos passos, recomenda-se realizar uma validação completa dos fluxos implementados, incluindo login, logout, cadastro, consulta, edição e exclusão. Também é importante ampliar os testes automatizados e manuais, garantindo que os comportamentos esperados estejam funcionando tanto em cenários válidos quanto em cenários de erro.
+
+Além disso, deve-se revisar a segurança do fluxo de autenticação, especialmente as configurações do cookie de sessão, proteção de rotas e mensagens exibidas ao usuário. A interface também deve passar por uma revisão visual final, considerando consistência, responsividade e clareza na navegação.
+
+Por fim, a documentação do WAD deve continuar sendo atualizada para refletir o estado real da aplicação, mantendo coerência entre requisitos, casos de teste, telas implementadas, endpoints e evidências de funcionamento.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -4811,92 +4875,125 @@ Ran all test suites.
 
 ### 5.1.2. Testes Unitários de Service (white-box)
 
-&emsp;Os testes unitários da camada Service exercitam os ramos internos de cada serviço com dependências substituídas por dublês (`jest.fn()`), sem acesso a banco de dados, rede ou relógio do sistema. Cada caso de teste (CT) está vinculado a uma Regra de Negócio (RN) priorizada no artefato 1 e segue rigorosamente o padrão AAA (Arrange, Act, Assert).
+ Os testes unitários da camada Service exercitam os ramos internos de cada serviço com dependências substituídas por dublês (`jest.fn()`), sem acesso a banco de dados, rede ou relógio do sistema. Cada caso de teste está vinculado a uma Regra de Negócio (RN) priorizada e utiliza o padrão AAA (*Arrange, Act, Assert*), garantindo previsibilidade na preparação, execução e verificação dos cenários.
+
+ Para manter a rastreabilidade com a RTM da seção 3.9, os testes unitários abaixo utilizam os mesmos identificadores oficiais de caso de teste definidos na matriz. Quando mais de um cenário unitário valida o mesmo fluxo rastreável, o mesmo CT da RTM é repetido, variando apenas o serviço, o arquivo e o caminho interno testado.
 
 #### Visão geral dos casos de teste
 
-| CT | Serviço | RN coberta | Arquivo | Descrição |
-|----|---------|------------|---------|-----------|
-| CT-U01 | `AprovacaoService` | RN09 | `aprovacao.unit.spec.ts` | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório |
-| CT-U02 | `AprovacaoService` | RN03 | `aprovacao.unit.spec.ts` | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
-| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.unit.spec.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
-| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
-| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
-| CT-U06 | `LoginService` | RN01 | `login.unit.spec.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
-| CT-U07 | `LoginService` | RN01 | `login.unit.spec.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
-| CT-U08 | `LoginService` | RN02 | `login.unit.spec.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
+| CT RTM | Serviço                   | RN coberta | Arquivo                         | Descrição                                                                                                               |
+| ------ | ------------------------- | ---------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| CT26   | `AprovacaoService`        | RN09       | `aprovacao.unit.spec.ts`        | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService`        | RN03       | `aprovacao.unit.spec.ts`        | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT26   | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório                                       |
+| CT26   | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório                                                   |
+| CT01   | `LoginService`            | RN01       | `login.unit.spec.ts`            | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório                                   |
+| CT01   | `LoginService`            | RN01       | `login.unit.spec.ts`            | Usuário com `status !== 'ativo'` lança `ServiceError` 403                                                               |
+| CT01   | `LoginService`            | RN02       | `login.unit.spec.ts`            | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401                                                  |
 
-> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80 % em todos os arquivos de `src/services/`. As evidências completas (output e percentual por arquivo) constam na seção 5.1.4.
-
----
-
-#### Detalhamento dos 5 casos de teste prioritários
+> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80% em todos os arquivos de `src/services/`. As evidências completas, incluindo output e percentual por arquivo, constam na seção 5.1.4.
 
 ---
 
-**CT-U01 — `AprovacaoService`: id de solicitação inválido**
-
-- **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas; `id ≤ 0` não representa um registro real.
-- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `AprovacaoRepository` com todos os métodos mockados via `jest.fn()`. Instancia-se `AprovacaoService` injetando o dublê pelo construtor.
-  - *Act:* Invoca-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
-  - *Assert:* A Promise rejeita com `{ statusCode: 400, message: 'Id da solicitacao invalido' }`; confirma-se que `repository.withTransaction` **não** foi chamado (`expect(repository.withTransaction).not.toHaveBeenCalled()`).
-- **Determinismo:** Sem I/O, rede ou relógio. O mock é reconfigurado em `beforeEach` via `jest.clearAllMocks()`, eliminando qualquer dependência de ordem de execução.
-- **Caminho de falha testado:** Ramo `if (!Number.isInteger(id) || id <= 0)` em `AprovacaoService.processar` — `id = 0` satisfaz a condição e encerra o fluxo antes de qualquer acesso ao repositório.
+#### Detalhamento dos casos de teste prioritários
 
 ---
 
-**CT-U02 — `AprovacaoService`: perfil não autorizado**
+**CT26 — `AprovacaoService`: id de solicitação inválido**
 
-- **RN coberta:** RN03 — cada ação protegida deve validar o perfil do usuário antes da execução (RBAC obrigatório).
-- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
-- **Padrão AAA:**
-  - *Arrange:* Mesmo dublê de CT-U01, reiniciado pelo `beforeEach`.
-  - *Act:* Invoca-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
-  - *Assert:* Rejeição com `{ statusCode: 403, message: 'Usuario nao autorizado a processar aprovacoes' }`; `repository.withTransaction` **não** chamado.
-- **Determinismo:** Idêntico a CT-U01. O mock não acumula estado entre casos.
-- **Caminho de falha testado:** Ramo `if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase()))` — `'SOLICITANTE'` não pertence ao conjunto `{APROVADOR, ADMIN, COORDENADOR}`, lançando antes de abrir transação.
+* **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas; `id ≤ 0` não representa um registro real.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
+* **Padrão AAA:**
 
----
-
-**CT-U03 — `AtualizaproducaoService`: visitante não autorizado**
-
-- **RN coberta:** RN03 — RBAC obrigatório antes de operações de escrita.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `atualizaproducaoRepository` com `update: jest.fn()` e `findAll: jest.fn()`. Instancia-se `AtualizaproducaoService(repo)`. Define-se `usuarioVisitante = { id: 'u1', nome: 'Visitante', perfil: 'visitante' }`.
-  - *Act:* Invoca-se `service.atualizar(usuarioVisitante, 1, { quantidade: 10 })`.
-  - *Assert:* `await expect(...).rejects.toThrow(AuthorizationError)` com mensagem `'Usuario nao autorizado'`; `repo.update` **não** chamado.
-- **Determinismo:** Sem I/O real. O dublê é isolado e recriado a cada teste.
-- **Caminho de falha testado:** Ramo `if (usuario.perfil === 'visitante')` em `AtualizaproducaoService.atualizar` — perfil visitante dispara `AuthorizationError` antes de qualquer verificação de payload ou chamada ao repositório.
+  * *Arrange:* cria-se um dublê de `AprovacaoRepository` com todos os métodos mockados via `jest.fn()`. Instancia-se `AprovacaoService` injetando o dublê pelo construtor.
+  * *Act:* invoca-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
+  * *Assert:* a Promise rejeita com `{ statusCode: 400, message: 'Id da solicitacao invalido' }`; confirma-se que `repository.withTransaction` não foi chamado (`expect(repository.withTransaction).not.toHaveBeenCalled()`).
+* **Determinismo:** sem I/O, rede ou relógio. O mock é reconfigurado em `beforeEach` via `jest.clearAllMocks()`, eliminando qualquer dependência de ordem de execução.
+* **Caminho de falha testado:** ramo `if (!Number.isInteger(id) || id <= 0)` em `AprovacaoService.processar`; `id = 0` satisfaz a condição e encerra o fluxo antes de qualquer acesso ao repositório.
 
 ---
 
-**CT-U04 — `AtualizaproducaoService`: campo proibido no payload**
+**CT02 — `AprovacaoService`: perfil não autorizado**
 
-- **RN coberta:** RN09 — campos imutáveis (`id`, `created_at`) não podem ser alterados via payload externo.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Mesmo dublê de CT-U03. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
-  - *Act:* Invoca-se `service.atualizar(usuarioAdmin, 1, { id: 99, quantidade: 10 })`.
-  - *Assert:* `rejects.toThrow(ValidationError)` com mensagem contendo `'"id" nao pode ser atualizado'`; `repo.update` **não** chamado.
-- **Determinismo:** Sem I/O. O mock é redefinido entre os testes pelo `beforeEach`.
-- **Caminho de falha testado:** Loop `for (const campo of camposProibidos)` em `AtualizaproducaoService.atualizar` — `'id'` é encontrado no payload e `ValidationError` é lançado antes de chamar o repositório.
+* **RN coberta:** RN03 — cada ação protegida deve validar o perfil do usuário antes da execução.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
+* **Padrão AAA:**
+
+  * *Arrange:* utiliza-se o mesmo dublê de `AprovacaoRepository`, reiniciado pelo `beforeEach`.
+  * *Act:* invoca-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
+  * *Assert:* a Promise rejeita com `{ statusCode: 403, message: 'Usuario nao autorizado a processar aprovacoes' }`; confirma-se que `repository.withTransaction` não foi chamado.
+* **Determinismo:** sem I/O real. O mock não acumula estado entre os casos de teste.
+* **Caminho de falha testado:** ramo `if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase()))`; `'SOLICITANTE'` não pertence ao conjunto `{APROVADOR, ADMIN, COORDENADOR}`, lançando erro antes da abertura de transação.
 
 ---
 
-**CT-U05 — `LoginService`: usuário inativo bloqueado**
+**CT26 — `AtualizaproducaoService`: campo proibido no payload**
 
-- **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
-- **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `UserRepository` com `findByEmail: jest.fn().mockResolvedValue({ id: 1, email: 'a@b.com', senha_hash: '$2b$10$hash', status: 'inativo', nome: 'Ana', perfil: 'editor' })`. Injeta-se o dublê em `LoginService` substituindo `this.repository`.
-  - *Act:* Invoca-se `service.authenticate('a@b.com', 'qualquer_senha')`.
-  - *Assert:* `rejects.toMatchObject({ statusCode: 403, message: 'Usuario sem acesso ativo' })`; `bcrypt.compare` **não** é chamado (o fluxo aborta antes).
-- **Determinismo:** O mock retorna valor fixo; nenhuma chamada real a banco ou bcrypt. A ausência de I/O garante execução idêntica em qualquer ambiente e ordem.
-- **Caminho de falha testado:** Ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate` — `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
+* **RN coberta:** RN09 — campos imutáveis, como `id` e `created_at`, não podem ser alterados via payload externo.
+* **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+* **Padrão AAA:**
 
+  * *Arrange:* cria-se um dublê de `atualizaproducaoRepository` com `update: jest.fn()` e `findAll: jest.fn()`. Instancia-se `AtualizaproducaoService(repo)`. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
+  * *Act:* invoca-se `service.atualizar(usuarioAdmin, 1, { id: 99, quantidade: 10 })`.
+  * *Assert:* a Promise rejeita com `ValidationError` e mensagem contendo `'"id" nao pode ser atualizado'`; confirma-se que `repo.update` não foi chamado.
+* **Determinismo:** sem I/O. O mock é redefinido entre os testes pelo `beforeEach`.
+* **Caminho de falha testado:** loop `for (const campo of camposProibidos)` em `AtualizaproducaoService.atualizar`; `'id'` é encontrado no payload e `ValidationError` é lançado antes de chamar o repositório.
+
+---
+
+**CT26 — `AtualizaproducaoService`: payload vazio**
+
+* **RN coberta:** RN09 — operações de atualização devem receber ao menos um campo válido para alteração.
+* **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+* **Padrão AAA:**
+
+  * *Arrange:* utiliza-se o mesmo dublê de repositório dos casos anteriores. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
+  * *Act:* invoca-se `service.atualizar(usuarioAdmin, 1, {})`.
+  * *Assert:* a Promise rejeita com `ValidationError`; confirma-se que `repo.update` não foi chamado.
+* **Determinismo:** sem acesso a banco, rede ou estado externo. O comportamento depende apenas dos parâmetros de entrada e dos dublês configurados.
+* **Caminho de falha testado:** validação de payload vazio em `AtualizaproducaoService.atualizar`; como não há campos válidos para atualização, o fluxo é interrompido antes da chamada ao repositório.
+
+---
+
+**CT01 — `LoginService`: e-mail inválido**
+
+* **RN coberta:** RN01 — o login deve validar o formato das credenciais antes de consultar dados persistidos.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn()`. Instancia-se `LoginService` com o repositório mockado.
+  * *Act:* invoca-se `service.authenticate('email-invalido', 'senha123')`.
+  * *Assert:* a Promise rejeita com `ServiceError` 400; confirma-se que `findByEmail` não foi chamado.
+* **Determinismo:** sem I/O real. A validação ocorre antes de qualquer consulta externa.
+* **Caminho de falha testado:** validação inicial de formato de e-mail em `LoginService.authenticate`; entrada inválida encerra o fluxo antes da busca no repositório.
+
+---
+
+**CT01 — `LoginService`: usuário inativo bloqueado**
+
+* **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn().mockResolvedValue({ id: 1, email: 'a@b.com', senha_hash: '$2b$10$hash', status: 'inativo', nome: 'Ana', perfil: 'editor' })`. Injeta-se o dublê em `LoginService`.
+  * *Act:* invoca-se `service.authenticate('a@b.com', 'qualquer_senha')`.
+  * *Assert:* a Promise rejeita com `{ statusCode: 403, message: 'Usuario sem acesso ativo' }`; confirma-se que `bcrypt.compare` não é chamado, pois o fluxo é interrompido antes da comparação de senha.
+* **Determinismo:** o mock retorna valor fixo, sem chamada real a banco ou bcrypt. A ausência de I/O garante execução idêntica em qualquer ambiente e ordem.
+* **Caminho de falha testado:** ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate`; `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
+
+---
+
+**CT01 — `LoginService`: senha incorreta**
+
+* **RN coberta:** RN02 — o sistema deve validar corretamente as credenciais antes de iniciar a sessão do usuário.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `UserRepository` retornando usuário ativo com hash de senha. O método `bcrypt.compare` é mockado para retornar `false`.
+  * *Act:* invoca-se `service.authenticate('a@b.com', 'senha_incorreta')`.
+  * *Assert:* a Promise rejeita com `ServiceError` 401; confirma-se que a autenticação não retorna token nem dados de sessão.
+* **Determinismo:** a comparação de senha é simulada por mock, sem dependência de hash real ou chamada externa.
+* **Caminho de falha testado:** validação de senha em `LoginService.authenticate`; como `bcrypt.compare` retorna `false`, o fluxo lança erro de autenticação e impede o login.
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
