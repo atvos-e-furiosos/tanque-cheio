@@ -1,21 +1,25 @@
 import request from 'supertest';
 import { app } from '../../server';
-import jwt from 'jsonwebtoken';
+import { signJwtToken } from '../../helpers/jwt';
 
 describe('GET /auth/validate', () => {
-  const JWT_SECRET = process.env.JWT_SECRET || 'secret';
   let validToken: string;
 
   beforeAll(() => {
-    validToken = jwt.sign({ id: 1, perfil: 'admin' }, JWT_SECRET, { expiresIn: '1h' });
+    validToken = signJwtToken({
+      id: 1,
+      nome: 'Admin Teste',
+      email: 'admin@teste.local',
+      perfil: 'admin',
+    });
   });
 
-  it('deve retornar 401 quando requisição não possui token', async () => {
+  it('deve retornar 401 quando requisicao nao possui token', async () => {
     const response = await request(app).get('/auth/validate');
     expect(response.status).toBe(401);
   });
 
-  it('deve retornar 401 quando token é inválido', async () => {
+  it('deve retornar 401 quando token e invalido', async () => {
     const response = await request(app)
       .get('/auth/validate')
       .set('Authorization', 'Bearer invalid-token');
@@ -23,14 +27,19 @@ describe('GET /auth/validate', () => {
     expect(response.status).toBe(401);
   });
 
-  it('deve retornar 200 com token válido (RN03)', async () => {
+  it('deve retornar 200 com token valido (RN03)', async () => {
     const response = await request(app)
       .get('/auth/validate')
       .set('Authorization', `Bearer ${validToken}`);
 
-    // Adjusting based on WAD saying it returns `{ "valid": true }` or similar, 
-    // or just checking if status isn't 401/403.
-    expect(response.status).not.toBe(401);
-    expect(response.status).not.toBe(403);
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      valid: true,
+      user: {
+        id: 1,
+        email: 'admin@teste.local',
+        perfil: 'admin',
+      },
+    });
   });
 });

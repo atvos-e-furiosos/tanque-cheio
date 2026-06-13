@@ -55,6 +55,28 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
   ],
 };
 
+async function registrarAuditoria(
+  tipo: EntidadeTipo,
+  id: number,
+  operacao: 'atualizacao' | 'inativacao',
+  usuarioId: number | null,
+  valorNovo?: unknown,
+) {
+  await pool.query(
+    `INSERT INTO auditoria (usuario_id, tabela_afetada, registro_id, campo_alterado, valor_anterior, valor_novo, operacao)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+    [
+      usuarioId,
+      allowedTables[tipo],
+      id,
+      null,
+      null,
+      valorNovo === undefined ? null : JSON.stringify(valorNovo),
+      operacao,
+    ],
+  );
+}
+
 export const EntidadeRepository = {
   async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
     const table = allowedTables[tipo];
@@ -83,7 +105,7 @@ export const EntidadeRepository = {
     const values: unknown[] = [];
     
     // Filtros básicos
-    const filterKeys = Object.keys(filtros).filter(k => allowedFields[tipo].includes(k));
+    const filterKeys = Object.keys(filtros).filter(k => k === 'id' || allowedFields[tipo].includes(k));
     filterKeys.forEach((key, index) => {
       values.push(filtros[key]);
       query += ` AND ${key} = $${index + 1}`;
@@ -93,7 +115,7 @@ export const EntidadeRepository = {
     return rows;
   },
 
-  async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>) {
+  async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>, usuarioId: number | null = null) {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
 
@@ -117,7 +139,10 @@ export const EntidadeRepository = {
       values,
     );
 
-    return rows[0] ?? { id, ...Object.fromEntries(fields.map((field) => [field, dados[field]])) };
+    const data = rows[0] ?? { id, ...Object.fromEntries(fields.map((field) => [field, dados[field]])) };
+    await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data);
+
+    return data;
   },
 
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {
@@ -130,6 +155,9 @@ export const EntidadeRepository = {
       [usuarioId, id],
     );
 
-    return rows[0] ?? { id, deletado: true, deletado_por: usuarioId };
+    const data = rows[0] ?? { id, deletado: true, deletado_por: usuarioId };
+    await registrarAuditoria(tipo, id, 'inativacao', usuarioId, data);
+
+    return data;
   },
 };

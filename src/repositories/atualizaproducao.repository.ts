@@ -10,7 +10,10 @@ type QueryValue = string | number | Date | null;
 export class atualizaproducaoRepository {
   async findAll(): Promise<atualizaproducao[]> {
     const result = await pool.query<atualizaproducao>(
-      'SELECT id, quantidade, status, observacao, created_at, updated_at FROM atualizadados ORDER BY created_at DESC;',
+      `SELECT id, quantidade, status, observacao, created_at, updated_at
+         FROM atualizadados
+        WHERE status <> 'inativo'
+        ORDER BY created_at DESC;`,
     );
 
     return result.rows;
@@ -56,7 +59,7 @@ export class atualizaproducaoRepository {
     const sql = `
       UPDATE atualizadados
       SET ${campos.join(', ')}
-      WHERE id = $${paramIndex}
+      WHERE id = $${paramIndex} AND status <> 'inativo'
       RETURNING *;
     `;
 

@@ -12,7 +12,10 @@ describe('Login Integration - Fase Red', () => {
   const validPassword = 'senha123';
 
   beforeEach(async () => {
-    await pool.query("UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo'");
+    await pool.query(
+      "UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo' WHERE email = $1",
+      [seededUser.email],
+    );
     const senha_hash = await bcrypt.hash(validPassword, 10);
     await pool.query(
       'INSERT INTO usuario (nome, email, senha_hash, perfil, status) VALUES ($1, $2, $3, $4, $5)',

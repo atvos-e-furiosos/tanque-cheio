@@ -1,11 +1,10 @@
-﻿# WAD - Web Application Document - Módulo 2 - Inteli
+# WAD - Web Application Document - Módulo 2 - Inteli
 
 ## Atvos e furiosos
 
 #### Nomes dos integrantes do grupo
 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
 - <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
@@ -59,7 +58,7 @@
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -533,175 +532,201 @@
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados nas personas (Coordenador de Parceiros, Coordenador de Fornecedores e Gerente de Operações). A lista foi ordenada por prioridade e por fluxo central de operação, de forma objetiva e verificável.
+&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio do CRM da ATVOS, permitindo rastreabilidade entre requisitos, regras de negócio, entidades, endpoints, testes e funcionalidades do sistema.
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio implementados no CRM da ATVOS, permitindo rastreabilidade objetiva entre requisitos, regras de negócio, entidades e funcionalidades do sistema.
+&emsp;Nesta revisão, os requisitos funcionais foram atualizados para refletir o estado atual da implementação do MVP. Dessa forma, a coluna de status diferencia funcionalidades implementadas, parcialmente implementadas e pendentes, evitando que itens planejados sejam documentados como concluídos. Essa distinção é importante porque alguns módulos, como autenticação, usuários, parceiros, fornecedores, contratos, interações, auditoria, dashboard, aprovações e parte dos relatórios, já possuem suporte no backend, enquanto outros pontos, como RBAC completo, logout, paginação, ordenação e exportação de relatórios, ainda permanecem como evolução técnica.
 
 <div align="center">
 
 <sub>Tabela 13 - Requisitos Funcionais do Projeto</sub>
 
-| ID    | Descrição | Prioridade | Status |
-| ----- | ---------- | ---------- | ------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
-| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
-| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
-| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
-| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
-| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
-| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
-| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
-| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
-| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
-| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
-| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
-| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
-| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
-| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
-| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
-| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
-| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
-| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
-| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
-| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
-| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
+| ID    | Descrição                                                                                                                 | Prioridade | Status       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------ |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha.                                                                    | Alta       | Implementado |
+| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC).                                   | Alta       | Parcial      |
+| RF003 | O sistema deve permitir cadastro de novos usuários internos.                                                              | Alta       | Implementado |
+| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes.                                                    | Alta       | Implementado |
+| RF005 | O sistema deve permitir consulta ou validação dos dados do usuário autenticado.                                           | Média      | Implementado |
+| RF006 | O sistema deve permitir encerramento de sessão (logout).                                                                  | Média      | Pendente     |
+| RF007 | O sistema deve permitir cadastro de parceiros agrícolas.                                                                  | Alta       | Implementado |
+| RF008 | O sistema deve permitir cadastro de fornecedores de cana.                                                                 | Alta       | Implementado |
+| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros.                                                  | Alta       | Implementado |
+| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros.                                                 | Média      | Pendente     |
+| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas.                                                    | Alta       | Implementado |
+| RF012 | O sistema deve permitir visualização detalhada de fornecedores.                                                           | Alta       | Implementado |
+| RF013 | O sistema deve permitir edição de parceiros e fornecedores.                                                               | Alta       | Implementado |
+| RF014 | O sistema deve permitir exclusão lógica de registros.                                                                     | Média      | Implementado |
+| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.                                                       | Alta       | Implementado |
+| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados.                                               | Alta       | Implementado |
+| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores.                                                | Alta       | Implementado |
+| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada.                                                    | Média      | Implementado |
+| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros.                                       | Alta       | Implementado |
+| RF020 | O sistema deve registrar eventos relevantes de operações críticas realizadas pelos usuários.                              | Média      | Parcial      |
+| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados.                                  | Média      | Implementado |
+| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais.                 | Alta       | Implementado |
+| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação.                              | Alta       | Implementado |
+| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional.                      | Média      | Parcial      |
+| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média      | Implementado |
+| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores ou entidades operacionais.        | Média      | Implementado |
+| RF027 | O sistema deve permitir consulta de contratos por entidade, período e status contratual.                                  | Média      | Implementado |
+| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores.                      | Média      | Parcial      |
+| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação.                       | Alta       | Implementado |
+| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes.                                                | Alta       | Implementado |
+| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação.                                | Média      | Implementado |
+| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema.                         | Média      | Implementado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;A lista de Requisitos Funcionais foi ordenada por prioridade e pelo fluxo central de operação mapeado no minimundo. Cada RF será rastreado até suas Regras de Negócio correspondentes e aos casos de uso para garantir cobertura de implementação e validação. Prioridades e critérios de aceite poderão ser refinados nas sprints subsequentes conforme feedback do parceiro e resultados das revisões técnicas.
+&emsp;A classificação dos status foi definida com base na implementação atual do MVP. O status **Implementado** indica que a funcionalidade possui suporte no backend e pode ser validada por endpoint, teste ou fluxo funcional. O status **Parcial** indica que parte da funcionalidade está presente, mas ainda depende de consolidação técnica, ajuste de cobertura ou ampliação do comportamento esperado. O status **Pendente** indica funcionalidades planejadas que ainda não foram concluídas no estado atual da aplicação.
+
+&emsp;Entre os principais pontos parcialmente implementados ou pendentes, destacam-se o controle completo de autorização por perfil em todas as rotas, o encerramento de sessão por logout, a paginação e ordenação nas listagens e a exportação de relatórios. Esses itens permanecem rastreados no WAD para orientar a evolução técnica das próximas entregas, sem serem apresentados como funcionalidades plenamente concluídas.
+
+&emsp;Dessa forma, a lista de Requisitos Funcionais passa a refletir com maior precisão o estado atual do projeto, mantendo coerência entre requisitos, regras de negócio, endpoints, testes, arquitetura e documentação da WebAPI.
+
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados a partir da Sprint 3.
+&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados e validações de endpoint a partir da Sprint 3.
+
+&emsp;Nesta revisão, as regras foram atualizadas para refletir o estado atual da aplicação e diferenciar regras já contempladas na implementação de regras planejadas ou parcialmente atendidas. Essa distinção é necessária porque alguns mecanismos, como autenticação, hash de senha, cadastro, consulta, atualização, exclusão lógica, auditoria e fluxos de aprovação, já possuem suporte no backend, enquanto outros pontos, como autorização completa por perfil em todas as rotas, logout, paginação e exportação de relatórios, ainda devem ser tratados como evolução técnica do MVP.
 
 <div align="center">
 
 <sub>Tabela 14 - Regras de Negócio do Projeto</sub>
 
-| ID   | Descrição                                                                                 | RF associado              |
-| ---- | ----------------------------------------------------------------------------------------- | ------------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                           | RF001, RF004             |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.                 | RF001                    |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).             | RF002                    |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.                 | RF003, RF004             |
-| RN05 | Apenas perfil de gerente pode aprovar ou reprovar usuários pendentes.                     | RF004                    |
-| RN06 | Usuários autenticados devem possuir sessão válida para acessar rotas protegidas.          | RF005, RF006             |
-| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.     | RF007, RF008, RF015      |
-| RN08 | Todo parceiro ou fornecedor deve possuir responsável ativo associado no cadastro.          | RF007, RF008, RF013      |
-| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                     | RF016                    |
-| RN10 | Exclusão de parceiro ou fornecedor é lógica e permitida apenas a perfis autorizados.      | RF014                    |
-| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.        | RF009, RF014             |
-| RN12 | Toda interação deve ser vinculada a entidade válida e ao usuário autor da ação.           | RF017, RF018             |
-| RN13 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                       | RF019                    |
-| RN14 | Logs de autenticação e tentativas inválidas devem ser armazenados pelo sistema.           | RF020                    |
-| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e ativos.         | RF009, RF021, RF024      |
-| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.             | RF010                    |
-| RN17 | Alterações críticas só podem ser efetivadas após aprovação gerencial.                     | RF022                    |
-| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autorizados.               | RF023                    |
-| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora e justificativa. | RF004, RF018, RF022      |
-| RN20 | Reprovações em fluxos críticos devem possuir justificativa obrigatória.                   | RF018, RF022             |
-| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.            | RF021, RF024             |
-| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                  | RF024                    |
-| RN23 | O sistema deve registrar histórico completo de alterações por entidade.                   | RF019                    |
-| RN24 | Sessões expiradas ou inválidas não podem acessar funcionalidades protegidas.              | RF006                    |
-| RN25 | Notificações devem ser enviadas ao solicitante após conclusão do fluxo de aprovação.      | RF025                    |
+| ID   | Descrição                                                                                                                | RF associado        | Situação no MVP                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                                                          | RF001, RF004        | Implementada/validável no fluxo de autenticação.                                                          |
+| RN02 | A senha informada no login deve corresponder ao hash persistido do usuário.                                              | RF001               | Implementada com comparação segura de senha.                                                              |
+| RN03 | Ações protegidas devem validar autenticação e, quando aplicável, perfil de acesso antes da execução.                     | RF002               | Parcial: autenticação existe, mas RBAC completo em todas as rotas permanece como evolução.                |
+| RN04 | Novo usuário deve iniciar com status pendente até decisão de aprovação.                                                  | RF003, RF004        | Implementada/prevista no fluxo de usuários.                                                               |
+| RN05 | Apenas usuários com perfil autorizado devem aprovar ou reprovar usuários pendentes.                                      | RF004               | Parcial: regra modelada, dependente da consolidação de autorização por perfil.                            |
+| RN06 | Usuários autenticados devem possuir token ou sessão válida para acessar funcionalidades protegidas.                      | RF005, RF006        | Parcial: autenticação/token existe; proteção integral das rotas ainda deve ser consolidada.               |
+| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.                                    | RF007, RF008, RF015 | Implementada/validável nos fluxos de cadastro e conflito.                                                 |
+| RN08 | Todo parceiro ou fornecedor deve possuir responsável interno associado no cadastro, quando exigido pelo fluxo.           | RF007, RF008, RF013 | Implementada ou prevista na modelagem dos responsáveis.                                                   |
+| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                                                    | RF016               | Implementada por validações de entrada e regras de service.                                               |
+| RN10 | Exclusão de parceiro ou fornecedor deve ser lógica, preservando histórico do registro.                                   | RF014               | Implementada com campos de soft delete.                                                                   |
+| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.                                      | RF009, RF014        | Implementada/validável nas consultas que filtram registros ativos.                                        |
+| RN12 | Toda interação deve ser vinculada a uma entidade válida e ao usuário autor da ação.                                      | RF017, RF018        | Implementada/prevista no modelo de interações.                                                            |
+| RN13 | Toda alteração relevante de cadastro deve gerar trilha de auditoria ou histórico de alteração.                           | RF019               | Implementada/prevista por tabelas de auditoria e histórico.                                               |
+| RN14 | Eventos relevantes de autenticação e operações críticas devem ser registrados quando aplicável.                          | RF020               | Parcial: registros e auditoria existem, mas logs de autenticação podem depender da consolidação do fluxo. |
+| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e não deletados.                                 | RF009, RF021, RF024 | Implementada/prevista nas consultas e relatórios.                                                         |
+| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.                                            | RF010               | Pendente/parcial, conforme evolução dos endpoints de listagem.                                            |
+| RN17 | Alterações críticas devem passar por fluxo de solicitação e decisão antes da consolidação definitiva, quando aplicável.  | RF022               | Implementada/prevista por tabelas de alteração e aprovação.                                               |
+| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autenticados e, futuramente, autorizados por perfil.      | RF023               | Parcial: depende da consolidação do RBAC.                                                                 |
+| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora, status e justificativa quando exigida.          | RF004, RF018, RF022 | Implementada/prevista no fluxo de aprovação.                                                              |
+| RN20 | Reprovações em fluxos críticos devem possuir justificativa registrada.                                                   | RF018, RF022        | Implementada/prevista no fluxo de aprovação.                                                              |
+| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.                                           | RF021, RF024        | Parcial/prevista, conforme evolução dos relatórios e KPIs.                                                |
+| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                                                 | RF024               | Pendente, pois exportação ainda deve ser consolidada.                                                     |
+| RN23 | O sistema deve registrar histórico completo de alterações por entidade relevante.                                        | RF019               | Implementada/prevista por auditoria e histórico de alteração.                                             |
+| RN24 | Sessões expiradas, tokens inválidos ou ausência de autenticação não devem acessar funcionalidades protegidas.            | RF006               | Parcial: autenticação existe; proteção integral das rotas ainda deve ser consolidada.                     |
+| RN25 | Notificações devem ser enviadas ou registradas ao solicitante após conclusão do fluxo de aprovação, quando implementado. | RF025               | Planejada/parcial, conforme evolução do módulo de notificações.                                           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;Com essa estrutura, cada RN pode ser convertido em ao menos um teste automatizado de service ou endpoint, garantindo rastreabilidade entre especificação, implementação e validação.
+&emsp;Com essa estrutura, cada regra de negócio pode ser vinculada a testes automatizados de service, repository ou endpoint, respeitando o estado atual da implementação. As regras classificadas como parciais ou pendentes não devem ser tratadas como funcionalidades plenamente concluídas, mas como pontos de evolução técnica que precisam ser mantidos rastreáveis no WAD, na matriz RF-RN-endpoint e na documentação da WebAPI.
+
+&emsp;Essa revisão também melhora a coerência entre requisitos, arquitetura, banco de dados e implementação, pois evita que regras planejadas sejam documentadas como se estivessem totalmente aplicadas no código. Dessa forma, a seção passa a diferenciar regras já validáveis no MVP de regras que ainda dependem da consolidação de autenticação, autorização, paginação, exportação ou notificações.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo e às prioridades do parceiro, agrupados segundo os oito eixos da ISO/IEC 25010. Cada eixo contém métricas verificáveis que servirão como critérios de aceite técnico e base para os testes de validação durante as sprints.
+&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo da ATVOS, às prioridades do parceiro e ao estado atual da aplicação desenvolvida. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite do MVP.
 
-| Eixo                     | ID RNF      | Requisito                                                                                                        | Métrica / Critério verificável                                                                                                          | Evidência esperada                       |
-| ------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                 | Relatório de teste de usabilidade e SUS  |
-| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                            | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.             | Testes de integração e logs de transação |
-| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                 | Relatório de benchmark local             |
-| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
-| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
-| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
-| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
+&emsp;Nesta revisão, os RNFs foram atualizados para refletir a implementação atual do projeto, composta por frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, arquitetura Controller-Service-Repository e banco de dados PostgreSQL hospedado no Supabase. Quando alguma capacidade ainda não está completamente implementada, como a autorização por perfil em todas as rotas, ela é tratada como ponto de evolução, evitando que a documentação apresente como concluído algo que ainda está pendente no código.
+
+| Eixo                     | ID RNF      | Requisito                                                                                                             | Métrica / Critério verificável                                                                                                                                                          | Evidência esperada                                                               |
+| ------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                     | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                                                                 | Relatório de teste de usabilidade e SUS                                          |
+| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência e rastreabilidade após falhas ou alterações de estado.                   | Operações de cadastro, atualização e exclusão lógica devem preservar dados e registrar histórico/auditoria quando aplicável.                                                            | Testes de integração, registros de auditoria e validação das migrations          |
+| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência em ambiente de homologação.                          | Listagens e consultas principais devem responder sem erro com base de teste; benchmarks devem ser registrados quando houver base ampliada.                                              | Relatório de benchmark local e execução dos testes de integração                 |
+| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento entre camadas.                           | Novas funcionalidades devem seguir o fluxo Controller-Service-Repository, com testes e baixo impacto em módulos existentes.                                                             | Histórico de PR/MR, estrutura de pastas e execução de testes                     |
+| SEG — Segurança          | RNF-SEG-01  | Credenciais devem ser armazenadas de forma segura e o acesso deve evoluir para autenticação e autorização por perfil. | 0 senha em texto plano no banco; login com hash e token; rotas sensíveis devem ser protegidas progressivamente por autenticação/RBAC.                                                   | Testes de autenticação, revisão do login e pendências sinalizadas de autorização |
+| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                         | Consultas críticas devem permanecer estáveis com volume crescente de parceiros, fornecedores, contratos e interações.                                                                   | Testes de carga controlados ou simulações progressivas                           |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar a stack definida e evitar dependência de integrações corporativas externas no fluxo central. | Aderência a frontend web/EJS, API Node.js + Express.js + TypeScript e PostgreSQL/Supabase; ausência de dependência obrigatória de SharePoint, ERP ou APIs financeiras no fluxo central. | Revisão técnica da arquitetura, ambiente e documentação                          |
+| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                          | 100% dos artefatos obrigatórios por sprint devem ser entregues com checklist do grupo e evidências rastreáveis.                                                                         | Checklist de entrega, WAD atualizado, testes, commits e apresentação             |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 #### Justificativas de derivação dos RNFs por eixo ISO/IEC 25010:
 
-&emsp;**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na Atvos de permitir que coordenadores operacionais (personas Ricardo e Juliana) realizem consultas e cadastros sem necessidade de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização deve ser tornado intuitivo pois esses usuários interagem com o sistema diariamente em ambientes operacionais de alta pressão. É conectado ao RF001 (autenticação), RF007 (consulta), e aos critérios de aceite de velocidade operacional (3 minutos para tarefas críticas). SUS ≥75 garante a adoção sustentável.
+&emsp;**RNF-USAB-01 (Usabilidade):** Foi derivado da necessidade identificada na ATVOS de permitir que coordenadores operacionais realizem consultas, cadastros e visualizações sem depender de treinamento extenso ou documentação externa. O fluxo principal login → busca → visualização precisa ser simples, pois esses usuários interagem com o sistema em atividades operacionais recorrentes. O impacto arquitetural desse requisito aparece na separação entre frontend web/EJS, rotas da API e endpoints de consulta. Sua validação deve ocorrer por testes de usabilidade, tempo de execução das tarefas e coleta de percepção dos usuários.
 
-&emsp;**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade de dados contratuais e de relacionamento para a Atvos. Qualquer perda de informação sobre parceiros ou interações é comprometida quando não há histórico comercial e compliance regulatório garantidos. É conectado ao RF010 (registro de interações), RF011 (auditoria), RN09 (vínculo obrigatório) e RN10 (trilha imutável). O requisito de 0 perda de dados e 100% atomicidade em transações de cadastro foi estabelecido para refletir a importância de integridade para o negócio.
+&emsp;**RNF-CONF-01 (Confiabilidade):** Foi derivado da criticidade dos dados cadastrais, contratuais e relacionais utilizados pela ATVOS. A perda ou inconsistência de informações sobre parceiros, fornecedores, contratos ou interações comprometeria a continuidade operacional e a rastreabilidade das decisões. Na arquitetura atual, esse requisito impacta diretamente o uso de PostgreSQL/Supabase, migrations DDL, chaves primárias, chaves estrangeiras, soft delete e tabelas de auditoria/histórico. Sua validação ocorre por testes de integração, verificação de persistência e análise dos registros de auditoria quando operações críticas são realizadas.
 
-&emsp;**RNF-DES-01 (Desempenho):** Foi derivado da necessidade da Atvos de consultar bases com centenas de fornecedores em tempo real durante reuniões operacionais e discussões estratégicas com o Gerente (persona Marcelo). Latência acima de 300ms para listagens (RF007) torna-se inaceitável na experiência de usuário em contexto executivo. É conectado ao RF012 (dashboard com KPIs) cuja responsividade é requerida para decisões em tempo real. O limite de 600ms para dashboard foi estabelecido para refletir SLA implícito de operação interna sem contrato formal.
+&emsp;**RNF-DES-01 (Desempenho):** Foi derivado da necessidade de consultar registros de parceiros, fornecedores e dados operacionais sem lentidão perceptível para o usuário. Como o sistema possui endpoints de listagem, consulta detalhada e dashboard, o desempenho depende da organização das consultas, da estrutura relacional e da camada Repository. Na implementação, esse requisito se conecta aos endpoints de leitura e às consultas SQL executadas sobre o PostgreSQL/Supabase. Sua validação deve ocorrer por benchmark local, testes de integração e simulações com aumento gradual da base de dados.
 
-&emsp;**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manutenção ágil da solução ao longo de múltiplas sprints (1-5). Alterações frequentes em regras de negócio (RF013, aprovações críticas) devem ser implementadas em ≤4 horas sem que a cobertura de testes seja comprometida. É conectado ao RN11 (fluxo de aprovação) e ao contexto acadêmico de entrega incremental. Baixo acoplamento arquitetural foi assegurado para permitir evolução rápida conforme feedback do parceiro.
+&emsp;**RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manter o projeto evoluindo ao longo das sprints sem gerar alto acoplamento entre módulos. A arquitetura Controller-Service-Repository contribui diretamente para esse requisito, pois separa entrada HTTP, regras de negócio e persistência. O impacto no código aparece na organização dos controllers, services, repositories, models, routes e middlewares. A validação desse RNF ocorre pela análise da estrutura do repositório, histórico de PR/MR, facilidade de inclusão de novas entidades e execução dos testes sem regressões críticas.
 
-&emsp;**RNF-SEG-01 (Segurança):** Foi derivado da criticidade de acesso controlado em uma solução que manipula dados comerciais sensíveis da Atvos (acordos contratuais, volumes, estratégias de fornecimento). Cada rota protegida deve ser validada para autenticação e autorização (RF001, RF002, RN03) com retorno de 401/403 sem credencial válida. É conectado ao RN02 (senha com hash) e ao padrão de segurança onde nenhuma credencial é armazenada em texto plano.
+&emsp;**RNF-SEG-01 (Segurança):** Foi derivado da criticidade dos dados comerciais e operacionais tratados pela aplicação. A versão atual contempla autenticação com e-mail e senha, armazenamento de senha em hash e geração de token de acesso. Entretanto, a autorização por perfil em todas as rotas ainda deve ser tratada como evolução técnica, pois o controle completo de RBAC não pode ser documentado como plenamente concluído enquanto não estiver aplicado e testado em todos os endpoints protegidos. O impacto arquitetural desse requisito envolve login, validação de token, middleware de autenticação, regras de autorização e proteção de rotas sensíveis. Sua validação deve considerar testes de autenticação já existentes e testes futuros de autorização por perfil.
 
-&emsp;**RNF-CAP-01 (Capacidade):** Foi derivado do tamanho real do minimundo Atvos: aproximadamente 5.000 parceiros/fornecedores e operação com 50.000 interações acumuladas. O sistema deve ser escalável para suportar esse volume sem que haja degradação de performance ou aumento da taxa de erro. É conectado a RF007 (consultas em base ampla), RF012 (dashboards consolidados) e RN13 (filtros de dados válidos). Taxa de erro <1% em consultas críticas foi estabelecida para garantir confiabilidade operacional.
+&emsp;**RNF-CAP-01 (Capacidade):** Foi derivado do crescimento esperado da base de dados do minimundo da ATVOS, considerando parceiros, fornecedores, contratos, interações, alterações e registros históricos. A utilização de PostgreSQL/Supabase permite maior aderência à evolução da base em comparação com uma estrutura local simplificada. Esse requisito impacta a modelagem relacional, o uso de chaves, consultas SQL e organização da camada Repository. Sua validação deve ocorrer por testes de carga controlados, simulações com massa de dados e acompanhamento da taxa de erro em consultas críticas.
 
-&emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico (stack obrigatória) e da política de MVP do parceiro (sem dependências externas no fluxo central). É conectado a todas as funcionalidades RF001-RF015 pois qualquer dependência externa comprometeria a portabilidade. 100% aderência a frontend web + Node/Express + SQLite, sem APIs externas para autenticação, pagamento ou consulta de dados foi assegurada para viabilizar deploy local.
+&emsp;**RNF-REST-01 (Restrições Design):** Foi derivado das restrições técnicas explícitas do projeto acadêmico e da política de MVP do parceiro, priorizando uma solução web modular, documentada e aderente ao escopo implementado na sprint. O requisito está conectado às funcionalidades RF001-RF015, pois a arquitetura da aplicação precisa manter coerência entre frontend, backend, persistência de dados e documentação técnica. Na versão atual, a solução adota frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, e banco de dados PostgreSQL hospedado no Supabase. A aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras, para executar seu fluxo central. Essa restrição favorece maior controle sobre o MVP, simplifica a validação acadêmica da solução e mantém a arquitetura compatível com a evolução incremental do projeto.
 
-&emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico (avaliação por professor) e de critérios operacionais específicos do parceiro Atvos (aceitação pela gestão de operações). Todos os artefatos obrigatórios por sprint (WAD, backlog refinado, protótipo/wireframe, MVP funcionando, testes com cobertura, apresentação) devem ser entregues conforme checklist do grupo e aprovação interna da Atvos. A entrega de cada sprint é validada por dois critérios: conformidade com rubrica acadêmica e capacidade de demonstração funcional ao parceiro em reuniões de aceite. É conectado ao objetivo geral de garantir rastreabilidade acadêmica e satisfação operacional do parceiro conforme SLA implícito de entrega incremental.
+&emsp;**RNF-ORG-01 (Organizacionais):** Foi derivado de critérios de aceite acadêmico e de critérios operacionais específicos do parceiro ATVOS. Esse requisito garante que os artefatos obrigatórios, como WAD, backlog, protótipo, MVP, testes e apresentação, sejam mantidos atualizados e coerentes entre si. O impacto organizacional aparece na rastreabilidade entre requisitos, regras de negócio, endpoints, diagramas, testes e evidências de implementação. Sua validação ocorre por checklist de entrega, revisão do WAD, execução dos testes, análise dos commits e demonstração funcional ao parceiro e à banca acadêmica.
 
-&emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade que orientarão o desenvolvimento, os planos de teste e os critérios de aceite do parceiro. As métricas e evidências propostas serão verificadas por meio de testes automatizados, benchmarks controlados e demonstrações de sprint, garantindo que os requisitos de qualidade sejam validados em ambiente de homologação antes do aceite final.
+&emsp;Os RNFs listados foram articulados para prover critérios mensuráveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos já atendidos, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios verificáveis de arquitetura, implementação, validação e evolução do MVP.
+
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-&emsp;A matriz de rastreabilidade consolida a relação biunívoca entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas e os endpoints (rotas) da API que implementam tais funcionalidades. Esta matriz garante cobertura completa: nenhum RF fica sem implementação, nenhuma RN fica desvinculada de um RF e nenhuma rota fica sem especificação clara. A leitura é realizada por linha: cada RF é mapeado às RNs que o regulam (restrições de negócio) e ao(s) endpoint(s) que o implementa(m) com seu método HTTP correspondente.
+&emsp;A matriz de rastreabilidade consolida a relação entre cada Requisito Funcional (RF), suas Regras de Negócio (RN) associadas, os endpoints da WebAPI e o estado atual de implementação no MVP. Essa matriz tem como objetivo garantir coerência entre especificação, código, testes e documentação, evitando que funcionalidades apenas planejadas sejam apresentadas como totalmente implementadas.
+
+&emsp;Nesta revisão, a matriz foi atualizada para refletir o estado atual do backend desenvolvido em Node.js, Express.js e TypeScript, com persistência em PostgreSQL/Supabase. Também foram sinalizados os casos em que a funcionalidade está parcialmente implementada ou pendente, como autorização completa por perfil, logout, paginação/ordenação e exportação de relatórios.
 
 <div align="center">
 
 <sub>Tabela 15 - Matriz de Rastreabilidade RF → RN → Endpoint</sub>
 
-| RF    | RN associadas           | Endpoint                                                          | Método        |
-| ----- | ----------------------- | ------------------------------------------------------------------ | -------------- |
-| RF001 | RN01, RN02             | `/auth/login`                                                      | POST           |
-| RF002 | RN03                   | `/auth/me`                                                         | GET            |
-| RF003 | RN04                   | `/usuarios`                                                        | POST           |
-| RF004 | RN01, RN05, RN19       | `/usuarios/{id}/aprovacao`                                         | PATCH          |
-| RF005 | RN06, RN24             | `/auth/logout`                                                     | POST           |
-| RF006 | RN06, RN24             | `/auth/logout` ; `/auth/session`                                   | POST ; GET     |
-| RF007 | RN07, RN08             | `/parceiros`                                                       | POST           |
-| RF008 | RN07, RN08             | `/fornecedores`                                                    | POST           |
-| RF009 | RN11, RN15             | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF010 | RN16                   | `/parceiros` ; `/fornecedores`                                     | GET            |
-| RF011 | RN15                   | `/parceiros/{id}`                                                  | GET            |
-| RF012 | RN15                   | `/fornecedores/{id}`                                               | GET            |
-| RF013 | RN08, RN13             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | PUT            |
-| RF014 | RN10, RN11             | `/parceiros/{id}` ; `/fornecedores/{id}`                           | DELETE         |
-| RF015 | RN07                   | `/parceiros` ; `/fornecedores`                                     | POST           |
-| RF016 | RN09                   | `/parceiros` ; `/fornecedores`                                     | POST ; PUT     |
-| RF017 | RN12                   | `/interacoes`                                                      | POST           |
-| RF018 | RN12                   | `/interacoes/{entidadeId}/historico`                               | GET            |
-| RF019 | RN13, RN23             | `/auditoria` ; `/auditoria/{entidade}/{id}`                        | GET            |
-| RF020 | RN14                   | `/logs/autenticacao`                                               | GET            |
-| RF021 | RN21                   | `/dashboard/kpis`                                                  | GET            |
-| RF022 | RN17, RN19, RN20       | `/aprovacoes` ; `/aprovacoes/{id}/aprovar` ; `/aprovacoes/{id}/reprovar` | GET ; PATCH |
-| RF023 | RN18                   | `/aprovacoes/pendentes`                                            | GET            |
-| RF024 | RN21, RN22             | `/relatorios` ; `/relatorios/export/pdf` ; `/relatorios/export/excel` | GET ; POST |
-| RF025 | RN25                   | `/notificacoes`                                                    | POST           |
+| RF    | RN associadas    | Endpoint / rota relacionada                                | Método         | Status               | Observação                                                                                                         |
+| ----- | ---------------- | ---------------------------------------------------------- | -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| RF001 | RN01, RN02       | `/auth/login`                                              | POST           | Implementado         | Autenticação por e-mail e senha, com validação de credenciais.                                                     |
+| RF002 | RN03             | Rotas protegidas da API                                    | —              | Parcial              | A regra de autorização por perfil está modelada, mas o RBAC completo ainda deve ser consolidado em todas as rotas. |
+| RF003 | RN04             | `/usuarios`                                                | POST           | Implementado         | Cadastro de novos usuários internos.                                                                               |
+| RF004 | RN01, RN05, RN19 | `/usuarios/{id}/aprovacao`                                 | PATCH          | Implementado/Parcial | Fluxo de aprovação de usuários existe, mas a restrição por perfil depende da consolidação completa do RBAC.        |
+| RF005 | RN06, RN24       | `/auth/validate`                                           | GET            | Implementado         | Rota utilizada para validação do usuário/token autenticado. Substitui a referência anterior a `/auth/me`.          |
+| RF006 | RN06, RN24       | `/auth/logout`                                             | POST           | Pendente             | Encerramento formal de sessão/logout ainda deve ser consolidado.                                                   |
+| RF007 | RN07, RN08, RN09 | `/parceiros`                                               | POST           | Implementado         | Cadastro de parceiros agrícolas.                                                                                   |
+| RF008 | RN07, RN08, RN09 | `/fornecedores`                                            | POST           | Implementado         | Cadastro de fornecedores de cana-de-açúcar.                                                                        |
+| RF009 | RN11, RN15       | `/parceiros`; `/fornecedores`                              | GET            | Implementado         | Listagem e consulta de parceiros e fornecedores.                                                                   |
+| RF010 | RN16             | `/parceiros`; `/fornecedores`                              | GET            | Pendente/Parcial     | Paginação e ordenação ainda devem ser consolidadas nos endpoints de listagem.                                      |
+| RF011 | RN15             | `/parceiros/{id}`                                          | GET            | Implementado         | Visualização detalhada de parceiro agrícola.                                                                       |
+| RF012 | RN15             | `/fornecedores/{id}`                                       | GET            | Implementado         | Visualização detalhada de fornecedor.                                                                              |
+| RF013 | RN08, RN09, RN13 | `/parceiros/{id}`; `/fornecedores/{id}`                    | PUT/PATCH      | Implementado         | Edição de parceiros e fornecedores, com validações e possibilidade de auditoria/histórico.                         |
+| RF014 | RN10, RN11       | `/parceiros/{id}`; `/fornecedores/{id}`                    | DELETE         | Implementado         | Exclusão lógica por marcação de registro como deletado, preservando histórico.                                     |
+| RF015 | RN07             | `/parceiros`; `/fornecedores`                              | POST           | Implementado         | Bloqueio de duplicidade de CPF/CNPJ em registros ativos.                                                           |
+| RF016 | RN09             | `/parceiros`; `/fornecedores`; `/usuarios`; `/contratos`   | POST/PUT/PATCH | Implementado         | Validação de campos obrigatórios antes da persistência.                                                            |
+| RF017 | RN12             | `/interacoes`                                              | POST           | Implementado         | Registro de interações vinculadas a parceiros ou fornecedores.                                                     |
+| RF018 | RN12             | `/interacoes`; `/interacoes/{entidadeTipo}/{entidadeId}`   | GET            | Implementado         | Consulta do histórico de interações por entidade cadastrada.                                                       |
+| RF019 | RN13, RN23       | `/auditoria`; `/historico-alteracoes`                      | GET            | Implementado         | Consulta de auditoria e histórico de alterações.                                                                   |
+| RF020 | RN14             | `/auditoria`; logs internos do backend                     | GET/Interno    | Parcial              | Operações críticas possuem suporte de auditoria; logs específicos de autenticação podem evoluir.                   |
+| RF021 | RN21             | `/dashboard/kpis`; `/dashboard`                            | GET            | Implementado         | Consulta de indicadores e informações consolidadas para dashboard.                                                 |
+| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/alteracoes`; `/aprovacoes/{id}`           | GET/PATCH      | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
+| RF023 | RN18             | `/aprovacoes/pendentes`; `/alteracoes/pendentes`           | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
+| RF024 | RN21, RN22       | `/relatorios`                                              | GET            | Parcial              | Relatórios filtráveis podem existir, mas exportação PDF/Excel permanece pendente.                                  |
+| RF025 | RN25             | `/notificacoes`                                            | POST/GET       | Parcial              | Notificações ou registros relacionados ao fluxo de aprovação dependem de consolidação funcional.                   |
+| RF026 | —                | `/contratos`                                               | POST           | Implementado         | Cadastro e gerenciamento de contratos.                                                                             |
+| RF027 | —                | `/contratos`; `/contratos/{id}`                            | GET            | Implementado         | Consulta de contratos por entidade, período ou status, conforme filtros disponíveis.                               |
+| RF028 | RN21             | `/dashboard/kpis`; campos de desempenho em `/fornecedores` | GET            | Parcial              | Indicadores/metas aparecem associados ao fornecedor e ao dashboard; cadastro isolado de metas pode evoluir.        |
+| RF029 | RN17             | `/alteracoes`; `/aprovacoes`                               | POST           | Implementado         | Abertura de solicitação/alteração para registros críticos.                                                         |
+| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}/aprovar`; `/aprovacoes/{id}/reprovar`    | PATCH          | Implementado         | Aprovação ou reprovação de solicitações pendentes.                                                                 |
+| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PATCH          | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
+| RF032 | RN19, RN23       | `/aprovacoes`; `/alteracoes`; `/historico-alteracoes`      | GET            | Implementado         | Consulta do histórico de solicitações, decisões e alterações registradas.                                          |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;Observações importantes sobre a matriz: (1) Cada RF possui ao menos uma RN associada, garantindo que todas as funcionalidades sejam reguladas por regras de negócio explícitas. (2) Cada endpoint implementa um ou mais RFs, permitindo reutilização de rotas em operações CRUD (Create, Read, Update, Delete). (3) Métodos HTTP foram padronizados conforme convenção RESTful (POST para criação, GET para leitura, PUT/PATCH para atualização, DELETE para exclusão). (4) Esta matriz será validada durante a Sprint 3 quando a implementação dos endpoints iniciar, e mantida atualizada conforme novos RFs ou endpoints forem adicionados nas sprints subsequentes.
+&emsp;A matriz foi ajustada para diferenciar endpoints implementados, parcialmente implementados e pendentes. Essa distinção é necessária porque a aplicação já possui suporte para autenticação, usuários, parceiros, fornecedores, contratos, interações, auditoria, dashboard e aprovações, mas ainda apresenta pontos de evolução relacionados a RBAC completo, logout, paginação, ordenação e exportação de relatórios.
+
+&emsp;A referência anterior ao endpoint `/auth/me` foi substituída por `/auth/validate`, pois essa rota corresponde ao fluxo real de validação de autenticação documentado no estado atual do backend. Da mesma forma, endpoints como `/auth/logout`, exportação de relatórios em PDF/Excel e paginação/ordenação foram mantidos na matriz apenas como itens pendentes ou parciais, evitando apresentá-los como funcionalidades plenamente concluídas.
+
+&emsp;Com essa atualização, a matriz passa a refletir melhor a relação entre requisitos, regras de negócio, endpoints e implementação real. Assim, ela funciona como instrumento de rastreabilidade técnica e também como guia para as próximas evoluções do MVP.
+
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -719,7 +744,7 @@
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+    <sub>Imagem 9 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
 
 <pre>
 ┌─────────────────────────────────────────────┐
@@ -832,13 +857,11 @@
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
-</div>
-
 ---
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/uc.01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -898,7 +921,7 @@
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/uc.02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -956,7 +979,7 @@
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/uc.03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1014,7 +1037,7 @@
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/uc.04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1065,7 +1088,7 @@
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/uc.05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1113,7 +1136,7 @@
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/uc.06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1176,7 +1199,7 @@
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/uc.07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1291,6 +1314,7 @@
 &emsp;O principal fator para essa decisão foi a existência de cenários híbridos, nos quais uma mesma entidade pode atuar simultaneamente como fornecedora e parceira comercial. Para representar corretamente essa situação, optou-se pela criação explícita da classe `FornecedorParceiro`.
 
 &emsp;Essa abordagem tornou o modelo mais aderente ao domínio de negócio, evitando especializações artificiais e permitindo maior flexibilidade para representar diferentes cenários operacionais existentes na empresa.
+
 &emsp;Dessa forma, o modelo final prioriza composição, agregação e associações especializadas em vez de hierarquias rígidas de herança entre entidades comerciais, mantendo a estrutura mais próxima da realidade operacional da aplicação.
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural
@@ -1446,159 +1470,242 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-&emsp;Esta seção apresenta diagramas de sequência UML que representam fluxos prioritários do sistema ATVOS, evidenciando a interação entre as camadas Controller, Service, Repository e Banco de Dados.
-&emsp;Os diagramas mostram a ordem das chamadas entre os componentes por meio de linhas de vida verticais, utilizando mensagens síncronas, retornos com setas tracejadas e chamadas assíncronas para registro de logs.
-&emsp;Além do fluxo principal, são considerados cenários alternativos com o uso do bloco “alt”, permitindo o tratamento de erros como falhas de validação e ausência de autorização.
-&emsp;Dessa forma, os diagramas contribuem para a compreensão do funcionamento do sistema e reforçam a separação de responsabilidades entre as camadas.
+&emsp;Esta seção apresenta os diagramas de sequência UML utilizados para representar fluxos prioritários do sistema desenvolvido para a ATVOS. Os diagramas evidenciam a interação entre usuário, Controller, Service, Repository e Banco de Dados, refletindo a arquitetura em camadas adotada no backend da aplicação.
 
-<div align="center"> <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br> <img src="../documentos/assets/diagrama.umllogin.png"> <sub>Fonte: Elaboração própria (2026).</sub> </div>
+&emsp;A modelagem considera os principais fluxos do MVP: autenticação de usuário, cadastro de fornecedor, atualização de registro operacional, consulta de fornecedores, aprovação ou reprovação de solicitações, visualização de dashboard e gerenciamento de contratos. Esses fluxos foram selecionados por representarem operações centrais da aplicação e por envolverem validações, persistência, tratamento de erros e rastreabilidade.
 
-&emsp;Este diagrama representa o fluxo de autenticação de usuário no sistema. O processo inicia com o envio das credenciais (e-mail e senha) pelo usuário ao Controller, que encaminha a requisição ao Service responsável pela autenticação.
-&emsp;O Service realiza a validação inicial dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam válidos, o Service consulta o Repository para recuperar as informações do usuário no banco de dados.
-&emsp;Se o usuário não for encontrado ou as credenciais estiverem incorretas, o sistema retorna erro de autenticação (401 Unauthorized). Caso as credenciais sejam válidas, o Service gera um token de autenticação (como JWT) e retorna ao Controller.
-&emsp;O Controller, por sua vez, responde ao usuário com status 200 OK, incluindo o token de acesso, que será utilizado nas requisições subsequentes para controle de autorização.
-&emsp;De forma paralela, é realizada uma chamada assíncrona para o sistema de logs, registrando a tentativa de autenticação (sucesso ou falha), garantindo rastreabilidade e apoio a auditorias de segurança sem impactar o desempenho da aplicação.
-O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle de acesso por meio de validação de credenciais e emissão de token seguro, além de contribuir para o RNF-CONF-01 (confiabilidade) com o registro auditável das tentativas de login.
+&emsp;Os diagramas utilizam linhas de vida verticais para representar os participantes do processo, mensagens síncronas para chamadas entre camadas, retornos para indicar respostas e blocos alternativos para representar cenários de erro, como falhas de validação, ausência de registro, conflito de estado e falhas internas. Quando aplicável, também são representadas chamadas assíncronas para auditoria ou registro de operações, sem bloqueio da resposta principal ao usuário.
+
+&emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. Assim, a autorização por perfil é tratada como validação prevista ou parcial quando aplicável, uma vez que o controle completo de RBAC ainda depende de consolidação em todas as rotas protegidas. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
+
+<div align="center">
+  <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br>
+  <img src="../documentos/assets/diagrama.umllogin.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;O diagrama de login representa o fluxo de autenticação de usuário no sistema. O processo inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pelo Controller, que encaminha os dados ao Service responsável pela autenticação.
+
+&emsp;O Service valida inicialmente a presença dos campos obrigatórios. Caso existam inconsistências, o fluxo alternativo retorna erro de validação (`400 Bad Request`). Quando os dados estão completos, o Service aciona o Repository para buscar o usuário correspondente no banco de dados. Se o usuário não for encontrado, estiver inativo, pendente ou possuir credenciais inválidas, o sistema retorna erro de autenticação (`401 Unauthorized`).
+
+&emsp;Quando as credenciais são válidas, o Service realiza a comparação segura da senha informada com o hash armazenado, gera o token de autenticação e retorna o resultado ao Controller. Em seguida, o Controller responde ao usuário com sucesso (`200 OK`), disponibilizando as informações necessárias para as próximas requisições autenticadas.
+
+&emsp;Esse fluxo contribui para o RNF-SEG-01, pois protege o acesso por autenticação, hash de senha e token. Também contribui para o RNF-CONF-01, uma vez que falhas e respostas são tratadas de forma controlada, evitando exposição indevida de dados internos.
 
 ---
 
 <div align="center">
   <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
   <img src="../documentos/assets/diagrama.umlcadastro.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama apresenta o fluxo de cadastro de fornecedor. O processo inicia com o envio de dados pelo usuário ao Controller, que repassa a requisição ao Service.
-&emsp;O Service realiza a validação dos dados. Em caso de inconsistências, o sistema retorna erro (400 Bad Request). Caso os dados estejam corretos, o fluxo segue para o Repository, que realiza a persistência no banco de dados.
-&emsp;Após a confirmação da operação, a resposta retorna ao usuário com status 201 Created. De forma paralela, um log é registrado de forma assíncrona para o SistemaLog, garantindo rastreabilidade das operações.
+
+&emsp;O diagrama de cadastro de fornecedor representa o fluxo de criação de um novo registro operacional no sistema. O processo inicia quando o usuário envia os dados do fornecedor ao Controller, que repassa a requisição ao Service responsável pela regra de negócio.
+
+&emsp;O Service realiza validações de campos obrigatórios, consistência dos dados e verificação de duplicidade de CPF/CNPJ, quando aplicável. Caso os dados estejam incompletos ou inválidos, o sistema retorna erro de validação (`400 Bad Request`). Caso exista conflito com um registro ativo já persistido, o fluxo alternativo retorna erro de conflito (`409 Conflict`).
+
+&emsp;Quando os dados são considerados válidos, o Service encaminha a operação ao Repository, que realiza a persistência no banco de dados PostgreSQL/Supabase. Após a confirmação da criação do registro, o resultado retorna ao Service e ao Controller, que responde ao usuário com sucesso (`201 Created`).
+
+&emsp;Esse fluxo evidencia a separação de responsabilidades entre validação de entrada, regra de negócio e persistência. Além disso, reforça a rastreabilidade do cadastro, pois operações críticas podem ser registradas em auditoria ou histórico conforme a necessidade da aplicação.
 
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub><br>
   <img src="../documentos/assets/diagrama.uml.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de atualização de dados de produção. Inicialmente, o usuário envia uma requisição ao Controller, que a encaminha ao Service. O sistema verifica a autorização do usuário antes de qualquer processamento.
-&emsp;Caso o usuário não possua permissão, o fluxo é interrompido com retorno de erro (403 Forbidden). Caso esteja autorizado, os dados são validados e enviados ao Repository, responsável pela comunicação com o banco de dados.
-&emsp;Após a atualização, o Repository retorna o resultado ao Service, que o encaminha ao Controller, responsável por responder ao usuário com status 200 OK. Em paralelo, é realizada uma chamada assíncrona para registro de log, garantindo auditabilidade sem impactar o tempo de resposta.
+
+&emsp;O diagrama de atualização de registro operacional representa o fluxo de alteração de dados de parceiros, fornecedores ou registros relacionados ao domínio da aplicação. O processo inicia quando o usuário envia uma requisição de atualização ao Controller, informando o identificador do registro e os campos que deseja alterar.
+
+&emsp;O Controller encaminha a requisição ao Service, que realiza validações de existência, consistência e integridade dos dados. Caso o registro não exista, o sistema retorna erro (`404 Not Found`). Caso os dados sejam inválidos, o fluxo alternativo retorna erro de validação (`400 Bad Request`).
+
+&emsp;Quando a alteração envolve informações críticas, o Service pode encaminhar a operação para o fluxo de alteração/aprovação, em vez de aplicar a mudança diretamente no registro final. Nesse caso, a alteração fica registrada como solicitação pendente, aguardando decisão posterior. Quando a alteração pode ser aplicada diretamente, o Service aciona o Repository, que atualiza os dados no banco.
+
+&emsp;Após a atualização ou abertura da solicitação, o sistema retorna sucesso ao usuário (`200 OK` ou `201 Created`, conforme o fluxo). De forma complementar, a operação pode gerar registro em auditoria ou histórico de alterações, preservando rastreabilidade sobre o que foi alterado, por quem e em qual momento.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
   <img src="../documentos/assets/diagrama.umlconsulta.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de consulta de fornecedores. O processo inicia com uma requisição do usuário ao Controller, que encaminha a solicitação ao Service. O Service delega ao Repository a recuperação dos dados no banco.
-&emsp;O fluxo principal retorna a lista de fornecedores com status 200 OK. O diagrama contempla ainda dois cenários alternativos: erro de acesso ao banco (500 Internal Server Error) e ausência de registros (204 No Content).
-&emsp;Após a obtenção do resultado, o Repository retorna os dados ao Service, que os encaminha ao Controller, responsável por responder ao usuário. De forma paralela, é realizada uma chamada assíncrona para o sistema de monitoramento, permitindo o acompanhamento das consultas sem impactar o desempenho da aplicação.
+
+&emsp;O diagrama de consulta de fornecedores representa o fluxo de leitura dos registros cadastrados no sistema. O processo inicia quando o usuário solicita uma listagem ou consulta ao Controller. A requisição pode conter filtros, busca textual ou parâmetros relacionados aos dados operacionais disponíveis.
+
+&emsp;O Controller encaminha a solicitação ao Service, que organiza os critérios de busca e repassa a consulta ao Repository. O Repository é responsável por acessar o banco de dados e recuperar apenas os registros válidos, considerando regras como exclusão lógica e filtros definidos pelo usuário.
+
+&emsp;No fluxo principal, o banco retorna os dados encontrados ao Repository, que os encaminha ao Service. O Service organiza a resposta e a envia ao Controller, que retorna sucesso ao usuário (`200 OK`). Quando não houver registros compatíveis com os filtros, o sistema pode retornar uma lista vazia ou resposta equivalente, sem caracterizar falha da aplicação.
+
+&emsp; diagrama também considera cenários de erro, como falha de comunicação com o banco ou erro interno de processamento, que resultam em resposta `500 Internal Server Error`. Esse fluxo contribui para os requisitos de desempenho e confiabilidade, pois concentra a lógica de consulta no Service e a comunicação com o banco no Repository.
 
 ---
 
 <div align="center">
-    <sub>Imagem 19 - Diagrama de Sequência UML - Aprovar/Recusar Solicitações</sub><br>
-        <img src="../documentos/assets/diagrama.umlsolicitacao.png">
-    <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub><br>
+  <img src="../documentos/assets/diagrama.umlsolicitacao.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa os fluxos de aprovação ou reprovação de solicitações pendentes de alterações de informações, o fluxo é composto de três operações distintas que podem ocorrer no decorrer da ação. Na primeira operação, o usuário envia uma requisição ao controller, que logo requisita ao Service uma listagem das solicitações baseada nos critérios especificados. O Service então analisará se o usuário possui a permissão de lidar com solicitações, sendo no caso contrário retornado um erro 403: Forbidden, indicando que ele não pode realizar tal ação.  O Repository buscará as solicitações pendentes que se encaixam no filtro especificado, logo em seguida requisitará ao banco de dados que selecione todas as solicitações com status “pendente”. O banco retornará o que foi selecionado e a listagem estará disponível ao usuário, terminando o processo um código 200 OK, indicando que não houveram falhas. 
-&emsp;A segunda operação permite uma análise mais detalhada de uma solicitação específica. De início, o usuário envia ao Controller uma requisição de uma solicitação, porém agora especificando seu ID, a mesma validação de permissão será realizada, retornando o código 403 no caso de inibição. Em seguida, o Repository recebe a requisição de buscar a solicitação pelo ID especificado, requerendo ao banco de dados uma seleção de todas as solicitações em que o ID corresponde ao especificado na busca. Ele retornará tal solicitação e o Service lidará com uma possível ausência dela, que se comprovada retorna o erro 404 que indica justamente isto. Caso contrário, a solicitação será detalhadamente exibida ao usuário com retorno 200, sem erros.
-&emsp;A terceira operação é a própria decisão de fato. O usuário envia ao Service a solicitação com seu ID, sua decisão e sua justificativa. O service realiza a mesma validação de permissões já realizada em outras operações e retorna o código 403 caso o usuário não possua a permissão correta para a ação. Manda uma requisição ao Repository para buscar a requisição, que ordena o banco de dados à selecionar todas as que condizem com o ID especificado. Ele retornará os dados da solicitação e o Repository a solicitação em si. A verificação do status da solicitação será realizada pelo Service, que retorna um código 409: Conflict no caso de se ela já tiver sido resolvida por outra pessoa. No caso de aprovação, aplicará as alterações diretamente na tabela de fornecedores ou de parceiros. Caso contrário aplicará a decisão com sua respectiva justificativa na tabela de solicitações, sendo nenhum dado além destes alterado no banco. Em ambos os casos o status da solicitação é alterado para o resultado da decisão, registrando também um log assíncrono que não bloqueia a resposta do usuário por ser paralelo, retornando um código 200 OK.     
+
+&emsp;O diagrama de aprovação ou reprovação de solicitações representa o fluxo de decisão sobre alterações críticas realizadas no sistema. Esse fluxo envolve a consulta de solicitações pendentes, a visualização detalhada de uma solicitação e a decisão de aprovação ou reprovação.
+
+&emsp;Na primeira etapa, o usuário solicita ao Controller a listagem de solicitações pendentes. O Controller encaminha a requisição ao Service, que valida os critérios da consulta e aciona o Repository para recuperar as solicitações armazenadas no banco de dados. No fluxo principal, as solicitações são retornadas ao usuário com sucesso (`200 OK`).
+
+&emsp;Na segunda etapa, o usuário solicita a visualização detalhada de uma solicitação específica. O Service verifica a existência do registro por meio do Repository. Caso a solicitação não exista, o sistema retorna erro (`404 Not Found`). Caso exista, os dados da solicitação são retornados para análise do usuário.
+
+&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente.
+
+&emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é uma regra prevista para esse fluxo, mas deve ser tratada como ponto de consolidação técnica enquanto o RBAC não estiver plenamente aplicado em todas as rotas.
 
 ---
+
 <div align="center">
-    <sub>Imagem 20 - Diagrama de Sequência UML - Vizualizar Dashboard e KPIs</sub><br>
-        <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
-    <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub><br>
+  <img src="../documentos/assets/diagramaUMLVisualizacaoDashboard.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;O fluxo consiste de cinco camadas: Controller, Service, Repository, Banco e SistemaLog. De início, o usuário envia uma requisição GET ao controller, com o endpoint `/dashboard/apis`, o controller irá enviar uma requisição ao service para obter os KPIs do dashboard de acordo com os filtros especificados, o service irá realizar uma validação das permissões do usuário, que no caso de ausência das permissões adequadas irá retornar um `ForbiddenError` ao controller, que retornará um erro `403: Forbidden`. No caso canônico o service requisitará uma busca dos KPIs com os filtros especificados ao Repository, que enviará uma requisição ao banco para selecionar todos os parceiros/fornecedores que estão ativos e não excluidos. O banco retornará os dados brutos dos KPIs, assim como o repository, sendo o Service o responsável pelos cálculos. No caso de erro de processamento, o Service retornará um InternalError e o controller, um 500: Internal Server Error. Caso contrário, os KPIs serão sucetivamente retornados ao usuário com um código 200 OK. O acesso será logado em todas as ocasiões.
+
+&emsp;O diagrama de visualização do dashboard representa o fluxo de recuperação e consolidação de indicadores operacionais do sistema. O processo inicia quando o usuário solicita os KPIs ao Controller, por meio da rota de dashboard correspondente, como `/dashboard/kpis`.
+
+&emsp;O Controller encaminha a requisição ao Service, responsável por coordenar a consulta e o cálculo dos indicadores. O Service solicita ao Repository os dados necessários, como informações de parceiros, fornecedores, contratos, interações ou registros operacionais relevantes. O Repository realiza a consulta no banco de dados, considerando apenas registros válidos e não excluídos logicamente.
+
+&emsp;Após receber os dados brutos, o Service realiza a consolidação e o cálculo dos indicadores. Caso ocorra erro de processamento ou falha de consulta, o fluxo alternativo retorna erro interno (`500 Internal Server Error`). Caso o processamento seja concluído corretamente, os KPIs são retornados ao Controller, que responde ao usuário com sucesso (`200 OK`).
+
+&emsp;Esse fluxo reforça a centralização da lógica analítica na camada Service e o desacoplamento entre cálculo de indicadores e persistência de dados. Também contribui para os requisitos de desempenho, confiabilidade e rastreabilidade, uma vez que consultas relevantes podem ser monitoradas ou registradas sem impactar o fluxo principal da resposta.
 
 ---
 
 <div align="center">
-  <sub>Imagem 18- Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub><br>
   <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-&emsp;Este diagrama representa o fluxo de visualização do dashboard e dos indicadores de desempenho (KPIs) do sistema. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, demonstrando o processo de recuperação, consolidação e apresentação das informações analíticas ao usuário.
 
-&emsp;O fluxo inicia quando o usuário solicita a visualização do dashboard ao Controller, responsável por encaminhar a requisição ao Service da funcionalidade. Antes do processamento dos dados, o Service realiza a validação das permissões do usuário, garantindo que apenas usuários autorizados possam acessar informações estratégicas do sistema. Caso a validação falhe, o fluxo alternativo retorna erro de acesso (`403 Forbidden`).
+&emsp;O diagrama de gerenciamento de contratos representa os fluxos relacionados à consulta, cadastro, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem evidencia a interação entre Controller, Service, Repository e Banco de Dados, mantendo a separação de responsabilidades adotada na arquitetura do backend.
 
-&emsp;Após a validação, o Service solicita ao Repository a recuperação dos dados operacionais necessários para composição dos indicadores. O Repository realiza a comunicação com o banco de dados e retorna as informações ao Service, responsável pela consolidação, processamento e cálculo dos KPIs apresentados no dashboard.
+&emsp;No fluxo de consulta, o usuário solicita a visualização de contratos ao Controller. A requisição é encaminhada ao Service, que aciona o Repository para recuperar as informações no banco. Caso o contrato não seja encontrado, o fluxo alternativo retorna erro (`404 Not Found`). Caso exista, os dados são retornados ao usuário com sucesso (`200 OK`).
 
-&emsp;O diagrama contempla ainda cenários alternativos relacionados a falhas de processamento ou indisponibilidade de dados. Nessas situações, o sistema retorna erro interno (`500 Internal Server Error`), preservando a integridade das operações e evitando exposição de informações inconsistentes ao usuário.
+&emsp;No fluxo de cadastro, o usuário envia os dados do contrato ao Controller. O Service realiza validações de consistência, obrigatoriedade de campos e vínculo com a entidade correspondente. Se houver inconsistências, o sistema retorna erro de validação (`400 Bad Request`). Quando os dados são válidos, o Repository persiste o contrato no banco de dados e o Controller retorna sucesso (`201 Created`).
 
-&emsp;Concluído o processamento, os indicadores calculados são encaminhados ao Controller, que retorna a resposta ao usuário com sucesso (`200 OK`). Paralelamente, o sistema registra de forma assíncrona informações de monitoramento e auditoria, permitindo rastreabilidade das consultas realizadas sem impactar o desempenho da aplicação.
+&emsp;No fluxo de atualização, o usuário solicita a alteração de informações de um contrato existente. O Service verifica a existência do contrato e valida os dados recebidos antes de acionar o Repository. Caso o contrato não exista, o sistema retorna erro (`404 Not Found`). Caso os dados sejam inválidos, retorna erro de validação (`400 Bad Request`). Com as validações concluídas, as alterações são persistidas e a operação retorna sucesso (`200 OK`).
 
-&emsp;O fluxo reforça os requisitos não funcionais relacionados à segurança, confiabilidade e desempenho do sistema, além de evidenciar a centralização da lógica analítica na camada Service e o desacoplamento entre processamento de indicadores e persistência de dados.
+&emsp;No fluxo de exclusão lógica, o Service verifica a existência do contrato e atualiza seu estado lógico sem removê-lo fisicamente do banco de dados. Essa decisão preserva a rastreabilidade histórica e mantém coerência com o padrão de soft delete adotado em outros registros do sistema.
+
+&emsp;De forma complementar, operações críticas podem gerar registros de auditoria ou histórico de alteração. Esse fluxo contribui para os requisitos de confiabilidade, integridade e rastreabilidade, além de reforçar o desacoplamento entre regras de negócio e persistência.
 
 ---
 
-<div align="center">
-  <sub>Imagem 21 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
-</div>
-&emsp;Este diagrama representa os fluxos relacionados ao gerenciamento de contratos no sistema, contemplando operações de consulta, cadastro, atualização e exclusão lógica de contratos vinculados a fornecedores. A modelagem evidencia a interação entre as camadas Controller, Service, Repository e Banco de Dados, reforçando a separação de responsabilidades adotada pela arquitetura da aplicação.
+ &emsp;Os diagramas apresentados demonstram como os principais processos do sistema são executados entre as camadas da aplicação, evidenciando a separação de responsabilidades entre Controller, Service, Repository e Banco de Dados. Essa organização favorece a manutenção do backend, concentra regras de negócio na camada Service e mantém a persistência isolada na camada Repository.
 
-&emsp;O fluxo de consulta inicia quando o usuário solicita a visualização de um contrato específico ao Controller. A requisição é encaminhada ao Service, responsável por coordenar a operação e solicitar ao Repository a recuperação das informações armazenadas no banco de dados. Caso o contrato não seja encontrado, o fluxo alternativo retorna erro (404 Not Found). Caso exista, os dados são retornados ao usuário com sucesso (200 OK).
+ &emsp;Além disso, os fluxos modelados reforçam aspectos essenciais do MVP, como autenticação, validação de dados, persistência, tratamento de erros, auditoria e rastreabilidade das operações. Dessa forma, os diagramas de sequência contribuem para documentar o comportamento esperado da aplicação e apoiar a evolução incremental dos módulos implementados.
 
-&emsp;No processo de cadastro, o usuário envia ao sistema as informações necessárias para criação de um novo contrato. O Controller encaminha os dados ao Service, que realiza as validações de consistência e integridade antes de prosseguir com a persistência. Em caso de inconsistências nos dados informados, o sistema retorna erro de validação (400 Bad Request). Quando os dados são considerados válidos, o Repository realiza a persistência das informações no banco de dados, retornando sucesso ao usuário (201 Created).
+### 3.2.6. Diagrama de Implantação
 
-&emsp;O diagrama contempla também o fluxo de atualização de contratos. Nesse cenário, o usuário solicita a alteração das informações de um contrato existente. O Service realiza a validação dos dados recebidos e verifica a existência do contrato antes de coordenar a atualização das informações persistidas. Caso o contrato não exista, o sistema retorna erro (404 Not Found). Caso os dados sejam inválidos, o fluxo alternativo retorna erro de validação (400 Bad Request). Quando todas as verificações são concluídas com sucesso, as alterações são persistidas e a operação é concluída com retorno (200 OK).
-
-&emsp;Por fim, o fluxo de exclusão lógica permite desativar contratos sem remoção física dos registros armazenados, preservando a rastreabilidade histórica das informações. Após a solicitação do usuário, o Service verifica a existência do contrato e coordena a atualização de seu estado lógico no sistema. Caso o contrato não seja localizado, o sistema retorna erro (404 Not Found). Em caso de sucesso, a operação é concluída com retorno (200 OK).
-
-&emsp;De forma assíncrona, todas as operações realizam registros de auditoria e monitoramento no sistema de logs, garantindo rastreabilidade das alterações sem impactar diretamente o desempenho da aplicação. O fluxo contribui para requisitos não funcionais relacionados à confiabilidade, integridade e segurança das informações, além de reforçar o desacoplamento entre regras de negócio e mecanismos de persistência de dados.
-
----
-
-&emsp;Os diagramas apresentados demonstram a separação de responsabilidades entre as camadas da aplicação, evidenciando como processos de autenticação, cadastro, consulta e atualização de dados são executados de forma organizada, segura e rastreável. Além disso, o uso de chamadas assíncronas para registro de logs e monitoramento contribui para os requisitos de confiabilidade, desempenho e segurança do sistema, permitindo auditoria das operações sem impacto significativo no tempo de resposta da aplicação.
-
-
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
-
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering +
-### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
-
-&emsp;Durante o desenvolvimento do backend do sistema ATVOS foram adotados padrões arquiteturais e princípios de engenharia de software com o objetivo de promover modularidade, baixo acoplamento, alta coesão e facilidade de manutenção. A seleção dessas abordagens foi motivada por necessidades reais identificadas durante a implementação dos módulos de autenticação, gerenciamento de parceiros, fornecedores, contratos, interações, auditoria e fluxos de aprovação.
+ O diagrama de implantação representa a distribuição física e lógica dos principais componentes da aplicação web da ATVOS, indicando os dispositivos, ambientes de execução, artefatos implantados e caminhos de comunicação entre eles. Diferentemente de um diagrama arquitetural de fluxo, o diagrama de implantação descreve onde cada parte do sistema é executada e como os nós se comunicam durante o funcionamento da aplicação.
 
 <div align="center">
 
-<sub>Tabela 26 – Padrões Arquiteturais e de Distribuição de Dados Aplicados</sub>
+<sub>Imagem X - Diagrama de Implantação da Aplicação Web ATVOS</sub>
 
-| Padrão | Aplicação Concreta no Projeto | Justificativa Arquitetural |
-| :--- | :--- | :--- |
-| **Repository Pattern** | Implementado nos componentes responsáveis pela persistência de Usuários, Parceiros, Fornecedores, Contratos, Solicitações e demais entidades do domínio. | Centraliza o acesso aos dados e desacopla as regras de negócio das consultas e da tecnologia de persistência utilizada, facilitando testes e manutenções isoladas. |
-| **Service Layer Pattern** | Implementado na camada Service para processamento das regras de negócio, validações corporativas e fluxos operacionais. | Evita a concentração de lógica transacional nos Controllers, promovendo separação de responsabilidades e maior coesão entre os componentes. |
-| **Data Transfer Object (DTO)** | Utilizado para validação de payloads e transferência de dados entre a API e as camadas internas da aplicação. | Isola as entidades persistidas das estruturas expostas externamente, reduzindo acoplamento e mitigando vulnerabilidades de segurança (como *Mass Assignment*). |
-| **Dependency Injection** | Aplicada na injeção automática via construtor de Repositories em Services e de Services em Controllers. | Elimina dependências rígidas entre componentes e facilita manutenção, testes unitários com o uso de objetos simulados (*mocks*) e evolução arquitetural da solução. |
+```mermaid
+flowchart TB
+    UserDevice["<<device>><br/>Dispositivo do Usuário<br/>Navegador Web"]
+
+    AppServer["<<executionEnvironment>><br/>Servidor da Aplicação<br/>Node.js / Express"]
+
+    WebApp["<<artifact>><br/>Aplicação Web ATVOS<br/>Routes + Controllers + Services + Views EJS"]
+
+    AuthModule["<<artifact>><br/>Módulo de Autenticação<br/>JWT + Cookie de Sessão"]
+
+    SupabaseCloud["<<executionEnvironment>><br/>Supabase Cloud<br/>PostgreSQL"]
+
+    Database["<<artifact>><br/>Banco de Dados ATVOS<br/>Tabelas, Constraints e Registros"]
+
+    UserDevice -->|"HTTPS / Requisições Web"| AppServer
+    AppServer -->|"Executa artefato da aplicação"| WebApp
+    WebApp -->|"Validação de login e sessão"| AuthModule
+    WebApp -->|"Consultas, cadastros, edições e exclusões"| SupabaseCloud
+    SupabaseCloud -->|"Armazena e recupera dados"| Database
+    AuthModule -->|"Token JWT / Cookie atvos_token"| UserDevice
+```
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-### Aplicação dos Princípios SOLID
+ O usuário acessa o sistema a partir de um dispositivo com navegador web, representado como `<<device>>`. Esse dispositivo realiza requisições HTTPS para o servidor da aplicação, ambiente responsável por executar a aplicação web desenvolvida com Node.js e Express.
 
-&emsp;Além dos padrões arquiteturais adotados, a implementação do sistema foi estruturada com base nos princípios da metodologia SOLID, visando aumentar a qualidade do código, a flexibilidade da solução e a facilidade de evolução ao longo do ciclo de vida do projeto.
+ No servidor da aplicação, o artefato principal implantado corresponde à aplicação web ATVOS, composta por rotas, controllers, services e views EJS. Esse artefato processa as requisições recebidas, renderiza as páginas da interface, aplica regras de negócio e coordena a comunicação com os demais componentes do sistema.
 
-#### Single Responsibility Principle (SRP)
-&emsp;Cada componente da arquitetura possui uma única responsabilidade claramente definida e fortemente coesa. No módulo de parceiros agrícolas, por exemplo, o `ParceiroController` possui a responsabilidade exclusiva de gerenciar o protocolo HTTP (interceptar requisições e serializar respostas); o `ParceiroService` concentra exclusivamente as regras de negócio associadas ao gerenciamento e checagens de elegibilidade corporativas; enquanto o `ParceiroRepository` limita-se a executar as operações transacionais de persistência no banco de dados.
+ O módulo de autenticação é representado como um artefato separado por concentrar a lógica de login, validação de sessão, geração de token JWT e uso do cookie `atvos_token`. Esse componente é acionado nos fluxos de autenticação e proteção de páginas, garantindo que apenas usuários com sessão válida acessem as rotas protegidas.
 
-#### Open/Closed Principle (OCP)
-&emsp;A arquitetura foi projetada para permitir a extensão de comportamentos sem a necessidade de modificar componentes já consolidados e homologados. No motor de processamento analítico e nos módulos de validação, regras de cálculo complexas ou dinâmicas podem ser incorporadas por meio de herança ou polimorfismo a partir de abstrações compartilhadas, permitindo que novas diretrizes de negócio estendam o comportamento do sistema sem alterar a estrutura core existente, minimizando riscos de regressão.
+ A persistência dos dados ocorre no ambiente de execução `Supabase Cloud`, responsável por hospedar o banco PostgreSQL utilizado pela aplicação. Nesse ambiente está implantado o artefato de banco de dados da ATVOS, composto pelas tabelas, constraints e registros manipulados pelos fluxos de cadastro, consulta, edição, exclusão lógica, auditoria e autenticação.
 
-#### Liskov Substitution Principle (LSP)
-&emsp;As abstrações utilizadas na comunicação entre as camadas garantem que implementações concretas possam substituir seus contratos originais sem comprometer a corretude esperada pelos componentes consumidores. No fluxo de autenticação, o `UsuarioService` consome operações definidas por uma interface de dados; qualquer implementação derivada que assine este contrato pode substituir o mecanismo interno de persistência de forma completamente transparente para a lógica de login da aplicação.
+ As conexões entre os nós foram rotuladas para explicitar os caminhos de comunicação do sistema. O navegador se comunica com o servidor por HTTPS; a aplicação executada no servidor consulta e persiste dados no Supabase; e o módulo de autenticação controla a sessão do usuário por meio de JWT e cookie de sessão. Dessa forma, o diagrama evidencia os nós de implantação, os ambientes de execução, os artefatos implantados e os canais de comunicação esperados para um diagrama de implantação UML.
 
-#### Interface Segregation Principle (ISP)
-&emsp;Os contratos de interface que regem o sistema ATVOS foram definidos de forma granular e específica para cada contexto operacional, evitando a criação de interfaces infladas que forcem componentes a depender de métodos que não utilizam. Como reflexo prático, componentes assíncronos voltados apenas à leitura de métricas para os dashboards de KPIs consomem contratos de consulta especializados, mantendo-se totalmente segregados das assinaturas transacionais críticas de escrita e mutação de registros.
+### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
 
-#### Dependency Inversion Principle (DIP)
-&emsp;Os módulos de alto nível (camada *Service*) dependem estritamente de abstrações, e não de implementações concretas de baixo nível (infraestrutura). O `ContratoService` interage de forma exclusiva com a interface abstrata `IContratoRepository`. Essa inversão garante total imunidade tecnológica à aplicação, permitindo que alterações nos frameworks de acesso aos dados ou mesmo a substituição do SGBD subjacente ocorram sem a necessidade de refatorar nenhuma linha da camada intelectual de negócio.
+&emsp;Durante o desenvolvimento do backend do sistema ATVOS, foram adotados padrões arquiteturais e princípios de projeto com o objetivo de organizar o código, separar responsabilidades, reduzir acoplamento entre componentes e facilitar a manutenção da aplicação. A estrutura implementada segue uma arquitetura em camadas, baseada no fluxo Controller-Service-Repository, coerente com a arquitetura descrita nas seções anteriores do WAD.
 
-### Benefícios Arquiteturais Obtidos
+&emsp;A adoção desses padrões está diretamente relacionada às necessidades do projeto, que envolve autenticação de usuários, controle de permissões, cadastro e consulta de parceiros e fornecedores, gerenciamento de contratos, registro de interações, solicitações de alteração, aprovações e auditoria. Dessa forma, a aplicação evita concentrar regras de negócio diretamente nas rotas ou no acesso ao banco de dados, tornando o sistema mais organizado e mais fácil de evoluir ao longo das sprints.
 
-&emsp;A aplicação conjunta desses padrões e princípios permitiu a construção de uma arquitetura organizada segundo o padrão Controller-Service-Repository, favorecendo a separação de responsabilidades, a testabilidade isolada dos componentes por meio de testes unitários, a manutenção evolutiva do código e a escalabilidade da solução. Essa abordagem contribui diretamente para a sustentabilidade do sistema ATVOS, permitindo que novos requisitos, entidades e fluxos operacionais sejam incorporados de forma contínua sem comprometer a estabilidade e a confiabilidade da aplicação.
+<div align="center">
+
+<sub>Tabela 26 – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
+
+| Padrão / princípio                           | Aplicação concreta no projeto                                                                                                                                                 | Justificativa arquitetural                                                                                                                         |
+| :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Arquitetura em Camadas**                   | A aplicação foi organizada em camadas de apresentação, controle, regra de negócio e persistência, separando frontend, API, services, repositories e banco de dados.           | Permite separar responsabilidades, reduzir acoplamento entre partes do sistema e facilitar manutenção, testes e evolução do MVP.                   |
+| **Controller-Service-Repository**            | As requisições HTTP são recebidas pelos controllers, processadas pelos services e persistidas ou consultadas por meio dos repositories.                                       | Evita que controllers concentrem regras de negócio ou comandos SQL, tornando o fluxo da aplicação mais claro, modular e rastreável.                |
+| **Service Layer Pattern** | A camada Service centraliza validações, autenticação, regras de negócio e fluxos operacionais, como cadastro, edição, exclusão lógica, solicitações e aprovações. | Garante que a lógica principal do sistema fique isolada da camada de rotas, facilitando reaproveitamento e manutenção das regras de negócio. |
+| **Repository Pattern**                       | A camada Repository encapsula o acesso ao banco PostgreSQL hospedado no Supabase, concentrando consultas SQL e operações de leitura e escrita das entidades do domínio.                                 | Desacopla a lógica de negócio da tecnologia de persistência, permitindo alterações no banco ou nas consultas com menor impacto nas demais camadas. |
+| **Separação de Responsabilidades**           | Controllers lidam com requisições e respostas; services lidam com regras de negócio; repositories lidam com persistência; o frontend lida com a interface.                    | Reduz duplicidade de lógica, melhora a organização do código e facilita a identificação de erros durante testes, revisões e manutenção.            |
+| **Padronização de Entrada e Saída de Dados** | As rotas da API trabalham com payloads em JSON e retornos HTTP padronizados para sucesso, erro de validação, erro de autenticação, conflito, registro não encontrado e falhas internas. | Melhora a comunicação entre frontend e backend, torna os endpoints mais previsíveis e facilita a documentação da WebAPI. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+#### Aplicação dos princípios SOLID no projeto
+
+&emsp;Os princípios SOLID foram utilizados como referência para orientar a organização do backend, especialmente na separação entre responsabilidades de controle, regra de negócio e persistência. Como o projeto corresponde a um MVP acadêmico, a aplicação desses princípios ocorre principalmente na estruturação das camadas, na redução de dependências diretas entre componentes e na manutenção de um fluxo padronizado para novas funcionalidades.
+
+##### Single Responsibility Principle (SRP)
+
+&emsp;O princípio da responsabilidade única é aplicado na divisão entre Controllers, Services e Repositories. Os Controllers concentram a entrada e saída das requisições HTTP; os Services concentram as regras de negócio, validações e autenticação; e os Repositories concentram o acesso ao banco de dados.
+
+&emsp;Na prática, essa separação permite que alterações em uma regra de negócio sejam realizadas na camada Service sem modificar diretamente a rota exposta pela API ou a consulta SQL responsável pela persistência. Da mesma forma, ajustes em consultas ao banco podem ser feitos nos Repositories sem alterar a estrutura de resposta dos Controllers.
+
+##### Open/Closed Principle (OCP)
+
+&emsp;A organização em camadas favorece a extensão do sistema sem a necessidade de alterar toda a estrutura existente. Novos módulos, como novas entidades, filtros, endpoints ou regras de validação, podem seguir o mesmo padrão de criação de Controller, Service e Repository. Com isso, a aplicação pode evoluir de forma incremental, mantendo a estrutura arquitetural já adotada.
+
+&emsp;Esse princípio é observado, por exemplo, quando novas funcionalidades são adicionadas ao backend seguindo o fluxo já estabelecido: uma rota recebe a requisição, um controller direciona a operação, um service aplica as regras de negócio e um repository executa a persistência ou consulta no banco de dados. Assim, a arquitetura permanece aberta para extensão, mas protegida contra alterações desorganizadas no fluxo principal da aplicação.
+
+##### Dependency Inversion Principle (DIP)
+
+&emsp;A aplicação reduz a dependência direta entre regras de negócio e persistência ao concentrar o acesso ao banco na camada Repository. Assim, a camada Service não precisa executar diretamente todas as consultas SQL nem conhecer todos os detalhes de implementação da base de dados.Embora o MVP utilize PostgreSQL hospedado no Supabase, essa separação torna a lógica de negócio menos dependente da forma como os dados são armazenados.
+
+&emsp;Com essa organização, os Services passam a depender do comportamento oferecido pelos Repositories para consultar, criar, atualizar ou remover registros, em vez de depender diretamente da estrutura física do banco. Isso contribui para uma arquitetura mais flexível e facilita futuras alterações na camada de persistência, caso o projeto evolua para outro banco de dados ou para uma estrutura mais robusta.
+
+#### Benefícios arquiteturais obtidos
+
+&emsp;A aplicação desses padrões contribui para uma arquitetura mais simples, modular e coerente com o estado atual do MVP. A separação entre frontend, API, controllers, services, repositories e banco de dados facilita a manutenção, melhora a rastreabilidade das funcionalidades e reduz o risco de alterações em uma parte do sistema afetarem indevidamente outras camadas.
+
+&emsp;Além disso, a padronização do fluxo Controller-Service-Repository torna a documentação mais alinhada ao código implementado e facilita a continuidade do desenvolvimento nas próximas sprints. Com essa organização, novas funcionalidades podem ser incorporadas ao sistema seguindo a mesma estrutura, mantendo consistência entre arquitetura, implementação e documentação da WebAPI.
+
+&emsp;Outro benefício importante é a melhora na testabilidade do sistema. Como as responsabilidades estão distribuídas entre camadas, torna-se mais simples validar regras de negócio nos Services, verificar respostas nos Controllers e conferir operações de persistência nos Repositories. Essa divisão apoia a evolução incremental do projeto, permitindo que ajustes sejam realizados com menor risco de regressão.
+
+&emsp;Portanto, os padrões e princípios aplicados no sistema ATVOS não foram utilizados apenas como referência teórica, mas como diretrizes práticas para organizar o backend, sustentar a evolução do MVP e garantir maior coerência entre arquitetura, código e documentação técnica.
+
 ## 3.3. Wireframes (sprint 2)
 
 Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
@@ -2109,24 +2216,25 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
-### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
+### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprints 2 a 5)
 
 ### Introdução
 
-O Modelo Entidade-Relacionamento (MER) fundamenta-se na abstração de alto nível para a modelagem de dados, permitindo a representação de objetos ou conceitos distintos, denominados entidades, e suas propriedades intrínsecas, os atributos. Esta modelagem lógica é essencial para estabelecer a estrutura de persistência dos dados, os relacionamentos entre entidades e os mecanismos de integridade, rastreabilidade e governança implementados no sistema.
+&emsp;O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a ATVOS, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção posterior do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
 
-O propósito desta seção é delinear as entidades e os respectivos relacionamentos que compõem a realidade operacional da Atvos. Através desta modelagem, torna-se possível mapear e analisar a fundamentação lógica que sustenta o sistema de Gestão de Relacionamento com o Cliente (CRM) da organização, garantindo a integridade e a coerência do fluxo de informações.
+&emsp;No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, solicitações, aprovações, metas e registros de auditoria, substituindo controles dispersos por uma base única, estruturada e rastreável.
 
-A elaboração deste modelo fundamentou-se no minimundo previamente detalhado, priorizando o fluxo de relacionamentos, as regras de negócio e o mapeamento de personas e atributos. Adicionalmente, a modelagem incorpora dados reais fornecidos pela organização parceira, utilizando-se das bases de dados e planilhas operacionais disponibilizadas para assegurar a aderência do modelo às necessidades de negócio.
+&emsp;A modelagem conceitual também considera as necessidades de governança da informação, como autenticação, controle de acesso por perfil, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, acompanhamento de solicitações gerenciais e manutenção de histórico de alterações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
 
- ### Estrutura conceitual das entidades e relacionamentos
+&emsp;Além da modelagem conceitual, esta seção foi revisada para refletir o estado atual do código entregue na sprint. Dessa forma, as entidades descritas não representam apenas o planejamento inicial do banco, mas também os elementos efetivamente considerados na implementação, nas migrations e nos fluxos de persistência da aplicação. Quando houver diferença entre o modelo inicialmente pensado e o implementado, essa diferença deve ser registrada nas seções seguintes, especialmente no DER, no modelo físico e nas migrations DDL.
 
-A modelagem conceitual foi estruturada a partir de sete entidades centrais que representam os elementos necessários para a operação da solução. Essas entidades foram definidas com base nos requisitos funcionais, regras de negócio e fluxos identificados no contexto operacional da Atvos, conforme mostrado abaixo:
+### Estrutura conceitual das entidades e relacionamentos
+
+&emsp;A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, aprovação, auditoria e acompanhamento operacional descritos no WAD e implementados na WebAPI.
 
 ### Entidade Usuário
 
-&emsp;A entidade Usuário representa os colaboradores internos da plataforma responsáveis pelo acesso e operação do sistema. Essa entidade é utilizada para autenticação, controle de permissões e rastreabilidade das ações executadas.
-Os principais atributos associados à entidade são:
+&emsp;A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
 
 | Atributo      |
 | :------------ |
@@ -2138,14 +2246,11 @@ Os principais atributos associados à entidade são:
 | status        |
 | data_criacao  |
 
-Com base nos requisitos RF001, RF002, RF003 e RF004, cada usuário possui um perfil de acesso associado (Gerente ou Coordenador), permitindo controle RBAC (Role-Based Access Control) sobre as funcionalidades disponíveis na plataforma.
-Além disso, as regras RN01, RN03 e RN05 determinam que apenas usuários ativos e aprovados podem acessar o sistema e executar operações críticas.
+&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema possui autenticação por e-mail e senha, com comparação segura de senha e geração de token. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui pendências relacionadas ao RBAC em parte dos endpoints.
 
 ### Entidade Parceiro
 
-A entidade Parceiro representa os proprietários rurais vinculados às operações de arrendamento de terras da Atvos.
-Essa entidade concentra informações cadastrais, operacionais e históricas utilizadas pelos Coordenadores de Parceiros durante o acompanhamento contratual e operacional.
-Os principais atributos associados são:
+&emsp;A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da ATVOS. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
 
 | Atributo          |
 | :---------------- |
@@ -2157,15 +2262,16 @@ Os principais atributos associados são:
 | area_arrendada    |
 | status            |
 | data_cadastro     |
+| responsavel_id    |
+| deletado          |
+| deletado_em       |
+| deletado_por      |
 
-As user stories US02, US04 e US06 definem que cada parceiro deve possuir cadastro único, visualização consolidada e histórico completo de interações.
-A regra de negócio RN06 estabelece unicidade do CPF/CNPJ, enquanto a RN07 determina que todo parceiro deve possuir um responsável ativo associado.
+&emsp;A entidade Parceiro está relacionada aos fluxos de cadastro, consulta, visualização detalhada, edição e exclusão lógica. O CPF/CNPJ deve ser único entre registros ativos, evitando duplicidade cadastral. A exclusão lógica permite que registros sejam marcados como deletados sem remoção física imediata da base, preservando rastreabilidade e histórico operacional.
 
 ### Entidade Fornecedor
 
-&emsp;A entidade Fornecedor representa os fornecedores de cana-de-açúcar cadastrados no sistema.
-Seu objetivo é centralizar dados relacionados ao fornecimento operacional, desempenho e acompanhamento de metas.
-Os principais atributos associados são:
+&emsp;A entidade **Fornecedor** representa os fornecedores de cana-de-açúcar cadastrados no sistema. Seu objetivo é centralizar dados relacionados ao fornecimento operacional, acompanhamento de desempenho, contratos e metas.
 
 | Atributo            |
 | :------------------ |
@@ -2177,15 +2283,16 @@ Os principais atributos associados são:
 | volume_fornecimento |
 | status              |
 | data_cadastro       |
+| responsavel_id      |
+| deletado            |
+| deletado_em         |
+| deletado_por        |
 
-&emsp;As user stories US03, US05 e US07 fundamentam a existência dessa entidade ao estabelecer funcionalidades de cadastro, consulta operacional e acompanhamento de desempenho.
-Da mesma forma que ocorre com parceiros, a RN06 garante unicidade cadastral e a RN07 exige associação obrigatória de responsável ativo.
+&emsp;Assim como ocorre com parceiros, a entidade Fornecedor participa dos fluxos de cadastro, consulta, visualização detalhada, edição e exclusão lógica. O CPF/CNPJ deve ser único entre registros ativos, e o fornecedor pode estar associado a contratos e metas operacionais acompanhadas pelo sistema.
 
 ### Entidade Contrato
 
-&emsp;A entidade Contrato representa os vínculos contratuais estabelecidos entre a organização e os fornecedores cadastrados no sistema. Seu objetivo é centralizar informações relacionadas à vigência contratual, situação operacional, valores associados e controle de alterações realizadas ao longo do ciclo de vida do contrato.
-
-Os principais atributos associados são:
+&emsp;A entidade **Contrato** representa os vínculos contratuais associados aos fornecedores cadastrados na aplicação. Ela permite armazenar informações sobre vigência, status, valores, observações e controle histórico de contratos vinculados à operação.
 
 | Atributo       |
 | :------------- |
@@ -2196,35 +2303,83 @@ Os principais atributos associados são:
 | status         |
 | valor_contrato |
 | observacoes    |
-| excluido       |
+| deletado       |
+| deletado_em    |
+| deletado_por   |
 | data_criacao   |
 
-&emsp;A modelagem dessa entidade tornou-se necessária após a implementação dos fluxos de gerenciamento contratual desenvolvidos nas sprints posteriores do projeto, permitindo representar operações de cadastro, consulta, atualização e exclusão lógica de contratos realizadas pela aplicação.
-
-&emsp;Além disso, a entidade possibilita rastreabilidade contratual e maior controle operacional sobre fornecedores vinculados ao ecossistema da Atvos, contribuindo para requisitos de confiabilidade, auditoria e governança de dados.
+&emsp;Cada contrato está associado a um fornecedor. Esse relacionamento permite que a aplicação consulte contratos por fornecedor, período e status contratual. A presença de campos de exclusão lógica permite que contratos sejam desativados sem remoção física imediata, preservando rastreabilidade e histórico operacional.
 
 ### Entidade Interação
 
-&emsp;A entidade Interação representa os registros de encontros, comunicações e atividades realizadas entre os usuários internos e os parceiros ou fornecedores.
-Essa entidade foi modelada a partir da user story US06 e do requisito funcional RF010, permitindo rastreabilidade completa das ações executadas.
-Os principais atributos associados são:
+&emsp;A entidade **Interação** representa registros de encontros, contatos, comunicações, visitas, reuniões e observações realizadas entre usuários internos e parceiros ou fornecedores. Essa entidade é essencial para preservar o histórico de relacionamento e evitar perda de informações em caso de troca de equipe.
 
-| Atributo       |
-| :------------- |
-| id_interacao   |
-| data_interacao |
-| tipo_interacao |
-| observacoes    |
-| responsavel    |
-| data_registro  |
+| Atributo            |
+| :------------------ |
+| id_interacao        |
+| entidade_tipo       |
+| entidade_id         |
+| usuario_responsavel |
+| data_interacao      |
+| tipo_interacao      |
+| observacoes         |
+| data_registro       |
 
-&emsp;A regra RN09 determina que toda interação deve estar obrigatoriamente vinculada a uma entidade válida (parceiro ou fornecedor) e ao usuário responsável pelo registro.
+&emsp;Cada interação deve estar vinculada a uma entidade válida, que pode ser um parceiro ou um fornecedor, e também ao usuário responsável pelo registro. Esse vínculo permite exibir o histórico de interações dentro da visão detalhada de cada parceiro ou fornecedor, apoiando a continuidade operacional e a rastreabilidade das ações realizadas.
 
-### Entidade Histórico_Alterações
+### Entidade Solicitação
 
-&emsp;A entidade Histórico_Alterações representa a trilha de auditoria do sistema.
-Seu objetivo é registrar todas as alterações realizadas em cadastros e operações críticas, garantindo integridade histórica e conformidade com os requisitos de rastreabilidade definidos pela Atvos.
-Os principais atributos associados são:
+&emsp;A entidade **Solicitação** representa pedidos de alteração ou operações críticas submetidas para análise gerencial. Seu objetivo é garantir que mudanças sensíveis possam ser registradas, acompanhadas e decididas dentro de um fluxo formal.
+
+| Atributo            |
+| :------------------ |
+| id_solicitacao      |
+| tipo_solicitacao    |
+| entidade_tipo       |
+| entidade_id         |
+| status              |
+| justificativa       |
+| usuario_solicitante |
+| data_solicitacao    |
+| usuario_decisor     |
+| data_decisao        |
+
+&emsp;As solicitações permitem registrar quem abriu o pedido, qual entidade foi afetada, qual tipo de alteração foi solicitada, qual o status do fluxo e qual decisão foi tomada. Esse mecanismo fortalece o controle sobre alterações críticas, permitindo maior transparência sobre decisões e pendências operacionais.
+
+### Entidade Aprovação
+
+&emsp;A entidade **Aprovação** representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Ela registra aprovações, reprovações, justificativas e responsáveis pelas decisões tomadas no fluxo de validação.
+
+| Atributo           |
+| :----------------- |
+| id_aprovacao       |
+| id_solicitacao     |
+| id_usuario_decisor |
+| decisao            |
+| justificativa      |
+| data_decisao       |
+
+&emsp;Cada aprovação está vinculada a uma solicitação. Esse relacionamento permite manter o histórico de decisões de forma estruturada, garantindo transparência, rastreabilidade e controle sobre alterações críticas. A justificativa pode ser utilizada para documentar o motivo da aprovação ou reprovação, principalmente em situações que exigem validação gerencial.
+
+### Entidade Meta
+
+&emsp;A entidade **Meta** representa indicadores de desempenho associados aos fornecedores. Seu objetivo é permitir o acompanhamento de metas operacionais, volumes entregues, percentual de cumprimento e situação do fornecedor em determinado período de referência.
+
+| Atributo               |
+| :--------------------- |
+| id_meta                |
+| fornecedor_id          |
+| meta_acordada          |
+| volume_entregue        |
+| percentual_cumprimento |
+| status_meta            |
+| periodo_referencia     |
+
+&emsp;Cada meta está associada a um fornecedor. Essa estrutura permite que o sistema acompanhe o desempenho operacional dos fornecedores e apresente informações como meta acordada, volume entregue e percentual de cumprimento. A entidade apoia dashboards, consultas gerenciais e sinalizações visuais para fornecedores abaixo do nível esperado.
+
+### Entidade Histórico de Alterações / Auditoria
+
+&emsp;A entidade **Histórico de Alterações**, também tratada como auditoria, representa a trilha de rastreabilidade do sistema. Seu objetivo é registrar alterações relevantes realizadas em cadastros e operações críticas, permitindo identificar o que foi alterado, quando, por quem e em qual registro.
 
 | Atributo            |
 | :------------------ |
@@ -2237,232 +2392,305 @@ Os principais atributos associados são:
 | data_alteracao      |
 | usuario_responsavel |
 
+&emsp;Essa entidade apoia os requisitos de auditoria e governança da informação. Sempre que uma operação crítica é realizada, o sistema deve registrar informações suficientes para reconstruir o histórico da alteração. Dessa forma, a aplicação permite rastrear modificações em parceiros, fornecedores, contratos, solicitações e demais registros relevantes.
 
-&emsp;Essa entidade foi fundamentada principalmente na user story US09 e no requisito RF011. Durante a evolução da aplicação, sua estrutura foi refinada para suportar mecanismos mais robustos de auditoria operacional, rastreabilidade de alterações e monitoramento das operações executadas na plataforma.
+### Relacionamentos principais do modelo
 
-&emsp;A regra RN10 estabelece que toda alteração realizada no sistema deve gerar automaticamente um registro imutável de auditoria, permitindo identificar a entidade modificada, a operação executada, os valores alterados e o responsável pela ação.
+&emsp;A estrutura conceitual do sistema é formada principalmente por relacionamentos do tipo um-para-muitos (1:N), garantindo que registros operacionais estejam associados aos responsáveis internos e às entidades de negócio correspondentes.
 
+| Relacionamento                              | Cardinalidade | Descrição                                                                                                                                         |
+| :------------------------------------------ | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Usuário — Parceiro                          | 1:N           | Um usuário responsável pode estar associado a vários parceiros; cada parceiro possui um responsável interno.                                      |
+| Usuário — Fornecedor                        | 1:N           | Um usuário responsável pode estar associado a vários fornecedores; cada fornecedor possui um responsável interno.                                 |
+| Fornecedor — Contrato                       | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                                                              |
+| Fornecedor — Meta                           | 1:N           | Um fornecedor pode possuir várias metas ao longo do tempo; cada meta pertence a um fornecedor.                                                    |
+| Parceiro/Fornecedor — Interação             | 1:N           | Um parceiro ou fornecedor pode possuir várias interações registradas; cada interação pertence a uma entidade válida.                              |
+| Usuário — Interação                         | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                                                        |
+| Solicitação — Aprovação                     | 1:1 ou 1:N    | Uma solicitação pode gerar uma decisão de aprovação ou reprovação; quando houver mais de uma decisão registrada, o histórico deve ser preservado. |
+| Usuário — Solicitação                       | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                                                                |
+| Usuário — Aprovação                         | 1:N           | Um usuário aprovador pode decidir várias solicitações; cada aprovação possui um decisor.                                                          |
+| Entidade auditada — Histórico de Alterações | 1:N           | Um registro do sistema pode possuir vários eventos de auditoria associados.                                                                       |
 
-### Entidade Solicitação
+### Decisões estruturais do modelo
 
-&emsp;A entidade Solicitação representa os fluxos transacionais de alterações críticas submetidas para validação gerencial dentro do sistema. Seu objetivo é garantir que operações sensíveis passem obrigatoriamente por processos de aprovação ou reprovação antes de serem efetivadas na base de dados.
+#### Separação entre usuários internos e entidades de negócio
 
-Os principais atributos associados são:
+&emsp;O modelo separa os usuários internos da aplicação das entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite aplicar autenticação, associar responsáveis internos aos registros e manter rastreabilidade das ações executadas.
 
-| Atributo            |
-| :------------------ |
-| id_solicitacao      |
-| tipo_solicitacao    |
-| status              |
-| justificativa       |
-| usuario_solicitante |
-| usuario_decisor     |
-| data_solicitacao    |
-| data_decisao        |
+#### Controle de acesso por perfil
 
-&emsp;A modelagem dessa entidade foi refinada durante as etapas de implementação do sistema para representar de maneira mais consistente os fluxos operacionais de aprovação, rastreabilidade das decisões gerenciais e controle transacional das alterações realizadas na plataforma.
+&emsp;O perfil de acesso é tratado como atributo ou referência associada ao usuário, permitindo distinguir papéis como administrador, editor e aprovador. Essa decisão sustenta a proposta de controle de acesso baseado em papéis. No entanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois o enforcement completo de RBAC nas rotas ainda deve ser consolidado como evolução do projeto.
 
-&emsp;As operações relacionadas às solicitações permitem registrar aprovações, reprovações, justificativas e estados de processamento, garantindo maior segurança operacional, auditabilidade e conformidade com as regras de negócio estabelecidas pela organização.
+#### Unicidade e integridade cadastral
 
-### Entidade Aprovação 
-&emsp;A entidade Aprovação representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Seu objetivo é registrar aprovações, recusas, justificativas e responsáveis pelas decisões operacionais realizadas na plataforma. Os principais atributos associados são:
+&emsp;Parceiros e fornecedores possuem CPF/CNPJ como atributo de identificação cadastral. O modelo prevê que registros ativos não possam compartilhar o mesmo CPF/CNPJ, reduzindo duplicidades e inconsistências na base. Essa decisão está alinhada à necessidade do projeto de substituir planilhas descentralizadas por uma base única, organizada e confiável.
 
-| Atributo           | 
-| :------------------| 
-| id_aprovacao       | 
-| id_solicitacao     | 
-| id_usuario_decisor | 
-| decisao            | 
-| justificativa      | 
-| data_decisao       |
+#### Exclusão lógica
 
-&emsp;A modelagem dessa entidade fortalece os mecanismos de governança, rastreabilidade e controle transacional da aplicação, permitindo registrar formalmente as decisões administrativas associadas às solicitações submetidas pelos usuários. Além disso, a entidade permite auditoria completa do fluxo de aprovação, garantindo transparência operacional e aderência às regras de negócio relacionadas à validação de alterações críticas no sistema.
+&emsp;A modelagem considera a presença de campos de exclusão lógica em entidades operacionais, como parceiros, fornecedores e contratos. Essa decisão evita remoção física imediata de registros importantes, preservando histórico e permitindo que consultas padrão ignorem registros marcados como deletados sem comprometer a rastreabilidade.
 
-### Entidade Meta
+#### Auditoria e rastreabilidade
 
-&emsp;A entidade Meta representa os indicadores de desempenho associados aos fornecedores.
-Seu propósito é permitir acompanhamento operacional do cumprimento de metas de fornecimento, produtividade e entregas.
-Os principais atributos associados são:
+&emsp;A presença da entidade Histórico de Alterações permite registrar operações críticas e alterações cadastrais. Esse mecanismo fortalece a governança dos dados, pois possibilita identificar o usuário responsável, a data da alteração, a entidade afetada, o tipo de operação e os valores envolvidos.
 
-| Atributo               |
-| :--------------------- |
-| id_meta                |
-| meta_acordada          |
-| volume_entregue        |
-| percentual_cumprimento |
-| status_meta            |
-| periodo_referencia     |
+#### Gestão de solicitações e aprovações
 
-&emsp;A entidade foi fundamentada principalmente na user story US07, responsável pelo acompanhamento de metas e indicadores operacionais.
+&emsp;O modelo inclui entidades voltadas ao fluxo de solicitações e aprovações para representar operações sensíveis que dependem de validação gerencial. Essa estrutura permite controlar o ciclo de vida de uma solicitação, registrar decisões e manter justificativas associadas às aprovações ou reprovações realizadas.
 
- ### Decisões estruturais
+#### Acompanhamento operacional de fornecedores
 
-&emsp;Com base na estruturação pensada, temos quatro pontos de análise fundamentais para o desenvolvimento e robustez do projeto, apresentados a seguir:
-
-### Categorização das Entidades e Perfis de Acesso:
-
-&emsp;O sistema estabelece uma distinção clara entre os agentes operacionais, como COORDENADOR e USUARIOS, e as entidades de negócio representadas por PARCEIROS e FORNECEDORES. Essa separação permite a implementação de níveis de permissão distintos, garantindo que cada perfil atue apenas dentro de suas competências específicas no ecossistema da empresa.
-
-### Arquitetura de Relacionamentos e Cardinalidade:
-
-&emsp;A estrutura é fundamentada em relacionamentos do tipo 1:N (um-para-muitos), o que define uma hierarquia de controle onde um único gestor é responsável por múltiplos registros. Essa configuração assegura a integridade referencial do banco de dados, permitindo que cada ação ou entidade externa esteja estreitamente vinculada a um agente interno responsável.
-
-### Mecanismos de Auditoria e Rastreabilidade:
-
-&emsp;A presença de entidades como HISTORICO_ALTERACOES e INTERACOES demonstra uma preocupação central com a transparência e o monitoramento contínuo das atividades realizadas. Através desses registros, a empresa consegue reconstruir fluxos de trabalho e identificar os autores de cada modificação, fortalecendo as políticas de compliance institucional.
-
-### Gestão de Desempenho e Fluxos Transacionais:
-
-&emsp;O projeto integra o acompanhamento de resultados através da entidade METAS, que se conecta diretamente aos fornecedores para mensurar produtividade e entregas. Além disso, a inclusão da entidade APROVACOES sugere a existência de fluxos de trabalho validados, onde as interações iniciadas pelos usuários passam por critérios de verificação antes de serem consolidadas.
+&emsp;A entidade Meta foi incluída para representar o acompanhamento de desempenho dos fornecedores. Por meio dela, o sistema pode armazenar metas acordadas, volumes entregues, percentuais de cumprimento e status de desempenho, apoiando dashboards, consultas e análises operacionais.
 
 ### Considerações finais
 
-&emsp;O MER desenvolvido estabelece a base conceitual necessária para a construção do banco de dados da solução. A partir dele, foi possível organizar o domínio em entidades independentes e relacionamentos coerentes com os fluxos de negócio definidos nos requisitos funcionais.
+&emsp;O MER desenvolvido estabelece a base conceitual para a construção e manutenção do banco de dados da aplicação ATVOS. A partir dele, é possível compreender quais entidades sustentam os principais fluxos do sistema e como elas se relacionam para permitir autenticação, cadastro, consulta, atualização, auditoria, solicitações, aprovações, contratos e acompanhamento de metas.
 
-&emsp;Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER e o modelo relacional, garantindo consistência entre a visão conceitual, lógica e física do sistema.
+&emsp;Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER, o modelo relacional, o modelo físico e as migrations DDL. Com isso, a documentação mantém coerência entre a visão conceitual dos dados, a implementação no banco PostgreSQL/Supabase e os fluxos funcionais descritos nas demais seções do WAD.
 
-&emsp;Além da modelagem inicialmente concebida durante as primeiras sprints do projeto, a estrutura de dados passou por refinamentos posteriores para acompanhar a consolidação das funcionalidades implementadas na aplicação. Entre as principais evoluções estruturais destacam-se a introdução do gerenciamento contratual, mecanismos de exclusão lógica (*soft delete*), fluxos de solicitações gerenciais, ampliação da auditoria operacional e suporte ao monitoramento assíncrono das operações críticas do sistema.
+&emsp;Além disso, a revisão do MER garante maior alinhamento com o estado atual do MVP, evitando omissão de entidades relevantes e reduzindo inconsistências entre requisitos, regras de negócio, banco de dados e documentação técnica da WebAPI.
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-&emsp;O Diagrama Entidade-Relacionamento (DER) é uma ferramenta de abstração da Engenharia de Software que utiliza entidades, relacionamentos e atributos para descrever a estrutura lógica e semântica de um domínio de dados. Esta representação gráfica provê uma modelagem conceitual independente de implementação tecnológica, servindo como base para a definição do esquema físico de bancos de dados.
+### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprints 2 a 5)
 
-**Figura 19.** Diagrama Entidade-Relacionamento (DER).  
-![Diagrama Entidade-Relacionamento (DER)](../documentos/assets/diagrama.deratvos.png)  
-Fonte. Elaboração própria (2026).
+&emsp;O Diagrama Entidade-Relacionamento (DER) representa graficamente a estrutura lógica dos dados da aplicação web desenvolvida para a ATVOS. Diferentemente do Modelo Entidade-Relacionamento (MER), que apresenta uma visão conceitual do domínio, o DER aproxima essa modelagem da estrutura lógica do banco de dados, evidenciando entidades, atributos, chaves primárias, chaves estrangeiras e relacionamentos entre tabelas.
 
-### Descrição de estrutura
+&emsp;Nesta revisão, o DER foi atualizado para refletir o estado atual do MVP e sua implementação com banco de dados PostgreSQL hospedado no Supabase. Dessa forma, a modelagem busca manter coerência entre as entidades descritas no MER, os relacionamentos necessários para os fluxos da aplicação, as migrations DDL e a persistência utilizada pela WebAPI.
 
-&emsp;A estrutura do diagrama apresentado é composta pelas entidades centrais USUARIOS, PERFIS_ACESSO, PARCEIROS, FORNECEDORES, INTERACOES, HISTORICO_ALTERACOES, AUDITORIA, ALTERACOES, APROVACOES, CONTRATOS e METAS, responsáveis por representar tanto os agentes internos do sistema quanto os processos operacionais, mecanismos de auditoria e fluxos transacionais necessários para o CRM corporativo da Atvos.
+<div align="center">
+  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub><br>
+  <img src="assets/diagrama.deratvos.png" width="85%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
-&emsp;Cada entidade foi estruturada de acordo com as responsabilidades operacionais identificadas durante o levantamento de requisitos e evolução das funcionalidades implementadas na aplicação. Dessa forma, a modelagem busca refletir tanto os fluxos transacionais quanto os mecanismos de controle, auditoria e governança necessários para sustentação do ecossistema operacional da Atvos.
+&emsp;A imagem apresentada foi atualizada para refletir as entidades consideradas no estado atual do projeto, mantendo alinhamento com o MER, com o modelo relacional e com as migrations DDL. Dessa forma, o DER evita representar componentes apenas planejados e prioriza as tabelas e relações necessárias aos fluxos documentados e implementados na aplicação.
 
-&emsp;A entidade USUARIOS desempenha papel central na modelagem, sendo responsável pela autenticação, controle de permissões e rastreabilidade das ações executadas na plataforma. A definição do atributo perfil_acesso permite representar diferentes níveis de responsabilidade operacional, como coordenadores e gestores, eliminando redundâncias estruturais e favorecendo maior escalabilidade do sistema. Essa abordagem também fortalece a implementação de mecanismos de controle de acesso baseados em papéis (RBAC), fundamentais para a segurança da aplicação.
+### Descrição da estrutura
 
-&emsp;As entidades PARCEIROS e FORNECEDORES representam os agentes externos vinculados às operações da empresa. A modelagem dessas entidades permite centralizar informações cadastrais, dados operacionais e históricos de relacionamento, substituindo o cenário atual baseado em planilhas descentralizadas e controles manuais. A presença de atributos como CPF/CNPJ, status, localização e informações operacionais possibilita maior padronização dos dados e melhora significativa no processo de consulta e gerenciamento das informações.
+&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
 
-&emsp;A entidade CONTRATOS foi incorporada à modelagem para representar os vínculos contratuais estabelecidos entre a organização e parceiros ou fornecedores cadastrados na plataforma. Sua estrutura permite armazenar informações relacionadas à vigência, status contratual, modalidades de contrato e controle de alterações operacionais, contribuindo para centralização documental e rastreabilidade dos processos gerenciais implementados no sistema.
+&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
 
-&emsp;A entidade INTERACOES foi modelada para registrar os relacionamentos operacionais e comunicacionais realizados entre os usuários internos da plataforma e os parceiros ou fornecedores vinculados ao ecossistema da Atvos. Sua principal finalidade é armazenar informações relacionadas a visitas técnicas, reuniões, contatos telefônicos, acompanhamentos operacionais, observações de campo e demais interações realizadas durante o ciclo de relacionamento com os agentes externos da organização.
+&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
 
-&emsp;Essa estrutura permite consolidar o histórico de comunicação e acompanhamento operacional dos parceiros e fornecedores, fortalecendo os processos de gestão de relacionamento (CRM) e suporte às atividades executadas pelas equipes responsáveis.
+&emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
 
-&emsp;Da mesma forma, a entidade HISTORICO_ALTERACOES representa a trilha de auditoria do sistema, registrando modificações realizadas em dados críticos da plataforma. Essa estrutura fortalece os mecanismos de governança e compliance institucional, permitindo identificar quais usuários realizaram alterações, quando essas mudanças ocorreram e quais informações foram modificadas. Esse aspecto é especialmente importante para sistemas corporativos que necessitam de confiabilidade, transparência e controle sobre operações sensíveis.
+&emsp;A modelagem dessas entidades considera a necessidade de unicidade cadastral de CPF/CNPJ entre registros ativos, reduzindo duplicidades e inconsistências na base. Além disso, parceiros e fornecedores possuem campos de exclusão lógica, como `deletado` e `data_exclusao`, permitindo que registros sejam desativados sem remoção física imediata do banco de dados. Essa decisão preserva histórico, integridade e rastreabilidade das operações.
 
-&emsp;Complementando os mecanismos de rastreabilidade, as entidades AUDITORIA e ALTERACOES foram incorporadas para ampliar o controle transacional do sistema. Enquanto AUDITORIA registra tecnicamente modificações granulares realizadas nas entidades persistidas, a entidade ALTERACOES atua como camada intermediária de solicitações de mudança, armazenando propostas de alteração antes de sua efetivação definitiva no banco de dados.
+&emsp;A entidade **INTERACOES** registra contatos, visitas, reuniões, observações e demais eventos de relacionamento entre usuários internos e parceiros ou fornecedores. Essa entidade permite consolidar o histórico de comunicação e acompanhamento operacional, evitando que informações relevantes fiquem dispersas em planilhas, e-mails ou registros individuais. Cada interação está associada a um usuário responsável e pode estar vinculada a um parceiro ou a um fornecedor, conforme o tipo de relacionamento registrado.
 
-&emsp;Essa abordagem fortalece os mecanismos de governança, conformidade e segurança operacional da plataforma, permitindo rastreamento completo das operações executadas pelos usuários.
+&emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
 
-&emsp;Embora relacionadas aos mecanismos de monitoramento e controle do sistema, as entidades HISTORICO_ALTERACOES e AUDITORIA possuem responsabilidades distintas dentro da modelagem. Enquanto AUDITORIA atua no nível técnico e granular das operações persistidas, HISTORICO_ALTERACOES concentra uma representação mais interpretativa e funcional das modificações realizadas, permitindo visualização simplificada das alterações relevantes para acompanhamento operacional e administrativo.
+&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
 
-&emsp;A entidade APROVACOES complementa o fluxo transacional do sistema ao representar os mecanismos de validação gerencial aplicados sobre alterações críticas e operações sensíveis realizadas pelos usuários. Sua modelagem permite registrar solicitações pendentes, decisões administrativas, justificativas operacionais e estados de aprovação, garantindo maior controle sobre modificações realizadas na plataforma.
+&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
 
-&emsp;Esse fluxo de governança foi expandido durante as sprints posteriores do projeto para suportar processos mais robustos de validação e auditoria operacional.
+&emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
 
-&emsp;A entidade METAS foi estruturada para sustentar os mecanismos de acompanhamento analítico e monitoramento de desempenho operacional associados aos fornecedores cadastrados na plataforma. Sua modelagem permite registrar métricas relacionadas a volume de fornecimento, percentual de cumprimento, períodos de referência e indicadores estratégicos utilizados na geração de dashboards gerenciais e KPIs operacionais do sistema.
+&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
 
-&emsp;Essa estrutura fornece suporte à análise comparativa de desempenho, tomada de decisão baseada em dados e acompanhamento contínuo dos resultados operacionais vinculados às atividades da organização.
+### Relacionamentos representados no DER
 
-&emsp;Outro ponto importante da modelagem é a utilização explícita de chaves primárias (PK) e chaves estrangeiras (FK), responsáveis por garantir a unicidade dos registros e integridade entre as tabelas. As PKs permitem identificar individualmente cada entidade da aplicação, enquanto as FKs estabelecem os vínculos entre as tabelas relacionadas, assegurando consistência nos relacionamentos definidos no DER.
+&emsp;O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
 
-&emsp;Além disso, a modelagem passou a incorporar mecanismos de exclusão lógica (*soft delete*) em entidades operacionais críticas, preservando integridade histórica, rastreabilidade e auditabilidade sem necessidade de remoção física dos registros persistidos.
+| Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
+| :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
+| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
+| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
+| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
+| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
+| **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
+| **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
+| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
+| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
+| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
+| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
+| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
+| **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
 
+### Decisões de modelagem refletidas no DER
+
+&emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
+
+&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+
+&emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
+
+&emsp;A quarta decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
+
+&emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
+
+&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
+
+&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+
+### Confronto entre modelagem e implementação
+
+&emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
+
+&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+
+&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
 
 ### Conclusão
 
-&emsp;Dessa forma, o Diagrama Entidade-Relacionamento desenvolvido estabelece a base estrutural necessária para a construção do banco de dados do sistema, garantindo alinhamento entre os requisitos de negócio e a implementação técnica da aplicação. Além de organizar os dados de maneira consistente, a modelagem também sustenta funcionalidades essenciais do projeto, como autenticação, gerenciamento operacional, auditoria, controle de aprovações, rastreabilidade e acompanhamento de desempenho, contribuindo diretamente para a eficiência, segurança e confiabilidade da solução proposta para a Atvos.
+&emsp;Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no MER aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, solicitações, aprovações, metas e histórico de alterações sejam representados de maneira estruturada.
 
-&emsp;Durante as etapas posteriores de implementação, a estrutura do DER passou por refinamentos para refletir funcionalidades efetivamente incorporadas à aplicação, como gerenciamento contratual, workflows de aprovação, auditoria técnica, rastreabilidade operacional e mecanismos de governança de dados.
+&emsp;A revisão desta seção também contribui para corrigir a coerência entre documentação e implementação, deixando claro que a persistência atual utiliza PostgreSQL hospedado no Supabase e que a modelagem deve refletir tanto o planejamento inicial quanto os elementos efetivamente considerados no código e nas migrations. Assim, o DER serve como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
+
+&emsp;Com essa atualização, a seção passa a apresentar uma visão mais consistente, rastreável e aderente ao estado atual do MVP, reduzindo contradições entre diagrama, texto, banco de dados e arquitetura da aplicação.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
 ### Modelo Relacional
 
-&emsp;O modelo relacional fundamenta-se na teoria dos conjuntos e na lógica de predicados de primeira ordem para representar dados como relações. Estruturalmente, estas relações são representadas como tabelas compostas por tuplas (linhas) e atributos (colunas), onde cada atributo é restrito por um domínio específico.
+&emsp;O modelo relacional representa a organização lógica dos dados da aplicação a partir de tabelas, atributos, chaves primárias, chaves estrangeiras e restrições de integridade. No contexto do sistema desenvolvido para a ATVOS, essa modelagem é responsável por transformar as entidades descritas no MER e no DER em estruturas relacionais capazes de sustentar os fluxos de autenticação, cadastro, consulta, atualização, interações, auditoria, contratos, aprovações e relacionamento entre parceiros e fornecedores.
 
-&emsp;No contexto do projeto desenvolvido para a Atvos, o modelo relacional é incorporado para estruturar e organizar os dados operacionais relacionados à gestão de parceiros, fornecedores, usuários, interações, aprovações e registros de auditoria. A partir da modelagem conceitual previamente definida no MER e no DER, cada entidade do domínio foi convertida em tabelas relacionais interligadas por chaves primárias e estrangeiras, permitindo representar de forma consistente os vínculos existentes entre os diferentes elementos do sistema.
+&emsp;A versão atual do modelo relacional foi revisada para refletir o estado da implementação do backend, que utiliza PostgreSQL hospedado no Supabase como banco de dados principal. Dessa forma, a seção não descreve apenas o planejamento inicial da modelagem, mas também a forma como as entidades foram materializadas nas tabelas do banco, considerando as migrations DDL e os fluxos de persistência implementados na WebAPI.
 
-&emsp;Essa abordagem possibilita garantir integridade referencial, controle de redundância e rastreabilidade das operações realizadas na plataforma, além de assegurar maior confiabilidade no armazenamento e recuperação das informações. Dessa forma, o modelo relacional sustenta a centralização dos dados da organização em uma única base estruturada, substituindo o cenário anterior baseado em planilhas dispersas e controles manuais, contribuindo diretamente para a eficiência operacional, auditoria das alterações e suporte à tomada de decisão gerencial.
+&emsp;A estrutura relacional contempla tabelas voltadas aos usuários internos do sistema, aos agentes externos acompanhados pela ATVOS, aos vínculos contratuais, aos registros de interação, às alterações solicitadas, às decisões de aprovação e aos mecanismos de auditoria e histórico. Essa organização permite garantir integridade referencial, reduzir duplicidades, preservar rastreabilidade e apoiar consultas operacionais e gerenciais.
 
-Abaixo temos o modelo com todas as descrições citadas:
+&emsp;No modelo físico implementado, algumas entidades aparecem com nomes ou estruturas diferentes da modelagem conceitual apresentada no MER e no DER. Essas diferenças ocorrem porque o modelo físico reflete a implementação concreta do banco e das migrations. Assim, entidades conceituais como solicitações e histórico de validação são materializadas por tabelas como **ALTERACAO**, **APROVACAO**, **AUDITORIA** e **HISTORICO_ALTERACAO**, enquanto informações de desempenho de fornecedores aparecem incorporadas à tabela **FORNECEDOR** por meio de campos como `meta_acordada` e `volume_fornecimento`.
 
-**Figura 20.** Modelo Relacional.  
-![Modelo Relacional](../documentos/assets/modelo.relacional.png)  
-Fonte. Elaboração própria (2026).
+&emsp;Portanto, o modelo relacional atua como ponte entre a visão conceitual do domínio e a estrutura efetivamente utilizada pela aplicação. Ele evidencia quais dados são persistidos, como se relacionam e quais regras de integridade sustentam o funcionamento do sistema.
+
+<div align="center">
+  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub><br>
+  <img src="../documentos/assets/modelo.relacional.png" width="90%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
 ### Modelo Físico
 
-&emsp;O Modelo Físico constitui a etapa final da modelagem, na qual o esquema lógico é mapeado para uma implementação técnica via DDL (Data Definition Language) vinculada ao SGBD SQLite, permitindo a conversão de entidades e atributos em tabelas e colunas operacionais que sustentam os requisitos de negócio da Atvos.
+&emsp;O modelo físico representa a etapa em que a modelagem relacional é convertida em uma estrutura técnica de banco de dados. Nesta versão do projeto, o modelo físico está vinculado ao PostgreSQL hospedado no Supabase, utilizando migrations DDL para criação e evolução das tabelas, definição de tipos de dados, chaves primárias, chaves estrangeiras, restrições de unicidade, campos de auditoria e mecanismos de exclusão lógica.
 
-&emsp;Esse processo envolve a configuração de restrições de integridade, como o uso de chaves primárias e estrangeiras para garantir a rastreabilidade e o vínculo obrigatório entre usuários e registros, além de parâmetros de armazenamento que asseguram uma estrutura performática alinhada às métricas de latência do projeto. A aplicação prática desta camada traduz os requisitos de segurança e governança ao persistir credenciais por meio de hashes criptográficos e adotar o padrão de soft delete para auditoria imutável, transformando as definições acadêmicas em uma infraestrutura de dados funcional e segura para a gestão de parceiros e fornecedores.
+&emsp;A implementação física prioriza a persistência segura e rastreável das informações operacionais. Para isso, o banco utiliza identificadores inteiros como chaves primárias, campos de relacionamento como chaves estrangeiras e atributos de controle como `criado_em`, `atualizado_em`, `deletado`, `deletado_em` e `deletado_por`, quando aplicável. Esses campos permitem acompanhar o ciclo de vida dos registros e preservar histórico mesmo quando uma entidade é removida logicamente da aplicação.
 
-**Figura 21.** Modelo Físico Usuário.  
-![Modelo Físico Usuário](../documentos/assets/modelo.fisico.usuario.png)  
-Fonte. Elaboração própria (2026).
+&emsp;Outro ponto importante do modelo físico é a presença de tabelas voltadas à governança dos dados. A tabela **AUDITORIA** registra alterações granulares realizadas em registros do sistema, enquanto **HISTORICO_ALTERACAO** consolida uma visão resumida dessas modificações. Já as tabelas **ALTERACAO** e **APROVACAO** sustentam o fluxo de solicitação, revisão e decisão sobre mudanças operacionais. Essa separação contribui para maior rastreabilidade e controle sobre operações sensíveis.
 
-&emsp;Representa os operadores e administradores do sistema. Ela controla o acesso através de credenciais (e-mail e senha) e gerencia o ciclo de vida da conta, que exige aprovação de um administrador para passar do status "pendente" para ativo.
+&emsp;A seguir, são descritas as principais tabelas do modelo físico implementado.
 
-**Figura 22.** Modelo Físico Parceiro.  
-![Modelo Físico Parceiro](../documentos/assets/modelo.fisico.parceiro.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Armazena os dados dos produtores rurais atendidos, incluindo informações cadastrais (CPF/CNPJ), localização e detalhes operacionais como área de fazenda e modalidades de contrato. Utiliza um sistema de "soft delete" (campo deletado) para preservar o histórico sem excluir os dados fisicamente.
-
-**Figura 23.** Modelo Físico Fornecedor.  
-![Modelo Físico Fornecedor](../documentos/assets/modelo.fisico.fornecedor.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Registra as empresas que fornecem insumos ou serviços, contendo dados corporativos, metas acordadas e volumes de fornecimento. Assim como a entidade Parceiro, mantém vínculos com usuários responsáveis e utiliza sinalizadores para exclusão lógica.
-
-**Figura 24.** Modelo Físico Auditoria.  
-![Modelo Físico Auditoria](../documentos/assets/modelo.fisico.auditoria.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Funciona como um log técnico detalhado que registra todas as mudanças granulares nos dados do banco. Ela captura exatamente qual campo foi alterado, o valor anterior e o novo valor, permitindo o rastreamento total de quem realizou cada operação.
-
-**Figura 25.** Modelo Físico Histórico Alteração.  
-![Modelo Físico Histórico Alteração](../documentos/assets/modelo.fisico.historico.alteracao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Atua como uma camada de visualização simplificada da auditoria para o usuário final. Enquanto a tabela de auditoria é técnica, esta entidade armazena descrições resumidas em texto legível sobre o que foi modificado em cada registro.
-
-**Figura 26.** Modelo Físico Contrato.  
-![Modelo Físico Contrato](../documentos/assets/modelo.fisico.contrato.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Centraliza as informações contratuais de forma polimórfica, podendo estar vinculada tanto a um Parceiro quanto a um Fornecedor através do campo entidade_tipo. Guarda datas de vigência, tipos de contrato e status atual.
-
-**Figura 27.** Modelo Físico Alteração.  
-![Modelo Físico Alteracao](../documentos/assets/modelo.fisico.alteracao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Serve como uma área de "rascunho" ou solicitação para modificações cadastrais. Quando um usuário propõe uma mudança, os novos dados são armazenados aqui em formato JSON até que o processo de aprovação seja concluído.
-
-**Figura 28.** Modelo Físico Aprovação.  
-![Modelo Físico Aprovação](../documentos/assets/modelo.fisico.aprovacao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Gerencia o fluxo de governança do sistema, registrando solicitações de mudanças, a decisão tomada (aprovado/recusado) por um coordenador e a justificativa. Ela armazena o "antes" e "depois" dos dados para permitir a comparação antes da decisão.
-
-**Figura 29.** Modelo Físico Interação.  
-![Modelo Físico Interação](../documentos/assets/modelo.fisico.interacao.png)  
-Fonte. Elaboração própria (2026).
-
-&emsp;Registra o relacionamento e o histórico de contato com os parceiros ou fornecedores. Armazena notas sobre visitas, ligações ou reuniões, permitindo que a equipe acompanhe o andamento das negociações e o suporte prestado no campo.
-
----
 <div align="center">
-  <sub>Imagem 30 - Modelo Físico Fornecedor-Parceiro </sub><br>
-  <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 22 - Modelo Físico Usuário</sub><br>
+  <img src="../documentos/assets/modelo.fisico.usuario.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
-<br>
 
----
+&emsp;A tabela **USUARIO** representa os operadores internos da aplicação. Ela armazena informações como nome, e-mail, senha em formato de hash, perfil, status da conta, usuário aprovador, data de aprovação, data de criação e data de atualização. Essa estrutura sustenta o fluxo de autenticação e permite registrar o estado da conta do usuário, incluindo situações em que o cadastro ainda depende de aprovação administrativa.
 
-&emsp;Funciona como uma tabela de ligação (muitos-para-muitos) entre as entidades Fornecedor e Parceiro. Ela permite mapear quais empresas fornecedoras atendem a quais produtores rurais, garantindo que não haja duplicidade nessa associação.
+<div align="center">
+  <sub>Imagem 23 - Modelo Físico Parceiro</sub><br>
+  <img src="../documentos/assets/modelo.fisico.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
----
+&emsp;A tabela **PARCEIRO** armazena os dados cadastrais e operacionais dos parceiros agrícolas acompanhados pela ATVOS. Entre seus atributos estão nome, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, fazenda, área contratada, área potencial, modalidade de contrato, acesso ao portal, observações, status, responsável e dados de controle temporal. A tabela também possui campos de exclusão lógica, como `deletado`, `deletado_em` e `deletado_por`, permitindo que registros sejam desativados sem perda do histórico.
+
+<div align="center">
+  <sub>Imagem 24 - Modelo Físico Fornecedor</sub><br>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **FORNECEDOR** registra empresas e agentes vinculados ao fornecimento de cana-de-açúcar. Ela contém informações como nome da empresa, sigla, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, instância, embarcador, contrato, código do fornecedor, data de nascimento, modalidade contratual, meta acordada, volume de fornecimento, status, responsável e campos de controle. No modelo físico atual, dados de desempenho operacional do fornecedor, como `meta_acordada` e `volume_fornecimento`, estão materializados diretamente nessa tabela, diferentemente da separação conceitual apresentada no DER.
+
+<div align="center">
+  <sub>Imagem 25 - Modelo Físico Auditoria</sub><br>
+  <img src="../documentos/assets/modelo.fisico.auditoria.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **AUDITORIA** funciona como registro técnico das modificações realizadas nos dados do sistema. Ela armazena o usuário responsável, a tabela afetada, o identificador do registro, o campo alterado, o valor anterior, o novo valor, a operação realizada e a data de criação do evento. Essa tabela permite rastrear alterações granulares e contribui para a confiabilidade e transparência das operações executadas na plataforma.
+
+<div align="center">
+  <sub>Imagem 26 - Modelo Físico Histórico Alteração</sub><br>
+  <img src="../documentos/assets/modelo.fisico.historico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **HISTORICO_ALTERACAO** atua como camada de histórico resumido das alterações relevantes. Enquanto **AUDITORIA** registra dados técnicos e granulares, **HISTORICO_ALTERACAO** organiza informações de forma mais sintética, associando uma alteração a uma entidade, ao identificador do registro e a uma descrição resumida. Essa estrutura facilita a consulta de alterações relevantes para acompanhamento operacional.
+
+<div align="center">
+  <sub>Imagem 27 - Modelo Físico Contrato</sub><br>
+  <img src="../documentos/assets/modelo.fisico.contrato.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **CONTRATO** centraliza informações contratuais relacionadas aos registros operacionais da aplicação. Ela contém atributos como tipo, modalidade, tipo da entidade associada, identificador da entidade, datas de início e fim, status, usuário responsável pela criação e campos de controle temporal. A presença dos campos `entidade_tipo` e `entidade_id` permite representar vínculos contratuais de forma flexível, associando contratos a diferentes entidades do domínio conforme a necessidade da aplicação.
+
+<div align="center">
+  <sub>Imagem 28 - Modelo Físico Alteração</sub><br>
+  <img src="../documentos/assets/modelo.fisico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **ALTERACAO** representa solicitações ou propostas de mudança em registros do sistema. Ela armazena o tipo da entidade afetada, o identificador da entidade, o usuário solicitante, os campos alterados em formato JSON, o status da alteração e a data de criação. Essa estrutura funciona como uma área de controle para alterações sensíveis, permitindo que mudanças sejam acompanhadas antes de sua consolidação definitiva.
+
+<div align="center">
+  <sub>Imagem 29 - Modelo Físico Aprovação</sub><br>
+  <img src="../documentos/assets/modelo.fisico.aprovacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **APROVACAO** registra o fluxo de decisão sobre alterações submetidas. Ela contém atributos como identificador da alteração, tipo de solicitação, entidade afetada, dados anteriores, dados novos, status, justificativa, usuário solicitante, usuário decisor, data de solicitação e data de decisão. Essa estrutura permite rastrear aprovações e reprovações, mantendo histórico das decisões e dos dados envolvidos no processo.
+
+<div align="center">
+  <sub>Imagem 30 - Modelo Físico Interação</sub><br>
+  <img src="../documentos/assets/modelo.fisico.interacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **INTERACAO** registra contatos, reuniões, visitas, observações e demais eventos de relacionamento associados a parceiros ou fornecedores. Ela armazena o tipo da entidade, o identificador da entidade, o autor da interação, a data, o tipo de interação, observações e data de criação. Essa estrutura preserva o histórico de relacionamento e apoia a continuidade operacional da equipe.
+
+<div align="center">
+  <sub>Imagem 31 - Modelo Físico Fornecedor-Parceiro</sub><br>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A tabela **FORNECEDOR_PARCEIRO** funciona como tabela associativa entre fornecedores e parceiros. Ela permite representar relacionamentos muitos-para-muitos, indicando quais fornecedores estão vinculados a quais parceiros. Essa modelagem evita duplicidade de associações e permite consultas mais precisas sobre vínculos operacionais entre agentes externos.
+
+### Migrations DDL
+
+&emsp;As migrations DDL são responsáveis por materializar o modelo físico no banco de dados PostgreSQL/Supabase. Elas definem a criação das tabelas, os tipos dos campos, as chaves primárias, as chaves estrangeiras, as restrições de unicidade e os atributos utilizados para controle histórico e exclusão lógica. No backend, essas migrations ficam associadas ao processo de evolução da base de dados e permitem que a estrutura do banco seja recriada ou atualizada de forma controlada.
+
+&emsp;No estado atual do projeto, as migrations representam a passagem do modelo planejado para a implementação efetiva da WebAPI. Por meio delas, tabelas como **USUARIO**, **PARCEIRO**, **FORNECEDOR**, **CONTRATO**, **INTERACAO**, **ALTERACAO**, **APROVACAO**, **AUDITORIA**, **HISTORICO_ALTERACAO** e **FORNECEDOR_PARCEIRO** são criadas com suas respectivas colunas e relacionamentos.
+
+&emsp;As migrations também incorporam decisões importantes de arquitetura de dados, como o uso de campos de controle temporal, a adoção de soft delete em tabelas operacionais, o armazenamento de campos alterados em JSON nos fluxos de alteração e aprovação, e o registro de auditoria para rastreabilidade das operações executadas pelos usuários.
+
+&emsp;Durante a revisão desta seção, é importante destacar que as migrations devem manter numeração padronizada e coerente com a ordem de criação das tabelas. Caso existam arquivos com prefixos inconsistentes ou duplicados, a organização deve ser revisada para facilitar manutenção, leitura histórica da evolução do banco e execução controlada da estrutura em novos ambientes.
+
+### Confronto entre modelagem e implementação
+
+&emsp;A comparação entre o MER, o DER e o modelo físico mostra que a estrutura conceitual do sistema foi preservada em seus principais objetivos, mas sofreu adaptações durante a implementação. Essas adaptações são esperadas em projetos reais, pois o modelo físico precisa considerar necessidades técnicas, decisões de persistência, consultas da WebAPI e organização das migrations.
+
+&emsp;Uma das principais diferenças está na representação dos fluxos de solicitação e aprovação. Enquanto o DER conceitual pode apresentar essas responsabilidades como **SOLICITACOES** e **APROVACOES**, o modelo físico implementa parte desse fluxo por meio das tabelas **ALTERACAO** e **APROVACAO**. Dessa forma, a tabela **ALTERACAO** armazena a proposta de mudança e os campos alterados, enquanto **APROVACAO** registra a decisão, a justificativa e os dados envolvidos no processo.
+
+&emsp;Outra diferença está na representação da auditoria. Conceitualmente, a auditoria aparece como histórico de alterações. No modelo físico, esse mecanismo é dividido entre **AUDITORIA**, voltada ao registro técnico e granular das modificações, e **HISTORICO_ALTERACAO**, voltada à consolidação resumida de alterações relevantes. Essa separação aumenta a rastreabilidade e permite diferentes níveis de consulta sobre o histórico operacional.
+
+&emsp;Também há diferença na representação das metas de fornecedores. No DER, metas podem aparecer como entidade própria para evidenciar o conceito de acompanhamento de desempenho. No modelo físico atual, parte dessas informações está materializada diretamente na tabela **FORNECEDOR**, por meio de campos como `meta_acordada` e `volume_fornecimento`. Essa decisão simplifica a persistência do MVP e reduz complexidade relacional nesta etapa do projeto.
+
+&emsp;Por fim, a tabela **FORNECEDOR_PARCEIRO** aparece no modelo físico para representar vínculos muitos-para-muitos entre fornecedores e parceiros. Essa tabela torna explícita uma associação operacional relevante e permite que um fornecedor esteja relacionado a múltiplos parceiros e que um parceiro esteja relacionado a múltiplos fornecedores, sem duplicação de dados nas tabelas principais.
+
+### Considerações finais
+
+&emsp;O modelo relacional e o modelo físico apresentados consolidam a estrutura de dados necessária para sustentar o MVP da aplicação ATVOS. A modelagem permite armazenar usuários, parceiros, fornecedores, contratos, interações, alterações, aprovações, auditoria, histórico de alterações e vínculos entre fornecedores e parceiros, mantendo integridade e rastreabilidade das operações.
+
+&emsp;A atualização desta seção corrige a coerência com o estado atual do código, substituindo a referência anterior ao SQLite pela persistência em PostgreSQL/Supabase e explicitando o papel das migrations DDL na criação e evolução do banco. Além disso, a seção diferencia a modelagem conceitual da implementação física, evitando tratar decisões técnicas como contradições e tornando claro como o sistema foi efetivamente materializado no backend.
+
+&emsp;Dessa forma, a documentação passa a refletir com maior precisão o estado atual da aplicação, reduzindo divergências entre WAD, banco de dados, migrations e WebAPI.
+
 ### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
 
 &emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
@@ -2646,70 +2874,109 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 | 4 | `UPDATE` | OR, NOT (¬E) | `IS NULL` | $\lnot E \lor B$ |
 | 5 | `DELETE` | AND, NOT | `NOT IN`, subconsulta | $A \land \lnot B$ |
 
-As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
+&emsp;As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
-Esta seção apresenta a documentação detalhada da Web API desenvolvida, compreendendo sua estrutura arquitetural e a especificação de seus endpoints. Fundamentada no princípio de interoperabilidade entre sistemas distintos, a interface foi implementada utilizando o ambiente de execução Node.js com o framework Express e suporte a TypeScript. A arquitetura de rotas foi estruturada de forma modularizada e segregada por domínios de negócio, sendo acoplada diretamente à instância principal da aplicação, prescindindo de um prefixo global ou de um endpoint raiz unificado (ex.: `/api`).
+&emsp;Esta seção apresenta a documentação da WebAPI desenvolvida para o sistema da ATVOS, contemplando a estrutura geral da aplicação, os principais domínios de negócio atendidos e os endpoints utilizados para comunicação entre frontend, backend e banco de dados. A API foi implementada com Node.js, Express.js e TypeScript, seguindo organização modular por rotas, controllers, services e repositories.
 
-Os endpoints, caracterizados como sub-recursos mapeados por URLs específicas, operam sob o protocolo HTTP para intermediar as requisições e ações desejadas no servidor. A validação dessas rotas foi balizada por uma matriz de rastreabilidade que integra requisitos funcionais, regras de negócio e rotinas de testes. O fluxo de verificação sistemática compreendeu a seleção da rota, a definição e preparação da carga útil (`payload`), o envio da requisição, a validação do código de status HTTP e do JSON de resposta, além do tratamento de exceções e a conferência da persistência de dados no banco, quando aplicável.
+&emsp;A WebAPI opera sobre o protocolo HTTP e utiliza respostas em formato JSON para intermediar ações como autenticação, cadastro, consulta, atualização, exclusão lógica, auditoria, visualização de indicadores e fluxo de aprovações. A persistência dos dados ocorre em banco PostgreSQL hospedado no Supabase, por meio de repositories responsáveis por concentrar as consultas e operações sobre a base.
+
+&emsp;A estrutura de endpoints foi organizada por domínio funcional, como autenticação, usuários, parceiros, fornecedores, interações, auditoria, dashboard, aprovações, relatórios, notificações e contratos. A documentação também diferencia funcionalidades implementadas, parciais e pendentes, mantendo coerência com o estado atual do MVP. Nesse contexto, autenticação, cadastros, consultas, exclusão lógica, auditoria e aprovações aparecem como fluxos centrais da aplicação, enquanto autorização completa por perfil, logout formal, paginação/ordenação e exportação de relatórios permanecem como pontos de evolução técnica.
 
 ### 3.7.1. Autenticação
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `POST` | `/auth/login` | `Content-Type: application/json` | `email`<br>`senha` | Retorna `token` JWT para sessão autenticada. | `200` OK<br>`400` Bad Request<br>`401` Unauthorized<br>`500` Internal Server Error | `RN01`: e-mail previamente validado e registrado.<br>`RN02`: senha verificada por hash seguro. |
-| `GET` | `/auth/validate` | `Authorization: Bearer &lt;token_jwt&gt;` | Não aplicável. | Retorna `{ "valid": true }` quando o token está ativo. | `200` OK<br>`401` Unauthorized | `RN03`: toda rota protegida requer token JWT válido no cabeçalho. |
+| Método |     Endpoint     |               Headers               |        Body        |                           Resposta esperada                           |                                    Status codes                                    |                                                         Regras de negócio                                                        |    Status    |
+| :----: | :--------------: | :---------------------------------: | :----------------: | :-------------------------------------------------------------------: | :--------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------: | :----------: |
+| `POST` |   `/auth/login`  |   `Content-Type: application/json`  | `email`<br>`senha` | Retorna token de autenticação e dados básicos do usuário autenticado. | `200` OK<br>`400` Bad Request<br>`401` Unauthorized<br>`500` Internal Server Error |        `RN01`: apenas usuários ativos e aprovados podem autenticar.<br>`RN02`: senha deve corresponder ao hash persistido.       | Implementado |
+|  `GET` | `/auth/validate` | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |    Valida o token informado e retorna confirmação de autenticação.    |                           `200` OK<br>`401` Unauthorized                           | `RN06`: usuário autenticado deve possuir token válido.<br>`RN24`: tokens inválidos não devem acessar funcionalidades protegidas. | Implementado |
+| `POST` |  `/auth/logout`  | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |                Encerra formalmente a sessão do usuário.               |                           `200` OK<br>`401` Unauthorized                           |                             `RN06`: sessão válida deve ser encerrada quando solicitado pelo usuário.                             |   Pendente   |
+
+&emsp;O fluxo de autenticação utiliza e-mail e senha para validação de credenciais. A senha não é armazenada em texto plano, sendo comparada com o hash persistido no banco. A rota `/auth/validate` representa o fluxo de validação do usuário autenticado e deve ser utilizada como referência para verificação de token. O encerramento formal de sessão por `/auth/logout` permanece documentado como evolução técnica, considerando que o MVP utiliza autenticação baseada em token.
 
 ### 3.7.2. Gestão de Usuários
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `POST` | `/usuarios` | `Content-Type: application/json` | `nome`<br>`email`<br>`password`<br>`perfil` | Cria usuário em estado pendente e retorna `id`, `email` e `status`. | `201` Created<br>`400` Bad Request | `RN04`: novo usuário inicia como pendente.<br>`RN02`: senha deve ser criptografada antes da persistência. |
-| `PATCH` | `/usuarios/:id/aprovacao` | `Content-Type: application/json`<br>`x-usuario-id: &lt;id_do_autorizador&gt;` | `status: ativo` ou `status: reprovado` | Atualiza o estado de aprovação do usuário. | `200` OK<br>`400` Bad Request | `RN05`: apenas perfil administrativo aprova ou reprova contas.<br>`RN12`: aprovação ativa o usuário para autenticação. |
+|  Método |          Endpoint         |              Headers             |                          Body                          |                       Resposta esperada                      |                                     Status codes                                    |                                                   Regras de negócio                                                  |        Status        |
+| :-----: | :-----------------------: | :------------------------------: | :----------------------------------------------------: | :----------------------------------------------------------: | :---------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :------------------: |
+|  `POST` |        `/usuarios`        | `Content-Type: application/json` | `nome`<br>`email`<br>`password` ou `senha`<br>`perfil` | Cria usuário interno e retorna dados principais do cadastro. | `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error | `RN04`: novo usuário inicia com status pendente.<br>`RN02`: senha deve ser protegida por hash antes da persistência. |     Implementado     |
+| `PATCH` | `/usuarios/:id/aprovacao` | `Content-Type: application/json` |      `status`<br>`justificativa`, quando aplicável     |          Atualiza o estado de aprovação do usuário.          |   `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |        `RN05`: aprovação depende de perfil autorizado.<br>`RN19`: decisão deve registrar responsável e status.       | Implementado/Parcial |
+
+&emsp;Os endpoints de usuários sustentam o cadastro de novos usuários internos e o fluxo de aprovação de contas pendentes. A regra de perfil autorizado é mantida como requisito de negócio do fluxo, mas a consolidação completa de RBAC em todas as rotas permanece como evolução da camada de autorização.
 
 ### 3.7.3. Gestão de Parceiros
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `POST` | `/parceiros` | `Content-Type: application/json` | `nome`<br>`cpf`<br>`cnpj`<br>`telefone`<br>`email`<br>`cidade`<br>`estado`<br>`unidade`<br>`fazenda`<br>`status`<br>`responsavel_id` | Registra parceiro e retorna os dados principais do cadastro. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN06`: CPF/CNPJ devem ser validados.<br>`RN07`: parceiro deve estar associado a um usuário responsável. |
-| `GET` | `/parceiros` | Opcional, com paginação e filtros. | Não aplicável. | Lista parceiros ativos e não removidos logicamente. | `200` OK<br>`500` Internal Server Error | `RN13`: listagem ignora registros com soft delete. |
-| `PUT` | `/parceiros/:id` | `Content-Type: application/json` | Campos cadastrais editáveis, como `nome`, `telefone` e `email`. | Atualiza o parceiro informado e retorna os dados alterados. | `200` OK<br>`400` Bad Request<br>`500` Internal Server Error | `RN07`: alterações críticas devem respeitar integridade dos dados. |
-| `DELETE` | `/parceiros/:id` | `x-usuario-id: &lt;id_do_utilizador&gt;` | Não aplicável. | Marca o parceiro como removido logicamente. | `200` OK<br>`400` Bad Request<br>`500` Internal Server Error | `RN08`: remoção sempre lógica.<br>`RN10`: exclusão registra auditoria do usuário autorizador. |
+|      Método      |     Endpoint     |                   Headers                  |                                                                 Body                                                                 |                           Resposta esperada                           |                                            Status codes                                           |                                                                                       Regras de negócio                                                                                       |    Status    |
+| :--------------: | :--------------: | :----------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------: |
+|      `POST`      |   `/parceiros`   |      `Content-Type: application/json`      | `nome`<br>`cpf`<br>`cnpj`<br>`telefone`<br>`email`<br>`cidade`<br>`estado`<br>`unidade`<br>`fazenda`<br>`status`<br>`responsavel_id` | Registra parceiro agrícola e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: parceiro deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
+|       `GET`      |   `/parceiros`   |    Parâmetros opcionais de busca/filtro    |                                                            Não aplicável.                                                            |          Lista parceiros válidos e não excluídos logicamente.         |                              `200` OK<br>`500` Internal Server Error                              |                            `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                            | Implementado |
+|       `GET`      | `/parceiros/:id` |              Não obrigatório.              |                                                            Não aplicável.                                                            |            Retorna dados detalhados do parceiro informado.            |                     `200` OK<br>`404` Not Found<br>`500` Internal Server Error                    |                                                              `RN15`: consulta deve considerar apenas registros válidos e ativos.                                                              | Implementado |
+| `PUT` ou `PATCH` | `/parceiros/:id` |      `Content-Type: application/json`      |                                                      Campos cadastrais editáveis                                                     |                 Atualiza dados do parceiro informado.                 | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                  `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                 | Implementado |
+|     `DELETE`     | `/parceiros/:id` | Identificação do usuário, quando aplicável |                                                            Não aplicável.                                                            |              Marca o parceiro como excluído logicamente.              |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                             `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                            | Implementado |
+
+&emsp;Os endpoints de parceiros concentram operações de cadastro, consulta, atualização e exclusão lógica. A exclusão lógica preserva os dados históricos do registro e mantém coerência com os mecanismos de auditoria e rastreabilidade adotados no sistema.
 
 ### 3.7.4. Gestão de Fornecedores
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `POST` | `/fornecedores` | `Content-Type: application/json` | `nome`<br>`nome_empresa`<br>`cnpj`<br>`email`<br>`telefone`<br>`cidade`<br>`estado`<br>`unidade`<br>`modalidade_contrato`<br>`volume_fornecimento`<br>`status`<br>`responsavel_id` | Registra fornecedor e retorna os dados principais do cadastro. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN06`: CNPJ deve ter formato válido e ser único.<br>`RN07`: fornecedor deve estar vinculado a uma unidade operacional válida. |
-| `GET` | `/fornecedores` | Não obrigatório. | Não aplicável. | Lista fornecedores ativos e não removidos logicamente. | `200` OK<br>`500` Internal Server Error | `RN13`: apresentar apenas registros ativos. |
-| `PUT` | `/fornecedores/:id` | `Content-Type: application/json` | Campos cadastrais editáveis, como `nome` e `email`. | Atualiza o fornecedor informado e retorna os dados alterados. | `200` OK<br>`400` Bad Request<br>`500` Internal Server Error | `RN07`: alterações devem evitar duplicações e inconsistências. |
-| `DELETE` | `/fornecedores/:id` | `x-usuario-id: &lt;id_do_utilizador&gt;` | Não aplicável. | Marca o fornecedor como removido logicamente. | `200` OK<br>`400` Bad Request<br>`500` Internal Server Error | `RN08`: remoção lógica mantém histórico de contratos e auditoria técnica. |
+|      Método      |       Endpoint      |                   Headers                  |                                                                                             Body                                                                                            |                        Resposta esperada                       |                                            Status codes                                           |                                                                                        Regras de negócio                                                                                        |    Status    |
+| :--------------: | :-----------------: | :----------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------: |
+|      `POST`      |   `/fornecedores`   |      `Content-Type: application/json`      | `nome`<br>`nome_empresa`<br>`cpf`<br>`cnpj`<br>`email`<br>`telefone`<br>`cidade`<br>`estado`<br>`unidade`<br>`modalidade_contrato`<br>`volume_fornecimento`<br>`status`<br>`responsavel_id` | Registra fornecedor e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: fornecedor deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
+|       `GET`      |   `/fornecedores`   |    Parâmetros opcionais de busca/filtro    |                                                                                        Não aplicável.                                                                                       |     Lista fornecedores válidos e não excluídos logicamente.    |                              `200` OK<br>`500` Internal Server Error                              |                             `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                             | Implementado |
+|       `GET`      | `/fornecedores/:id` |              Não obrigatório.              |                                                                                        Não aplicável.                                                                                       |        Retorna dados detalhados do fornecedor informado.       |                     `200` OK<br>`404` Not Found<br>`500` Internal Server Error                    |                                                               `RN15`: consulta deve considerar apenas registros válidos e ativos.                                                               | Implementado |
+| `PUT` ou `PATCH` | `/fornecedores/:id` |      `Content-Type: application/json`      |                                                                                 Campos cadastrais editáveis                                                                                 |             Atualiza dados do fornecedor informado.            | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                   `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                  | Implementado |
+|     `DELETE`     | `/fornecedores/:id` | Identificação do usuário, quando aplicável |                                                                                        Não aplicável.                                                                                       |          Marca o fornecedor como excluído logicamente.         |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                              `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                             | Implementado |
 
-### 3.7.5. Interações, Auditoria e Dashboards
+&emsp;Os endpoints de fornecedores seguem o mesmo padrão arquitetural aplicado aos parceiros, com separação entre validação de entrada, regra de negócio e persistência. Informações como volume de fornecimento, modalidade contratual e metas operacionais podem ser utilizadas em consultas e indicadores do dashboard.
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `POST` | `/interacoes` | `Content-Type: application/json`<br>`x-usuario-id: &lt;id_do_utilizador&gt;` | `entidadeTipo`<br>`entidadeId`<br>`tipo`<br>`descricao`<br>`data_interacao` | Registra interação vinculada a parceiro ou fornecedor. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN09`: toda interação deve estar vinculada a uma entidade válida e existente. |
-| `GET` | `/interacoes/:entidadeId/historico` | Não obrigatório. | Não aplicável. | Retorna histórico da entidade em ordem cronológica adequada. | `200` OK<br>`400` Bad Request<br>`500` Internal Server Error | `RN10`: histórico deve retornar ações retroativas em ordem cronológica descendente. |
-| `GET` | `/auditoria` | Opcional, com filtros. | Não aplicável. | Retorna registros de auditoria do sistema. | `200` OK<br>`500` Internal Server Error | `RN10`: operações críticas devem ser auditadas sem remoção do log. |
-| `GET` | `/dashboard/kpis` | `x-usuario-id`<br>`x-usuario-nome`<br>`x-usuario-perfil` | Não aplicável. | Retorna métricas agregadas do dashboard, como totais e valores contratuais. | `200` OK<br>`401` Unauthorized<br>`403` Forbidden<br>`500` Internal Server Error | `RN13`: KPIs respeitam o escopo de dados permitido ao usuário. |
+### 3.7.5. Interações, Auditoria e Dashboard
 
-### 3.7.6. Processo de Aprovações
+| Método |                 Endpoint                |                       Headers                       |                                             Body                                            |                       Resposta esperada                      |                                     Status codes                                     |                                   Regras de negócio                                  |    Status    |
+| :----: | :-------------------------------------: | :-------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------: | :----------: |
+| `POST` |              `/interacoes`              |           `Content-Type: application/json`          | `entidadeTipo`<br>`entidadeId`<br>`tipo`<br>`descricao` ou `observacao`<br>`data_interacao` |    Registra interação vinculada a parceiro ou fornecedor.    | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN12`: interação deve estar vinculada a entidade válida e ao usuário autor da ação. | Implementado |
+|  `GET` |              `/interacoes`              |          Parâmetros opcionais por entidade          |                                        Não aplicável.                                       | Retorna interações registradas conforme filtros disponíveis. |                        `200` OK<br>`500` Internal Server Error                       |             `RN12`: histórico deve preservar vínculo com entidade válida.            | Implementado |
+|  `GET` | `/interacoes/:entidadeTipo/:entidadeId` |                   Não obrigatório.                  |                                        Não aplicável.                                       |    Retorna histórico de interações da entidade informada.    |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |            `RN12`: interações devem ser exibidas por entidade cadastrada.            | Implementado |
+|  `GET` |               `/auditoria`              |            Parâmetros opcionais de filtro           |                                        Não aplicável.                                       |          Retorna registros de auditoria do sistema.          |                        `200` OK<br>`500` Internal Server Error                       |      `RN13`: alterações relevantes devem gerar trilha de auditoria ou histórico.     | Implementado |
+|  `GET` |         `/historico-alteracoes`         |            Parâmetros opcionais de filtro           |                                        Não aplicável.                                       |         Retorna histórico de alterações registradas.         |                        `200` OK<br>`500` Internal Server Error                       |     `RN23`: histórico de alterações deve ser consultável por entidade relevante.     | Implementado |
+|  `GET` |            `/dashboard/kpis`            | Quando aplicável, token ou identificação do usuário |                                        Não aplicável.                                       |           Retorna métricas agregadas do dashboard.           |             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error            |      `RN21`: indicadores devem considerar somente dados válidos e não excluídos.     | Implementado |
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `PATCH` | `/aprovacoes/:id` | `Content-Type: application/json`<br>`x-usuario-id: &lt;id_do_utilizador&gt;`<br>`x-usuario-perfil: &lt;perfil&gt;` | `decisao: APROVAR` ou `decisao: REJEITAR` com `justificativa` | Processa aprovação e retorna o novo status da solicitação. | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN11`: solicitações concluídas não podem sofrer múltiplas alterações.<br>`RN12`: rejeições exigem justificativa legível com no mínimo 10 caracteres. |
+&emsp;As rotas de interações, auditoria e dashboard apoiam a rastreabilidade operacional do sistema. As interações registram eventos de relacionamento com parceiros e fornecedores, enquanto auditoria e histórico de alterações permitem acompanhar operações relevantes. O dashboard consolida indicadores a partir de dados válidos da base.
+
+### 3.7.6. Processo de Aprovações e Alterações
+
+|  Método |          Endpoint          |                       Headers                       |                                    Body                                    |                   Resposta esperada                  |                                                     Status codes                                                     |                                                  Regras de negócio                                                  |        Status        |
+| :-----: | :------------------------: | :-------------------------------------------------: | :------------------------------------------------------------------------: | :--------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: | :------------------: |
+|  `POST` |        `/alteracoes`       |           `Content-Type: application/json`          | `entidade_tipo`<br>`entidade_id`<br>`campos_alterados`<br>`solicitante_id` | Cria solicitação de alteração para registro crítico. |                 `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error                 |            `RN17`: alterações críticas devem passar por fluxo de solicitação e decisão quando aplicável.            |     Implementado     |
+|  `GET`  |        `/alteracoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |       Lista alterações registradas no sistema.       |                                        `200` OK<br>`500` Internal Server Error                                       |                             `RN23`: histórico de alterações deve permanecer consultável.                            |     Implementado     |
+|  `GET`  |   `/alteracoes/pendentes`  | Quando aplicável, token ou identificação do usuário |                               Não aplicável.                               |        Lista alterações pendentes de decisão.        |                             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error                            |  `RN18`: solicitações pendentes devem ser exibidas a usuários autenticados e, futuramente, autorizados por perfil.  | Implementado/Parcial |
+|  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
+| `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
+| `PATCH` |  `/aprovacoes/:id/aprovar` |           `Content-Type: application/json`          |                      `justificativa`, quando aplicável                     |             Aprova solicitação pendente.             |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                           `RN17`: alteração crítica só deve ser efetivada após aprovação.                           |     Implementado     |
+| `PATCH` | `/aprovacoes/:id/reprovar` |           `Content-Type: application/json`          |                               `justificativa`                              |             Reprova solicitação pendente.            |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                              `RN20`: reprovação deve possuir justificativa registrada.                              |     Implementado     |
+
+&emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP.
 
 ### 3.7.7. Relatórios e Notificações
 
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `GET` | `/relatorios` | Não obrigatório. | Não aplicável. | Retorna resumo agregado de fornecedores e parceiros. | `200` OK<br>`500` Internal Server Error | `RN13`: relatórios expõem apenas dados ativos e atualizados. |
-| `POST` | `/relatorios/export` | `Content-Type: application/json` | `tipo`<br>`formato` | Exporta dados no formato solicitado, como `json`, `csv` ou `xml`. | `200` OK<br>`500` Internal Server Error | `RN13`: apenas formatos autorizados pelo motor de exportação são aceitos. |
-| `POST` | `/notificacoes` | `Content-Type: application/json` | `destinatarioId`<br>`aprovacaoId`<br>`mensagem` | Cria notificação para usuário relacionado ao fluxo de aprovação. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN14`: notificações automáticas são direcionadas ao usuário configurado no fluxo. |
+| Método |       Endpoint       |              Headers             |                       Body                      |                              Resposta esperada                             |                            Status codes                           |                                 Regras de negócio                                |  Status  |
+| :----: | :------------------: | :------------------------------: | :---------------------------------------------: | :------------------------------------------------------------------------: | :---------------------------------------------------------------: | :------------------------------------------------------------------------------: | :------: |
+|  `GET` |     `/relatorios`    |  Parâmetros opcionais de filtro  |                  Não aplicável.                 | Retorna resumo agregado ou dados filtrados para apoio à tomada de decisão. |              `200` OK<br>`500` Internal Server Error              |    `RN21`: relatórios devem considerar somente dados válidos e não excluídos.    |  Parcial |
+| `POST` | `/relatorios/export` | `Content-Type: application/json` |         `tipo`<br>`formato`<br>`filtros`        |                  Exporta relatório em formato selecionado.                 |    `200` OK<br>`400` Bad Request<br>`500` Internal Server Error   |         `RN22`: relatórios exportados devem respeitar filtros aplicados.         | Pendente |
+| `POST` |    `/notificacoes`   | `Content-Type: application/json` | `destinatarioId`<br>`aprovacaoId`<br>`mensagem` |      Registra ou envia notificação relacionada ao fluxo de aprovação.      | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN25`: notificação deve ser direcionada ao solicitante após conclusão do fluxo. |  Parcial |
 
-### 3.7.8. Gestão de Contratos de Fornecedores
+&emsp;A rota de relatórios permite consolidar informações relevantes para apoio à decisão operacional. A exportação de relatórios permanece documentada como ponto de evolução, especialmente para formatos como PDF ou Excel. As notificações também são tratadas como funcionalidade parcial, vinculada ao amadurecimento do fluxo de aprovações.
+
+### 3.7.8. Gestão de Contratos
+
+|      Método      |     Endpoint     |                        Headers                       |                                                  Body                                                 |                  Resposta esperada                  |                                     Status codes                                     |                               Regras de negócio                               |    Status    |
+| :--------------: | :--------------: | :--------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :-------------------------------------------------: | :----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :----------: |
+|       `GET`      |   `/contratos`   | Parâmetros opcionais por entidade, período ou status |                                             Não aplicável.                                            |   Retorna contratos conforme filtros disponíveis.   |                        `200` OK<br>`500` Internal Server Error                       |    RF027: contratos devem ser consultáveis por entidade, período ou status.   | Implementado |
+|       `GET`      | `/contratos/:id` |                   Não obrigatório.                   |                                             Não aplicável.                                            |   Retorna dados detalhados do contrato informado.   |              `200` OK<br>`404` Not Found<br>`500` Internal Server Error              |          RF027: contrato deve ser localizado para consulta detalhada.         | Implementado |
+|      `POST`      |   `/contratos`   |           `Content-Type: application/json`           | `tipo`<br>`modalidade`<br>`entidade_tipo`<br>`entidade_id`<br>`data_inicio`<br>`data_fim`<br>`status` | Cria contrato associado a uma entidade operacional. | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | RF026: contrato deve ser criado com vínculo válido à entidade correspondente. | Implementado |
+| `PUT` ou `PATCH` | `/contratos/:id` |           `Content-Type: application/json`           |                                      Campos contratuais editáveis                                     |             Atualiza contrato existente.            |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |     RF026: alterações contratuais devem preservar consistência dos dados.     | Implementado |
+|     `DELETE`     | `/contratos/:id` |      Quando aplicável, identificação do usuário      |                                             Não aplicável.                                            |      Marca contrato como removido logicamente.      |              `200` OK<br>`404` Not Found<br>`500` Internal Server Error              |           `RN10`: exclusão deve ser lógica para preservar histórico.          | Implementado |
+
+&emsp;A gestão de contratos contempla criação, consulta, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem permite associar contratos a fornecedores ou outros registros de domínio por meio de campos de tipo e identificador da entidade, mantendo flexibilidade e rastreabilidade.
+
+&emsp;Em conjunto, os endpoints documentados nesta seção demonstram a organização funcional da WebAPI e sua aderência à arquitetura em camadas do backend. A separação entre rotas, controllers, services e repositories contribui para manutenção, testabilidade e evolução incremental da aplicação. Além disso, a distinção entre funcionalidades implementadas, parciais e pendentes permite acompanhar o avanço do MVP de forma objetiva, sem comprometer a rastreabilidade entre requisitos, regras de negócio, endpoints e testes.
 
 | Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
 |:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
@@ -2781,7 +3048,6 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 &emsp;A RTM será continuamente refinada ao longo das sprints conforme evolução do backlog, implementação dos endpoints e definição dos testes automatizados. Sua manutenção garante rastreabilidade completa entre requisitos, regras de negócio, arquitetura da API, fluxos de interface e critérios de validação, reduzindo inconsistências entre especificação e implementação do sistema.
 
-
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
 &emsp;Esta seção registra o estado da aplicação ao final da Sprint 3, com foco na entrega da primeira versão funcional do backend e das interfaces iniciais do sistema de gestão de contratos e entidades da ATVOS.
@@ -2840,9 +3106,76 @@ A migração do banco de dados local para o Supabase exigiu ajustes nas queries 
 
 Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
+
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+A segunda versão da aplicação web consolidou a evolução do sistema a partir da primeira versão funcional desenvolvida nas sprints anteriores. Nesta etapa, o foco esteve na integração entre as telas da interface web, as rotas da aplicação e os fluxos de comunicação com o backend, permitindo que o sistema deixasse de funcionar apenas como protótipo visual e passasse a operar de forma mais integrada.
+
+Entre os principais avanços, destacam-se a implementação e o ajuste do fluxo web de autenticação, com tela de login, envio de credenciais, criação de sessão por cookie e redirecionamento para a página inicial protegida. Também foram ajustadas as rotas principais da aplicação, incluindo início, cadastro, consulta, edição e exclusão, centralizando parte dos fluxos web no controller responsável. Além disso, a interface passou a utilizar views e estilos já existentes no projeto, garantindo maior consistência visual entre as páginas.
+
+A tela inicial foi protegida para permitir acesso apenas a usuários autenticados. Dessa forma, usuários sem sessão válida são redirecionados para a tela de login, enquanto usuários autenticados conseguem acessar a página inicial do sistema. Também foi incluída a funcionalidade de logout pelo menu lateral, removendo o cookie de sessão e redirecionando o usuário novamente para o login.
+
+No fluxo de cadastro, consulta e edição, a segunda versão avançou na integração com o backend. A tela de cadastro passou a enviar os dados preenchidos no formulário para processamento, permitindo cadastrar fornecedores, parceiros ou registros com ambos os perfis. A tela de consulta deixou de exibir dados estáticos e passou a renderizar registros retornados pelo backend, aproximando a aplicação do comportamento esperado para o uso real. Também foram ajustadas rotas e ações relacionadas à edição, atualização e exclusão de registros.
+
+A navegação lateral também foi revisada para utilizar links reais, permitindo o acesso às principais áreas do sistema, como Início, Novo cadastro, Consulta e Admin/Perfil. Esse ajuste contribuiu para transformar o sistema em uma aplicação navegável, com páginas conectadas entre si e com fluxo mais próximo da experiência final esperada.
+
+**Prints sugeridos para esta seção:**
+
+* Tela de login da aplicação.
+* Tela inicial acessada após autenticação.
+* Tela de novo cadastro.
+* Tela de consulta com registros carregados.
+* Tela de edição de registro.
+* Menu lateral com links de navegação e opção de logout.
+
+### O que foi implementado
+
+Na segunda versão da aplicação web, foram implementados e consolidados os seguintes pontos:
+
+* Fluxo de login web com renderização da tela `/login`;
+* Autenticação por e-mail e senha;
+* Criação de cookie de sessão após login bem-sucedido;
+* Redirecionamento pós-login para `/inicio`;
+* Proteção da página inicial contra acesso sem sessão;
+* Redirecionamento de usuários não autenticados para `/login?error=sessao`;
+* Logout pelo menu lateral, com remoção do cookie de sessão;
+* Uso da view visual existente para a página inicial;
+* Ajuste da tela de login para utilizar layout e CSS padronizados do projeto;
+* Exibição de mensagens de erro na tela de login;
+* Navegação por links reais no menu lateral;
+* Integração das telas de cadastro, consulta e edição com rotas do backend;
+* Renderização de registros reais na tela de consulta;
+* Ajustes nas rotas de cadastro, edição, atualização e exclusão;
+* Centralização de fluxos web no controller responsável;
+* Atualizações em arquivos de configuração relacionados ao frontend e backend.
+
+### O que não foi concluído
+
+Apesar dos avanços, alguns pontos ainda não foram totalmente finalizados ou precisam de validação complementar nas próximas etapas:
+
+* Validação completa de todos os fluxos com diferentes perfis de usuário;
+* Tratamento mais robusto de erros em operações de cadastro, edição e exclusão;
+* Padronização final das mensagens de erro e sucesso exibidas ao usuário;
+* Validação visual completa da responsividade das telas;
+* Ampliação dos testes automatizados para os fluxos web integrados;
+* Revisão final de permissões e controle de acesso para páginas administrativas;
+* Garantia de que todas as funcionalidades estejam totalmente conectadas aos dados reais esperados pelo sistema.
+
+### Dificuldades técnicas enfrentadas
+
+Durante o desenvolvimento da segunda versão, uma das principais dificuldades foi alinhar a interface já construída com o comportamento real esperado pelo backend. Algumas telas inicialmente tinham caráter mais visual ou estático, exigindo ajustes para receber dados reais, enviar formulários e responder corretamente às rotas implementadas.
+
+Também houve desafios relacionados à organização das rotas web e à centralização dos fluxos no controller. Como diferentes funcionalidades passaram a depender de autenticação, sessão, redirecionamento e integração com dados, foi necessário estruturar melhor o fluxo de navegação para evitar inconsistências entre páginas públicas e protegidas.
+
+Outro ponto de atenção foi a manutenção da documentação e dos arquivos do projeto em paralelo ao desenvolvimento. Como várias partes do sistema estavam sendo alteradas ao mesmo tempo, tornou-se necessário reforçar a prática de atualizar a branch com frequência, revisar alterações antes do merge e garantir que conteúdos recentes não fossem sobrescritos.
+
+### Próximos passos
+
+Como próximos passos, recomenda-se realizar uma validação completa dos fluxos implementados, incluindo login, logout, cadastro, consulta, edição e exclusão. Também é importante ampliar os testes automatizados e manuais, garantindo que os comportamentos esperados estejam funcionando tanto em cenários válidos quanto em cenários de erro.
+
+Além disso, deve-se revisar a segurança do fluxo de autenticação, especialmente as configurações do cookie de sessão, proteção de rotas e mensagens exibidas ao usuário. A interface também deve passar por uma revisão visual final, considerando consistência, responsividade e clareza na navegação.
+
+Por fim, a documentação do WAD deve continuar sendo atualizada para refletir o estado real da aplicação, mantendo coerência entre requisitos, casos de teste, telas implementadas, endpoints e evidências de funcionamento.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -2896,1160 +3229,581 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
 
+### 5.1.2. Testes Unitários de Service (white-box)
+
+ Os testes unitários da camada Service exercitam os ramos internos dos serviços com dependências substituídas por dublês (`jest.fn()`), sem acesso direto a banco de dados, rede ou relógio do sistema. Os testes seguem o padrão AAA (*Arrange, Act, Assert*), garantindo separação clara entre preparação do cenário, execução da ação testada e verificação do resultado esperado.
+
+ Para manter coerência com a RTM da seção 3.9, os testes unitários são relacionados aos identificadores oficiais de caso de teste definidos na matriz. Quando mais de um cenário unitário valida o mesmo fluxo rastreável, o mesmo CT da RTM pode aparecer repetido, variando apenas o serviço, o arquivo e o caminho interno testado.
+
+#### Testes unitários implementados
+
+ A tabela abaixo apresenta apenas os testes unitários já implementados no repositório e executáveis por meio do comando `npm test`. Testes ainda não codificados não são contabilizados como evidência de validação.
+
+| CT RTM | Serviço            | RN coberta | Arquivo                  | Status       | Descrição                                                                                                               |
+| ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| CT26   | `AprovacaoService` | RN09       | `aprovacao.unit.spec.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService` | RN03       | `aprovacao.unit.spec.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório                                   |
+| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | Usuário com `status !== 'ativo'` lança `ServiceError` 403                                                               |
+| CT01   | `LoginService`     | RN02       | `login.unit.spec.ts`     | Implementado | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401                                                  |
+
+#### Detalhamento dos testes unitários implementados
+
+---
+
+**CT26 — `AprovacaoService`: id de solicitação inválido**
+
+* **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `AprovacaoRepository` com métodos mockados por `jest.fn()` e instancia-se `AprovacaoService` com esse repositório.
+  * *Act:* executa-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
+  * *Assert:* verifica-se a rejeição com erro de status 400 e confirma-se que `repository.withTransaction` não foi chamado.
+* **Caminho de falha testado:** validação de `id` inválido antes de qualquer acesso ao repositório.
+
+---
+
+**CT02 — `AprovacaoService`: perfil não autorizado**
+
+* **RN coberta:** RN03 — ações protegidas devem validar o perfil do usuário antes da execução.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* utiliza-se o dublê de `AprovacaoRepository`, reiniciado antes de cada teste.
+  * *Act:* executa-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
+  * *Assert:* verifica-se a rejeição com erro de status 403 e confirma-se que `repository.withTransaction` não foi chamado.
+* **Caminho de falha testado:** validação de perfil fora do conjunto autorizado `{APROVADOR, ADMIN, COORDENADOR}`.
+
+---
+
+**CT01 — `LoginService`: e-mail inválido**
+
+* **RN coberta:** RN01 — o login deve validar o formato das credenciais antes de consultar dados persistidos.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn()`.
+  * *Act:* executa-se `service.authenticate('email-invalido', 'senha123')`.
+  * *Assert:* verifica-se erro de validação e confirma-se que o repositório não foi consultado.
+* **Caminho de falha testado:** validação inicial de formato de e-mail.
+
+---
+
+**CT01 — `LoginService`: usuário inativo bloqueado**
+
+* **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* o dublê de `UserRepository` retorna usuário com `status: 'inativo'`.
+  * *Act:* executa-se `service.authenticate('a@b.com', 'qualquer_senha')`.
+  * *Assert:* verifica-se erro de status 403 e confirma-se que a comparação de senha não é executada.
+* **Caminho de falha testado:** bloqueio de usuário cujo status não é `ativo`.
+
+---
+
+**CT01 — `LoginService`: senha incorreta**
+
+* **RN coberta:** RN02 — o sistema deve validar corretamente as credenciais antes de iniciar a sessão.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* o dublê de `UserRepository` retorna usuário ativo e o `bcrypt.compare` é mockado para retornar `false`.
+  * *Act:* executa-se `service.authenticate('a@b.com', 'senha_incorreta')`.
+  * *Assert:* verifica-se erro de autenticação e ausência de token ou sessão válida.
+* **Caminho de falha testado:** senha informada não corresponde ao hash persistido.
+
+#### Testes unitários planejados
+
+ Os testes abaixo foram identificados como relevantes para ampliar a cobertura da camada Service, mas ainda não possuem implementação no repositório. Por esse motivo, não são contabilizados como testes executados nem como evidência de cobertura.
+
+| Serviço                   | RN coberta | Arquivo planejado               | Status   | Descrição                                                                                   |
+| ------------------------- | ---------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `AtualizaproducaoService` | RN03       | `atualizaproducao.unit.spec.ts` | Pendente | Perfil `visitante` na atualização deve lançar `AuthorizationError` sem chamar o repositório |
+| `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Campo proibido (`id`) no payload deve lançar `ValidationError` sem chamar o repositório     |
+| `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Payload vazio (`{}`) deve lançar `ValidationError` sem chamar o repositório                 |
+
+ A meta de cobertura da camada Service permanece como objetivo de evolução, mas a cobertura efetivamente comprovada deve ser sempre a exibida na seção 5.1.4, a partir da execução real do comando `npm test -- --coverage`.
+
 ### 5.1.3. Testes de Integração de Endpoints
 
-&emsp;Esta seção apresenta os testes de integração dos principais endpoints da aplicação.
+ Esta seção apresenta os testes de integração de endpoints efetivamente considerados na validação automatizada da aplicação. Os testes de integração verificam o comportamento das rotas HTTP a partir da interação entre routes, controllers, services, repositories e banco de dados, validando se os fluxos implementados respondem de acordo com os requisitos funcionais e regras de negócio documentados no WAD.
 
-&emsp;Cada endpoint possui quatro testes diferentes, cada um cobrindo um cenário obrigatório entre sucesso(200/201), falha de validação(400/422), violação da regra de negócio (409) e recurso não encontrado (404). Os identificadores dos casos de teste são condizentes com a matriz de rastreabilidade da plataforma, estabelecendo rastreabilidade completa entre os testes e os requisitos do sistema.
+ Para evitar divergência entre documentação e implementação, esta seção não contabiliza como executados os cenários que ainda não possuem código correspondente nos arquivos de teste. A quantidade de testes considerada como evidência deve corresponder ao resultado real do comando `npm test`.
 
-## POST `/usuarios`
+#### Critério de rastreabilidade
 
-&emsp;Este endpoint tem como objetivo criar um novo usuário para a plataforma. Em caso de sucesso, o código `201 Created` é retornado, indicando que o usuário foi criado e está no banco de dados. Os  cenários abrangem o sucesso, falhas de validação de email e violações da regra de negócio. As regras de negócio RN02 e RN04 são as seguidas pelo endpoint.
+ Os testes de integração são relacionados aos casos de teste oficiais da RTM da seção 3.9. Quando um endpoint possui múltiplos cenários, como sucesso, falha de validação, violação de regra de negócio e recurso não encontrado, esses cenários são tratados como variações do mesmo fluxo rastreável, vinculadas ao CT correspondente na RTM.
 
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de usuário com dados válidos e status inicial pendente
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o e-mail informado
-- **Entrada:** `{ "nome": "Usuario Novo", "email": "novo_usuario@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `user.status = "pendente"`; senha persistida como hash no banco
-- **RN Relacionada:** RN04, RN02
-- **RF Relacionado:** RF003
+| CT RTM | Endpoint                                                  | RF relacionado | RN relacionada | Tipo de validação                       |
+| ------ | --------------------------------------------------------- | -------------- | -------------- | --------------------------------------- |
+| CT01   | POST `/auth/login`                                        | RF001          | RN01, RN02     | Autenticação por e-mail e senha         |
+| CT02   | GET `/auth/me` ou rota equivalente de validação de sessão | RF002          | RN03           | Validação de autenticação/autorização   |
+| CT03   | POST `/usuarios`                                          | RF003          | RN04           | Cadastro de usuário interno             |
+| CT04   | PATCH `/usuarios/{id}/aprovacao`                          | RF004          | RN05, RN19     | Aprovação/reprovação de usuário         |
+| CT06   | GET `/dashboard/kpis`                                     | RF021          | RN21           | Consulta de indicadores do dashboard    |
+| CT07   | GET `/aprovacoes`                                         | RF022          | RN17, RN19     | Listagem de aprovações pendentes        |
+| CT09   | POST `/parceiros`                                         | RF007          | RN07, RN08     | Cadastro de parceiro                    |
+| CT10   | GET `/parceiros`                                          | RF009          | RN11, RN15     | Listagem e consulta de parceiros        |
+| CT13   | PUT `/parceiros/{id}`                                     | RF013          | RN08, RN13     | Edição de parceiro                      |
+| CT14   | DELETE `/parceiros/{id}`                                  | RF014          | RN10, RN11     | Exclusão lógica de parceiro             |
+| CT15   | POST `/interacoes`                                        | RF017          | RN12           | Registro de interação                   |
+| CT16   | GET `/interacoes/{entidadeId}/historico`                  | RF018          | RN12           | Histórico de interações                 |
+| CT17   | GET `/auditoria/{entidade}/{id}`                          | RF019          | RN13, RN23     | Consulta de auditoria                   |
+| CT19   | POST `/fornecedores`                                      | RF008          | RN07, RN08     | Cadastro de fornecedor                  |
+| CT20   | GET `/fornecedores`                                       | RF009          | RN15           | Listagem e consulta de fornecedores     |
+| CT22   | PUT `/fornecedores/{id}`                                  | RF013          | RN08, RN13     | Edição de fornecedor                    |
+| CT23   | POST `/interacoes`                                        | RF017          | RN12           | Registro de interação para fornecedores |
+| CT24   | POST `/relatorios/export/excel`                           | RF024          | RN22           | Exportação de relatório em Excel        |
+| CT25   | POST `/parceiros` e POST `/fornecedores`                  | RF015          | RN07           | Validação de unicidade de CPF/CNPJ      |
+| CT26   | POST `/parceiros` e PUT `/fornecedores/{id}`              | RF016          | RN09           | Validação de campos obrigatórios        |
+| CT27   | GET `/logs/autenticacao`                                  | RF020          | RN14           | Registro de acessos                     |
+
+#### Testes executados
+
+ A execução automatizada atual contempla 53 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
+
+| Grupo de endpoint | Escopo validado                                                                                        | Status               |
+| ----------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
+| Autenticação      | Login, validação de credenciais, bloqueio de acessos inválidos e retorno de erro em cenários negativos | Implementado         |
+| Usuários          | Cadastro e validações relacionadas ao fluxo de criação/aprovação de usuários internos                  | Implementado         |
+| Parceiros         | Cadastro, consulta, edição, exclusão lógica e validações de campos/duplicidade                         | Implementado         |
+| Fornecedores      | Cadastro, consulta, edição e validações de campos/duplicidade                                          | Implementado         |
+| Interações        | Registro e consulta de histórico de interações vinculadas a entidades                                  | Implementado         |
+| Dashboard/KPIs    | Consulta de indicadores operacionais do dashboard                                                      | Implementado         |
+| Aprovações        | Listagem e validação de solicitações de aprovação                                                      | Implementado         |
+| Auditoria/logs    | Consulta ou registro de eventos de auditoria e acessos, conforme cobertura existente                   | Implementado parcial |
+| Relatórios        | Exportação ou preparação de dados de relatório, conforme cobertura existente                           | Implementado parcial |
+
+#### Cenários planejados, mas não contabilizados
+
+ Durante a documentação, foram levantados cenários adicionais para ampliar a cobertura dos endpoints, incluindo variações de sucesso, falha de validação, violação de regra de negócio e recurso não encontrado. Entretanto, os cenários que ainda não possuem código correspondente não são tratados como testes executados.
 
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar usuário sem campo obrigatório `email`
-- **Pré-condição:** N/A
-- **Entrada:** `{ "nome": "Usuario Sem Email", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando que `email` é obrigatório; nenhum usuário é persistido
-- **RN Relacionada:** RN04
-- **RF Relacionado:** RF003
-
----
-
-**CT-EP-003**
-- **Cenário:** Falha de validação — tentativa de criar usuário com e-mail em formato inválido
-- **Pré-condição:** N/A
-- **Entrada:** `{ "nome": "Usuario Email Invalido", "email": "email-invalido", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando formato inválido para `email`; nenhum usuário é persistido
-- **RN Relacionada:** RN04
-- **RF Relacionado:** RF003
-
----
-
-**CT-EP-004**
-- **Cenário:** Regra de negócio violada — tentativa de criar usuário com e-mail já cadastrado
-- **Pré-condição:** Usuário já cadastrado com o e-mail `usuario_existente@teste.com`
-- **Entrada:** `{ "nome": "Usuario Duplicado", "email": "usuario_existente@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando que o e-mail já está em uso; nenhum novo usuário é persistido
-- **RN Relacionada:** RN04, RN02
-- **RF Relacionado:** RF003
-
----
-
-## GET `/parceiros`
-
-&emsp;A responsabilidade deste endpoint é de obter as informações dos parceiros para que possam ser listadas ao usuário, retornando `200 OK` em caso de sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jús às regras de negócio RN03 e RN13.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de parceiros com usuário autenticado
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` como array
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — tentativa de listar parceiros sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /parceiros` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar parceiros
-- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
-- **Entrada:** `GET /parceiros` com token de perfil não autorizado
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de parceiros sem registros disponíveis
-- **Pré-condição:** Não há parceiros ativos cadastrados
-- **Entrada:** `GET /parceiros`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhum parceiro foi encontrado
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF007
-
----
-
-## POST `/parceiros`
-
-&emsp;A função deste endpoint é de cadastrar um parceiro, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação com campo obrigatório ausente, a tentativa de criar parceiro sem CPF/CNPJ e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de parceiro com dados válidos
-- **Pré-condição:** Token JWT válido; responsável cadastrado
-- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "telefone": "11999999999", "email": "parceiro@teste.com", "cidade": "Sao Paulo", "estado": "SP", "unidade": "Unidade 1", "fazenda": "Fazenda 1", "status": "ATIVO", "responsavel_id": 1 }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Parceiro cadastrado; rota não retorna 404
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar parceiro sem campo obrigatório `nome`
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "cnpj": "44444444000144", "email": "sem.nome@teste.com" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...nome..." }`
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar parceiro com CPF/CNPJ duplicado
-- **Pré-condição:** Parceiro já cadastrado com o mesmo CPF/CNPJ
-- **Entrada:** Payload de parceiro com CPF/CNPJ já existente
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** `{ "error": "ConflictError", "message": "...parceiro..." }`
-- **RN Relacionada:** RN06
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — responsável informado não existe
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
-- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "email": "parceiro@teste.com", "responsavel_id": 999999 }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF005
-
----
-
-## PUT `/parceiros/:id`
-
-&emsp;Este endpoint tem como função a atualização de dados cadastrais de um parceiro, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de parceiro com um ID inválido, a duplicação de um CPF/CNPJ e a inexistência do parceiro. As regras de negócio seguidas são: RN06, RN07 e RN10. 
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de parceiro cadastrado
-- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
-- **Entrada:** `{ "nome": "Parceiro Atualizado", "email": "parceiro.atualizado@teste.com", "telefone": "11999999999" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
-- **RN Relacionada:** RN07, RN10
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar parceiro com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `PUT /parceiros/0` com `{ "nome": "Parceiro Invalido" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...id..." }`
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de atualizar parceiro para CPF/CNPJ duplicado
-- **Pré-condição:** Dois parceiros cadastrados; um deles já possui o CPF/CNPJ informado
-- **Entrada:** `PUT /parceiros/:id` com `{ "cnpj": "33333333000133" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CPF/CNPJ
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar parceiro inexistente
-- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
-- **Entrada:** `PUT /parceiros/999999` com `{ "nome": "Parceiro Atualizado" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-## DELETE `/parceiros/:id`
-
-&emsp;Este endpoint gerencia a exclusão lógica de um parceiro, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um parceiro com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um parceiro inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de parceiro
-- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/:id`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; parceiro não aparece na listagem padrão
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir parceiro com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/0`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir parceiro
-- **Pré-condição:** Parceiro cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /parceiros/:id`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir parceiro inexistente
-- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
-- **Entrada:** `DELETE /parceiros/999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-## GET `/fornecedores`
-
-&emsp;A responsabilidade deste endpoint é de obter as informações dos fornecedores para que possam ser listadas ao usuário, retornando `200 OK` se o usuário estiver autorizado, resultando em sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jus às regras de negócio RN03 e RN13 também.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de fornecedores com usuário autenticado
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` como array
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — tentativa de listar fornecedores sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /fornecedores` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar fornecedores
-- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
-- **Entrada:** `GET /fornecedores` com token de perfil não autorizado
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de fornecedores sem registros disponíveis
-- **Pré-condição:** Não há fornecedores ativos cadastrados
-- **Entrada:** `GET /fornecedores`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhum fornecedor foi encontrado
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF007
-
----
-
-
-## POST `/fornecedores`
-
-&emsp;A função deste endpoint é de cadastrar um fornecedor, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação sem um nome especificado, a tentativa de criar parceiro com dados duplicados a outro ja cadastrado e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de fornecedor com dados válidos
-- **Pré-condição:** Banco limpo
-- **Entrada:** `{ "nome": "Fornecedor de Tecnologia Brasil", "cnpj": "12345678000199", "email": "comercial@techbrasil.com" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `data.nome` e `data.cnpj` iguais aos enviados
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar fornecedor sem `nome`
-- **Pré-condição:** Banco limpo
-- **Entrada:** `{ "cnpj": "12345678000199", "email": "semnome@teste.com" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Payload rejeitado pelo controller
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar fornecedor com CNPJ duplicado
-- **Pré-condição:** Fornecedor já cadastrado com o mesmo CNPJ
-- **Entrada:** `{ "nome": "Fornecedor Clone Ltda", "cnpj": "99999999000199", "email": "clone@fornecedor.com" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém propriedade `error`
-- **RN Relacionada:** RN06
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — responsável informado não existe
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
-- **Entrada:** `{ "nome": "Fornecedor Teste", "cnpj": "12345678000199", "email": "fornecedor@teste.com", "responsavel_id": 999999 }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF006
-
----
-
-## PUT `/fornecedores/:id`
-
-&emsp;Este endpoint tem como função a atualização de dados cadastrais de um fornecedor, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de fornecedor com um ID inválido, a duplicação de um CNPJ e a inexistência do fornecedor. As regras de negócio seguidas são a RN07 e a RN10.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de fornecedor cadastrado
-- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
-- **Entrada:** `{ "nome": "Fornecedor Atualizado", "email": "fornecedor.atualizado@teste.com", "telefone": "11777770000" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
-- **RN Relacionada:** RN07, RN10
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar fornecedor com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `PUT /fornecedores/0` com `{ "nome": "Fornecedor Invalido" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de atualizar fornecedor para CNPJ duplicado
-- **Pré-condição:** Dois fornecedores cadastrados; um deles já possui o CNPJ informado
-- **Entrada:** `PUT /fornecedores/:id` com `{ "cnpj": "22222222000122" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CNPJ
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `PUT /fornecedores/999999` com `{ "nome": "Fornecedor Atualizado" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-## DELETE `/fornecedores/:id`
-
-&emsp;Este endpoint gerencia a exclusão lógica de um fornecedor, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um fornecedor com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um fornecedor inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de fornecedor
-- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/:id`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; fornecedor não aparece na listagem padrão
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir fornecedor com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/0`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
+ Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 53 testes no resultado do `npm test`.
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir fornecedor
-- **Pré-condição:** Fornecedor cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /fornecedores/:id`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF009
+| Pendência                                                 | Ação necessária                                                              |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Cenários documentados sem arquivo de teste correspondente | Implementar o teste ou remover da seção de evidências                        |
+| Endpoints descritos sem correspondência direta na RTM     | Atualizar a RTM ou remover o endpoint do escopo validado                     |
+| Diferença entre testes documentados e testes executados   | Manter no WAD apenas a quantidade real retornada pelo `npm test`             |
+| Identificadores paralelos como `CT-EP-001`                | Substituir por CTs oficiais da RTM ou criar tabela explícita de equivalência |
 
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `DELETE /fornecedores/999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-## GET `/interacoes/:entidadeId/historico`
-
-&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
-
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /interacoes/0/historico`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
-- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
-- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
-- **Entrada:** `GET /interacoes/999999/historico`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
-## POST `/interacoes`
-
-&emsp;A responsabilidade deste endpoint é testar o registro das interações dos usuários, retornando o código `201 Created` em caso de sucesso. Os testes também cobrem tentativa de registrar interação por parte de um usuário com ID inválido, violação da regra de negócio e entidade inexistente. O endpoint segue as regras de negócio RN03 e RN09.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — registro de interação vinculada a fornecedor
-- **Pré-condição:** Fornecedor cadastrado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Primeira reuniao", "data_interacao": "2026-05-01T10:00:00.000Z" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `entidade_tipo`, `entidade_id`, `autor_id`, `tipo` e `observacoes`
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de registrar interação com `entidadeId` inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 0, "tipo": "reuniao" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...entidadeId..." }`
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta registrar interação
-- **Pré-condição:** Entidade cadastrada; usuário autenticado sem perfil autorizado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Reunião sem permissão" }`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — entidade vinculada à interação não existe
-- **Pré-condição:** Nenhum fornecedor ou parceiro cadastrado com o ID informado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 999999, "tipo": "reuniao", "descricao": "Entidade inexistente" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade não encontrada
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-## GET `/interacoes/:entidadeId/historico`
-
-&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta do histórico de interações em ordem decrescente
-- **Pré-condição:** Fornecedor cadastrado com duas interações registradas
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` com 2 itens; interação mais recente aparece primeiro
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /interacoes/0/historico`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
-- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
-- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
-- **Entrada:** `GET /interacoes/999999/historico`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-## GET `/auditoria`
-
-&emsp;O endpoint tem como responsabilidade realizar a listagem de eventos de auditoria de ações críticas, possuindo o status HTTP `200 OK` em caso de sucesso. Os testes, além do sucesso, cobrem filtros inválidos, regra de negócio violada e consulta para entidade inexistente, seuindo as regras de negócio RN03 e RN10.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta de eventos de auditoria gerados por operações críticas
-- **Pré-condição:** Parceiro atualizado e excluído
-- **Entrada:** `GET /auditoria`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém eventos com `acao = atualizacao` e `acao = exclusao`
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtros de auditoria em formato inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /auditoria?dataInicio=invalida`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação para filtro inválido
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar auditoria
-- **Pré-condição:** Usuário sem perfil autorizado
-- **Entrada:** `GET /auditoria`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de auditoria para entidade inexistente
-- **Pré-condição:** Nenhuma auditoria cadastrada para a entidade informada
-- **Entrada:** `GET /auditoria?entidade=parceiro&entidadeId=999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando registros de auditoria não encontrados
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-## GET `/dashboard/kpis`
-
-&emsp;Este endpoint realiza o cálculo e a listagem de KPIs do dashboard, retornando status `200 OK` em caso de sucesso. Seus testes cobrem situações de falha de validação, violação da regra de negócio e ausência de usuário do header.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta dos KPIs do dashboard por usuário autorizado
-- **Pré-condição:** Usuário gerente autenticado por headers
-- **Entrada:** Headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `totalFornecedores`, `totalCategorias`, `valorTotalContratos`, `ticketMedioContrato`
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF012
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — headers obrigatórios de usuário ausentes
-- **Pré-condição:** N/A
-- **Entrada:** `GET /dashboard/kpis` sem headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando dados de usuário ausentes ou inválidos
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF012
-
----
+ Dessa forma, esta seção registra a estratégia de integração dos endpoints e os grupos efetivamente validados, sem transformar cenários planejados em evidências de execução. A rastreabilidade final deve ser conferida em conjunto com a RTM da seção 3.9 e com as evidências de execução apresentadas na seção 5.1.4.
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — perfil não autorizado tenta acessar dashboard
-- **Pré-condição:** Usuário autenticado com perfil sem permissão
-- **Entrada:** `GET /dashboard/kpis` com `x-usuario-perfil: visitante`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF012
 
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — usuário dos headers não encontrado
-- **Pré-condição:** Nenhum usuário cadastrado com o ID informado
-- **Entrada:** `GET /dashboard/kpis` com `x-usuario-id: 999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF012
-
----
-
-
-## GET `/aprovacoes`
-
-&emsp;Este endpoint possui a função de listar as solicitações de alterações de informações cadastrais, retorna um código `200 OK` em caso de sucesso. Seus testes, além do sucesso, cobrem filtro de status inválido, usuário sem autorização e ausência de solicitações cadastradas. As regras de negócio seguidas por este endpoint são a RN11 e a RN12.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de solicitações cadastradas
-- **Pré-condição:** Solicitações cadastradas no banco
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém solicitações com status `PENDENTE` e/ou `REJEITADA`
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtro de status inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /aprovacoes?status=INVALIDO`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando status inválido
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta listar aprovações
-- **Pré-condição:** Usuário autenticado sem perfil autorizado
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — não há solicitações cadastradas
-- **Pré-condição:** Tabela de solicitações vazia
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhuma solicitação foi encontrada
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-## PATCH `/aprovacoes/:id`
-
-&emsp;Este endpoint gerencia a decisão para uma solicitação, podendo ela ser aprovada ou rejeitada. Em caso de sucesso, o status HTTP é `200 OK` e as alterações propostas são devidamente executadas no sistema. Alem do sucesso, seus testes cobrem a ausência de uma justificativa, tentativa de decisão sob uma solicitação já processada e a tentativa de decisão sob uma solicitação inexistente. As regras de negócio seguidas são a RN11 e a RN12.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — aprovação de solicitação pendente por usuário autorizado
-- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
-- **Entrada:** `{ "decisao": "APROVAR" }` com headers `x-usuario-id: 10`, `x-usuario-perfil: APROVADOR`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `status = APROVADA` e `aprovador_id = 10`
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — rejeição sem justificativa obrigatória
-- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
-- **Entrada:** `{ "decisao": "REJEITAR" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "Justificativa e obrigatoria para rejeicao" }`
-- **RN Relacionada:** RN12
-- **RF Relacionado:** RF013
-
----
+### 5.1.4. Evidências de Execução
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de aprovar solicitação já processada
-- **Pré-condição:** Solicitação já rejeitada cadastrada
-- **Entrada:** `{ "decisao": "APROVAR" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** `{ "error": "Solicitacao ja processada" }`
-- **RN Relacionada:** RN11
-- **RF Relacionado:** RF013
+&emsp;Esta seção apresenta os resultados de execução dos testes documentados anteriormente. Para realizá-los, deve-se utilizar o comando `npm run test`, que executará cada um e retornará dados sobre o resultado deles. Além do teste regular, também foi criado um relatorio de cobertura, que indica qual parte do código está sendo efetivamente executada e testada, contribuindo para a detecção de falhas e para a otimização da plataforma.
 
 ---
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de processar solicitação inexistente
-- **Pré-condição:** Nenhuma solicitação cadastrada com o ID informado
-- **Entrada:** `PATCH /aprovacoes/999999` com `{ "decisao": "APROVAR" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando solicitação não encontrada
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-## GET `/relatorios`
 
-&emsp;A responsabilidade deste endpoint é retornar o resumo agregado das entidades ativas, sendo o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem filtros inválidos, tentativa de consulta por parte de usuário não autorizado e a ausência de dados disponíveis em um relatório. As regras RN03 e RN13 são as regras de negócio seguidas.
+**Output do comando `npm run test`**
 
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta de relatório agregado das entidades ativas
-- **Pré-condição:** Parceiro e fornecedor cadastrados
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `parceiros`, `fornecedores`, `interacoes`, `aprovacoesPendentes`
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
 
 ---
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtros de relatório inválidos
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /relatorios?periodo=invalido`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação para filtro inválido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+```bash
+npm run test
 
----
+> g01-projeto@1.0.0 test
+> cross-env NODE_ENV=test jest --config jest.config.ts --runInBand
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar relatórios
-- **Pré-condição:** Usuário autenticado sem perfil autorizado
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF014
-
----
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — relatório sem dados disponíveis
-- **Pré-condição:** Não há parceiros, fornecedores, interações ou aprovações cadastrados
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para relatório
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
 
-## POST `/relatorios/export`
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-&emsp;Este endpoint tem como responsabilidade exportar os dados de um relatório em um certo formato, obtendo o status `200 OK` em caso de sucesso. Seus testes cobrem também outros casos: formato de exportação ausente ou inválido, tentativa de exportar tipo não permitido e a exportação sem dados para o tipo especificado. O endpoint segue a regra de negócio RN13.
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:21.525Z,
+      usuario: '1',
+      dashboard: 'dashboard-kpis'
+    }
 
-**CT-EP-001**
-- **Cenário:** Sucesso — exportação de relatório no formato solicitado
-- **Pré-condição:** Fornecedor cadastrado
-- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `formato = csv`, `tipo = fornecedores`, `total = 1` e lista de dados exportados
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
 
----
+ PASS  src/tests/integration/rf008.rf015.endpoints.spec.ts
+  RF008 a RF015 - endpoints funcionais
+    RF008 - Atualizar parceiros e fornecedores
+      √ PUT /parceiros/:id atualiza e persiste os dados do parceiro (76 ms)
+      √ PUT /fornecedores/:id atualiza e persiste os dados do fornecedor (13 ms)
+      √ PUT /parceiros/:id rejeita id invalido (6 ms)
+    RF009 - Excluir parceiros e fornecedores
+      √ DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao (12 ms)
+      √ DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao (10 ms)
+    RF015/RF016 - Duplicidade e campos obrigatorios
+      √ POST /parceiros rejeita CPF/CNPJ duplicado (8 ms)
+      √ POST /parceiros rejeita payload sem nome obrigatorio (5 ms)
+    RF010/RF011 - Interacoes, historico e auditoria
+      √ POST /interacoes registra interacao vinculada a entidade e GET historico retorna em ordem decrescente (16 ms)
+      √ POST /interacoes rejeita entidadeId invalido (4 ms)
+      √ GET /auditoria retorna eventos gerados por operacoes criticas (25 ms)
+    RF012 - Dashboard KPIs
+      √ GET /dashboard/kpis retorna KPIs calculados para usuario autorizado (42 ms)
+    RF013 - Aprovacoes
+      √ GET /aprovacoes lista solicitacoes cadastradas (4 ms)
+    RF014 - Relatorios
+      √ GET /relatorios retorna resumo agregado das entidades ativas (11 ms)
+      √ POST /relatorios/export exporta dados do tipo solicitado (7 ms)
+    RF015 - Notificacoes
+      √ POST /notificacoes cria notificacao valida para destinatario (5 ms)
+      √ POST /notificacoes rejeita destinatario invalido (4 ms)
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — formato de exportação ausente ou inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `{ "formato": "", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando formato obrigatório ou inválido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de exportar tipo não permitido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `{ "formato": "csv", "tipo": "tipo_invalido" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando tipo de relatório não permitido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — exportação sem dados para o tipo solicitado
-- **Pré-condição:** Não há registros ativos do tipo solicitado
-- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para exportação
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
+ PASS  src/tests/integration/controllers/fornecedor.integration.spec.ts
+  Suite de Testes de Integração - Fluxo de Fornecedores
+    √ ✅ OK: Sucesso — fluxo executa de ponta a ponta e persiste (10 ms)
+    √ ⛔ RN: Regra de negócio violada — service rejeita CNPJ duplicado (8 ms)
+    √ 🚫 400: Payload inválido — validação falha no controller por ausência de nome (3 ms)
+    √ 💾 DB: Verificação de persistência — SELECT real no banco via findFornecedorByCnpj (4 ms)
 
----
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
 
-## POST `/notificacoes`
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-&emsp;Este endpoint possui a função de criar notificações aos usuários, retornando o código `201 Created` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de criar uma com um destinatário inválido, a tentativa de criar uma para um fluxo de aprovação já encerrado e a inexistência de um destinatário. A regra de negócio seguida pelo endpoint é a RN14.
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
 
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de notificação válida para destinatário
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Existe um contrato aguardando analise." }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `destinatario_id = 2`, `aprovacao_id = 1`, `mensagem` e `lida = false`
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    [SystemLog] {"event":"login_success","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.278Z","details":"Login realizado com sucesso"}
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar notificação com destinatário inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "destinatarioId": 0, "mensagem": "Mensagem invalida" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...destinatarioId..." }`
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
 
----
+  console.log
+    [SystemLog] {"event":"login_failure","email":"teste@teste.com","timestamp":"2026-06-11T17:05:22.414Z","details":"Usuario ou senha invalidos","status":401}
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar notificação para fluxo de aprovação já encerrado
-- **Pré-condição:** Aprovação informada já está concluída ou inválida para notificação
-- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Notificação duplicada" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando conflito no envio da notificação
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
 
----
+  console.log
+    [SystemLog] {"event":"login_failure","email":"nao-email","timestamp":"2026-06-11T17:05:22.483Z","details":"Dados de login invalidos","status":400}
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — destinatário informado não existe
-- **Pré-condição:** Nenhum usuário cadastrado com o `destinatarioId` informado
-- **Entrada:** `{ "destinatarioId": 999999, "aprovacaoId": 1, "mensagem": "Mensagem para usuário inexistente" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando destinatário não encontrado
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
+      at logSystemEvent (src/helpers/system.log.ts:10:11)
 
----
+ PASS  src/tests/integration/controllers/login.integration.spec.ts
+  Login Integration - Fase Red
+    √ deve retornar 200 OK quando login for bem-sucedido (180 ms)
+    √ deve retornar 401 quando usuário ou senha estiverem incorretos (133 ms)
+    √ deve retornar 400 quando os dados de login estiverem inválidos (69 ms)
+    √ deve validar persistência no banco de dados antes do login (66 ms)
 
-## POST `/auth/login`
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
 
-&emsp;A responsabilidade deste endpoint é gerenciar o login do usuário, retornando o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de autenticação com um um email inválido e uma ausência de senha, uma senha incorreta e um email não cadastrado. As regras de negócio seguidas são a RN01 e a RN02.
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-001**
-- **Cenário:** Sucesso — login com credenciais válidas
-- **Pré-condição:** Usuário ativo cadastrado com senha persistida em hash
-- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha123" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `token`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de login com e-mail inválido e senha vazia
-- **Pré-condição:** N/A
-- **Entrada:** `{ "email": "nao-email", "senha": "" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém propriedade `errors`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
+ PASS  src/tests/integration/parceiros.create.spec.ts
+  POST /parceiros
+    √ deve registrar um novo parceiro (RN07, RN06) e retornar 201 (10 ms)
+    ○ skipped deve retornar erro 400 se CPF/CNPJ for duplicado (RN06)
 
----
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de login com senha incorreta
-- **Pré-condição:** Usuário ativo cadastrado
-- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha-invalida" }`
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Body contém propriedade `message`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de login com e-mail não cadastrado
-- **Pré-condição:** Nenhum usuário cadastrado com o e-mail informado
-- **Entrada:** `{ "email": "inexistente@teste.com", "senha": "senha123" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+ PASS  src/tests/integration/fornecedores.list.spec.ts
+  GET /fornecedores
+    √ deve conseguir listar fornecedores com sucesso para usuario autenticado (RN03) (17 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
 
-## GET `/auth/validate`
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
 
-&emsp;Este endpoint tem a função de validar o token JWT, para assim garantir o acesso do usuário à plataforma. Os testes cobridos são: sucesso, requisição sem token, validação de um token inválido e referência de usuário inexistente. A regra de negócio seguida por este endpoint é a RN03.
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-001**
-- **Cenário:** Sucesso — validação de token JWT válido
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Requisição não retorna 401 nem 403
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — requisição sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /auth/validate` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
+ PASS  src/tests/integration/controllers/atualizaproducao.controller.spec.ts
+  Atualizar producao - PUT /producao/:id
+    √ sucesso - atualiza producao, retorna 200 e registra auditoria assincroma (3 ms)
+    √ regra de negocio violada - usuario visitante nao pode atualizar producao (1 ms)
+    √ payload invalido - campo id nao pode ser atualizado (1 ms)
+    √ persistencia no banco - grava os novos dados no PostgreSQL real (1 ms)
+    √ rota HTTP - PUT /producao/:id atualiza producao com usuario autenticado por headers (9 ms)
+    √ rota HTTP - PUT /producao/:id retorna 403 para usuario visitante (4 ms)
 
----
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de validar token inválido
-- **Pré-condição:** Token inválido
-- **Entrada:** Header `Authorization: Bearer invalid-token`
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — token válido referencia usuário inexistente
-- **Pré-condição:** Token assinado com ID de usuário que não existe mais no banco
-- **Entrada:** Header `Authorization: Bearer <token_usuario_inexistente>`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+ PASS  src/tests/integration/aprovacao.integration.spec.ts
+  PATCH /aprovacoes/:id
+    √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
+    √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
+    √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
+    √ Payload Invalido: retorna 400 quando rejeicao nao informa justificativa obrigatoria (4 ms)
+    √ Verificacao de Persistencia: confirma no banco que o status foi alterado para APROVADA (9 ms)
 
-## PUT `/producao/:id`
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
 
-&emsp;Este endpoint tem a responsabilidade de gerenciar a atualização de produção de um parceiro, retornando código `200 OK` em caso de sucesso. Os testes cobrem, além do sucesso, tentativa de atualizar o campo id no payload, usuário não autorizado (visitante) tenta atualizar e a atualização de uma produção inexistente. As regras RN03 e RN10 são as regras de negócio seguidas pelo endpoint. 
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de produção por usuário autorizado
-- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
-- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `sucesso = true`; dados atualizados; banco contém `updated_at`
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** Não identificado no WAD
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar o campo `id` no payload
-- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
-- **Entrada:** `{ "id": 5, "quantidade": 100 }`
-- **HTTP Status Esperado:** 422
-- **Resposta Esperada:** Erro contém `id`; auditoria não é chamada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** Não identificado no WAD
+ PASS  src/tests/integration/parceiros.list.spec.ts
+  GET /parceiros
+    √ deve conseguir listar parceiros com sucesso para usuario autenticado (RN03) (6 ms)
+    ○ skipped deve retornar 401 sem token (RN03)
 
----
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário visitante tenta atualizar produção
-- **Pré-condição:** Registro de produção cadastrado; usuário visitante nos headers
-- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Erro contém `autorizado`
-- **RN Relacionada:** RN03
-- **RF Relacionado:** Não identificado no WAD
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar produção inexistente
-- **Pré-condição:** Nenhum registro de produção cadastrado com o ID informado
-- **Entrada:** `PUT /producao/999999` com `{ "quantidade": 150, "status": "em_andamento", "observacao": "produção revisada" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando registro de produção não encontrado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** Não identificado no WAD
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+ PASS  src/tests/integration/contrato.integration.spec.ts
+  Fluxo de cadastro de contrato — integração
+    √ deve retornar 201 ao cadastrar contrato com dados válidos (23 ms)
+    √ deve retornar 400 ao cadastrar com valor negativo — RN violada (4 ms)
+    √ deve retornar 400 ao cadastrar sem descricao — payload inválido (4 ms)
+    √ deve persistir o contrato no banco após cadastro bem-sucedido (4 ms)
+    √ deve marcar excluido=true ao deletar contrato — exclusão lógica (6 ms)
 
-## POST `/fornecedor/:id/contrato`
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
 
-&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, sendo no caso do processo ocorrer sucessivamente retornado o código `201 Created`. Além do sucesso, os testes cobrem falhas de validação, tentativa de criação com valores inválidos e inexistência de fornecedor. As regras de negócio seguidas pelo endpoint são: RN02, RN03 e RN04.
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de contrato com dados válidos
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "descricao": "Contrato de prestação de serviço", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `id`, `fornecedor_id`, `descricao`, `valor` e `excluido = false`
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
 
----
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar contrato sem `descricao`
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "valor": 2500, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "message": "descricao é obrigatório" }`
-- **RN Relacionada:** RN02
-- **RF Relacionado:** RF026
+ PASS  src/tests/integration/usuarios.create.spec.ts
+  POST /usuarios
+    √ deve criar um novo usuário com status "pendente" (RN04) (74 ms)
 
----
+  console.log
+    ◇ injected env (0) from src\.env // tip: ⌘ suppress logs { quiet: true }
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar contrato com valor negativo
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "descricao": "Contrato com valor inválido", "valor": -100, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Mensagem contém `valor` e `maior que zero`
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF026
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de criar contrato para fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `POST /fornecedor/999999/contrato` com `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
-
-## DELETE `/fornecedor/:id/contrato`
-
-&emsp;Este endpoint possui a responsabilidade de realizar uma exclusão lógica de um contrato de um fornecedor, alterando o valor do seu atributo `excluido` para `true` e retornando o código `200 OK` em caso de sucesso. Os testes também cobrem a tentativa de exclusão para um fornecedor inválido, a tentativa de exclusão para um fornecedor já logicamente excluido e contrato inexistente. A regra de negócio seguida por este endpoint é a RN08.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de contrato
-- **Pré-condição:** Contrato cadastrado para o fornecedor informado
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `contrato.excluido = true`; banco mantém o contrato com exclusão lógica
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
----
+  console.log
+    [EXTERNAL] registrarAcesso() {
+      timestamp: 2026-06-11T17:05:24.361Z,
+      usuario: 'user-1',
+      dashboard: 'dashboard-kpis'
+    }
 
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir contrato com ID de fornecedor inválido
-- **Pré-condição:** N/A
-- **Entrada:** `DELETE /fornecedor/0/contrato`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando ID inválido
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+      at registrarAcesso (src/services/dashboard.access.logger.service.ts:8:11)
 
----
+ PASS  src/tests/integration/dashboard.spec.ts
+  GET /dashboard/kpis
+    √ deve retornar 200 com os KPIs do dashboard (21 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+  console.log
+    ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/auth.validate.spec.ts
+  GET /auth/validate
+    √ deve retornar 401 quando requisição não possui token (5 ms)
+    √ deve retornar 401 quando token é inválido (4 ms)
+    √ deve retornar 200 com token válido (RN03) (6 ms)
+
+  console.log
+    ◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+      at _log (src/node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  src/tests/integration/aprovacao.unit.spec.ts
+  AprovacaoService
+    √ retorna 400 quando o id da solicitacao e invalido (1 ms)
+    √ retorna 403 quando o usuario nao e aprovador
+
+Test Suites: 13 passed, 13 total
+Tests:       3 skipped, 50 passed, 53 total
+Snapshots:   0 total
+Time:        5.777 s, estimated 41 s
+Ran all test suites.
+```
+
+---
 
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de excluir contrato já excluído logicamente
-- **Pré-condição:** Contrato do fornecedor já está com `excluido = true`
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando que o contrato já foi excluído
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+&emsp;A execução registrou 13 suítes aprovadas, com 50 testes executados com sucesso, 3 testes ignorados e 53 testes totais. Esses resultados servem como evidência da validação automatizada implementada até o momento, considerando apenas os testes efetivamente presentes no repositório.
 
 ---
 
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — contrato inexistente para o fornecedor informado
-- **Pré-condição:** Nenhum contrato cadastrado para o fornecedor informado
-- **Entrada:** `DELETE /fornecedor/999999/contrato`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
-
----
+**Relatorio de Cobertura**
 
-&emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
+&emsp;O relatório de cobertura permite uma vizualização precisa do aproveitamento do código nos testes, permitindo a busca de pontos que potencialmente podem prejudicar a plataforma por induzirem falhas. Ele é obtido ao executar o script `test:cov` definido no arquivo de configurações do npm, que essencialmente chama a suite Jest para realizar os testes e também retornar estas métricas. Abaixo, está a tabela obtida no comando adaptada à notação markdown para uma melhor compatibilidade com este documento.
 
+---
+
+| File | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+|---|---|---|---|---|---|
+| **All files** | **55.92** | **41.6** | **53.76** | **56.52** | |
+| **src** | **93.02** | **50** | **0** | **93.02** | |
+| server.ts | 93.02 | 50 | 0 | 93.02 | 30,50-51 |
+| **src/config** | **40.54** | **35.48** | **37.25** | **40.65** | |
+| connection 2.ts | 0 | 0 | 0 | 0 | 1-611 |
+| connection.ts | 81.08 | 70.96 | 74.5 | 81.3 | ...,331-335,355-374,383,456,467,549,554,559,566-586,603,607 |
+| **src/controllers** | **71.73** | **64.13** | **75** | **71.73** | |
+| alteracao.controller 2.ts | 0 | 0 | 0 | 0 | 2-24 |
+| alteracao.controller.ts | 91.66 | 75 | 100 | 91.66 | 24 |
+| aprovacao.controller.ts | 85.18 | 70 | 100 | 85.18 | 14,27,31,35 |
+| atualizaproducao.controller.ts | 68.18 | 68.42 | 50 | 68.18 | 8-9,13,17-22,32-33,38-39,56,72 |
+| auditoria.controller.ts | 83.33 | 100 | 100 | 83.33 | 10 |
+| contrato.controller.ts | 55.55 | 75 | 60 | 55.55 | 8,15-20,35-40,53 |
+| dashboard.controller.ts | 66.66 | 55.55 | 100 | 66.66 | 12-13,20-25,35 |
+| entidade.controller.ts | 90.9 | 75 | 100 | 90.9 | 26,47 |
+| login.controller.ts | 100 | 80 | 100 | 100 | 6-13 |
+| notificacao.controller.ts | 100 | 100 | 100 | 100 | |
+| relatorio.controller.ts | 83.33 | 50 | 100 | 83.33 | 10,27 |
+| user.controller.ts | 41.17 | 0 | 33.33 | 41.17 | 5,20-38 |
+| **src/helpers** | **39.7** | **22.22** | **27.77** | **39.39** | |
+| app.error 2.ts | 0 | 0 | 0 | 0 | 1-31 |
+| app.error.ts | 86.66 | 20 | 75 | 86.66 | 23-24 |
+| error.handler 2.ts | 0 | 0 | 0 | 0 | 2-28 |
+| error.handler.ts | 80 | 75 | 100 | 80 | 26-28 |
+| sistema.log 2.ts | 0 | 100 | 0 | 0 | 8-29 |
+| sistema.log.ts | 50 | 100 | 0 | 50 | 13,21,29 |
+| system.log 2.ts | 0 | 100 | 0 | 0 | 9-10 |
+| system.log.ts | 100 | 100 | 100 | 100 | |
+| **src/migrations** | **0** | **100** | **0** | **0** | |
+| migrate.ts | 0 | 100 | 0 | 0 | 1-249 |
+| **src/repositories** | **73.05** | **41.66** | **81.57** | **72.32** | |
+| alteracao.repository 2.ts | 0 | 0 | 0 | 0 | 1-39 |
+| alteracao.repository.ts | 100 | 50 | 100 | 100 | 21-27 |
+| aprovacao.repository.ts | 100 | 63.63 | 100 | 100 | 34-66 |
+| atualizaproducao.repository.ts | 73.33 | 61.11 | 33.33 | 73.33 | 12-27,49,66 |
+| auditoria.repository.ts | 100 | 100 | 100 | 100 | |
+| contrato.repository.ts | 30 | 18.18 | 80 | 30 | 55-91 |
+| dashboard.repository.ts | 100 | 100 | 100 | 100 | |
+| entidade.repository.ts | 90.47 | 36.36 | 92.3 | 91.17 | 64,101-105 |
+| notificacao.repository.ts | 100 | 50 | 100 | 100 | 16 |
+| relatorio.repository.ts | 66.66 | 58.33 | 100 | 66.66 | 22-23,27-28 |
+| user.repository.ts | 75 | 50 | 66.66 | 75 | 36-42 |
+| **src/routes** | **57.06** | **0** | **8.69** | **59.06** | |
+| alteracao.routes.ts | 100 | 100 | 100 | 100 | |
+| aprovacao.routes.ts | 100 | 100 | 100 | 100 | |
+| atualizaproducao.routes.ts | 76.19 | 100 | 16.66 | 76.19 | 13,17,21,25,33 |
+| auditoria.routes.ts | 100 | 100 | 100 | 100 | |
+| contrato.routes.ts | 24.24 | 0 | 0 | 24.24 | 9-20,24-57,67-72,81-95,105-119,129-143,153-162 |
+| dashboard.routes.ts | 100 | 100 | 100 | 100 | |
+| entidade.routes.ts | 100 | 100 | 100 | 100 | |
+| login.routes.ts | 100 | 100 | 100 | 100 | |
+| notificacao.routes.ts | 100 | 100 | 100 | 100 | |
+| relatorio.routes.ts | 100 | 100 | 100 | 100 | |
+| user.routes.ts | 100 | 100 | 100 | 100 | |
+| validacao.routes 2.ts | 0 | 100 | 0 | 0 | 1-101 |
+| validacao.routes.ts | 38.46 | 100 | 0 | 50 | 82-87 |
+| **src/services** | **76.89** | **58.89** | **78.84** | **76.92** | |
+| alteracao.service.ts | 80 | 60.86 | 100 | 80 | 10,32,39,58 |
+| aprovacao.service.ts | 94.11 | 90.9 | 100 | 94.11 | 27 |
+| atualizaproducao.service.ts | 72.72 | 37.5 | 57.14 | 72.72 | 37-47,56,71,81 |
+| contrato.service.ts | 65.45 | 50.94 | 77.77 | 65.45 | 34,52,56,94-99,126-149,155,160 |
+| dashboard.access.logger.service 2.ts | 0 | 100 | 0 | 0 | 3-8 |
+| dashboard.access.logger.service.ts | 100 | 100 | 100 | 100 | |
+| dashboard.service.ts | 81.81 | 75 | 77.77 | 83.33 | 11-12,32 |
+| entidade.service.ts | 86.95 | 75 | 100 | 86.95 | 39-43 |
+| login.service.ts | 92.59 | 82.35 | 100 | 92.59 | 27,42 |
+| notificacao.service.ts | 94.11 | 60 | 100 | 94.11 | 18 |
+| sistema.log.service 2.ts | 0 | 100 | 0 | 0 | 10-13 |
+| sistema.log.service.ts | 50 | 100 | 0 | 50 | 13 |
+| user.service.ts | 56.25 | 12.5 | 50 | 56.25 | 10,20-30 |
+| **src/tests/integration/helpers** | **90** | **100** | **100** | **90** | |
+| test.db.ts | 90 | 100 | 100 | 90 | 12 |
+
+---
+
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+&emsp;Alguns arquivos apresentam cobertura baixa ou nula, especialmente arquivos duplicados, rotas pouco exercitadas, migrations e serviços ainda não totalmente cobertos por testes. Por isso, a cobertura atual deve ser interpretada como um diagnóstico do estado real da suíte de testes, e não como comprovação de cobertura plena da aplicação.
+---
+
+**Tabela de Mapeamento CT -> RN -> RF**
+
+&emsp;A tabela abaixo apresenta a rastreabilidade entre os grupos de testes executados, os requisitos funcionais, as regras de negócio e os endpoints correspondentes. Para manter coerência com a execução real, são considerados como evidência apenas os testes presentes no repositório e executados pelo comando `npm run test`.
+
+| CT RTM | Grupo validado | RN | RF | Endpoint/arquivo relacionado | Status |
+|---|---|---|---|---|---|
+| CT01 | Login e autenticação | RN01, RN02 | RF001 | `POST /auth/login` / `login.integration.spec.ts` | Passou |
+| CT02 | Validação de autenticação/autorização | RN03 | RF002 | `GET /auth/validate` / `auth.validate.spec.ts` | Passou |
+| CT03 | Cadastro de usuário | RN04 | RF003 | `POST /usuarios` / `usuarios.create.spec.ts` | Passou |
+| CT09, CT25, CT26 | Cadastro e validação de parceiros | RN07, RN08 | RF007, RF015, RF016 | `POST /parceiros` / `parceiros.create.spec.ts` | Passou parcial |
+| CT10 | Listagem de parceiros | RN03, RN15 | RF009 | `GET /parceiros` / `parceiros.list.spec.ts` | Passou |
+| CT13, CT14 | Atualização e exclusão lógica de parceiros | RN08, RN10, RN13 | RF013, RF014 | `PUT/DELETE /parceiros/:id` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT19, CT25, CT26 | Cadastro e validação de fornecedores | RN07, RN08 | RF008, RF015, RF016 | `POST /fornecedores` / `fornecedor.integration.spec.ts` | Passou |
+| CT20 | Listagem de fornecedores | RN03, RN15 | RF009 | `GET /fornecedores` / `fornecedores.list.spec.ts` | Passou |
+| CT22 | Atualização de fornecedores | RN08, RN13 | RF013 | `PUT /fornecedores/:id` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT15, CT16 | Interações e histórico | RN12 | RF017, RF018 | `POST /interacoes`, `GET /interacoes/:entidadeId/historico` | Passou |
+| CT17 | Auditoria | RN13, RN23 | RF019 | `GET /auditoria` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT06 | Dashboard/KPIs | RN21 | RF021 | `GET /dashboard/kpis` / `dashboard.spec.ts` | Passou |
+| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PATCH /aprovacoes/:id` | Passou |
+| CT08, CT24 | Relatórios/exportação | RN21, RN22 | RF024 | `GET /relatorios`, `POST /relatorios/export` | Passou parcial |
+| Pendente na RTM | Atualização de produção | RN03, RN10 | Não identificado | `PUT /producao/:id` / `atualizaproducao.controller.spec.ts` | Passou, mas requer alinhamento na RTM |
+| Pendente na RTM | Contratos | RN02, RN03, RN04, RN08 | RF026 | `POST/DELETE /fornecedor/:id/contrato` / `contrato.integration.spec.ts` | Passou, mas requer alinhamento na RTM |
+
+&emsp;Os testes documentados como planejamento em outras seções não devem ser contabilizados como evidência até que exista implementação correspondente no repositório. Dessa forma, a evidência desta seção considera o resultado real do comando `npm run test`: 13 suítes aprovadas, 50 testes executados com sucesso, 3 testes ignorados e 53 testes totais.
+
+---
+
+&emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
@@ -4065,67 +3819,69 @@ _Posicione aqui o relatório dos testes SUS realizados._
 
 ## 6.1 Resumo Executivo
 
-A oportunidade de mercado do projeto nasce de um problema operacional muito concreto: na Atvos, informações de parceiros, fornecedores e proprietários de terra ainda circulam em planilhas, arquivos dispersos e bases descentralizadas, o que dificulta a consolidação da visão gerencial, aumenta o risco de inconsistências e torna a tomada de decisão mais lenta. A aplicação proposta responde exatamente a esse gargalo ao criar um ambiente web único para cadastro, consulta, busca e atualização de registros, com dashboards dedicados, autenticação, histórico de interações, trilha de auditoria e fluxos de aprovação. 
+Identificou-se uma oportunidade relevante na digitalização da gestão de parceiros e fornecedores no contexto agroindustrial da Atvos. A empresa atua em uma cadeia produtiva de grande escala, marcada por múltiplas unidades, alto volume de informações, relacionamento contínuo com parceiros agrícolas e necessidade de controle sobre cadastros, documentos, aprovações e indicadores. Nesse cenário, processos descentralizados, planilhas paralelas e comunicações fragmentadas tendem a gerar retrabalho, duplicidade de dados, dificuldade de rastreamento, riscos de inconsistência e menor visibilidade gerencial.
 
-O momento de mercado é favorável. O agronegócio brasileiro segue recebendo forte estímulo público, como mostra o Plano Safra 2025/2026 com R$ 516,2 bilhões para a agricultura empresarial, enquanto o setor sucroenergético ganha importância adicional no contexto de transição energética e expansão do uso de biocombustíveis. Ao mesmo tempo, cresce a demanda por sistemas que unifiquem dados, reduzam dependência de controles manuais e deem suporte a compliance, rastreabilidade e decisões em tempo real. 
+A aplicação web proposta busca responder a esse problema por meio da centralização das informações de parceiros arrendatários e fornecedores de cana-de-açúcar. A solução reúne funcionalidades como login seguro, cadastro, consulta, aprovação ou rejeição de alterações, histórico de modificações, auditoria, relatórios executivos e controle de permissões por perfil de usuário. Dessa forma, espera-se que o sistema reduza a dependência de controles manuais, aumente a confiabilidade dos dados e torne os processos internos mais padronizados, rastreáveis e seguros.
 
-O principal diferencial competitivo da aplicação está em sua especialização. Em vez de replicar um CRM genérico, a solução foi desenhada para a rotina real de relacionamento agrícola e gestão de fornecedores do setor bioenergético, com campos, fluxos e métricas aderentes ao contexto da Estratégia de Terras e da operação da Atvos. Isso reduz fricção de adoção, simplifica treinamento e aumenta a utilidade prática para coordenadores e gestores. 
+Como diferenciais competitivos, destacam-se a integração de dados em uma única plataforma, a rastreabilidade das decisões, a organização dos fluxos de aprovação e a possibilidade de transformar informações operacionais em indicadores de gestão. A aplicação também se diferencia por ter sido pensada para usuários com necessidades distintas, como coordenadores de parceiros, coordenadores de fornecedores, analistas administrativos e gestores de operações, mantendo uma experiência simples, objetiva e alinhada à rotina corporativa.
 
-Estratégicamente, o projeto pretende alcançar quatro objetivos: centralizar a base operacional, elevar a confiabilidade dos dados, acelerar a resposta gerencial e construir uma fundação digital sobre a qual a empresa possa evoluir para análises mais avançadas, relatórios executivos e, futuramente, recursos apoiados por inteligência artificial. 
+Concluiu-se que os objetivos estratégicos do projeto são elevar a eficiência operacional, fortalecer a governança dos cadastros, reduzir inconsistências, ampliar a segurança da informação e apoiar decisões gerenciais com dados mais organizados. Além disso, favorece a continuidade dos processos, mesmo quando há troca de responsáveis ou crescimento do volume operacional interno. Assim, a solução não apenas informatiza tarefas existentes, mas também contribui para uma gestão mais integrada, auditável, escalável e coerente com a complexidade da operação agroindustrial.
 
 ## 6.2 Análise de Mercado
 
-**Visão geral do setor**
+### 6.2.1 Visão Geral do Setor
 
-A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo de gestão. No lado setorial, a Atvos atua em um segmento estratégico para a economia brasileira e para a agenda de descarbonização: a empresa opera com etanol, açúcar, energia elétrica e CBIOs, tem operações em Goiás, Mato Grosso, Mato Grosso do Sul e São Paulo, capacidade de produzir 3,3 bilhões de litros de etanol e de cogeração de 4,2 mil GWh, além de se posicionar como uma das maiores emissoras de CBIOs do país. 
+A aplicação está inserida na interseção entre agronegócio, bioenergia e software corporativo. No contexto da Atvos, esse setor envolve uma cadeia produtiva de grande escala, com produção de etanol, açúcar, energia elétrica e CBIOs, além de relacionamento com parceiros agrícolas, fornecedores e proprietários de terra. A empresa opera em quatro estados, oito unidades agroindustriais e três escritórios, com capacidade de produzir 3,3 bilhões de litros de etanol por safra, gerar 4,2 mil GWh de energia elétrica limpa ao ano e emitir mais de 4 milhões de créditos de descarbonização por safra (Atvos, 2025).
 
-No lado econômico, o ambiente continua robusto. O governo federal anunciou R$ 516,2 bilhões para a agricultura empresarial no Plano Safra 2025/2026, com destaque para financiamento de custeio, comercialização e infraestrutura produtiva. Esse volume reforça a capacidade de investimento do agro e sustenta a tese de digitalização de processos críticos. 
+Do ponto de vista econômico, observou-se ambiente favorável à modernização do agronegócio. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial, reforçando crédito para custeio, comercialização e infraestrutura produtiva (Governo Federal, 2025). Esse cenário amplia a necessidade de soluções digitais capazes de apoiar operações maiores e dependentes de informações confiáveis.
 
-No lado regulatório e tecnológico, a pressão por governança cresceu. A ANPD publicou guia orientativo para esclarecer papéis de controlador, operador e encarregado, o que reforça a necessidade de sistemas que tratem dados pessoais com estrutura, responsabilidade e rastreabilidade. No setor de combustíveis, a decisão de elevar a mistura obrigatória para E30 e B15 a partir de 1º de agosto de 2025 ampliou a relevância do ecossistema bioenergético. Somado a isso, o clima segue sendo fator de risco operacional relevante, como indicam quedas de produtividade e ATR observadas no Centro-Sul. 
+No aspecto tecnológico, identificou-se uma transição do uso básico de ferramentas digitais para sistemas integrados de gestão, dashboards, bancos de dados centralizados e fluxos automatizados. Para a aplicação proposta, essa tendência justifica a substituição de planilhas e bases dispersas por uma plataforma web com cadastro, consulta, aprovação, auditoria e indicadores.
 
-**Tamanho e crescimento do mercado**
+No campo regulatório, foi observado aumento da pressão por governança, rastreabilidade e proteção de dados. A LGPD e as orientações da ANPD reforçam responsabilidades no tratamento de dados pessoais (Presidência da República, 2018; Autoridade Nacional de Proteção de Dados, 2021). Além disso, misturas obrigatórias como E30 e B15 fortalecem o ecossistema bioenergético.
 
-Pelo ângulo de software corporativo, o mercado endereçável é expressivo e crescente. O mercado global de CRM foi avaliado em US$ 73,40 bilhões em 2024 e deve atingir US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030 (Grand View Research, 2025a). Nesse mesmo mercado, grandes empresas responderam por 59,9% da participação em 2024, e soluções em nuvem lideraram a implantação com 58,2% de share. Isso é particularmente relevante para a aplicação da Atvos, que nasce com lógica B2B, foco enterprise e entrega web centralizada. 
+### 6.2.2 Tamanho e Crescimento do Mercado
 
-Pelo ângulo vertical do agro digital, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para chegar a US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030. O relatório inclui o Brasil no recorte geográfico e aponta crescimento impulsionado por computação em nuvem, gestão em tempo real e integração com dados de campo. 
+O mercado endereçável da aplicação deve ser analisado por dois eixos complementares: software corporativo de gestão e digitalização do agro. No primeiro eixo, observou-se crescimento expressivo do mercado global de CRM, avaliado em US$ 73,40 bilhões em 2024 e projetado para US$ 163,16 bilhões em 2030, com CAGR de 14,6% entre 2025 e 2030 (Grand View Research, 2025a). Também foi identificado que grandes empresas representaram 59,9% da participação em 2024, enquanto soluções em nuvem lideraram a implantação, com 58,2%. Esses dados são relevantes porque a aplicação da Atvos possui lógica B2B, foco enterprise e entrega web centralizada.
 
-No Brasil, a atratividade do mercado comprador é reforçada pelo próprio peso do agro. O Plano Safra 2025/2026 elevou os recursos para a agricultura empresarial ao maior patamar da série recente. Para uma solução como esta, isso significa um ambiente em que grandes grupos agroindustriais têm incentivo para investir em eficiência operacional, rastreabilidade e gestão integrada de relacionamento com fornecedores e parceiros estratégicos. Em outras palavras, a aplicação não atende um nicho marginal; ela responde a uma dor recorrente de um setor capitalizado, regulado e cada vez mais dependente de dados.
+No segundo eixo, o mercado global de farm management software foi estimado em US$ 4,18 bilhões em 2024 e projetado para US$ 10,58 bilhões em 2030, com CAGR de 17,3% entre 2025 e 2030 (Grand View Research, 2025b). Esse crescimento é impulsionado por computação em nuvem, gestão em tempo real, integração de dados e maior necessidade de controle sobre operações agrícolas.
 
-**Tendências de mercado**
+No Brasil, a atratividade do mercado comprador é reforçada pelo peso econômico do agronegócio e pelo aumento dos recursos públicos destinados ao setor. O Plano Safra 2025/2026 destinou R$ 516,2 bilhões à agricultura empresarial (Governo Federal, 2025). Para a aplicação proposta, esse cenário indica um mercado com capacidade de investimento em eficiência operacional, rastreabilidade, integração de dados e gestão de relacionamento com fornecedores e parceiros estratégicos. Assim, a solução responde a uma dor recorrente de um setor capitalizado, regulado e dependente de dados.
 
-A primeira tendência é a consolidação de dados como ativo operacional. Salesforce posiciona CRM moderno como plataforma capaz de reunir, entender e acionar dados “de qualquer fonte”, combinando analytics, conectividade, automação de fluxo e segurança. Isso fortalece a lógica da aplicação da Atvos: sair da fragmentação em planilhas e migrar para uma base viva, pesquisável e auditável. 
+### 6.2.3 Tendências de Mercado
 
-A segunda tendência é a convergência entre CRM, ERP, IA e operação de campo. A Microsoft apresenta o Dynamics 365 como conjunto de aplicações para vendas, atendimento, field service, finanças e supply chain, com agentes de IA e geração de insights para acelerar decisões e automatizar tarefas. Em paralelo, SAP mostra que, no agronegócio, as prioridades passam por engajamento com growers, gestão contratual, rastreabilidade, inteligência de risco, desempenho de fornecedores e visibilidade operacional ponta a ponta. 
+A primeira tendência identificada é a consolidação de dados como ativo operacional. Plataformas corporativas modernas passaram a reunir dados de diferentes fontes, aplicar analytics, automatizar fluxos e reforçar segurança, como observado em soluções de CRM e dados da Salesforce (Salesforce, 2026). Para a aplicação da Atvos, isso sustenta a migração de planilhas e bases dispersas para uma plataforma web pesquisável, integrada e auditável.
 
-A terceira tendência é ESG com dados verificáveis. SAP destaca agribusiness solutions voltadas a cadeias transparentes, resilientes e sustentáveis, com dashboards de ESG e carbon management. No contexto brasileiro, a própria Atvos comunica sua atuação em CBIOs e energia renovável, o que reforça a necessidade de bases cadastrais confiáveis e trilhas de relacionamento bem documentadas. 
+A segunda tendência é a convergência entre CRM, ERP, inteligência artificial e operação de campo. Soluções corporativas como Dynamics 365 integram vendas, atendimento, field service, finanças e cadeia de suprimentos, indicando que empresas buscam menos sistemas isolados e mais processos conectados (Microsoft, 2026). No agronegócio, a SAP também aponta crescimento de soluções voltadas a relacionamento com produtores, contratos, rastreabilidade, gestão de risco e visibilidade operacional (SAP, 2026).
 
-A quarta tendência é a intensificação da agenda bioenergética. A elevação da mistura obrigatória de biocombustíveis e a diversificação de matérias-primas para etanol ampliam a complexidade do setor e valorizam sistemas capazes de organizar contratos, fornecedores, parceiros e evidências operacionais com maior velocidade e qualidade. Nesse cenário, a aplicação proposta conversa diretamente com o que o mercado mais precisa: menos dispersão, mais rastreabilidade e decisões com base em dados. 
+A terceira tendência é o avanço de ESG com dados verificáveis. A SAP destaca dashboards de ESG, gestão de carbono e cadeias agrícolas transparentes, enquanto a Atvos comunica atuação em energia renovável, CBIOs e transição energética (SAP, 2026; Atvos, 2025). Isso reforça a importância de cadastros confiáveis, histórico de interações e trilhas de auditoria.
+
+A quarta tendência é a intensificação da agenda bioenergética. A elevação das misturas obrigatórias para E30 e B15 aumenta a relevância dos biocombustíveis e amplia a complexidade do setor (Governo Federal, 2025). Nesse cenário, concluiu-se que sistemas capazes de organizar fornecedores, parceiros, contratos, aprovações e evidências operacionais tendem a ganhar adoção por reduzirem dispersão e apoiarem decisões baseadas em dados.
 
 ## 6.3 Análise da Concorrência
 
-**Principais concorrentes**
+### 6.3.1 Principais concorrentes
 
-Entre os concorrentes diretos, três grupos se destacam. O primeiro é a Salesforce, que oferece CRM com módulos de vendas, atendimento, analytics, automação de fluxo, integração de dados, agentes de IA e ecossistema de parceiros. Seu posicionamento é de plataforma ampla e altamente escalável, adequada para grandes organizações, mas com custo, complexidade e escopo frequentemente superiores ao necessário para dores muito específicas de uma operação agroindustrial. 
+Para esta análise, foram considerados concorrentes diretos e soluções capazes de substituir total ou parcialmente a aplicação proposta. Entre eles, foram identificados três grupos principais. A Salesforce oferece uma plataforma ampla de CRM, dados, analytics, automação, integração e inteligência artificial, apoiada por um ecossistema de parceiros e aplicações (Salesforce, s.d.). Seu posicionamento favorece grandes organizações que precisam de escalabilidade e customização. Entretanto, para a gestão específica de parceiros, fornecedores e proprietários de terra, sua abrangência pode exigir maior parametrização, especialização técnica e esforço de implantação.
 
-O segundo é o Microsoft Dynamics 365, que combina CRM e ERP com vendas, customer service, field service, supply chain e automações orientadas por IA. O ponto forte é a integração com o ecossistema Microsoft e a robustez para empresas enterprise; o ponto fraco, no caso de uma dor muito específica como a da Atvos, é a necessidade de maior parametrização e implantação mais pesada. 
+O Microsoft Dynamics 365 reúne aplicações de vendas, atendimento, serviço de campo, finanças e cadeia de suprimentos, com recursos de inteligência artificial e integração ao ecossistema Microsoft (Microsoft, s.d.). Sua robustez favorece operações empresariais complexas, porém a amplitude dos módulos pode aumentar a dificuldade de configuração e adoção quando o objetivo é solucionar um fluxo delimitado.
 
-O terceiro é o ecossistema SAP, especialmente SAP Ariba Supplier Management e SAP Agribusiness. A SAP entrega gestão de ciclo de vida de fornecedores, risco, desempenho, grower engagement, contratos agrícolas e inteligência operacional. O posicionamento é fortemente corporativo e aderente a cadeias complexas, mas com maior sofisticação e custo de entrada. 
+No agronegócio, o ecossistema SAP apresenta maior aderência setorial. Suas soluções contemplam relacionamento com produtores, contratos agrícolas, gestão de fornecedores, risco, rastreabilidade, dados ESG e visibilidade operacional (SAP, s.d.-a, s.d.-b). Apesar dessa aderência, trata-se de um portfólio sofisticado, cuja implantação tende a exigir integração, capacitação e governança especializadas.
 
-Como concorrentes indiretos, aparecem as próprias planilhas, arquivos em SharePoint e controles descentralizados, além de ERPs genéricos adaptados de forma parcial. No caso da Atvos, esse modelo já foi identificado como origem do problema de negócio. 
+Como concorrentes indiretos, foram considerados planilhas, arquivos compartilhados, bases descentralizadas e módulos genéricos de ERP. Embora apresentem familiaridade e baixo custo inicial, essas alternativas dificultam padronização, auditoria, controle de versões e visão gerencial. Concluiu-se que a oportunidade da aplicação está em oferecer aderência específica com menor complexidade operacional.
 
-**Vantagens competitivas da aplicação web**
+### 6.3.2 Vantagens competitivas da aplicação web
 
-A principal vantagem competitiva da aplicação é a aderência ao contexto real do projeto. A solução foi concebida para resolver a gestão de parceiros, proprietários de terra e fornecedores de cana dentro da rotina da Atvos, e não para atender genericamente qualquer processo comercial. Isso a torna mais objetiva, mais fácil de adotar e mais útil no dia a dia.
+A principal vantagem competitiva da aplicação está na aderência ao contexto operacional da Atvos. A solução foi concebida para organizar o relacionamento com parceiros, fornecedores de cana-de-açúcar e proprietários de terra, utilizando campos, permissões e fluxos alinhados à rotina da empresa. Diferentemente de plataformas corporativas generalistas, não será necessário adaptar um conjunto extenso de módulos a uma necessidade claramente delimitada.
 
-Outro diferencial é a simplicidade orientada a valor. Enquanto plataformas como SAP, Salesforce e Dynamics oferecem uma grande quantidade de módulos, a aplicação concentra-se no que gera resultado imediato: cadastro estruturado, busca rápida, dashboards específicos, histórico de interações, auditoria, autenticação e aprovações. Em um ambiente que hoje sofre com dispersão de dados, isso é mais importante do que amplitude funcional excessiva.
+Outro diferencial está na simplicidade orientada à geração de valor. Foram priorizadas funcionalidades diretamente relacionadas ao problema identificado: cadastro estruturado, consulta rápida, dashboards específicos, histórico de interações, trilha de auditoria, autenticação e aprovação de alterações. Essa concentração reduz a sobrecarga funcional, simplifica o treinamento e favorece a adoção pelos usuários.
 
-Há também uma vantagem de implementação. Por ser uma solução web modular, com API, banco estruturado e arquitetura separada por controllers, services e repositories, o projeto pode evoluir por etapas, com menor esforço de implantação e menor resistência dos usuários.
+Também foi identificada uma vantagem de implementação. A aplicação utiliza interface web, API, banco de dados estruturado e separação entre controllers, services e repositories. Essa arquitetura permite evolução gradual, manutenção organizada e inclusão de novas funcionalidades sem reconstrução integral do sistema. Entretanto, reconheceu-se que essa vantagem depende da continuidade de testes, documentação, segurança e governança técnica.
 
-Por fim, a aplicação cria uma base de dados limpa e governada para expansões futuras, como relatórios exportáveis, alertas, indicadores executivos e recursos de IA. Em termos estratégicos, ela não compete por abrangência; compete por foco, aderência e velocidade de captura de valor. 
+Por fim, a centralização cria uma base de dados mais limpa e rastreável para expansões futuras, como alertas, relatórios exportáveis, indicadores executivos e recursos de inteligência artificial. Concluiu-se que a aplicação não pretende superar Salesforce, Dynamics 365 ou SAP em abrangência. Sua diferenciação está em oferecer foco, menor fricção de adoção, evolução incremental e captura mais rápida de valor para uma necessidade específica da Atvos.
 
 ## 6.4 Público-Alvo
 
-**Segmentação de mercado**
+### 6.4.1 Segmentação de mercado
 
 O segmento prioritário é composto por empresas agroindustriais e bioenergéticas de médio e grande porte que operam com múltiplas unidades, relacionamento intenso com fornecedores e parceiros rurais e necessidade de controle contratual, histórico de interações e governança de dados. Esse recorte é coerente com o comportamento do mercado de CRM, no qual grandes empresas concentraram 59,9% da receita em 2024, e com o fato de soluções em nuvem já liderarem a implantação. 
 
@@ -4135,7 +3891,7 @@ Em uma expansão futura, a solução pode atender também empresas de trading ag
 
 Assim, a segmentação mais consistente é B2B enterprise verticalizada: grandes operações agroindustriais que valorizam eficiência, auditabilidade, baixa dependência de controles manuais e capacidade de expansão digital.
 
-**Perfil do público-alvo**
+### 6.4.2 Perfil do público-alvo
 
 O decisor econômico tende a ser um gerente ou diretor ligado a operações, suprimentos, estratégia de terras, relacionamento agrícola, transformação digital ou TI corporativa. Já o usuário principal é mais tático-operacional: coordenadores de parceiros, coordenadores de fornecedores e gerentes de operações. Esse recorte está totalmente alinhado às personas documentadas no projeto. 
 
@@ -4147,7 +3903,7 @@ Comportamentalmente, o problema atual mostra um usuário acostumado a conviver c
 
 ## 6.5 Posicionamento
 
-**Proposta de valor única**
+### 6.5.1 Proposta de valor
 
 A proposta de valor da aplicação pode ser sintetizada assim: transformar a gestão de parceiros e fornecedores do setor sucroenergético em um processo centralizado, rastreável e acionável, reduzindo a dependência de planilhas e acelerando a tomada de decisão.
 
@@ -4155,26 +3911,38 @@ O que torna a solução única não é apenas o fato de ser um sistema web, mas 
 
 Em vez de disputar o mercado pela promessa genérica de “transformação digital”, a aplicação se posiciona como uma ferramenta de governança operacional. Seu valor vem de organizar o que hoje está descentralizado, preservar conhecimento que antes ficava pulverizado entre pessoas e arquivos e permitir que a gestão atue com mais clareza. Esse posicionamento é particularmente forte em um setor que combina escala, pressão por eficiência, exigências de compliance e relevância crescente da agenda de sustentabilidade. 
 
-**Estratégia de diferenciação**
+### 6.5.2 **Estratégia de diferenciação**
 
 A diferenciação será construída por foco, e não por excesso de funcionalidades. Enquanto CRMs generalistas entregam uma plataforma ampla para múltiplos setores, a aplicação se diferencia por ser verticalizada para a lógica de relacionamento agrícola e fornecimento do setor bioenergético.
 
-Isso aparece em quatro frentes. A primeira é a linguagem do produto: campos, fluxos e entidades fazem sentido para o usuário real. A segunda é a experiência: consultar parceiros, fornecedores e interações em uma interface mais simples é mais valioso do que navegar por um sistema genérico supercarregado. A terceira é a governança: auditoria, histórico e padronização dos cadastros ajudam a reduzir o risco de inconsistência. A quarta é a escalabilidade inteligente: a arquitetura já permite crescer para relatórios exportáveis, dashboards executivos, notificações e, futuramente, assistentes de IA.
+Isso aparece em quatro frentes. A primeira é a linguagem do produto: campos, fluxos e entidades fazem sentido para o usuário real. A segunda é a experiência: consultar parceiros, fornecedores e interações em uma interface mais simples é mais valioso do que navegar por um sistema genérico supercarregado. A terceira é a governança: auditoria, histórico e padronização dos cadastros ajudam a reduzir o risco de inconsistência. A quarta é a escalabilidade inteligente: a arquitetura já permite crescer para reaaalatórios exportáveis, dashboards executivos, notificações e, futuramente, assistentes de IA.
 
 Na prática, a lógica do posicionamento é clara: menos generalismo, mais aderência. A aplicação não tenta ser “o SAP da empresa”; ela quer ser a melhor solução possível para uma dor operacional específica, com curva de adoção menor, implantação mais ágil e valor percebido mais rápido. Esse é um posicionamento coerente, defensável e competitivo.
 
 
-## 6.5 Business Model Canvas
+## 6.6 Business Model Canvas
 
-## 6.6 Estratégia de Marketing
+O Business Model Canvas foi utilizado para organizar, de forma visual e integrada, os elementos necessários para o desenvolvimento, a implantação e a continuidade da aplicação. O modelo evidencia como os recursos, atividades e parcerias do projeto se conectam à proposta de valor e aos públicos atendidos.
 
-**Produto/Serviço**
+<div align="center">
+  <sub>Imagem 31 - Canvas - ATVOS</sub>
+  <img src="assets/canvas.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+Observou-se que a sustentabilidade da solução não depende inicialmente da geração de receita direta, mas do valor produzido para a Atvos por meio da redução de retrabalho, do aumento da confiabilidade dos dados e da melhoria dos processos de consulta e aprovação. Também foi identificada a importância da participação contínua das áreas de negócio e tecnologia, pois a evolução da aplicação depende da validação dos usuários, da qualidade das informações e da integração com o ambiente corporativo. Assim, o Canvas demonstra que o projeto combina viabilidade técnica, aderência operacional e potencial de expansão gradual.
+
+## 6.7 Estratégia de Marketing
+
+### 6.7.1 Produto/Serviço
 
 A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
 O principal benefício funcional é consolidar, em um único ambiente, informações hoje dispersas em planilhas e arquivos. O benefício gerencial é reduzir o tempo de busca, melhorar a confiabilidade da base e apoiar decisões com mais rastreabilidade. Já o diferencial competitivo do serviço está na especialização para o contexto da Atvos e de empresas semelhantes do agroindustrial, evitando a rigidez e o excesso de complexidade de plataformas generalistas. Em suma, trata-se de um produto de governança operacional com vocação para evoluir para inteligência de negócio. 
 
-**Preço**
+### 6.7.2 Preço
 
 Para o contexto atual da Atvos, a adoção inicial faz mais sentido como solução corporativa interna validada por projeto. Porém, considerando sua escalabilidade, o modelo mais coerente para comercialização futura é SaaS B2B enterprise com implantação + assinatura anual.
 
@@ -4182,7 +3950,7 @@ A cobrança de implantação remuneraria parametrização, migração de base, t
 
 A justificativa do modelo é simples: o cliente não compra apenas software, mas redução de retrabalho, padronização de dados e ganho de velocidade decisória. Em um ambiente corporativo, preço baseado em valor entregue e complexidade operacional é mais adequado do que cobrança puramente transacional. Para entrada comercial, um piloto pago ou patrocinado por uma unidade também é recomendável, porque reduz barreira de adoção e facilita prova de ROI.
 
-**Praça**
+### 6.7.3 Praça
 
 A distribuição da aplicação deve ocorrer prioritariamente por canal digital próprio, como plataforma web acessada via navegador, com hospedagem em nuvem e credenciais corporativas. Esse formato é o mais aderente ao público-alvo, que precisa de acesso rápido em ambiente administrativo e, eventualmente, em contexto híbrido escritório-campo. O próprio mercado de CRM e software agro aponta preferência crescente por modelos cloud e web-based. 
 
@@ -4190,7 +3958,8 @@ No caso da Atvos, a entrega acontece via ambiente corporativo, com apoio de TI i
 
 Ou seja, a “praça” não é física; é um modelo de distribuição digital enterprise. O produto chega ao cliente por meio de implantação assistida, treinamento, documentação e suporte contínuo, com foco em adoção real e não apenas em disponibilização técnica.
 
-**Promoção**
+### 6.7.4 Promoção
+
 Como se trata de uma solução B2B de nicho, a promoção deve ser menos massiva e mais precisa. A estratégia mais eficaz é combinar account-based marketing, conteúdo técnico e prova de valor. O primeiro eixo é produzir estudos de caso com métricas de ganho operacional, mostrando redução de dispersão de dados, melhoria de rastreabilidade e ganho de velocidade de consulta. O segundo é marketing de conteúdo em LinkedIn, blog e webinars sobre temas como governança de fornecedores no agro, gestão de parceiros rurais, LGPD aplicada a bases operacionais e digitalização no setor bioenergético. 
 
 O terceiro eixo é SEO e mídia paga de intenção, com foco em termos específicos como “gestão de fornecedores agro”, “CRM para usinas”, “controle de parceiros rurais” e “software de relacionamento agrícola”. O quarto é presença em eventos setoriais, ecossistemas agtech e redes de inovação corporativa. O quinto é relacionamento: criar usuários-embaixadores dentro da operação, pois em produtos enterprise a recomendação interna tem alto peso na adoção.
@@ -4207,6 +3976,28 @@ _Relacione também quaisquer outras ideias que o grupo tenha para melhorias futu
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
+Atvos. (2025). Relatório anual 2024/2025. https://relatorioanual2024-2025.atvos.com/
+
+Autoridade Nacional de Proteção de Dados. (2021). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Governo Federal. https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf
+
+Grand View Research. (2025a). Customer relationship management market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market
+
+Grand View Research. (2025b). Farm management software market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/farm-management-software-market
+
+Governo Federal. (2025). Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026
+
+Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.html
+
+Microsoft. (2026). Dynamics 365 products. https://www.microsoft.com/en-us/dynamics-365/products
+
+Salesforce. (s.d.). Salesforce CRM: Try the world’s number one agentic CRM. Recuperado em 12 de junho de 2026, de https://www.salesforce.com/crm/
+
+Salesforce. (2026). Agentforce 360 Platform. https://www.salesforce.com/platform/
+
+SAP. (2026). Agribusiness industry software. https://www.sap.com/industries/agribusiness.html
+
+SAP. (s.d.-b). SAP Ariba Supplier Lifecycle and Performance. Recuperado em 12 de junho de 2026, de https://www.sap.com/products/spend-management/supplier-lifecycle.html
+
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
 
 Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
@@ -4218,7 +4009,7 @@ g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 b
 g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
 PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
-. <br>
+.
 
 Reuters. (2025, 25 de junho). Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters. https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/
 
@@ -4237,7 +4028,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -4306,7 +4097,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="documentos/outros/uc.01 2.png.">
+  <img src="../documentos/outros/uc.01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4314,7 +4105,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/uc.02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4322,7 +4113,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/uc.03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4330,7 +4121,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/uc.04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4338,7 +4129,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/uc.05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4346,7 +4137,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/uc.06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4354,7 +4145,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/uc.07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 

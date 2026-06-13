@@ -56,13 +56,13 @@ const makeController = () => {
 };
 
 const usuarioAdmin: Usuario = {
-  id: 'usr-1',
+  id: '1',
   nome: 'Admin',
   perfil: 'admin',
 };
 
 const usuarioVisitante: Usuario = {
-  id: 'usr-3',
+  id: '3',
   nome: 'Visitante',
   perfil: 'visitante',
 };
@@ -105,14 +105,24 @@ describe('Atualizar producao - PUT /producao/:id', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
 
-    await pool.query('DELETE FROM atualizadados WHERE id = ANY($1::int[])', [idsTeste]);
+    await pool.query(
+      `UPDATE atualizadados
+          SET status = 'inativo', updated_at = NOW()
+        WHERE id = ANY($1::int[])`,
+      [idsTeste],
+    );
 
     await pool.query(
       `
         INSERT INTO atualizadados (id, quantidade, status, observacao)
         VALUES
           ($1, 80, 'pendente', 'registro base'),
-          ($2, 120, 'em_andamento', 'registro para persistencia');
+          ($2, 120, 'em_andamento', 'registro para persistencia')
+        ON CONFLICT (id) DO UPDATE
+          SET quantidade = EXCLUDED.quantidade,
+              status = EXCLUDED.status,
+              observacao = EXCLUDED.observacao,
+              updated_at = NOW();
       `,
       idsTeste,
     );
@@ -120,7 +130,12 @@ describe('Atualizar producao - PUT /producao/:id', () => {
 
   afterAll(async () => {
     if (bancoDisponivel) {
-      await pool.query('DELETE FROM atualizadados WHERE id = ANY($1::int[])', [idsTeste]);
+      await pool.query(
+        `UPDATE atualizadados
+            SET status = 'inativo', updated_at = NOW()
+          WHERE id = ANY($1::int[])`,
+        [idsTeste],
+      );
     }
     await pool.end();
   });
