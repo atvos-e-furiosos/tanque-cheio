@@ -58,7 +58,7 @@
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="documentos/assets/infográfico.5.forças.de.porters.png">
+  <img src="assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -861,7 +861,7 @@
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/uc.01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -921,7 +921,7 @@
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/uc.02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -979,7 +979,7 @@
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/uc.03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1037,7 +1037,7 @@
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/uc.04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1088,7 +1088,7 @@
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/uc.05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1136,7 +1136,7 @@
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/uc.06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1199,7 +1199,7 @@
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/uc.07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1567,7 +1567,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
 <div align="center">
   <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub><br>
-  <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
+  <img src="../documentos/assets/diagramaUMLVisualizacaoDashboard.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -4028,7 +4028,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -4097,7 +4097,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="../documentos/outros/uc.01.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4105,7 +4105,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-02.png">
+  <img src="../documentos/outros/uc.02.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4113,7 +4113,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-03.png">
+  <img src="../documentos/outros/uc.03.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4121,7 +4121,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-04.png">
+  <img src="../documentos/outros/uc.04.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4129,7 +4129,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-05.png">
+  <img src="../documentos/outros/uc.05.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4137,7 +4137,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-06.png">
+  <img src="../documentos/outros/uc.06.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4145,7 +4145,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-07.png">
+  <img src="../documentos/outros/uc.07.png">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
