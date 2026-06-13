@@ -1,4 +1,4 @@
-# WAD - Web Application Document - Módulo 2 - Inteli
+﻿# WAD - Web Application Document - Módulo 2 - Inteli
 
 ## Atvos e furiosos
 
@@ -1557,15 +1557,14 @@ O fluxo de autenticação atende ao RNF-SEG-01 (segurança), garantindo controle
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
-
+_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering +
 ### 3.2.7. Padrões Arquiteturais e Princípios SOLID Aplicados (Sprints 3 a 5)
 
 &emsp;Durante o desenvolvimento do backend do sistema ATVOS foram adotados padrões arquiteturais e princípios de engenharia de software com o objetivo de promover modularidade, baixo acoplamento, alta coesão e facilidade de manutenção. A seleção dessas abordagens foi motivada por necessidades reais identificadas durante a implementação dos módulos de autenticação, gerenciamento de parceiros, fornecedores, contratos, interações, auditoria e fluxos de aprovação.
 
 <div align="center">
 
-<sub>Tabela X – Padrões Arquiteturais e de Distribuição de Dados Aplicados</sub>
+<sub>Tabela 26 – Padrões Arquiteturais e de Distribuição de Dados Aplicados</sub>
 
 | Padrão | Aplicação Concreta no Projeto | Justificativa Arquitetural |
 | :--- | :--- | :--- |
@@ -4307,7 +4306,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 
 <div align="center">
   <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
-  <img src="../documentos/outros/UC-01.png">
+  <img src="documentos/outros/uc.01 2.png.">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
