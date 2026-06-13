@@ -2170,36 +2170,52 @@ Foram selecionadas 6 telas principais para representar o protótipo nesta docume
 <div align="center">
   <sub>Imagem 25 - Tela de login</sub><br>
   <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 26 - Tela inicial do sistema</sub><br>
   <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
   <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
+---
+
 <div align="center">
   <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
-  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
   <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 <div align="center">
   <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
   <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
+
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -3109,73 +3125,85 @@ Para a Sprint 4, os principais focos serão: implementar o middleware de autoriz
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-A segunda versão da aplicação web consolidou a evolução do sistema a partir da primeira versão funcional desenvolvida nas sprints anteriores. Nesta etapa, o foco esteve na integração entre as telas da interface web, as rotas da aplicação e os fluxos de comunicação com o backend, permitindo que o sistema deixasse de funcionar apenas como protótipo visual e passasse a operar de forma mais integrada.
+&emsp;Esta seção registra o estado da aplicação ao final da Sprint 4, com foco na consolidação da segunda versão funcional da aplicação web. Nesta etapa, o sistema avançou da primeira versão centrada no backend e em views iniciais para uma aplicação mais integrada, com autenticação pela interface, navegação funcional, rotas protegidas e maior conexão entre frontend, backend e banco de dados.
 
-Entre os principais avanços, destacam-se a implementação e o ajuste do fluxo web de autenticação, com tela de login, envio de credenciais, criação de sessão por cookie e redirecionamento para a página inicial protegida. Também foram ajustadas as rotas principais da aplicação, incluindo início, cadastro, consulta, edição e exclusão, centralizando parte dos fluxos web no controller responsável. Além disso, a interface passou a utilizar views e estilos já existentes no projeto, garantindo maior consistência visual entre as páginas.
+### (a) O que foi implementado
 
-A tela inicial foi protegida para permitir acesso apenas a usuários autenticados. Dessa forma, usuários sem sessão válida são redirecionados para a tela de login, enquanto usuários autenticados conseguem acessar a página inicial do sistema. Também foi incluída a funcionalidade de logout pelo menu lateral, removendo o cookie de sessão e redirecionando o usuário novamente para o login.
+&emsp;A Sprint 4 concentrou esforços na integração das telas web com os fluxos reais da aplicação. As alterações buscaram transformar as interfaces existentes em uma experiência navegável, conectada aos dados do backend e mais próxima do funcionamento esperado para o uso operacional do sistema.
 
-No fluxo de cadastro, consulta e edição, a segunda versão avançou na integração com o backend. A tela de cadastro passou a enviar os dados preenchidos no formulário para processamento, permitindo cadastrar fornecedores, parceiros ou registros com ambos os perfis. A tela de consulta deixou de exibir dados estáticos e passou a renderizar registros retornados pelo backend, aproximando a aplicação do comportamento esperado para o uso real. Também foram ajustadas rotas e ações relacionadas à edição, atualização e exclusão de registros.
+**Autenticação web e sessão:**
+- Tela de login renderizada em `/login`.
+- Envio do formulário de login para autenticação por e-mail e senha.
+- Criação do cookie de sessão `atvos_token` após login bem-sucedido.
+- Redirecionamento pós-login para `/inicio`.
+- Ajuste da rota raiz `/` para redirecionar para `/inicio`.
+- Proteção da página inicial contra acesso sem sessão, redirecionando usuários não autenticados para `/login?error=sessao`.
+- Validação do status ativo do usuário no fluxo de login.
+- Exibição de mensagens visuais de erro na tela de login.
+- Logout pelo menu lateral, com remoção do cookie de sessão e redirecionamento para `/login`.
 
-A navegação lateral também foi revisada para utilizar links reais, permitindo o acesso às principais áreas do sistema, como Início, Novo cadastro, Consulta e Admin/Perfil. Esse ajuste contribuiu para transformar o sistema em uma aplicação navegável, com páginas conectadas entre si e com fluxo mais próximo da experiência final esperada.
+**Página inicial e navegação:**
+- Renderização da página inicial utilizando a view visual existente `inicio/index.ejs`.
+- Ajuste do menu lateral para navegação por links reais.
+- Inclusão de links funcionais para Início, Novo cadastro, Consulta e Admin/Perfil.
+- Melhoria da navegação entre as principais áreas do sistema.
 
-**Prints sugeridos para esta seção:**
+**Cadastro, consulta e edição de parceiros/fornecedores:**
+- Integração da tela de novo cadastro com o backend.
+- Envio dos dados preenchidos no formulário para criação de registros.
+- Possibilidade de cadastrar fornecedor, parceiro ou ambos, conforme os campos preenchidos.
+- Tratamento de campos numéricos e booleanos no controller antes do envio ao backend.
+- Redirecionamento para a tela de consulta após cadastro bem-sucedido.
+- Ajuste da tela de consulta para deixar de exibir dados estáticos.
+- Renderização de registros retornados pelo backend/Supabase.
+- Inclusão e ajuste de rotas web para cadastro, consulta, edição, atualização e exclusão.
 
-* Tela de login da aplicação.
-* Tela inicial acessada após autenticação.
-* Tela de novo cadastro.
-* Tela de consulta com registros carregados.
-* Tela de edição de registro.
-* Menu lateral com links de navegação e opção de logout.
+**Organização dos fluxos web:**
+- Inclusão e ajuste do `WebController` para centralizar os fluxos web da aplicação.
+- Centralização das rotas de login, logout, início, cadastro, consulta, edição e exclusão.
+- Ajustes em arquivos de configuração relacionados ao frontend e backend.
+- Correções em arquivos de documentação e inclusão do arquivo `DiagramaDER.jpeg`.
 
-### O que foi implementado
+**Interface visual:**
+- Ajuste da tela de login para utilizar layout e CSS já existentes em `src/views/public/css/login`.
+- Manutenção do padrão visual utilizado nas views do projeto.
+- Reaproveitamento das estruturas visuais existentes para garantir maior consistência entre as telas.
 
-Na segunda versão da aplicação web, foram implementados e consolidados os seguintes pontos:
+**Validações realizadas:**
+- Execução do comando `npm run build` com sucesso.
+- Teste local do acesso à rota `GET /login`, retornando status 200.
+- Teste local de `POST /login` com credenciais válidas, retornando redirecionamento 302 para `/inicio`.
+- Verificação da criação do cookie de sessão após login.
+- Teste de acesso a `GET /inicio` com cookie válido, retornando status 200.
+- Teste de acesso a `GET /inicio` sem cookie, redirecionando para `/login?error=sessao`.
 
-* Fluxo de login web com renderização da tela `/login`;
-* Autenticação por e-mail e senha;
-* Criação de cookie de sessão após login bem-sucedido;
-* Redirecionamento pós-login para `/inicio`;
-* Proteção da página inicial contra acesso sem sessão;
-* Redirecionamento de usuários não autenticados para `/login?error=sessao`;
-* Logout pelo menu lateral, com remoção do cookie de sessão;
-* Uso da view visual existente para a página inicial;
-* Ajuste da tela de login para utilizar layout e CSS padronizados do projeto;
-* Exibição de mensagens de erro na tela de login;
-* Navegação por links reais no menu lateral;
-* Integração das telas de cadastro, consulta e edição com rotas do backend;
-* Renderização de registros reais na tela de consulta;
-* Ajustes nas rotas de cadastro, edição, atualização e exclusão;
-* Centralização de fluxos web no controller responsável;
-* Atualizações em arquivos de configuração relacionados ao frontend e backend.
+### (b) O que não foi concluído
 
-### O que não foi concluído
+&emsp;Ao fim da Sprint 4, apesar da evolução da integração web, alguns pontos permaneceram pendentes ou dependentes de validação complementar:
 
-Apesar dos avanços, alguns pontos ainda não foram totalmente finalizados ou precisam de validação complementar nas próximas etapas:
+- **Autorização por perfil (RBAC):** embora a autenticação web tenha sido integrada, ainda é necessário consolidar o controle de permissões por perfil nas rotas protegidas.
+- **Validação completa dos fluxos administrativos:** telas e ações relacionadas a Admin/Perfil ainda precisam de revisão final quanto ao comportamento esperado para cada tipo de usuário.
+- **Tratamento avançado de erros:** as mensagens de erro foram iniciadas na tela de login, mas ainda é necessário padronizar mensagens de erro e sucesso nas operações de cadastro, edição, exclusão e consulta.
+- **Testes automatizados do fluxo web:** os testes realizados foram principalmente locais e manuais; ainda é necessário ampliar a cobertura automatizada para os fluxos integrados da interface.
+- **Responsividade e refinamento visual:** as telas utilizam o padrão visual existente, mas ainda precisam de revisão final de responsividade, espaçamento e consistência visual em diferentes resoluções.
+- **Relatórios exportáveis:** a geração de relatórios em PDF ou Excel ainda não foi concluída.
+- **Funcionalidades avançadas de listagem:** busca textual, filtros, paginação e ordenação ainda precisam ser consolidados nas telas de consulta.
 
-* Validação completa de todos os fluxos com diferentes perfis de usuário;
-* Tratamento mais robusto de erros em operações de cadastro, edição e exclusão;
-* Padronização final das mensagens de erro e sucesso exibidas ao usuário;
-* Validação visual completa da responsividade das telas;
-* Ampliação dos testes automatizados para os fluxos web integrados;
-* Revisão final de permissões e controle de acesso para páginas administrativas;
-* Garantia de que todas as funcionalidades estejam totalmente conectadas aos dados reais esperados pelo sistema.
+### (c) Dificuldades técnicas enfrentadas
 
-### Dificuldades técnicas enfrentadas
+&emsp;Uma das principais dificuldades da Sprint 4 foi integrar as telas já existentes ao funcionamento real do backend. Parte da interface havia sido construída inicialmente com foco visual, o que exigiu ajustes para envio de formulários, consumo de dados reais, redirecionamentos e renderização dinâmica dos registros retornados pelo Supabase.
 
-Durante o desenvolvimento da segunda versão, uma das principais dificuldades foi alinhar a interface já construída com o comportamento real esperado pelo backend. Algumas telas inicialmente tinham caráter mais visual ou estático, exigindo ajustes para receber dados reais, enviar formulários e responder corretamente às rotas implementadas.
+&emsp;Outro desafio foi organizar o fluxo de autenticação web com sessão por cookie. Foi necessário garantir que o login criasse uma sessão válida, que a página inicial fosse protegida contra acessos sem autenticação e que o logout encerrasse corretamente a sessão do usuário. Esse processo exigiu atenção ao comportamento das rotas públicas e protegidas.
 
-Também houve desafios relacionados à organização das rotas web e à centralização dos fluxos no controller. Como diferentes funcionalidades passaram a depender de autenticação, sessão, redirecionamento e integração com dados, foi necessário estruturar melhor o fluxo de navegação para evitar inconsistências entre páginas públicas e protegidas.
+&emsp;Também houve dificuldade na manutenção da consistência entre documentação, frontend e backend. Como diferentes integrantes alteraram arquivos do WAD, views, controllers e configurações ao mesmo tempo, houve necessidade de revisar alterações, recuperar arquivos removidos indevidamente e reforçar a prática de atualização constante das branches com a `dev`.
 
-Outro ponto de atenção foi a manutenção da documentação e dos arquivos do projeto em paralelo ao desenvolvimento. Como várias partes do sistema estavam sendo alteradas ao mesmo tempo, tornou-se necessário reforçar a prática de atualizar a branch com frequência, revisar alterações antes do merge e garantir que conteúdos recentes não fossem sobrescritos.
+### (d) Próximos passos
 
-### Próximos passos
+&emsp;Para as próximas etapas, os principais focos serão consolidar o controle de acesso por perfil nas rotas protegidas, ampliar os testes automatizados dos fluxos web e finalizar a padronização das mensagens de erro e sucesso. Também será necessário revisar a responsividade das telas e garantir que todos os fluxos principais estejam funcionando de forma consistente com os dados reais do backend.
 
-Como próximos passos, recomenda-se realizar uma validação completa dos fluxos implementados, incluindo login, logout, cadastro, consulta, edição e exclusão. Também é importante ampliar os testes automatizados e manuais, garantindo que os comportamentos esperados estejam funcionando tanto em cenários válidos quanto em cenários de erro.
+&emsp;Também está prevista a evolução das telas de consulta, com suporte a busca textual, filtros, paginação e ordenação. As funcionalidades administrativas devem ser revisadas para garantir coerência com os perfis de usuário definidos no sistema. Além disso, a geração de relatórios exportáveis em PDF ou Excel permanece como ponto importante para a continuidade da aplicação.
 
-Além disso, deve-se revisar a segurança do fluxo de autenticação, especialmente as configurações do cookie de sessão, proteção de rotas e mensagens exibidas ao usuário. A interface também deve passar por uma revisão visual final, considerando consistência, responsividade e clareza na navegação.
-
-Por fim, a documentação do WAD deve continuar sendo atualizada para refletir o estado real da aplicação, mantendo coerência entre requisitos, casos de teste, telas implementadas, endpoints e evidências de funcionamento.
+&emsp;Por fim, a documentação do WAD deve continuar sendo atualizada para refletir o estado real do sistema, registrando as telas implementadas, os testes executados, as limitações identificadas e as evidências de funcionamento da segunda versão da aplicação web.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -3772,8 +3800,11 @@ Ran all test suites.
 
 &emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
 
-&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada 
+Service ainda não foi plenamente atingida.
+
 &emsp;Alguns arquivos apresentam cobertura baixa ou nula, especialmente arquivos duplicados, rotas pouco exercitadas, migrations e serviços ainda não totalmente cobertos por testes. Por isso, a cobertura atual deve ser interpretada como um diagnóstico do estado real da suíte de testes, e não como comprovação de cobertura plena da aplicação.
+
 ---
 
 **Tabela de Mapeamento CT -> RN -> RF**
