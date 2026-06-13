@@ -5,7 +5,6 @@
 #### Nomes dos integrantes do grupo
 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
 - <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
@@ -59,7 +58,7 @@
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="documentos/assets/infográfico.5.forças.de.porters.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -745,7 +744,7 @@
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
+    <sub>Imagem 9 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
 
 <pre>
 ┌─────────────────────────────────────────────┐
@@ -857,8 +856,6 @@
 | O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
-
-</div>
 
 ---
 
@@ -1610,59 +1607,49 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
  &emsp;Além disso, os fluxos modelados reforçam aspectos essenciais do MVP, como autenticação, validação de dados, persistência, tratamento de erros, auditoria e rastreabilidade das operações. Dessa forma, os diagramas de sequência contribuem para documentar o comportamento esperado da aplicação e apoiar a evolução incremental dos módulos implementados.
 
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
+### 3.2.6. Diagrama de Implantação
 
-&emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados PostgreSQL hospedada no Supabase.
-
-&emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras. O fluxo central da solução ocorre entre o usuário, o frontend, a API backend e o banco de dados, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
+ O diagrama de implantação representa a distribuição física e lógica dos principais componentes da aplicação web da ATVOS, indicando os dispositivos, ambientes de execução, artefatos implantados e caminhos de comunicação entre eles. Diferentemente de um diagrama arquitetural de fluxo, o diagrama de implantação descreve onde cada parte do sistema é executada e como os nós se comunicam durante o funcionamento da aplicação.
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
-  <br>
+
+<sub>Imagem X - Diagrama de Implantação da Aplicação Web ATVOS</sub>
 
 ```mermaid
-flowchart TD
-    U[Usuário interno ATVOS<br>Administrador / Editor / Aprovador]
+flowchart TB
+    UserDevice["<<device>><br/>Dispositivo do Usuário<br/>Navegador Web"]
 
-    B[Navegador Web<br>Cliente da aplicação]
+    AppServer["<<executionEnvironment>><br/>Servidor da Aplicação<br/>Node.js / Express"]
 
-    F[Frontend Web<br>HTML / CSS / JavaScript / EJS<br>Interface de login, dashboards,<br>cadastros, consultas e aprovações]
+    WebApp["<<artifact>><br/>Aplicação Web ATVOS<br/>Routes + Controllers + Services + Views EJS"]
 
-    A[Servidor Backend<br>Node.js + Express.js<br>API REST]
+    AuthModule["<<artifact>><br/>Módulo de Autenticação<br/>JWT + Cookie de Sessão"]
 
-    C[Controllers<br>Recebem requisições HTTP<br>validam parâmetros básicos<br>e retornam respostas]
+    SupabaseCloud["<<executionEnvironment>><br/>Supabase Cloud<br/>PostgreSQL"]
 
-    S[Services<br>Aplicam regras de negócio<br>validações, autenticação,<br>aprovações e auditoria]
+    Database["<<artifact>><br/>Banco de Dados ATVOS<br/>Tabelas, Constraints e Registros"]
 
-    R[Repositories<br>Executam operações de persistência<br>e consultas ao banco]
-
-    DB[(Banco de Dados PostgreSQL / Supabase<br>Usuários, parceiros, fornecedores,<br>contratos, interações, solicitações,<br>aprovações, metas e auditoria)]
-
-    U -->|Interação com o sistema| B
-    B -->|Renderização da interface| F
-    F -->|Requisições HTTP/REST em JSON| A
-    A --> C
-    C --> S
-    S --> R
-    R -->|Consultas SQL| DB
+    UserDevice -->|"HTTPS / Requisições Web"| AppServer
+    AppServer -->|"Executa artefato da aplicação"| WebApp
+    WebApp -->|"Validação de login e sessão"| AuthModule
+    WebApp -->|"Consultas, cadastros, edições e exclusões"| SupabaseCloud
+    SupabaseCloud -->|"Armazena e recupera dados"| Database
+    AuthModule -->|"Token JWT / Cookie atvos_token"| UserDevice
 ```
 
-  <br>
-  <sub>Fonte: Elaboração própria (2026).</sub>
+<sub>Fonte: Elaboração própria (2026).</sub>
+
 </div>
 
-&emsp;O nó de usuário representa os perfis internos que interagem com a solução, como administradores, editores e aprovadores. Esses usuários acessam o sistema por meio de um navegador web, responsável por carregar a interface da aplicação e permitir ações como autenticação, consulta de registros, cadastro de parceiros e fornecedores, visualização de dashboards, gerenciamento de solicitações e acompanhamento de dados operacionais.
+ O usuário acessa o sistema a partir de um dispositivo com navegador web, representado como `<<device>>`. Esse dispositivo realiza requisições HTTPS para o servidor da aplicação, ambiente responsável por executar a aplicação web desenvolvida com Node.js e Express.
 
-&emsp;O frontend web corresponde ao artefato responsável pela camada de apresentação da aplicação. Ele concentra as telas utilizadas pelo usuário e se comunica com o backend por meio de requisições HTTP para os endpoints da WebAPI. Essa separação permite que a interface seja responsável pela experiência do usuário, enquanto as regras de negócio, permissões e persistência permanecem centralizadas no backend.
+ No servidor da aplicação, o artefato principal implantado corresponde à aplicação web ATVOS, composta por rotas, controllers, services e views EJS. Esse artefato processa as requisições recebidas, renderiza as páginas da interface, aplica regras de negócio e coordena a comunicação com os demais componentes do sistema.
 
-&emsp;O servidor backend é executado em ambiente Node.js com Express.js e expõe a API REST da aplicação. Nele estão organizadas as camadas Controller, Service e Repository. Os Controllers recebem as requisições HTTP, validam dados básicos de entrada e encaminham o processamento para os Services. Os Services concentram as regras de negócio, como validação de dados, autenticação, bloqueio de duplicidade, exclusão lógica, aprovação de solicitações, registro de alterações e tratamento dos fluxos operacionais. Já os Repositories encapsulam o acesso ao banco de dados, isolando a lógica de persistência das demais camadas da aplicação.
+ O módulo de autenticação é representado como um artefato separado por concentrar a lógica de login, validação de sessão, geração de token JWT e uso do cookie `atvos_token`. Esse componente é acionado nos fluxos de autenticação e proteção de páginas, garantindo que apenas usuários com sessão válida acessem as rotas protegidas.
 
-&emsp;O banco de dados PostgreSQL, hospedado no Supabase, representa o nó de persistência do MVP. Nele são armazenadas as informações estruturadas da aplicação, como usuários, perfis de acesso, parceiros, fornecedores, contratos, interações, solicitações, aprovações, metas, auditoria e demais registros necessários ao funcionamento do sistema. A estrutura física da base é definida por migrations DDL, responsáveis por criar e manter tabelas, chaves primárias, chaves estrangeiras, restrições de integridade e campos utilizados para controle histórico.
+ A persistência dos dados ocorre no ambiente de execução `Supabase Cloud`, responsável por hospedar o banco PostgreSQL utilizado pela aplicação. Nesse ambiente está implantado o artefato de banco de dados da ATVOS, composto pelas tabelas, constraints e registros manipulados pelos fluxos de cadastro, consulta, edição, exclusão lógica, auditoria e autenticação.
 
-&emsp;A comunicação entre o frontend e o backend ocorre por meio de requisições HTTP/REST com troca de dados em formato JSON. A comunicação entre backend e banco de dados ocorre internamente, por meio dos Repositories, que executam operações de leitura e escrita no PostgreSQL utilizando consultas SQL. Durante operações sensíveis, como autenticação, alterações cadastrais e aprovações, o sistema registra informações de auditoria na camada de persistência, garantindo rastreabilidade das ações realizadas.
-
-&emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
-
+ As conexões entre os nós foram rotuladas para explicitar os caminhos de comunicação do sistema. O navegador se comunica com o servidor por HTTPS; a aplicação executada no servidor consulta e persiste dados no Supabase; e o módulo de autenticação controla a sessão do usuário por meio de JWT e cookie de sessão. Dessa forma, o diagrama evidencia os nós de implantação, os ambientes de execução, os artefatos implantados e os canais de comunicação esperados para um diagrama de implantação UML.
 
 ### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
 
@@ -3119,9 +3106,76 @@ A migração do banco de dados local para o Supabase exigiu ajustes nas queries 
 
 Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
+
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+A segunda versão da aplicação web consolidou a evolução do sistema a partir da primeira versão funcional desenvolvida nas sprints anteriores. Nesta etapa, o foco esteve na integração entre as telas da interface web, as rotas da aplicação e os fluxos de comunicação com o backend, permitindo que o sistema deixasse de funcionar apenas como protótipo visual e passasse a operar de forma mais integrada.
+
+Entre os principais avanços, destacam-se a implementação e o ajuste do fluxo web de autenticação, com tela de login, envio de credenciais, criação de sessão por cookie e redirecionamento para a página inicial protegida. Também foram ajustadas as rotas principais da aplicação, incluindo início, cadastro, consulta, edição e exclusão, centralizando parte dos fluxos web no controller responsável. Além disso, a interface passou a utilizar views e estilos já existentes no projeto, garantindo maior consistência visual entre as páginas.
+
+A tela inicial foi protegida para permitir acesso apenas a usuários autenticados. Dessa forma, usuários sem sessão válida são redirecionados para a tela de login, enquanto usuários autenticados conseguem acessar a página inicial do sistema. Também foi incluída a funcionalidade de logout pelo menu lateral, removendo o cookie de sessão e redirecionando o usuário novamente para o login.
+
+No fluxo de cadastro, consulta e edição, a segunda versão avançou na integração com o backend. A tela de cadastro passou a enviar os dados preenchidos no formulário para processamento, permitindo cadastrar fornecedores, parceiros ou registros com ambos os perfis. A tela de consulta deixou de exibir dados estáticos e passou a renderizar registros retornados pelo backend, aproximando a aplicação do comportamento esperado para o uso real. Também foram ajustadas rotas e ações relacionadas à edição, atualização e exclusão de registros.
+
+A navegação lateral também foi revisada para utilizar links reais, permitindo o acesso às principais áreas do sistema, como Início, Novo cadastro, Consulta e Admin/Perfil. Esse ajuste contribuiu para transformar o sistema em uma aplicação navegável, com páginas conectadas entre si e com fluxo mais próximo da experiência final esperada.
+
+**Prints sugeridos para esta seção:**
+
+* Tela de login da aplicação.
+* Tela inicial acessada após autenticação.
+* Tela de novo cadastro.
+* Tela de consulta com registros carregados.
+* Tela de edição de registro.
+* Menu lateral com links de navegação e opção de logout.
+
+### O que foi implementado
+
+Na segunda versão da aplicação web, foram implementados e consolidados os seguintes pontos:
+
+* Fluxo de login web com renderização da tela `/login`;
+* Autenticação por e-mail e senha;
+* Criação de cookie de sessão após login bem-sucedido;
+* Redirecionamento pós-login para `/inicio`;
+* Proteção da página inicial contra acesso sem sessão;
+* Redirecionamento de usuários não autenticados para `/login?error=sessao`;
+* Logout pelo menu lateral, com remoção do cookie de sessão;
+* Uso da view visual existente para a página inicial;
+* Ajuste da tela de login para utilizar layout e CSS padronizados do projeto;
+* Exibição de mensagens de erro na tela de login;
+* Navegação por links reais no menu lateral;
+* Integração das telas de cadastro, consulta e edição com rotas do backend;
+* Renderização de registros reais na tela de consulta;
+* Ajustes nas rotas de cadastro, edição, atualização e exclusão;
+* Centralização de fluxos web no controller responsável;
+* Atualizações em arquivos de configuração relacionados ao frontend e backend.
+
+### O que não foi concluído
+
+Apesar dos avanços, alguns pontos ainda não foram totalmente finalizados ou precisam de validação complementar nas próximas etapas:
+
+* Validação completa de todos os fluxos com diferentes perfis de usuário;
+* Tratamento mais robusto de erros em operações de cadastro, edição e exclusão;
+* Padronização final das mensagens de erro e sucesso exibidas ao usuário;
+* Validação visual completa da responsividade das telas;
+* Ampliação dos testes automatizados para os fluxos web integrados;
+* Revisão final de permissões e controle de acesso para páginas administrativas;
+* Garantia de que todas as funcionalidades estejam totalmente conectadas aos dados reais esperados pelo sistema.
+
+### Dificuldades técnicas enfrentadas
+
+Durante o desenvolvimento da segunda versão, uma das principais dificuldades foi alinhar a interface já construída com o comportamento real esperado pelo backend. Algumas telas inicialmente tinham caráter mais visual ou estático, exigindo ajustes para receber dados reais, enviar formulários e responder corretamente às rotas implementadas.
+
+Também houve desafios relacionados à organização das rotas web e à centralização dos fluxos no controller. Como diferentes funcionalidades passaram a depender de autenticação, sessão, redirecionamento e integração com dados, foi necessário estruturar melhor o fluxo de navegação para evitar inconsistências entre páginas públicas e protegidas.
+
+Outro ponto de atenção foi a manutenção da documentação e dos arquivos do projeto em paralelo ao desenvolvimento. Como várias partes do sistema estavam sendo alteradas ao mesmo tempo, tornou-se necessário reforçar a prática de atualizar a branch com frequência, revisar alterações antes do merge e garantir que conteúdos recentes não fossem sobrescritos.
+
+### Próximos passos
+
+Como próximos passos, recomenda-se realizar uma validação completa dos fluxos implementados, incluindo login, logout, cadastro, consulta, edição e exclusão. Também é importante ampliar os testes automatizados e manuais, garantindo que os comportamentos esperados estejam funcionando tanto em cenários válidos quanto em cenários de erro.
+
+Além disso, deve-se revisar a segurança do fluxo de autenticação, especialmente as configurações do cookie de sessão, proteção de rotas e mensagens exibidas ao usuário. A interface também deve passar por uma revisão visual final, considerando consistência, responsividade e clareza na navegação.
+
+Por fim, a documentação do WAD deve continuar sendo atualizada para refletir o estado real da aplicação, mantendo coerência entre requisitos, casos de teste, telas implementadas, endpoints e evidências de funcionamento.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -3175,1159 +3229,167 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
 
+### 5.1.2. Testes Unitários de Service (white-box)
+
+ Os testes unitários da camada Service exercitam os ramos internos dos serviços com dependências substituídas por dublês (`jest.fn()`), sem acesso direto a banco de dados, rede ou relógio do sistema. Os testes seguem o padrão AAA (*Arrange, Act, Assert*), garantindo separação clara entre preparação do cenário, execução da ação testada e verificação do resultado esperado.
+
+ Para manter coerência com a RTM da seção 3.9, os testes unitários são relacionados aos identificadores oficiais de caso de teste definidos na matriz. Quando mais de um cenário unitário valida o mesmo fluxo rastreável, o mesmo CT da RTM pode aparecer repetido, variando apenas o serviço, o arquivo e o caminho interno testado.
+
+#### Testes unitários implementados
+
+ A tabela abaixo apresenta apenas os testes unitários já implementados no repositório e executáveis por meio do comando `npm test`. Testes ainda não codificados não são contabilizados como evidência de validação.
+
+| CT RTM | Serviço            | RN coberta | Arquivo                  | Status       | Descrição                                                                                                               |
+| ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| CT26   | `AprovacaoService` | RN09       | `aprovacao.unit.spec.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService` | RN03       | `aprovacao.unit.spec.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório                                   |
+| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | Usuário com `status !== 'ativo'` lança `ServiceError` 403                                                               |
+| CT01   | `LoginService`     | RN02       | `login.unit.spec.ts`     | Implementado | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401                                                  |
+
+#### Detalhamento dos testes unitários implementados
+
+---
+
+**CT26 — `AprovacaoService`: id de solicitação inválido**
+
+* **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `AprovacaoRepository` com métodos mockados por `jest.fn()` e instancia-se `AprovacaoService` com esse repositório.
+  * *Act:* executa-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
+  * *Assert:* verifica-se a rejeição com erro de status 400 e confirma-se que `repository.withTransaction` não foi chamado.
+* **Caminho de falha testado:** validação de `id` inválido antes de qualquer acesso ao repositório.
+
+---
+
+**CT02 — `AprovacaoService`: perfil não autorizado**
+
+* **RN coberta:** RN03 — ações protegidas devem validar o perfil do usuário antes da execução.
+* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* utiliza-se o dublê de `AprovacaoRepository`, reiniciado antes de cada teste.
+  * *Act:* executa-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
+  * *Assert:* verifica-se a rejeição com erro de status 403 e confirma-se que `repository.withTransaction` não foi chamado.
+* **Caminho de falha testado:** validação de perfil fora do conjunto autorizado `{APROVADOR, ADMIN, COORDENADOR}`.
+
+---
+
+**CT01 — `LoginService`: e-mail inválido**
+
+* **RN coberta:** RN01 — o login deve validar o formato das credenciais antes de consultar dados persistidos.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn()`.
+  * *Act:* executa-se `service.authenticate('email-invalido', 'senha123')`.
+  * *Assert:* verifica-se erro de validação e confirma-se que o repositório não foi consultado.
+* **Caminho de falha testado:** validação inicial de formato de e-mail.
+
+---
+
+**CT01 — `LoginService`: usuário inativo bloqueado**
+
+* **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* o dublê de `UserRepository` retorna usuário com `status: 'inativo'`.
+  * *Act:* executa-se `service.authenticate('a@b.com', 'qualquer_senha')`.
+  * *Assert:* verifica-se erro de status 403 e confirma-se que a comparação de senha não é executada.
+* **Caminho de falha testado:** bloqueio de usuário cujo status não é `ativo`.
+
+---
+
+**CT01 — `LoginService`: senha incorreta**
+
+* **RN coberta:** RN02 — o sistema deve validar corretamente as credenciais antes de iniciar a sessão.
+* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
+* **Padrão AAA:**
+
+  * *Arrange:* o dublê de `UserRepository` retorna usuário ativo e o `bcrypt.compare` é mockado para retornar `false`.
+  * *Act:* executa-se `service.authenticate('a@b.com', 'senha_incorreta')`.
+  * *Assert:* verifica-se erro de autenticação e ausência de token ou sessão válida.
+* **Caminho de falha testado:** senha informada não corresponde ao hash persistido.
+
+#### Testes unitários planejados
+
+ Os testes abaixo foram identificados como relevantes para ampliar a cobertura da camada Service, mas ainda não possuem implementação no repositório. Por esse motivo, não são contabilizados como testes executados nem como evidência de cobertura.
+
+| Serviço                   | RN coberta | Arquivo planejado               | Status   | Descrição                                                                                   |
+| ------------------------- | ---------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `AtualizaproducaoService` | RN03       | `atualizaproducao.unit.spec.ts` | Pendente | Perfil `visitante` na atualização deve lançar `AuthorizationError` sem chamar o repositório |
+| `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Campo proibido (`id`) no payload deve lançar `ValidationError` sem chamar o repositório     |
+| `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Payload vazio (`{}`) deve lançar `ValidationError` sem chamar o repositório                 |
+
+ A meta de cobertura da camada Service permanece como objetivo de evolução, mas a cobertura efetivamente comprovada deve ser sempre a exibida na seção 5.1.4, a partir da execução real do comando `npm test -- --coverage`.
+
 ### 5.1.3. Testes de Integração de Endpoints
 
-&emsp;Esta seção apresenta os testes de integração dos principais endpoints da aplicação.
-
-&emsp;Cada endpoint possui quatro testes diferentes, cada um cobrindo um cenário obrigatório entre sucesso(200/201), falha de validação(400/422), violação da regra de negócio (409) e recurso não encontrado (404). Os identificadores dos casos de teste são condizentes com a matriz de rastreabilidade da plataforma, estabelecendo rastreabilidade completa entre os testes e os requisitos do sistema.
-
-## POST `/usuarios`
-
-&emsp;Este endpoint tem como objetivo criar um novo usuário para a plataforma. Em caso de sucesso, o código `201 Created` é retornado, indicando que o usuário foi criado e está no banco de dados. Os  cenários abrangem o sucesso, falhas de validação de email e violações da regra de negócio. As regras de negócio RN02 e RN04 são as seguidas pelo endpoint.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de usuário com dados válidos e status inicial pendente
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o e-mail informado
-- **Entrada:** `{ "nome": "Usuario Novo", "email": "novo_usuario@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `user.status = "pendente"`; senha persistida como hash no banco
-- **RN Relacionada:** RN04, RN02
-- **RF Relacionado:** RF003
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar usuário sem campo obrigatório `email`
-- **Pré-condição:** N/A
-- **Entrada:** `{ "nome": "Usuario Sem Email", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando que `email` é obrigatório; nenhum usuário é persistido
-- **RN Relacionada:** RN04
-- **RF Relacionado:** RF003
-
----
-
-**CT-EP-003**
-- **Cenário:** Falha de validação — tentativa de criar usuário com e-mail em formato inválido
-- **Pré-condição:** N/A
-- **Entrada:** `{ "nome": "Usuario Email Invalido", "email": "email-invalido", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando formato inválido para `email`; nenhum usuário é persistido
-- **RN Relacionada:** RN04
-- **RF Relacionado:** RF003
-
----
-
-**CT-EP-004**
-- **Cenário:** Regra de negócio violada — tentativa de criar usuário com e-mail já cadastrado
-- **Pré-condição:** Usuário já cadastrado com o e-mail `usuario_existente@teste.com`
-- **Entrada:** `{ "nome": "Usuario Duplicado", "email": "usuario_existente@teste.com", "password": "senhaSegura123!", "perfil": "user" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém mensagem de erro indicando que o e-mail já está em uso; nenhum novo usuário é persistido
-- **RN Relacionada:** RN04, RN02
-- **RF Relacionado:** RF003
-
----
-
-## GET `/parceiros`
-
-&emsp;A responsabilidade deste endpoint é de obter as informações dos parceiros para que possam ser listadas ao usuário, retornando `200 OK` em caso de sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jús às regras de negócio RN03 e RN13.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de parceiros com usuário autenticado
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` como array
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — tentativa de listar parceiros sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /parceiros` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar parceiros
-- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
-- **Entrada:** `GET /parceiros` com token de perfil não autorizado
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de parceiros sem registros disponíveis
-- **Pré-condição:** Não há parceiros ativos cadastrados
-- **Entrada:** `GET /parceiros`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhum parceiro foi encontrado
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF007
-
----
-
-## POST `/parceiros`
-
-&emsp;A função deste endpoint é de cadastrar um parceiro, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação com campo obrigatório ausente, a tentativa de criar parceiro sem CPF/CNPJ e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de parceiro com dados válidos
-- **Pré-condição:** Token JWT válido; responsável cadastrado
-- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "telefone": "11999999999", "email": "parceiro@teste.com", "cidade": "Sao Paulo", "estado": "SP", "unidade": "Unidade 1", "fazenda": "Fazenda 1", "status": "ATIVO", "responsavel_id": 1 }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Parceiro cadastrado; rota não retorna 404
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar parceiro sem campo obrigatório `nome`
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "cnpj": "44444444000144", "email": "sem.nome@teste.com" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...nome..." }`
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar parceiro com CPF/CNPJ duplicado
-- **Pré-condição:** Parceiro já cadastrado com o mesmo CPF/CNPJ
-- **Entrada:** Payload de parceiro com CPF/CNPJ já existente
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** `{ "error": "ConflictError", "message": "...parceiro..." }`
-- **RN Relacionada:** RN06
-- **RF Relacionado:** RF005
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — responsável informado não existe
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
-- **Entrada:** `{ "nome": "Parceiro Teste", "cpf": "11111111111", "email": "parceiro@teste.com", "responsavel_id": 999999 }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF005
-
----
-
-## PUT `/parceiros/:id`
-
-&emsp;Este endpoint tem como função a atualização de dados cadastrais de um parceiro, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de parceiro com um ID inválido, a duplicação de um CPF/CNPJ e a inexistência do parceiro. As regras de negócio seguidas são: RN06, RN07 e RN10. 
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de parceiro cadastrado
-- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
-- **Entrada:** `{ "nome": "Parceiro Atualizado", "email": "parceiro.atualizado@teste.com", "telefone": "11999999999" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
-- **RN Relacionada:** RN07, RN10
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar parceiro com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `PUT /parceiros/0` com `{ "nome": "Parceiro Invalido" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...id..." }`
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de atualizar parceiro para CPF/CNPJ duplicado
-- **Pré-condição:** Dois parceiros cadastrados; um deles já possui o CPF/CNPJ informado
-- **Entrada:** `PUT /parceiros/:id` com `{ "cnpj": "33333333000133" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CPF/CNPJ
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar parceiro inexistente
-- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
-- **Entrada:** `PUT /parceiros/999999` com `{ "nome": "Parceiro Atualizado" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-## DELETE `/parceiros/:id`
-
-&emsp;Este endpoint gerencia a exclusão lógica de um parceiro, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um parceiro com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um parceiro inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de parceiro
-- **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/:id`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; parceiro não aparece na listagem padrão
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir parceiro com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/0`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir parceiro
-- **Pré-condição:** Parceiro cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /parceiros/:id`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir parceiro inexistente
-- **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
-- **Entrada:** `DELETE /parceiros/999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-## GET `/fornecedores`
-
-&emsp;A responsabilidade deste endpoint é de obter as informações dos fornecedores para que possam ser listadas ao usuário, retornando `200 OK` se o usuário estiver autorizado, resultando em sucesso. Além do sucesso, os testes também cobrem a falha de autenticação, violação de regra de negócio e recurso não encontrado, assim fazendo jus às regras de negócio RN03 e RN13 também.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de fornecedores com usuário autenticado
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` como array
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — tentativa de listar fornecedores sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /fornecedores` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário autenticado sem permissão tenta listar fornecedores
-- **Pré-condição:** Usuário autenticado com perfil sem autorização para consulta
-- **Entrada:** `GET /fornecedores` com token de perfil não autorizado
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF007
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de fornecedores sem registros disponíveis
-- **Pré-condição:** Não há fornecedores ativos cadastrados
-- **Entrada:** `GET /fornecedores`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhum fornecedor foi encontrado
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF007
-
----
-
-
-## POST `/fornecedores`
-
-&emsp;A função deste endpoint é de cadastrar um fornecedor, inserindo suas informações no banco e retornando o código `201 Created` em caso de sucesso. Seus testes cobrem também a tentativa de criação sem um nome especificado, a tentativa de criar parceiro com dados duplicados a outro ja cadastrado e a inexistência de um responsável, seguindo as regras de negócio RN06 e RN07. 
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de fornecedor com dados válidos
-- **Pré-condição:** Banco limpo
-- **Entrada:** `{ "nome": "Fornecedor de Tecnologia Brasil", "cnpj": "12345678000199", "email": "comercial@techbrasil.com" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `data.nome` e `data.cnpj` iguais aos enviados
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar fornecedor sem `nome`
-- **Pré-condição:** Banco limpo
-- **Entrada:** `{ "cnpj": "12345678000199", "email": "semnome@teste.com" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Payload rejeitado pelo controller
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar fornecedor com CNPJ duplicado
-- **Pré-condição:** Fornecedor já cadastrado com o mesmo CNPJ
-- **Entrada:** `{ "nome": "Fornecedor Clone Ltda", "cnpj": "99999999000199", "email": "clone@fornecedor.com" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém propriedade `error`
-- **RN Relacionada:** RN06
-- **RF Relacionado:** RF006
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — responsável informado não existe
-- **Pré-condição:** Nenhum usuário ativo cadastrado com o `responsavel_id` informado
-- **Entrada:** `{ "nome": "Fornecedor Teste", "cnpj": "12345678000199", "email": "fornecedor@teste.com", "responsavel_id": 999999 }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando responsável não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF006
-
----
-
-## PUT `/fornecedores/:id`
-
-&emsp;Este endpoint tem como função a atualização de dados cadastrais de um fornecedor, os trocando no banco de dados através de requisições e retornando o código `200 OK` em caso de sucesso.  Seus testes cobrem, além do sucesso, a atualização de fornecedor com um ID inválido, a duplicação de um CNPJ e a inexistência do fornecedor. As regras de negócio seguidas são a RN07 e a RN10.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de fornecedor cadastrado
-- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
-- **Entrada:** `{ "nome": "Fornecedor Atualizado", "email": "fornecedor.atualizado@teste.com", "telefone": "11777770000" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém dados atualizados, `deletado = false`, e listagem reflete alteração
-- **RN Relacionada:** RN07, RN10
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar fornecedor com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `PUT /fornecedores/0` com `{ "nome": "Fornecedor Invalido" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de atualizar fornecedor para CNPJ duplicado
-- **Pré-condição:** Dois fornecedores cadastrados; um deles já possui o CNPJ informado
-- **Entrada:** `PUT /fornecedores/:id` com `{ "cnpj": "22222222000122" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem de conflito por duplicidade de CNPJ
-- **RN Relacionada:** RN06, RN07
-- **RF Relacionado:** RF008
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `PUT /fornecedores/999999` com `{ "nome": "Fornecedor Atualizado" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN07
-- **RF Relacionado:** RF008
-
----
-
-## DELETE `/fornecedores/:id`
-
-&emsp;Este endpoint gerencia a exclusão lógica de um fornecedor, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um fornecedor com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um fornecedor inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
-
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de fornecedor
-- **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/:id`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; fornecedor não aparece na listagem padrão
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir fornecedor com ID inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/0`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir fornecedor
-- **Pré-condição:** Fornecedor cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /fornecedores/:id`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF009
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `DELETE /fornecedores/999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN08, RN10
-- **RF Relacionado:** RF009
-
----
-
-## GET `/interacoes/:entidadeId/historico`
-
-&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
-
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /interacoes/0/historico`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
-- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
-- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
-- **Entrada:** `GET /interacoes/999999/historico`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
-## POST `/interacoes`
-
-&emsp;A responsabilidade deste endpoint é testar o registro das interações dos usuários, retornando o código `201 Created` em caso de sucesso. Os testes também cobrem tentativa de registrar interação por parte de um usuário com ID inválido, violação da regra de negócio e entidade inexistente. O endpoint segue as regras de negócio RN03 e RN09.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — registro de interação vinculada a fornecedor
-- **Pré-condição:** Fornecedor cadastrado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Primeira reuniao", "data_interacao": "2026-05-01T10:00:00.000Z" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `entidade_tipo`, `entidade_id`, `autor_id`, `tipo` e `observacoes`
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de registrar interação com `entidadeId` inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 0, "tipo": "reuniao" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...entidadeId..." }`
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta registrar interação
-- **Pré-condição:** Entidade cadastrada; usuário autenticado sem perfil autorizado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 1, "tipo": "reuniao", "descricao": "Reunião sem permissão" }`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN09
-- **RF Relacionado:** RF010
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — entidade vinculada à interação não existe
-- **Pré-condição:** Nenhum fornecedor ou parceiro cadastrado com o ID informado
-- **Entrada:** `{ "entidadeTipo": "fornecedores", "entidadeId": 999999, "tipo": "reuniao", "descricao": "Entidade inexistente" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade não encontrada
-- **RN Relacionada:** RN09
-- **RF Relacionado:** RF010
-
----
-
-## GET `/interacoes/:entidadeId/historico`
-
-&emsp;Este endpoint tem como função exibir o histórico de interações de um certo usuário, retornando o código `200 OK` em caso de sicesso. Além do sucesso, os testes cobrem a consulta do histórico de um usuário de ID inválido, a consulta por parte de um usuário não autorizado e um histórico de uma entidade inexistente. As regras de negócio seguidas são: RN03, RN09 e RN10.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta do histórico de interações em ordem decrescente
-- **Pré-condição:** Fornecedor cadastrado com duas interações registradas
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `data` com 2 itens; interação mais recente aparece primeiro
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de consultar histórico com `entidadeId` inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /interacoes/0/historico`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando `entidadeId` inválido
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar histórico
-- **Pré-condição:** Entidade cadastrada; usuário sem perfil autorizado
-- **Entrada:** `GET /interacoes/:entidadeId/historico`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — histórico de entidade inexistente
-- **Pré-condição:** Nenhuma entidade cadastrada com o ID informado
-- **Entrada:** `GET /interacoes/999999/historico`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando entidade ou histórico não encontrado
-- **RN Relacionada:** RN09, RN10
-- **RF Relacionado:** RF011
-
----
-
-## GET `/auditoria`
-
-&emsp;O endpoint tem como responsabilidade realizar a listagem de eventos de auditoria de ações críticas, possuindo o status HTTP `200 OK` em caso de sucesso. Os testes, além do sucesso, cobrem filtros inválidos, regra de negócio violada e consulta para entidade inexistente, seuindo as regras de negócio RN03 e RN10.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta de eventos de auditoria gerados por operações críticas
-- **Pré-condição:** Parceiro atualizado e excluído
-- **Entrada:** `GET /auditoria`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém eventos com `acao = atualizacao` e `acao = exclusao`
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtros de auditoria em formato inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /auditoria?dataInicio=invalida`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação para filtro inválido
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar auditoria
-- **Pré-condição:** Usuário sem perfil autorizado
-- **Entrada:** `GET /auditoria`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** RF011
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — consulta de auditoria para entidade inexistente
-- **Pré-condição:** Nenhuma auditoria cadastrada para a entidade informada
-- **Entrada:** `GET /auditoria?entidade=parceiro&entidadeId=999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando registros de auditoria não encontrados
-- **RN Relacionada:** RN10
-- **RF Relacionado:** RF011
-
----
-
-## GET `/dashboard/kpis`
-
-&emsp;Este endpoint realiza o cálculo e a listagem de KPIs do dashboard, retornando status `200 OK` em caso de sucesso. Seus testes cobrem situações de falha de validação, violação da regra de negócio e ausência de usuário do header.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta dos KPIs do dashboard por usuário autorizado
-- **Pré-condição:** Usuário gerente autenticado por headers
-- **Entrada:** Headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `totalFornecedores`, `totalCategorias`, `valorTotalContratos`, `ticketMedioContrato`
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF012
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — headers obrigatórios de usuário ausentes
-- **Pré-condição:** N/A
-- **Entrada:** `GET /dashboard/kpis` sem headers `x-usuario-id`, `x-usuario-nome`, `x-usuario-perfil`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando dados de usuário ausentes ou inválidos
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF012
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — perfil não autorizado tenta acessar dashboard
-- **Pré-condição:** Usuário autenticado com perfil sem permissão
-- **Entrada:** `GET /dashboard/kpis` com `x-usuario-perfil: visitante`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF012
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — usuário dos headers não encontrado
-- **Pré-condição:** Nenhum usuário cadastrado com o ID informado
-- **Entrada:** `GET /dashboard/kpis` com `x-usuario-id: 999999`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF012
-
----
-
-
-## GET `/aprovacoes`
-
-&emsp;Este endpoint possui a função de listar as solicitações de alterações de informações cadastrais, retorna um código `200 OK` em caso de sucesso. Seus testes, além do sucesso, cobrem filtro de status inválido, usuário sem autorização e ausência de solicitações cadastradas. As regras de negócio seguidas por este endpoint são a RN11 e a RN12.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — listagem de solicitações cadastradas
-- **Pré-condição:** Solicitações cadastradas no banco
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém solicitações com status `PENDENTE` e/ou `REJEITADA`
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtro de status inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /aprovacoes?status=INVALIDO`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando status inválido
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta listar aprovações
-- **Pré-condição:** Usuário autenticado sem perfil autorizado
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — não há solicitações cadastradas
-- **Pré-condição:** Tabela de solicitações vazia
-- **Entrada:** `GET /aprovacoes`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando que nenhuma solicitação foi encontrada
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-## PATCH `/aprovacoes/:id`
-
-&emsp;Este endpoint gerencia a decisão para uma solicitação, podendo ela ser aprovada ou rejeitada. Em caso de sucesso, o status HTTP é `200 OK` e as alterações propostas são devidamente executadas no sistema. Alem do sucesso, seus testes cobrem a ausência de uma justificativa, tentativa de decisão sob uma solicitação já processada e a tentativa de decisão sob uma solicitação inexistente. As regras de negócio seguidas são a RN11 e a RN12.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — aprovação de solicitação pendente por usuário autorizado
-- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
-- **Entrada:** `{ "decisao": "APROVAR" }` com headers `x-usuario-id: 10`, `x-usuario-perfil: APROVADOR`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `status = APROVADA` e `aprovador_id = 10`
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — rejeição sem justificativa obrigatória
-- **Pré-condição:** Solicitação pendente cadastrada; usuário com perfil `APROVADOR`
-- **Entrada:** `{ "decisao": "REJEITAR" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "Justificativa e obrigatoria para rejeicao" }`
-- **RN Relacionada:** RN12
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de aprovar solicitação já processada
-- **Pré-condição:** Solicitação já rejeitada cadastrada
-- **Entrada:** `{ "decisao": "APROVAR" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** `{ "error": "Solicitacao ja processada" }`
-- **RN Relacionada:** RN11
-- **RF Relacionado:** RF013
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de processar solicitação inexistente
-- **Pré-condição:** Nenhuma solicitação cadastrada com o ID informado
-- **Entrada:** `PATCH /aprovacoes/999999` com `{ "decisao": "APROVAR" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando solicitação não encontrada
-- **RN Relacionada:** RN11, RN12
-- **RF Relacionado:** RF013
-
----
-
-## GET `/relatorios`
-
-&emsp;A responsabilidade deste endpoint é retornar o resumo agregado das entidades ativas, sendo o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem filtros inválidos, tentativa de consulta por parte de usuário não autorizado e a ausência de dados disponíveis em um relatório. As regras RN03 e RN13 são as regras de negócio seguidas.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — consulta de relatório agregado das entidades ativas
-- **Pré-condição:** Parceiro e fornecedor cadastrados
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `parceiros`, `fornecedores`, `interacoes`, `aprovacoesPendentes`
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — filtros de relatório inválidos
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `GET /relatorios?periodo=invalido`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação para filtro inválido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta consultar relatórios
-- **Pré-condição:** Usuário autenticado sem perfil autorizado
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Body contém mensagem de usuário não autorizado
-- **RN Relacionada:** RN03, RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — relatório sem dados disponíveis
-- **Pré-condição:** Não há parceiros, fornecedores, interações ou aprovações cadastrados
-- **Entrada:** `GET /relatorios`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para relatório
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-## POST `/relatorios/export`
-
-&emsp;Este endpoint tem como responsabilidade exportar os dados de um relatório em um certo formato, obtendo o status `200 OK` em caso de sucesso. Seus testes cobrem também outros casos: formato de exportação ausente ou inválido, tentativa de exportar tipo não permitido e a exportação sem dados para o tipo especificado. O endpoint segue a regra de negócio RN13.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exportação de relatório no formato solicitado
-- **Pré-condição:** Fornecedor cadastrado
-- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `formato = csv`, `tipo = fornecedores`, `total = 1` e lista de dados exportados
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — formato de exportação ausente ou inválido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `{ "formato": "", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro indicando formato obrigatório ou inválido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de exportar tipo não permitido
-- **Pré-condição:** Usuário autenticado
-- **Entrada:** `{ "formato": "csv", "tipo": "tipo_invalido" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando tipo de relatório não permitido
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — exportação sem dados para o tipo solicitado
-- **Pré-condição:** Não há registros ativos do tipo solicitado
-- **Entrada:** `{ "formato": "csv", "tipo": "fornecedores" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando ausência de dados para exportação
-- **RN Relacionada:** RN13
-- **RF Relacionado:** RF014
-
----
-
-## POST `/notificacoes`
-
-&emsp;Este endpoint possui a função de criar notificações aos usuários, retornando o código `201 Created` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de criar uma com um destinatário inválido, a tentativa de criar uma para um fluxo de aprovação já encerrado e a inexistência de um destinatário. A regra de negócio seguida pelo endpoint é a RN14.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de notificação válida para destinatário
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Existe um contrato aguardando analise." }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `destinatario_id = 2`, `aprovacao_id = 1`, `mensagem` e `lida = false`
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar notificação com destinatário inválido
-- **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `{ "destinatarioId": 0, "mensagem": "Mensagem invalida" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "error": "ValidationError", "message": "...destinatarioId..." }`
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar notificação para fluxo de aprovação já encerrado
-- **Pré-condição:** Aprovação informada já está concluída ou inválida para notificação
-- **Entrada:** `{ "destinatarioId": 2, "aprovacaoId": 1, "mensagem": "Notificação duplicada" }`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando conflito no envio da notificação
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — destinatário informado não existe
-- **Pré-condição:** Nenhum usuário cadastrado com o `destinatarioId` informado
-- **Entrada:** `{ "destinatarioId": 999999, "aprovacaoId": 1, "mensagem": "Mensagem para usuário inexistente" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando destinatário não encontrado
-- **RN Relacionada:** RN14
-- **RF Relacionado:** RF015
-
----
-
-## POST `/auth/login`
-
-&emsp;A responsabilidade deste endpoint é gerenciar o login do usuário, retornando o status `200 OK` em caso de sucesso. Além deste caso, os testes também cobrem a tentativa de autenticação com um um email inválido e uma ausência de senha, uma senha incorreta e um email não cadastrado. As regras de negócio seguidas são a RN01 e a RN02.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — login com credenciais válidas
-- **Pré-condição:** Usuário ativo cadastrado com senha persistida em hash
-- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha123" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `token`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de login com e-mail inválido e senha vazia
-- **Pré-condição:** N/A
-- **Entrada:** `{ "email": "nao-email", "senha": "" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém propriedade `errors`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de login com senha incorreta
-- **Pré-condição:** Usuário ativo cadastrado
-- **Entrada:** `{ "email": "teste@teste.com", "senha": "senha-invalida" }`
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Body contém propriedade `message`
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de login com e-mail não cadastrado
-- **Pré-condição:** Nenhum usuário cadastrado com o e-mail informado
-- **Entrada:** `{ "email": "inexistente@teste.com", "senha": "senha123" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN01, RN02
-- **RF Relacionado:** RF001
-
----
-
-## GET `/auth/validate`
-
-&emsp;Este endpoint tem a função de validar o token JWT, para assim garantir o acesso do usuário à plataforma. Os testes cobridos são: sucesso, requisição sem token, validação de um token inválido e referência de usuário inexistente. A regra de negócio seguida por este endpoint é a RN03.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — validação de token JWT válido
-- **Pré-condição:** Token JWT válido
-- **Entrada:** Header `Authorization: Bearer <token>`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Requisição não retorna 401 nem 403
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de autenticação — requisição sem token
-- **Pré-condição:** N/A
-- **Entrada:** `GET /auth/validate` sem header de autorização
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de validar token inválido
-- **Pré-condição:** Token inválido
-- **Entrada:** Header `Authorization: Bearer invalid-token`
-- **HTTP Status Esperado:** 401
-- **Resposta Esperada:** Requisição não autorizada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — token válido referencia usuário inexistente
-- **Pré-condição:** Token assinado com ID de usuário que não existe mais no banco
-- **Entrada:** Header `Authorization: Bearer <token_usuario_inexistente>`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando usuário não encontrado
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF002
-
----
-
-## PUT `/producao/:id`
-
-&emsp;Este endpoint tem a responsabilidade de gerenciar a atualização de produção de um parceiro, retornando código `200 OK` em caso de sucesso. Os testes cobrem, além do sucesso, tentativa de atualizar o campo id no payload, usuário não autorizado (visitante) tenta atualizar e a atualização de uma produção inexistente. As regras RN03 e RN10 são as regras de negócio seguidas pelo endpoint. 
-
-**CT-EP-001**
-- **Cenário:** Sucesso — atualização de produção por usuário autorizado
-- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
-- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `sucesso = true`; dados atualizados; banco contém `updated_at`
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** Não identificado no WAD
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de atualizar o campo `id` no payload
-- **Pré-condição:** Registro de produção cadastrado; usuário admin nos headers
-- **Entrada:** `{ "id": 5, "quantidade": 100 }`
-- **HTTP Status Esperado:** 422
-- **Resposta Esperada:** Erro contém `id`; auditoria não é chamada
-- **RN Relacionada:** RN03
-- **RF Relacionado:** Não identificado no WAD
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário visitante tenta atualizar produção
-- **Pré-condição:** Registro de produção cadastrado; usuário visitante nos headers
-- **Entrada:** `{ "quantidade": 150, "status": "em_andamento", "observacao": "producao revisada" }`
-- **HTTP Status Esperado:** 403
-- **Resposta Esperada:** Erro contém `autorizado`
-- **RN Relacionada:** RN03
-- **RF Relacionado:** Não identificado no WAD
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de atualizar produção inexistente
-- **Pré-condição:** Nenhum registro de produção cadastrado com o ID informado
-- **Entrada:** `PUT /producao/999999` com `{ "quantidade": 150, "status": "em_andamento", "observacao": "produção revisada" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando registro de produção não encontrado
-- **RN Relacionada:** RN03, RN10
-- **RF Relacionado:** Não identificado no WAD
-
----
-
-## POST `/fornecedor/:id/contrato`
-
-&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, sendo no caso do processo ocorrer sucessivamente retornado o código `201 Created`. Além do sucesso, os testes cobrem falhas de validação, tentativa de criação com valores inválidos e inexistência de fornecedor. As regras de negócio seguidas pelo endpoint são: RN02, RN03 e RN04.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — criação de contrato com dados válidos
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "descricao": "Contrato de prestação de serviço", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 201
-- **Resposta Esperada:** Body contém `id`, `fornecedor_id`, `descricao`, `valor` e `excluido = false`
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de criar contrato sem `descricao`
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "valor": 2500, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** `{ "message": "descricao é obrigatório" }`
-- **RN Relacionada:** RN02
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de criar contrato com valor negativo
-- **Pré-condição:** Tabela de contratos disponível
-- **Entrada:** `{ "descricao": "Contrato com valor inválido", "valor": -100, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Mensagem contém `valor` e `maior que zero`
-- **RN Relacionada:** RN03
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de criar contrato para fornecedor inexistente
-- **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `POST /fornecedor/999999/contrato` com `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
-
-## DELETE `/fornecedor/:id/contrato`
-
-&emsp;Este endpoint possui a responsabilidade de realizar uma exclusão lógica de um contrato de um fornecedor, alterando o valor do seu atributo `excluido` para `true` e retornando o código `200 OK` em caso de sucesso. Os testes também cobrem a tentativa de exclusão para um fornecedor inválido, a tentativa de exclusão para um fornecedor já logicamente excluido e contrato inexistente. A regra de negócio seguida por este endpoint é a RN08.
-
-**CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de contrato
-- **Pré-condição:** Contrato cadastrado para o fornecedor informado
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
-- **HTTP Status Esperado:** 200
-- **Resposta Esperada:** Body contém `contrato.excluido = true`; banco mantém o contrato com exclusão lógica
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir contrato com ID de fornecedor inválido
-- **Pré-condição:** N/A
-- **Entrada:** `DELETE /fornecedor/0/contrato`
-- **HTTP Status Esperado:** 400
-- **Resposta Esperada:** Body contém erro de validação indicando ID inválido
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-003**
-- **Cenário:** Regra de negócio violada — tentativa de excluir contrato já excluído logicamente
-- **Pré-condição:** Contrato do fornecedor já está com `excluido = true`
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
-- **HTTP Status Esperado:** 409
-- **Resposta Esperada:** Body contém mensagem indicando que o contrato já foi excluído
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
-
----
-
-**CT-EP-004**
-- **Cenário:** Recurso não encontrado — contrato inexistente para o fornecedor informado
-- **Pré-condição:** Nenhum contrato cadastrado para o fornecedor informado
-- **Entrada:** `DELETE /fornecedor/999999/contrato`
-- **HTTP Status Esperado:** 404
-- **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
-
----
-
-&emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
+ Esta seção apresenta os testes de integração de endpoints efetivamente considerados na validação automatizada da aplicação. Os testes de integração verificam o comportamento das rotas HTTP a partir da interação entre routes, controllers, services, repositories e banco de dados, validando se os fluxos implementados respondem de acordo com os requisitos funcionais e regras de negócio documentados no WAD.
+
+ Para evitar divergência entre documentação e implementação, esta seção não contabiliza como executados os cenários que ainda não possuem código correspondente nos arquivos de teste. A quantidade de testes considerada como evidência deve corresponder ao resultado real do comando `npm test`.
+
+#### Critério de rastreabilidade
+
+ Os testes de integração são relacionados aos casos de teste oficiais da RTM da seção 3.9. Quando um endpoint possui múltiplos cenários, como sucesso, falha de validação, violação de regra de negócio e recurso não encontrado, esses cenários são tratados como variações do mesmo fluxo rastreável, vinculadas ao CT correspondente na RTM.
+
+| CT RTM | Endpoint                                                  | RF relacionado | RN relacionada | Tipo de validação                       |
+| ------ | --------------------------------------------------------- | -------------- | -------------- | --------------------------------------- |
+| CT01   | POST `/auth/login`                                        | RF001          | RN01, RN02     | Autenticação por e-mail e senha         |
+| CT02   | GET `/auth/me` ou rota equivalente de validação de sessão | RF002          | RN03           | Validação de autenticação/autorização   |
+| CT03   | POST `/usuarios`                                          | RF003          | RN04           | Cadastro de usuário interno             |
+| CT04   | PATCH `/usuarios/{id}/aprovacao`                          | RF004          | RN05, RN19     | Aprovação/reprovação de usuário         |
+| CT06   | GET `/dashboard/kpis`                                     | RF021          | RN21           | Consulta de indicadores do dashboard    |
+| CT07   | GET `/aprovacoes`                                         | RF022          | RN17, RN19     | Listagem de aprovações pendentes        |
+| CT09   | POST `/parceiros`                                         | RF007          | RN07, RN08     | Cadastro de parceiro                    |
+| CT10   | GET `/parceiros`                                          | RF009          | RN11, RN15     | Listagem e consulta de parceiros        |
+| CT13   | PUT `/parceiros/{id}`                                     | RF013          | RN08, RN13     | Edição de parceiro                      |
+| CT14   | DELETE `/parceiros/{id}`                                  | RF014          | RN10, RN11     | Exclusão lógica de parceiro             |
+| CT15   | POST `/interacoes`                                        | RF017          | RN12           | Registro de interação                   |
+| CT16   | GET `/interacoes/{entidadeId}/historico`                  | RF018          | RN12           | Histórico de interações                 |
+| CT17   | GET `/auditoria/{entidade}/{id}`                          | RF019          | RN13, RN23     | Consulta de auditoria                   |
+| CT19   | POST `/fornecedores`                                      | RF008          | RN07, RN08     | Cadastro de fornecedor                  |
+| CT20   | GET `/fornecedores`                                       | RF009          | RN15           | Listagem e consulta de fornecedores     |
+| CT22   | PUT `/fornecedores/{id}`                                  | RF013          | RN08, RN13     | Edição de fornecedor                    |
+| CT23   | POST `/interacoes`                                        | RF017          | RN12           | Registro de interação para fornecedores |
+| CT24   | POST `/relatorios/export/excel`                           | RF024          | RN22           | Exportação de relatório em Excel        |
+| CT25   | POST `/parceiros` e POST `/fornecedores`                  | RF015          | RN07           | Validação de unicidade de CPF/CNPJ      |
+| CT26   | POST `/parceiros` e PUT `/fornecedores/{id}`              | RF016          | RN09           | Validação de campos obrigatórios        |
+| CT27   | GET `/logs/autenticacao`                                  | RF020          | RN14           | Registro de acessos                     |
+
+#### Testes executados
+
+ A execução automatizada atual contempla 53 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
+
+| Grupo de endpoint | Escopo validado                                                                                        | Status               |
+| ----------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
+| Autenticação      | Login, validação de credenciais, bloqueio de acessos inválidos e retorno de erro em cenários negativos | Implementado         |
+| Usuários          | Cadastro e validações relacionadas ao fluxo de criação/aprovação de usuários internos                  | Implementado         |
+| Parceiros         | Cadastro, consulta, edição, exclusão lógica e validações de campos/duplicidade                         | Implementado         |
+| Fornecedores      | Cadastro, consulta, edição e validações de campos/duplicidade                                          | Implementado         |
+| Interações        | Registro e consulta de histórico de interações vinculadas a entidades                                  | Implementado         |
+| Dashboard/KPIs    | Consulta de indicadores operacionais do dashboard                                                      | Implementado         |
+| Aprovações        | Listagem e validação de solicitações de aprovação                                                      | Implementado         |
+| Auditoria/logs    | Consulta ou registro de eventos de auditoria e acessos, conforme cobertura existente                   | Implementado parcial |
+| Relatórios        | Exportação ou preparação de dados de relatório, conforme cobertura existente                           | Implementado parcial |
+
+#### Cenários planejados, mas não contabilizados
+
+ Durante a documentação, foram levantados cenários adicionais para ampliar a cobertura dos endpoints, incluindo variações de sucesso, falha de validação, violação de regra de negócio e recurso não encontrado. Entretanto, os cenários que ainda não possuem código correspondente não são tratados como testes executados.
+
+ Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 53 testes no resultado do `npm test`.
+
+| Pendência                                                 | Ação necessária                                                              |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Cenários documentados sem arquivo de teste correspondente | Implementar o teste ou remover da seção de evidências                        |
+| Endpoints descritos sem correspondência direta na RTM     | Atualizar a RTM ou remover o endpoint do escopo validado                     |
+| Diferença entre testes documentados e testes executados   | Manter no WAD apenas a quantidade real retornada pelo `npm test`             |
+| Identificadores paralelos como `CT-EP-001`                | Substituir por CTs oficiais da RTM ou criar tabela explícita de equivalência |
+
+ Dessa forma, esta seção registra a estratégia de integração dos endpoints e os grupos efetivamente validados, sem transformar cenários planejados em evidências de execução. A rastreabilidade final deve ser conferida em conjunto com a RTM da seção 3.9 e com as evidências de execução apresentadas na seção 5.1.4.
 
 
 ### 5.1.4. Evidências de Execução
@@ -4615,7 +3677,7 @@ Ran all test suites.
 
 ---
 
-&emsp;Todos os testes foram executados e todos passaram, indicando uma boa qualidade de código e do funcionamento geral da aplicação.
+&emsp;A execução registrou 13 suítes aprovadas, com 50 testes executados com sucesso, 3 testes ignorados e 53 testes totais. Esses resultados servem como evidência da validação automatizada implementada até o momento, considerando apenas os testes efetivamente presentes no repositório.
 
 ---
 
@@ -4702,201 +3764,46 @@ Ran all test suites.
 
 ---
 
-&emsp;Todas as camadas da aplicação (controller, repository, service e routes) estão bem cobertas, possuindo a maior parte de suas linhas testadas. Algumas no entanto possuem porcentágens muito baixas, impactando a cobertura global de 55,92%. Isso se dá por conta de ser tanto arquivos duplicados quanto pertencentes à camada Migrations, que não é coberta por testes de integração. Fora as desavenças mencionadas, a cobertura real do código é maior do que a registrada, indicando boa construção dos testes. 
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
 
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+
+&emsp;A cobertura global registrada foi de 55,92%, enquanto a camada `services` apresentou cobertura de 76,89%. Esses valores indicam avanço na validação automatizada dos fluxos centrais da aplicação, mas também evidenciam que a cobertura ainda é parcial e que a meta de 80% para a camada Service ainda não foi plenamente atingida.
+&emsp;Alguns arquivos apresentam cobertura baixa ou nula, especialmente arquivos duplicados, rotas pouco exercitadas, migrations e serviços ainda não totalmente cobertos por testes. Por isso, a cobertura atual deve ser interpretada como um diagnóstico do estado real da suíte de testes, e não como comprovação de cobertura plena da aplicação.
 ---
 
 **Tabela de Mapeamento CT -> RN -> RF**
 
-&emsp;A tabela de mapeamento é a síntese principal de rastreabilidade do projeto. Nela, cada caso de teste possui um requisito funcional e uma regra de negócio indicadas, além do seu endpoint correspondente e seu status, assim obtendo rastreabilidade total.
+&emsp;A tabela abaixo apresenta a rastreabilidade entre os grupos de testes executados, os requisitos funcionais, as regras de negócio e os endpoints correspondentes. Para manter coerência com a execução real, são considerados como evidência apenas os testes presentes no repositório e executados pelo comando `npm run test`.
 
-| CT | Descrição | RN | RF | Endpoint | Status |
+| CT RTM | Grupo validado | RN | RF | Endpoint/arquivo relacionado | Status |
 |---|---|---|---|---|---|
-| CT-EP-001 | Criação de usuário com dados válidos e status inicial pendente | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
-| CT-EP-002 | Tentativa de criar usuário sem campo obrigatório `email` | RN04 | RF003 | `POST /usuarios` | Passou |
-| CT-EP-003 | Tentativa de criar usuário com e-mail em formato inválido | RN04 | RF003 | `POST /usuarios` | Passou |
-| CT-EP-004 | Tentativa de criar usuário com e-mail já cadastrado | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
-| CT-EP-001 | Listagem de parceiros com usuário autenticado | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
-| CT-EP-002 | Tentativa de listar parceiros sem token | RN03 | RF007 | `GET /parceiros` | Passou |
-| CT-EP-003 | Usuário autenticado sem permissão tenta listar parceiros | RN03, RN13 | RF007 | `GET /parceiros` | Passou |
-| CT-EP-004 | Consulta de parceiros sem registros disponíveis | RN13 | RF007 | `GET /parceiros` | Passou |
-| CT-EP-001 | Criação de parceiro com dados válidos | RN06, RN07 | RF005 | `POST /parceiros` | Passou |
-| CT-EP-002 | Tentativa de criar parceiro sem campo obrigatório `nome` | RN07 | RF005 | `POST /parceiros` | Passou |
-| CT-EP-003 | Tentativa de criar parceiro com CPF/CNPJ duplicado | RN06 | RF005 | `POST /parceiros` | Passou |
-| CT-EP-004 | Tentativa de criar parceiro com responsável inexistente | RN07 | RF005 | `POST /parceiros` | Passou |
-| CT-EP-001 | Atualização de parceiro cadastrado | RN07, RN10 | RF008 | `PUT /parceiros/:id` | Passou |
-| CT-EP-002 | Tentativa de atualizar parceiro com ID inválido | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
-| CT-EP-003 | Tentativa de atualizar parceiro para CPF/CNPJ duplicado | RN06, RN07 | RF008 | `PUT /parceiros/:id` | Passou |
-| CT-EP-004 | Tentativa de atualizar parceiro inexistente | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
-| CT-EP-001 | Exclusão lógica de parceiro | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-002 | Tentativa de excluir parceiro com ID inválido | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta excluir parceiro | RN08 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-004 | Tentativa de excluir parceiro inexistente | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-001 | Listagem de fornecedores com usuário autenticado | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
-| CT-EP-002 | Tentativa de listar fornecedores sem token | RN03 | RF007 | `GET /fornecedores` | Passou |
-| CT-EP-003 | Usuário autenticado sem permissão tenta listar fornecedores | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
-| CT-EP-004 | Consulta de fornecedores sem registros disponíveis | RN13 | RF007 | `GET /fornecedores` | Passou |
-| CT-EP-001 | Criação de fornecedor com dados válidos | RN06, RN07 | RF006 | `POST /fornecedores` | Passou |
-| CT-EP-002 | Tentativa de criar fornecedor sem `nome` | RN07 | RF006 | `POST /fornecedores` | Passou |
-| CT-EP-003 | Tentativa de criar fornecedor com CNPJ duplicado | RN06 | RF006 | `POST /fornecedores` | Passou |
-| CT-EP-004 | Tentativa de criar fornecedor com responsável inexistente | RN07 | RF006 | `POST /fornecedores` | Passou |
-| CT-EP-001 | Atualização de fornecedor cadastrado | RN07, RN10 | RF008 | `PUT /fornecedores/:id` | Passou |
-| CT-EP-002 | Tentativa de atualizar fornecedor com ID inválido | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
-| CT-EP-003 | Tentativa de atualizar fornecedor para CNPJ duplicado | RN06, RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
-| CT-EP-004 | Tentativa de atualizar fornecedor inexistente | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
-| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-002 | Tentativa de excluir fornecedor com ID inválido | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta excluir fornecedor | RN08 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-004 | Tentativa de excluir fornecedor inexistente | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-001 | Registro de interação vinculada a fornecedor | RN09 | RF010 | `POST /interacoes` | Passou |
-| CT-EP-002 | Tentativa de registrar interação com `entidadeId` inválido | RN09 | RF010 | `POST /interacoes` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta registrar interação | RN03, RN09 | RF010 | `POST /interacoes` | Passou |
-| CT-EP-004 | Tentativa de registrar interação para entidade inexistente | RN09 | RF010 | `POST /interacoes` | Passou |
-| CT-EP-001 | Consulta do histórico de interações em ordem decrescente | RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
-| CT-EP-002 | Tentativa de consultar histórico com `entidadeId` inválido | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta consultar histórico | RN03, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
-| CT-EP-004 | Consulta de histórico para entidade inexistente | RN09, RN10 | RF011 | `GET /interacoes/:entidadeId/historico` | Passou |
-| CT-EP-001 | Consulta de eventos de auditoria gerados por operações críticas | RN10 | RF011 | `GET /auditoria` | Passou |
-| CT-EP-002 | Consulta de auditoria com filtros inválidos | RN10 | RF011 | `GET /auditoria` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta consultar auditoria | RN03, RN10 | RF011 | `GET /auditoria` | Passou |
-| CT-EP-004 | Consulta de auditoria para entidade inexistente | RN10 | RF011 | `GET /auditoria` | Passou |
-| CT-EP-001 | Consulta dos KPIs do dashboard por usuário autorizado | RN13 | RF012 | `GET /dashboard/kpis` | Passou |
-| CT-EP-002 | Consulta de KPIs sem headers obrigatórios de usuário | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
-| CT-EP-003 | Perfil não autorizado tenta acessar dashboard | RN03, RN13 | RF012 | `GET /dashboard/kpis` | Passou |
-| CT-EP-004 | Consulta de dashboard com usuário inexistente nos headers | RN03 | RF012 | `GET /dashboard/kpis` | Passou |
-| CT-EP-001 | Listagem de solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
-| CT-EP-002 | Listagem de aprovações com filtro de status inválido | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta listar aprovações | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
-| CT-EP-004 | Listagem sem solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
-| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-001 | Consulta de relatório agregado das entidades ativas | RN13 | RF014 | `GET /relatorios` | Passou |
-| CT-EP-002 | Consulta de relatórios com filtros inválidos | RN13 | RF014 | `GET /relatorios` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta consultar relatórios | RN03, RN13 | RF014 | `GET /relatorios` | Passou |
-| CT-EP-004 | Consulta de relatório sem dados disponíveis | RN13 | RF014 | `GET /relatorios` | Passou |
-| CT-EP-001 | Exportação de relatório no formato solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
-| CT-EP-002 | Exportação com formato ausente ou inválido | RN13 | RF014 | `POST /relatorios/export` | Passou |
-| CT-EP-003 | Tentativa de exportar tipo de relatório não permitido | RN13 | RF014 | `POST /relatorios/export` | Passou |
-| CT-EP-004 | Exportação sem dados para o tipo solicitado | RN13 | RF014 | `POST /relatorios/export` | Passou |
-| CT-EP-001 | Criação de notificação válida para destinatário | RN14 | RF015 | `POST /notificacoes` | Passou |
-| CT-EP-002 | Tentativa de criar notificação com destinatário inválido | RN14 | RF015 | `POST /notificacoes` | Passou |
-| CT-EP-003 | Tentativa de criar notificação para fluxo já encerrado | RN14 | RF015 | `POST /notificacoes` | Passou |
-| CT-EP-004 | Tentativa de criar notificação para destinatário inexistente | RN14 | RF015 | `POST /notificacoes` | Passou |
-| CT-EP-001 | Login com credenciais válidas | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
-| CT-EP-002 | Tentativa de login com e-mail inválido e senha vazia | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
-| CT-EP-003 | Tentativa de login com senha incorreta | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
-| CT-EP-004 | Tentativa de login com e-mail não cadastrado | RN01, RN02 | RF001 | `POST /auth/login` | Passou |
-| CT-EP-001 | Validação de token JWT válido | RN03 | RF002 | `GET /auth/validate` | Passou |
-| CT-EP-002 | Requisição de validação sem token | RN03 | RF002 | `GET /auth/validate` | Passou |
-| CT-EP-003 | Tentativa de validar token inválido | RN03 | RF002 | `GET /auth/validate` | Passou |
-| CT-EP-004 | Token válido referencia usuário inexistente | RN03 | RF002 | `GET /auth/validate` | Passou |
-| CT-EP-001 | Atualização de produção por usuário autorizado | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
-| CT-EP-002 | Tentativa de atualizar o campo `id` no payload | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
-| CT-EP-003 | Usuário visitante tenta atualizar produção | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
-| CT-EP-004 | Tentativa de atualizar produção inexistente | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
-| CT-EP-001 | Criação de contrato com dados válidos | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN02 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN03 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-001 | Exclusão lógica de contrato | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-002 | Tentativa de excluir contrato com ID de fornecedor inválido | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-003 | Tentativa de excluir contrato já excluído logicamente | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-004 | Tentativa de excluir contrato inexistente para o fornecedor | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT01 | Login e autenticação | RN01, RN02 | RF001 | `POST /auth/login` / `login.integration.spec.ts` | Passou |
+| CT02 | Validação de autenticação/autorização | RN03 | RF002 | `GET /auth/validate` / `auth.validate.spec.ts` | Passou |
+| CT03 | Cadastro de usuário | RN04 | RF003 | `POST /usuarios` / `usuarios.create.spec.ts` | Passou |
+| CT09, CT25, CT26 | Cadastro e validação de parceiros | RN07, RN08 | RF007, RF015, RF016 | `POST /parceiros` / `parceiros.create.spec.ts` | Passou parcial |
+| CT10 | Listagem de parceiros | RN03, RN15 | RF009 | `GET /parceiros` / `parceiros.list.spec.ts` | Passou |
+| CT13, CT14 | Atualização e exclusão lógica de parceiros | RN08, RN10, RN13 | RF013, RF014 | `PUT/DELETE /parceiros/:id` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT19, CT25, CT26 | Cadastro e validação de fornecedores | RN07, RN08 | RF008, RF015, RF016 | `POST /fornecedores` / `fornecedor.integration.spec.ts` | Passou |
+| CT20 | Listagem de fornecedores | RN03, RN15 | RF009 | `GET /fornecedores` / `fornecedores.list.spec.ts` | Passou |
+| CT22 | Atualização de fornecedores | RN08, RN13 | RF013 | `PUT /fornecedores/:id` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT15, CT16 | Interações e histórico | RN12 | RF017, RF018 | `POST /interacoes`, `GET /interacoes/:entidadeId/historico` | Passou |
+| CT17 | Auditoria | RN13, RN23 | RF019 | `GET /auditoria` / `rf008.rf015.endpoints.spec.ts` | Passou |
+| CT06 | Dashboard/KPIs | RN21 | RF021 | `GET /dashboard/kpis` / `dashboard.spec.ts` | Passou |
+| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PATCH /aprovacoes/:id` | Passou |
+| CT08, CT24 | Relatórios/exportação | RN21, RN22 | RF024 | `GET /relatorios`, `POST /relatorios/export` | Passou parcial |
+| Pendente na RTM | Atualização de produção | RN03, RN10 | Não identificado | `PUT /producao/:id` / `atualizaproducao.controller.spec.ts` | Passou, mas requer alinhamento na RTM |
+| Pendente na RTM | Contratos | RN02, RN03, RN04, RN08 | RF026 | `POST/DELETE /fornecedor/:id/contrato` / `contrato.integration.spec.ts` | Passou, mas requer alinhamento na RTM |
+
+&emsp;Os testes documentados como planejamento em outras seções não devem ser contabilizados como evidência até que exista implementação correspondente no repositório. Dessa forma, a evidência desta seção considera o resultado real do comando `npm run test`: 13 suítes aprovadas, 50 testes executados com sucesso, 3 testes ignorados e 53 testes totais.
 
 ---
 
 &emsp;Todos os casos de teste nesta seção mapeados são completamente correspondentes a Matriz de Rastreabilidade presente na seção 3.9 deste documento, cobrindo também as Regras de Negócio definidas na matriz RF -> RN -> Endpoint da seção 3.1.4 deste documento.
-
-### 5.1.2. Testes Unitários de Service (white-box)
-
-&emsp;Os testes unitários da camada Service exercitam os ramos internos de cada serviço com dependências substituídas por dublês (`jest.fn()`), sem acesso a banco de dados, rede ou relógio do sistema. Cada caso de teste (CT) está vinculado a uma Regra de Negócio (RN) priorizada no artefato 1 e segue rigorosamente o padrão AAA (Arrange, Act, Assert).
-
-#### Visão geral dos casos de teste
-
-| CT | Serviço | RN coberta | Arquivo | Descrição |
-|----|---------|------------|---------|-----------|
-| CT-U01 | `AprovacaoService` | RN09 | `aprovacao.unit.spec.ts` | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório |
-| CT-U02 | `AprovacaoService` | RN03 | `aprovacao.unit.spec.ts` | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
-| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.unit.spec.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
-| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
-| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
-| CT-U06 | `LoginService` | RN01 | `login.unit.spec.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
-| CT-U07 | `LoginService` | RN01 | `login.unit.spec.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
-| CT-U08 | `LoginService` | RN02 | `login.unit.spec.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
-
-> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80 % em todos os arquivos de `src/services/`. As evidências completas (output e percentual por arquivo) constam na seção 5.1.4.
-
----
-
-#### Detalhamento dos 5 casos de teste prioritários
-
----
-
-**CT-U01 — `AprovacaoService`: id de solicitação inválido**
-
-- **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas; `id ≤ 0` não representa um registro real.
-- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `AprovacaoRepository` com todos os métodos mockados via `jest.fn()`. Instancia-se `AprovacaoService` injetando o dublê pelo construtor.
-  - *Act:* Invoca-se `service.processar(0, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'APROVADOR' })`.
-  - *Assert:* A Promise rejeita com `{ statusCode: 400, message: 'Id da solicitacao invalido' }`; confirma-se que `repository.withTransaction` **não** foi chamado (`expect(repository.withTransaction).not.toHaveBeenCalled()`).
-- **Determinismo:** Sem I/O, rede ou relógio. O mock é reconfigurado em `beforeEach` via `jest.clearAllMocks()`, eliminando qualquer dependência de ordem de execução.
-- **Caminho de falha testado:** Ramo `if (!Number.isInteger(id) || id <= 0)` em `AprovacaoService.processar` — `id = 0` satisfaz a condição e encerra o fluxo antes de qualquer acesso ao repositório.
-
----
-
-**CT-U02 — `AprovacaoService`: perfil não autorizado**
-
-- **RN coberta:** RN03 — cada ação protegida deve validar o perfil do usuário antes da execução (RBAC obrigatório).
-- **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts` *(já implementado)*.
-- **Padrão AAA:**
-  - *Arrange:* Mesmo dublê de CT-U01, reiniciado pelo `beforeEach`.
-  - *Act:* Invoca-se `service.processar(1, { decisao: 'APROVAR', aprovadorId: 10, perfilUsuario: 'SOLICITANTE' })`.
-  - *Assert:* Rejeição com `{ statusCode: 403, message: 'Usuario nao autorizado a processar aprovacoes' }`; `repository.withTransaction` **não** chamado.
-- **Determinismo:** Idêntico a CT-U01. O mock não acumula estado entre casos.
-- **Caminho de falha testado:** Ramo `if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase()))` — `'SOLICITANTE'` não pertence ao conjunto `{APROVADOR, ADMIN, COORDENADOR}`, lançando antes de abrir transação.
-
----
-
-**CT-U03 — `AtualizaproducaoService`: visitante não autorizado**
-
-- **RN coberta:** RN03 — RBAC obrigatório antes de operações de escrita.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `atualizaproducaoRepository` com `update: jest.fn()` e `findAll: jest.fn()`. Instancia-se `AtualizaproducaoService(repo)`. Define-se `usuarioVisitante = { id: 'u1', nome: 'Visitante', perfil: 'visitante' }`.
-  - *Act:* Invoca-se `service.atualizar(usuarioVisitante, 1, { quantidade: 10 })`.
-  - *Assert:* `await expect(...).rejects.toThrow(AuthorizationError)` com mensagem `'Usuario nao autorizado'`; `repo.update` **não** chamado.
-- **Determinismo:** Sem I/O real. O dublê é isolado e recriado a cada teste.
-- **Caminho de falha testado:** Ramo `if (usuario.perfil === 'visitante')` em `AtualizaproducaoService.atualizar` — perfil visitante dispara `AuthorizationError` antes de qualquer verificação de payload ou chamada ao repositório.
-
----
-
-**CT-U04 — `AtualizaproducaoService`: campo proibido no payload**
-
-- **RN coberta:** RN09 — campos imutáveis (`id`, `created_at`) não podem ser alterados via payload externo.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Mesmo dublê de CT-U03. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
-  - *Act:* Invoca-se `service.atualizar(usuarioAdmin, 1, { id: 99, quantidade: 10 })`.
-  - *Assert:* `rejects.toThrow(ValidationError)` com mensagem contendo `'"id" nao pode ser atualizado'`; `repo.update` **não** chamado.
-- **Determinismo:** Sem I/O. O mock é redefinido entre os testes pelo `beforeEach`.
-- **Caminho de falha testado:** Loop `for (const campo of camposProibidos)` em `AtualizaproducaoService.atualizar` — `'id'` é encontrado no payload e `ValidationError` é lançado antes de chamar o repositório.
-
----
-
-**CT-U05 — `LoginService`: usuário inativo bloqueado**
-
-- **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
-- **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
-- **Padrão AAA:**
-  - *Arrange:* Cria-se um dublê de `UserRepository` com `findByEmail: jest.fn().mockResolvedValue({ id: 1, email: 'a@b.com', senha_hash: '$2b$10$hash', status: 'inativo', nome: 'Ana', perfil: 'editor' })`. Injeta-se o dublê em `LoginService` substituindo `this.repository`.
-  - *Act:* Invoca-se `service.authenticate('a@b.com', 'qualquer_senha')`.
-  - *Assert:* `rejects.toMatchObject({ statusCode: 403, message: 'Usuario sem acesso ativo' })`; `bcrypt.compare` **não** é chamado (o fluxo aborta antes).
-- **Determinismo:** O mock retorna valor fixo; nenhuma chamada real a banco ou bcrypt. A ausência de I/O garante execução idêntica em qualquer ambiente e ordem.
-- **Caminho de falha testado:** Ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate` — `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
-
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
@@ -5029,7 +3936,7 @@ Observou-se que a sustentabilidade da solução não depende inicialmente da ger
 
 ## 6.7 Estratégia de Marketing
 
-### 6.7.1 Produto/Seriço
+### 6.7.1 Produto/Serviço
 
 A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
