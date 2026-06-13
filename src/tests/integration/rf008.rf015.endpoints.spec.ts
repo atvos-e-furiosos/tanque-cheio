@@ -1,12 +1,16 @@
 import request from 'supertest';
 import { pool } from '../../config/connection';
 import { app } from '../../server';
+import { signJwtToken } from '../../helpers/jwt';
 
-const headers = {
-  'x-usuario-id': '1',
-  'x-usuario-nome': 'Usuario Teste',
-  'x-usuario-perfil': 'gerente',
-};
+let validToken: string;
+let authUserId: number;
+
+function authHeaders() {
+  return {
+    Authorization: `Bearer ${validToken}`,
+  };
+}
 
 async function limparDados() {
   await pool.query('TRUNCATE TABLE parceiro RESTART IDENTITY CASCADE');
@@ -14,19 +18,21 @@ async function limparDados() {
   await pool.query('TRUNCATE TABLE interacao RESTART IDENTITY CASCADE');
   await pool.query('TRUNCATE TABLE auditoria RESTART IDENTITY CASCADE');
   await pool.query('TRUNCATE TABLE notificacao RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE TABLE aprovacao RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE TABLE solicitacoes RESTART IDENTITY CASCADE');
 }
 
 async function criarParceiro(overrides: Record<string, unknown> = {}) {
   const response = await request(app)
     .post('/parceiros')
-    .set(headers)
+    .set(authHeaders())
     .send({
       nome: 'Parceiro Teste',
       cpf: '12345678900',
       cnpj: '11111111000111',
       email: 'parceiro@teste.com',
       telefone: '11999990000',
-      responsavel_id: 1,
+      responsavel_id: authUserId,
       status: 'ativo',
       ...overrides,
     });
@@ -38,13 +44,13 @@ async function criarParceiro(overrides: Record<string, unknown> = {}) {
 async function criarFornecedor(overrides: Record<string, unknown> = {}) {
   const response = await request(app)
     .post('/fornecedores')
-    .set(headers)
+    .set(authHeaders())
     .send({
       nome: 'Fornecedor Teste',
       cnpj: '22222222000122',
       email: 'fornecedor@teste.com',
       telefone: '11888880000',
-      responsavel_id: 1,
+      responsavel_id: authUserId,
       status: 'ativo',
       ...overrides,
     });
@@ -54,8 +60,26 @@ async function criarFornecedor(overrides: Record<string, unknown> = {}) {
 }
 
 describe('RF008 a RF015 - endpoints funcionais', () => {
+  beforeAll(async () => {
+    await pool.query("UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo' WHERE email = $1", ['usuario.rf008.rf015@teste.com']);
+
+    const result = await pool.query(
+      `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, nome, email, perfil`,
+      ['Usuario Teste RF008', 'usuario.rf008.rf015@teste.com', 'hash-de-teste', 'gerente', 'ativo'],
+    );
+
+    authUserId = result.rows[0].id;
+    validToken = signJwtToken(result.rows[0]);
+  });
+
   beforeEach(async () => {
     await limparDados();
+  });
+
+  afterAll(async () => {
+    await pool.query("UPDATE usuario SET email = 'deletado_' || id || '_' || email, status = 'inativo' WHERE id = $1", [authUserId]);
   });
 
   describe('RF008 - Atualizar parceiros e fornecedores', () => {
@@ -64,7 +88,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const response = await request(app)
         .put(`/parceiros/${parceiro.id}`)
-        .set(headers)
+        .set(authHeaders())
         .send({
           nome: 'Parceiro Atualizado',
           email: 'parceiro.atualizado@teste.com',
@@ -80,7 +104,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
         deletado: false,
       });
 
-      const listagem = await request(app).get('/parceiros').set(headers);
+      const listagem = await request(app).get('/parceiros').set(authHeaders());
       expect(listagem.status).toBe(200);
       expect(listagem.body.data).toEqual([
         expect.objectContaining({
@@ -95,7 +119,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const response = await request(app)
         .put(`/fornecedores/${fornecedor.id}`)
-        .set(headers)
+        .set(authHeaders())
         .send({
           nome: 'Fornecedor Atualizado',
           email: 'fornecedor.atualizado@teste.com',
@@ -111,7 +135,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
         deletado: false,
       });
 
-      const listagem = await request(app).get('/fornecedores').set(headers);
+      const listagem = await request(app).get('/fornecedores').set(authHeaders());
       expect(listagem.status).toBe(200);
       expect(listagem.body.data).toEqual([
         expect.objectContaining({
@@ -124,7 +148,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('PUT /parceiros/:id rejeita id invalido', async () => {
       const response = await request(app)
         .put('/parceiros/0')
-        .set(headers)
+        .set(authHeaders())
         .send({ nome: 'Parceiro Invalido' });
 
       expect(response.status).toBe(400);
@@ -136,45 +160,45 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
   });
 
   describe('RF009 - Excluir parceiros e fornecedores', () => {
-    it('DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao', async () => {
+    it('PUT /parceiros/:id/inativar faz inativacao logica e remove da listagem padrao', async () => {
       const parceiro = await criarParceiro();
 
       const response = await request(app)
-        .delete(`/parceiros/${parceiro.id}`)
-        .set(headers);
+        .put(`/parceiros/${parceiro.id}/inativar`)
+        .set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body).toMatchObject({
-        mensagem: expect.stringContaining('exclu'),
+        mensagem: expect.stringContaining('inativado'),
         data: {
           id: parceiro.id,
           deletado: true,
-          deletado_por: 1,
+          deletado_por: authUserId,
         },
       });
 
-      const listagem = await request(app).get('/parceiros').set(headers);
+      const listagem = await request(app).get('/parceiros').set(authHeaders());
       expect(listagem.status).toBe(200);
       expect(listagem.body.data).toEqual([]);
     });
 
-    it('DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao', async () => {
+    it('PUT /fornecedores/:id/inativar faz inativacao logica e remove da listagem padrao', async () => {
       const fornecedor = await criarFornecedor();
 
       const response = await request(app)
-        .delete(`/fornecedores/${fornecedor.id}`)
-        .set(headers);
+        .put(`/fornecedores/${fornecedor.id}/inativar`)
+        .set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body).toMatchObject({
         data: {
           id: fornecedor.id,
           deletado: true,
-          deletado_por: 1,
+          deletado_por: authUserId,
         },
       });
 
-      const listagem = await request(app).get('/fornecedores').set(headers);
+      const listagem = await request(app).get('/fornecedores').set(authHeaders());
       expect(listagem.status).toBe(200);
       expect(listagem.body.data).toEqual([]);
     });
@@ -186,7 +210,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const response = await request(app)
         .post('/parceiros')
-        .set(headers)
+        .set(authHeaders())
         .send({
           nome: 'Parceiro Duplicado',
           cpf: '99999999999',
@@ -204,7 +228,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('POST /parceiros rejeita payload sem nome obrigatorio', async () => {
       const response = await request(app)
         .post('/parceiros')
-        .set(headers)
+        .set(authHeaders())
         .send({
           cnpj: '44444444000144',
           email: 'sem.nome@teste.com',
@@ -224,7 +248,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const primeira = await request(app)
         .post('/interacoes')
-        .set(headers)
+        .set(authHeaders())
         .send({
           entidadeTipo: 'fornecedores',
           entidadeId: fornecedor.id,
@@ -235,7 +259,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const segunda = await request(app)
         .post('/interacoes')
-        .set(headers)
+        .set(authHeaders())
         .send({
           entidadeTipo: 'fornecedores',
           entidadeId: fornecedor.id,
@@ -248,7 +272,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       expect(primeira.body.data).toMatchObject({
         entidade_tipo: 'fornecedores',
         entidade_id: fornecedor.id,
-        autor_id: 1,
+        autor_id: authUserId,
         tipo: 'reuniao',
         observacoes: 'Primeira reuniao',
       });
@@ -256,7 +280,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const historico = await request(app)
         .get(`/interacoes/${fornecedor.id}/historico`)
-        .set(headers);
+        .set(authHeaders());
 
       expect(historico.status).toBe(200);
       expect(historico.body.data).toHaveLength(2);
@@ -273,7 +297,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('POST /interacoes rejeita entidadeId invalido', async () => {
       const response = await request(app)
         .post('/interacoes')
-        .set(headers)
+        .set(authHeaders())
         .send({
           entidadeTipo: 'fornecedores',
           entidadeId: 0,
@@ -292,16 +316,16 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       await request(app)
         .put(`/parceiros/${parceiro.id}`)
-        .set(headers)
+        .set(authHeaders())
         .send({ nome: 'Parceiro Auditado' })
         .expect(200);
 
       await request(app)
-        .delete(`/parceiros/${parceiro.id}`)
-        .set(headers)
+        .put(`/parceiros/${parceiro.id}/inativar`)
+        .set(authHeaders())
         .expect(200);
 
-      const response = await request(app).get('/auditoria').set(headers);
+      const response = await request(app).get('/auditoria').set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body.data).toEqual(
@@ -312,10 +336,10 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
             entidade_id: parceiro.id,
           }),
           expect.objectContaining({
-            acao: 'exclusao',
+            acao: 'inativacao',
             entidade: 'parceiro',
             entidade_id: parceiro.id,
-            usuario_id: 1,
+            usuario_id: authUserId,
           }),
         ]),
       );
@@ -326,7 +350,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('GET /dashboard/kpis retorna KPIs calculados para usuario autorizado', async () => {
       const response = await request(app)
         .get('/dashboard/kpis')
-        .set(headers);
+        .set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body).toMatchObject({
@@ -346,7 +370,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
         RETURNING id
       `, ['Alteracao pendente', 'Atualizacao de dados', 'PENDENTE', { campo: 'email' }]);
 
-      const response = await request(app).get('/aprovacoes').set(headers);
+      const response = await request(app).get('/aprovacoes').set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body.data).toEqual([
@@ -363,7 +387,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       await criarParceiro();
       await criarFornecedor();
 
-      const response = await request(app).get('/relatorios').set(headers);
+      const response = await request(app).get('/relatorios').set(authHeaders());
 
       expect(response.status).toBe(200);
       expect(response.body.data).toMatchObject({
@@ -379,7 +403,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
 
       const response = await request(app)
         .post('/relatorios/export')
-        .set(headers)
+        .set(authHeaders())
         .send({
           formato: 'csv',
           tipo: 'fornecedores',
@@ -403,7 +427,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('POST /notificacoes cria notificacao valida para destinatario', async () => {
       const response = await request(app)
         .post('/notificacoes')
-        .set(headers)
+        .set(authHeaders())
         .send({
           destinatarioId: 2,
           aprovacaoId: 1,
@@ -422,7 +446,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
     it('POST /notificacoes rejeita destinatario invalido', async () => {
       const response = await request(app)
         .post('/notificacoes')
-        .set(headers)
+        .set(authHeaders())
         .send({
           destinatarioId: 0,
           mensagem: 'Mensagem invalida',

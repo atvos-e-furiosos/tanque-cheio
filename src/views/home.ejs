@@ -1,17 +1,45 @@
-<%- include('partials/header', { title: 'Início' }) %>
+<%- include('partials/header', { title: 'Inicio', usuario }) %>
 
 <main class="container">
   <section class="page-heading">
-    <p class="eyebrow">Painel do projeto</p>
-    <h1>Gestão de contratos vinculados a fornecedores</h1>
+    <p class="eyebrow">Painel operacional</p>
+    <h1>Ola, <%= usuario.nome %></h1>
     <p>
-      Consulte, cadastre, atualize e exclua logicamente contratos usando o ID do fornecedor.
+      Consulte, cadastre, atualize e inative parceiros, fornecedores e contratos usando as telas conectadas ao backend.
     </p>
   </section>
 
-  <section class="actions-row">
-    <a class="button button-primary" href="/contratos">Acessar contratos</a>
-    <a class="button button-secondary" href="/validacao-webapi">Ver validacao WebAPI</a>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <section class="metrics-grid" aria-label="Resumo de cadastros">
+    <article class="metric-card">
+      <span>Total</span>
+      <strong><%= metrics.total %></strong>
+    </article>
+    <article class="metric-card metric-success">
+      <span>Parceiros</span>
+      <strong><%= metrics.parceiros %></strong>
+    </article>
+    <article class="metric-card">
+      <span>Fornecedores</span>
+      <strong><%= metrics.fornecedores %></strong>
+    </article>
+    <article class="metric-card">
+      <span>Perfil</span>
+      <strong><%= usuario.perfil %></strong>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Fluxos disponiveis</h2>
+    <p class="muted">As acoes abaixo ja passam pelo backend e exibem retorno visual ao usuario.</p>
+    <div class="actions-row">
+      <a class="button button-primary" href="/novo-cadastro">Cadastrar parceiro ou fornecedor</a>
+      <a class="button button-secondary" href="/consulta">Consultar cadastros</a>
+      <a class="button button-secondary" href="/contratos">Gerenciar contratos</a>
+    </div>
   </section>
 </main>
 

@@ -15,7 +15,7 @@ router.get('/fornecedores', FornecedorCrudController.listar);
 router.put('/parceiros/:id', ParceiroController.atualizar);
 router.put('/fornecedores/:id', FornecedorCrudController.atualizar);
 
-router.delete('/parceiros/:id', ParceiroController.excluir);
-router.delete('/fornecedores/:id', FornecedorCrudController.excluir);
+router.put('/parceiros/:id/inativar', ParceiroController.excluir);
+router.put('/fornecedores/:id/inativar', FornecedorCrudController.excluir);
 
 export default router;
