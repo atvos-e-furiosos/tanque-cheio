@@ -3217,6 +3217,17 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
 
+---
+
+#### Nomenclatura e organização dos arquivos de teste
+
+Os arquivos de teste seguem a convenção abaixo, alinhada ao `jest.config.ts` que aceita tanto `*.spec.ts` quanto `*.test.ts`:
+
+- **Testes unitários de Service** — localizados em `src/tests/unit/`, com nome no padrão `<serviço>.service.test.ts`. Exemplo: `aprovacao.service.test.ts`.
+- **Testes de integração de Controller/endpoint** — localizados em `src/tests/integration/`, com nome no padrão `<recurso>.integration.spec.ts` ou `<recurso>.<operação>.spec.ts`. Exemplos: `aprovacao.integration.spec.ts`, `parceiros.list.spec.ts`.
+
+Testes unitários nunca são colocados dentro de `src/tests/integration/`, evitando ambiguidade entre camadas.
+
 ### 5.1.2. Testes Unitários de Service (white-box)
 
  Os testes unitários da camada Service exercitam os ramos internos dos serviços com dependências substituídas por dublês (`jest.fn()`), sem acesso direto a banco de dados, rede ou relógio do sistema. Os testes seguem o padrão AAA (*Arrange, Act, Assert*), garantindo separação clara entre preparação do cenário, execução da ação testada e verificação do resultado esperado.
@@ -3229,8 +3240,8 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 | CT RTM | Serviço            | RN coberta | Arquivo                  | Status       | Descrição                                                                                                               |
 | ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| CT26   | `AprovacaoService` | RN09       | `aprovacao.unit.spec.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
-| CT02   | `AprovacaoService` | RN03       | `aprovacao.unit.spec.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT26   | `AprovacaoService` | RN09       | `aprovacao.service.test.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService` | RN03       | `aprovacao.service.test.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
 
 #### Detalhamento dos testes unitários implementados
 
@@ -3239,7 +3250,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT26 — `AprovacaoService`: id de solicitação inválido**
 
 * **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas.
-* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Arquivo:** `src/tests/unit/aprovacao.service.test.ts`.
 * **Padrão AAA:**
 
   * *Arrange:* cria-se um dublê de `AprovacaoRepository` com métodos mockados por `jest.fn()` e instancia-se `AprovacaoService` com esse repositório.
@@ -3252,7 +3263,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT02 — `AprovacaoService`: perfil não autorizado**
 
 * **RN coberta:** RN03 — ações protegidas devem validar o perfil do usuário antes da execução.
-* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Arquivo:** `src/tests/unit/aprovacao.service.test.ts`.
 * **Padrão AAA:**
 
   * *Arrange:* utiliza-se o dublê de `AprovacaoRepository`, reiniciado antes de cada teste.
@@ -3613,7 +3624,7 @@ npm run test
 
       at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
- PASS  src/tests/integration/aprovacao.unit.spec.ts
+ PASS  src/tests/unit/aprovacao.service.test.ts
   AprovacaoService
     √ retorna 400 quando o id da solicitacao e invalido (1 ms)
     √ retorna 403 quando o usuario nao e aprovador
