@@ -3308,10 +3308,11 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 | CT25   | POST `/parceiros` e POST `/fornecedores`                  | RF015          | RN07           | Validação de unicidade de CPF/CNPJ      |
 | CT26   | POST `/parceiros` e PUT `/fornecedores/{id}`              | RF016          | RN09           | Validação de campos obrigatórios        |
 | CT27   | GET `/logs/autenticacao`                                  | RF020          | RN14           | Registro de acessos                     |
+| CT-404 | PUT `/parceiros/{id}`, PUT `/fornecedores/{id}`, PUT `/aprovacoes/{id}` | RF013, RF022 | RN08 | Recurso não encontrado — retorna 404 |
 
 #### Testes executados
 
- A execução automatizada atual contempla 53 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
+ A execução automatizada atual contempla 56 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
 
 | Grupo de endpoint | Escopo validado                                                                                        | Status               |
 | ----------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
@@ -3329,7 +3330,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
  Durante a documentação, foram levantados cenários adicionais para ampliar a cobertura dos endpoints, incluindo variações de sucesso, falha de validação, violação de regra de negócio e recurso não encontrado. Entretanto, os cenários que ainda não possuem código correspondente não são tratados como testes executados.
 
- Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 53 testes no resultado do `npm test`.
+ Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 56 testes no resultado do `npm test`.
 
 | Pendência                                                 | Ação necessária                                                              |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -3349,7 +3350,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Output do comando `npm run test`**
 
-&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 56 testes. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
 
 ---
 
