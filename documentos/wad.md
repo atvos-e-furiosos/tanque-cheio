@@ -3238,10 +3238,22 @@ Testes unitários nunca são colocados dentro de `src/tests/integration/`, evita
 
  A tabela abaixo apresenta apenas os testes unitários já implementados no repositório e executáveis por meio do comando `npm test`. Testes ainda não codificados não são contabilizados como evidência de validação.
 
-| CT RTM | Serviço            | RN coberta | Arquivo                  | Status       | Descrição                                                                                                               |
-| ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| CT26   | `AprovacaoService` | RN09       | `aprovacao.service.test.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
-| CT02   | `AprovacaoService` | RN03       | `aprovacao.service.test.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT RTM | Serviço                    | RN coberta | Arquivo                              | Status       | Descrição                                                                                                               |
+| ------ | -------------------------- | ---------- | ------------------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| CT26   | `AprovacaoService`         | RN09       | `aprovacao.service.test.ts`          | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService`         | RN03       | `aprovacao.service.test.ts`          | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT03   | `UserService`              | RN04       | `user.service.test.ts`               | Implementado | E-mail já cadastrado lança erro antes de criar usuário                                                                  |
+| CT03   | `UserService`              | RN04       | `user.service.test.ts`               | Implementado | Cadastro com sucesso persiste senha hasheada e status `pendente`                                                        |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Status inválido lança erro antes de atualizar                                                                           |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Usuário não encontrado lança erro ao aprovar/reprovar                                                                   |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Aprovação com `ativo` e reprovação com `reprovado` retornam registro atualizado                                         |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | Descrição vazia lança `ValidationError`                                                                                 |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | Valor zero ou negativo lança `ValidationError`                                                                          |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | `data_fim` anterior a `data_inicio` lança `ValidationError`                                                             |
+| CT-404 | `ContratoService`          | RN08       | `contrato.service.test.ts`           | Implementado | Contrato inexistente lança `NotFoundError` em busca, atualização e exclusão                                             |
+| CT26   | `AtualizaproducaoService`  | RN09       | `atualizaproducao.service.test.ts`   | Implementado | Quantidade ≤ 0 ou status vazio lança erro de validação                                                                  |
+| CT04   | `AtualizaproducaoService`  | RN05       | `atualizaproducao.service.test.ts`   | Implementado | Usuário não autenticado ou com perfil `visitante` lança `AuthorizationError`                                            |
+| CT26   | `AtualizaproducaoService`  | RN09       | `atualizaproducao.service.test.ts`   | Implementado | Campos proibidos (`id`, `created_at`) ou payload vazio lançam `ValidationError`                                         |
 
 #### Detalhamento dos testes unitários implementados
 
@@ -3323,7 +3335,7 @@ Testes unitários nunca são colocados dentro de `src/tests/integration/`, evita
 
 #### Testes executados
 
- A execução automatizada atual contempla 56 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
+ A execução automatizada atual contempla 86 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
 
 | Grupo de endpoint | Escopo validado                                                                                        | Status               |
 | ----------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
@@ -3341,7 +3353,7 @@ Testes unitários nunca são colocados dentro de `src/tests/integration/`, evita
 
  Durante a documentação, foram levantados cenários adicionais para ampliar a cobertura dos endpoints, incluindo variações de sucesso, falha de validação, violação de regra de negócio e recurso não encontrado. Entretanto, os cenários que ainda não possuem código correspondente não são tratados como testes executados.
 
- Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 56 testes no resultado do `npm test`.
+ Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 86 testes no resultado do `npm test`.
 
 | Pendência                                                 | Ação necessária                                                              |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -3361,7 +3373,7 @@ Testes unitários nunca são colocados dentro de `src/tests/integration/`, evita
 
 **Output do comando `npm run test`**
 
-&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 56 testes. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 17 suítes de testes, o que totaliza 86 testes. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
 
 ---
 
