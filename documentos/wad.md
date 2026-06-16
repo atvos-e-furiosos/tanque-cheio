@@ -1319,7 +1319,7 @@
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural
 
-O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura Controller-Service-Repository, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
 
 Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
 
@@ -1334,7 +1334,7 @@ Toda a organização de dados entre as camadas visa curar a dor presente na empr
 **Camada Controller**
 
 A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
-No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
+No nosso projeto, existem doze controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
 
@@ -1364,7 +1364,7 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
 
-Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+Existem nove services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
 
 `AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
 
