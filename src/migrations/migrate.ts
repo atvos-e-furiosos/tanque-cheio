@@ -63,6 +63,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedores (
         id                  SERIAL PRIMARY KEY,
+        nome                VARCHAR(255),
         nome_empresa        VARCHAR(255),
         sigla_empresa       VARCHAR(50),
         cpf                 VARCHAR(14),
@@ -229,7 +230,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor_parceiro (
         id            SERIAL PRIMARY KEY,
-        fornecedor_id INTEGER NOT NULL REFERENCES fornecedor(id),
+        fornecedor_id INTEGER NOT NULL REFERENCES fornecedores(id),
         parceiro_id   INTEGER NOT NULL REFERENCES parceiro(id),
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         UNIQUE (fornecedor_id, parceiro_id)
