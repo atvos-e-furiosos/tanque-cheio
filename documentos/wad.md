@@ -705,16 +705,16 @@
 | RF019 | RN13, RN23       | `/auditoria`; `/historico-alteracoes`                      | GET            | Implementado         | Consulta de auditoria e histórico de alterações.                                                                   |
 | RF020 | RN14             | `/auditoria`; logs internos do backend                     | GET/Interno    | Parcial              | Operações críticas possuem suporte de auditoria; logs específicos de autenticação podem evoluir.                   |
 | RF021 | RN21             | `/dashboard/kpis`; `/dashboard`                            | GET            | Implementado         | Consulta de indicadores e informações consolidadas para dashboard.                                                 |
-| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/alteracoes`; `/aprovacoes/{id}`           | GET/PATCH      | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
-| RF023 | RN18             | `/aprovacoes/pendentes`; `/alteracoes/pendentes`           | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
+| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/aprovacoes/{id}`                          | GET/PUT        | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
+| RF023 | RN18             | `/aprovacoes`                                              | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
 | RF024 | RN21, RN22       | `/relatorios`                                              | GET            | Parcial              | Relatórios filtráveis podem existir, mas exportação PDF/Excel permanece pendente.                                  |
 | RF025 | RN25             | `/notificacoes`                                            | POST/GET       | Parcial              | Notificações ou registros relacionados ao fluxo de aprovação dependem de consolidação funcional.                   |
 | RF026 | —                | `/contratos`                                               | POST           | Implementado         | Cadastro e gerenciamento de contratos.                                                                             |
 | RF027 | —                | `/contratos`; `/contratos/{id}`                            | GET            | Implementado         | Consulta de contratos por entidade, período ou status, conforme filtros disponíveis.                               |
 | RF028 | RN21             | `/dashboard/kpis`; campos de desempenho em `/fornecedores` | GET            | Parcial              | Indicadores/metas aparecem associados ao fornecedor e ao dashboard; cadastro isolado de metas pode evoluir.        |
 | RF029 | RN17             | `/alteracoes`; `/aprovacoes`                               | POST           | Implementado         | Abertura de solicitação/alteração para registros críticos.                                                         |
-| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}/aprovar`; `/aprovacoes/{id}/reprovar`    | PATCH          | Implementado         | Aprovação ou reprovação de solicitações pendentes.                                                                 |
-| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PATCH          | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
+| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}`                                         | PUT            | Implementado         | Aprovação ou reprovação de solicitações pendentes via decisão unificada.                                           |
+| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PUT            | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
 | RF032 | RN19, RN23       | `/aprovacoes`; `/alteracoes`; `/historico-alteracoes`      | GET            | Implementado         | Consulta do histórico de solicitações, decisões e alterações registradas.                                          |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1559,7 +1559,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
 &emsp;Na segunda etapa, o usuário solicita a visualização detalhada de uma solicitação específica. O Service verifica a existência do registro por meio do Repository. Caso a solicitação não exista, o sistema retorna erro (`404 Not Found`). Caso exista, os dados da solicitação são retornados para análise do usuário.
 
-&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente.
+&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação via `PUT /aprovacoes/:id`, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente. **Nota:** o diagrama de imagem pode exibir o método `PATCH`; o método implementado na rota real é `PUT /aprovacoes/:id`.
 
 &emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é uma regra prevista para esse fluxo, mas deve ser tratada como ponto de consolidação técnica enquanto o RBAC não estiver plenamente aplicado em todas as rotas.
 
@@ -3553,7 +3553,7 @@ npm run test
       at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
  PASS  src/tests/integration/aprovacao.integration.spec.ts
-  PATCH /aprovacoes/:id
+  PUT /aprovacoes/:id
     √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
     √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
     √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
@@ -3782,7 +3782,7 @@ Ran all test suites.
 | CT15, CT16 | Interações e histórico | RN12 | RF017, RF018 | `POST /interacoes`, `GET /interacoes/:entidadeId/historico` | Passou |
 | CT17 | Auditoria | RN13, RN23 | RF019 | `GET /auditoria` / `rf008.rf015.endpoints.spec.ts` | Passou |
 | CT06 | Dashboard/KPIs | RN21 | RF021 | `GET /dashboard/kpis` / `dashboard.spec.ts` | Passou |
-| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PATCH /aprovacoes/:id` | Passou |
+| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PUT /aprovacoes/:id` | Passou |
 | CT08, CT24 | Relatórios/exportação | RN21, RN22 | RF024 | `GET /relatorios`, `POST /relatorios/export` | Passou parcial |
 | Pendente na RTM | Atualização de produção | RN03, RN10 | Não identificado | `PUT /producao/:id` / `atualizaproducao.controller.spec.ts` | Passou, mas requer alinhamento na RTM |
 | Pendente na RTM | Contratos | RN02, RN03, RN04, RN08 | RF026 | `POST/DELETE /fornecedor/:id/contrato` / `contrato.integration.spec.ts` | Passou, mas requer alinhamento na RTM |
@@ -4485,7 +4485,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 | RF010 | RN09             | `/interacoes`                                       | POST       |
 | RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
 | RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
-| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
+| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PUT   |
 | RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
 | RF015 | RN14             | `/notificacoes`                                     | POST       |
 
