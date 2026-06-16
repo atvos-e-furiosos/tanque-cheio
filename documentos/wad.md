@@ -2467,11 +2467,11 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ### Descrição da estrutura
 
-&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
+&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **USUARIO**, **PARCEIROS**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **ALTERACAO**, **APROVACAO**, **CONTRATOS** e **SESSAO**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações de alteração, aprovações, contratos e controle de sessão. As entidades **PERFIS_DE_ACESSO** e **METAS** fazem parte da modelagem conceitual (MER), mas não foram implementadas como tabelas independentes: perfil é uma coluna VARCHAR na tabela `usuario`, e metas são colunas em `fornecedores`.
 
-&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
+&emsp;A entidade **USUARIO** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id`, `nome`, `email`, `senha`, `perfil` (VARCHAR), `status` e `data_criacao`. O perfil é armazenado diretamente como coluna na tabela, sem FK para tabela separada de perfis no estado atual da implementação.
 
-&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
+&emsp;**Nota sobre PERFIS_DE_ACESSO:** a tabela de perfis não foi implementada no banco. O campo `perfil` é uma coluna VARCHAR na tabela `usuario`. A estrutura de RBAC completa por tabela de perfis permanece como evolução técnica planejada.
 
 &emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
 
@@ -2481,13 +2481,15 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 &emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
 
-&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
+&emsp;A entidade **ALTERACAO** (nome físico da tabela: `alteracao`) representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação. No modelo conceitual (MER/DER) essa entidade pode aparecer como **SOLICITACOES**; no modelo físico e no código, corresponde à tabela `alteracao`.
 
-&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
+&emsp;A entidade **APROVACAO** (nome físico: `aprovacao`) complementa o fluxo de alterações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma alteração por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
 
 &emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
 
-&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
+&emsp;**Nota sobre METAS:** a tabela independente de metas não foi implementada no banco. Os indicadores de desempenho associados a fornecedores (meta acordada, volume entregue, percentual de cumprimento) foram incorporados como colunas na própria tabela `fornecedores`. A entidade METAS permanece no modelo conceitual como evolução planejada.
+
+&emsp;A entidade **SESSAO** (nome físico: `sessao`) registra sessões ativas de usuários autenticados. Ela armazena o token de sessão, o identificador do usuário, data de criação e data de expiração. Essa tabela existe na migration e apoia o controle de sessão por cookie utilizado no fluxo web.
 
 ### Relacionamentos representados no DER
 
@@ -2495,24 +2497,23 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 | Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
 | :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
-| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
-| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
-| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
-| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
+| **USUARIO — PARCEIROS**             | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
+| **USUARIO — FORNECEDORES**          | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
+| **USUARIO — INTERACOES**            | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
 | **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
 | **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
-| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
-| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
-| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
-| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
-| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
+| **USUARIO — HISTORICO_ALTERACOES**  | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
+| **USUARIO — ALTERACAO**             | 1:N           | Um usuário pode abrir várias solicitações de alteração; cada alteração possui um solicitante.                 |
+| **ALTERACAO — APROVACAO**           | 1:N           | Uma alteração pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação.   |
+| **USUARIO — APROVACAO**             | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
 | **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
+| **USUARIO — SESSAO**                | 1:N           | Um usuário pode possuir múltiplas sessões registradas; cada sessão pertence a um usuário autenticado.         |
 
 ### Decisões de modelagem refletidas no DER
 
 &emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
 
-&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+&emsp;A segunda decisão é a representação do perfil do usuário como coluna VARCHAR na tabela `usuario`, em vez de tabela separada. Essa abordagem simplifica o modelo físico atual e mantém os papéis do sistema acessíveis sem JOIN adicional. A evolução para uma tabela independente de perfis (RBAC completo) permanece planejada como melhoria futura.
 
 &emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
 
@@ -2520,17 +2521,17 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 &emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
 
-&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
+&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias — **ALTERACAO** e **APROVACAO** (nomes físicos das tabelas). Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre `alteracao` e `aprovacao` permite preservar o histórico das decisões vinculadas a cada solicitação.
 
-&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+&emsp;A sétima decisão é a incorporação dos indicadores de metas como colunas da tabela `fornecedores`, em vez de tabela separada. Essa escolha simplifica o modelo físico atual. A extração de metas para uma tabela independente permanece como evolução planejada para suportar múltiplas metas por fornecedor ao longo do tempo.
 
 ### Confronto entre modelagem e implementação
 
 &emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
 
-&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+&emsp;O DER alinha os nomes das entidades ao estado físico implementado: mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **ALTERACAO** e **APROVACAO** (tabelas físicas `alteracao` e `aprovacao`). As entidades conceituais **PERFIS_DE_ACESSO** e **METAS** não possuem tabelas correspondentes no banco atual e são documentadas como evolução planejada.
 
-&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
+&emsp;A tabela **SESSAO** (`sessao`) é incluída no DER por existir na migration e sustentar o fluxo de autenticação por cookie. A modelagem distingue claramente o que está implementado do que permanece como evolução técnica, preservando coerência com o estado atual da WebAPI e das migrations.
 
 ### Conclusão
 
