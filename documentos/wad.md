@@ -3231,9 +3231,6 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 | ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | CT26   | `AprovacaoService` | RN09       | `aprovacao.unit.spec.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
 | CT02   | `AprovacaoService` | RN03       | `aprovacao.unit.spec.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
-| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório                                   |
-| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | Usuário com `status !== 'ativo'` lança `ServiceError` 403                                                               |
-| CT01   | `LoginService`     | RN02       | `login.unit.spec.ts`     | Implementado | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401                                                  |
 
 #### Detalhamento dos testes unitários implementados
 
@@ -3263,51 +3260,15 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
   * *Assert:* verifica-se a rejeição com erro de status 403 e confirma-se que `repository.withTransaction` não foi chamado.
 * **Caminho de falha testado:** validação de perfil fora do conjunto autorizado `{APROVADOR, ADMIN, COORDENADOR}`.
 
----
-
-**CT01 — `LoginService`: e-mail inválido**
-
-* **RN coberta:** RN01 — o login deve validar o formato das credenciais antes de consultar dados persistidos.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn()`.
-  * *Act:* executa-se `service.authenticate('email-invalido', 'senha123')`.
-  * *Assert:* verifica-se erro de validação e confirma-se que o repositório não foi consultado.
-* **Caminho de falha testado:** validação inicial de formato de e-mail.
-
----
-
-**CT01 — `LoginService`: usuário inativo bloqueado**
-
-* **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* o dublê de `UserRepository` retorna usuário com `status: 'inativo'`.
-  * *Act:* executa-se `service.authenticate('a@b.com', 'qualquer_senha')`.
-  * *Assert:* verifica-se erro de status 403 e confirma-se que a comparação de senha não é executada.
-* **Caminho de falha testado:** bloqueio de usuário cujo status não é `ativo`.
-
----
-
-**CT01 — `LoginService`: senha incorreta**
-
-* **RN coberta:** RN02 — o sistema deve validar corretamente as credenciais antes de iniciar a sessão.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* o dublê de `UserRepository` retorna usuário ativo e o `bcrypt.compare` é mockado para retornar `false`.
-  * *Act:* executa-se `service.authenticate('a@b.com', 'senha_incorreta')`.
-  * *Assert:* verifica-se erro de autenticação e ausência de token ou sessão válida.
-* **Caminho de falha testado:** senha informada não corresponde ao hash persistido.
-
 #### Testes unitários planejados
 
  Os testes abaixo foram identificados como relevantes para ampliar a cobertura da camada Service, mas ainda não possuem implementação no repositório. Por esse motivo, não são contabilizados como testes executados nem como evidência de cobertura.
 
 | Serviço                   | RN coberta | Arquivo planejado               | Status   | Descrição                                                                                   |
 | ------------------------- | ---------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `LoginService`            | RN01       | `login.unit.spec.ts`            | Pendente | E-mail com formato inválido deve lançar `ServiceError` 400 antes de consultar o repositório |
+| `LoginService`            | RN01       | `login.unit.spec.ts`            | Pendente | Usuário com `status !== 'ativo'` deve lançar `ServiceError` 403                             |
+| `LoginService`            | RN02       | `login.unit.spec.ts`            | Pendente | Hash bcrypt não corresponde à senha informada deve lançar `ServiceError` 401                |
 | `AtualizaproducaoService` | RN03       | `atualizaproducao.unit.spec.ts` | Pendente | Perfil `visitante` na atualização deve lançar `AuthorizationError` sem chamar o repositório |
 | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Campo proibido (`id`) no payload deve lançar `ValidationError` sem chamar o repositório     |
 | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Payload vazio (`{}`) deve lançar `ValidationError` sem chamar o repositório                 |
