@@ -151,6 +151,17 @@ describe('PUT /aprovacoes/:id', () => {
     expect(response.body).toEqual({ error: 'Justificativa e obrigatoria para rejeicao' });
   });
 
+  it('Recurso nao encontrado: retorna 404 ao processar solicitacao inexistente (CT-404)', async () => {
+    const response = await request(app)
+      .put('/aprovacoes/999999')
+      .set('x-usuario-id', '10')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
+      .send({ decisao: 'APROVAR' });
+
+    expect(response.status).toBe(404);
+  });
+
   it('Verificacao de Persistencia: confirma no banco que o status foi alterado para APROVADA', async () => {
     await request(app)
       .put(`/aprovacoes/${solicitacaoPendenteId}`)

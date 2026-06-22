@@ -8,7 +8,7 @@ export interface FornecedorDashboardRaw {
   id: number;
   nome: string;
   categoria: string;
-  valor_contrato: string;
+  valor_contrato: number | string;
   ativo: boolean;
   excluido: boolean;
 }

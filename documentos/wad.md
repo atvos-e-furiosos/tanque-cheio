@@ -705,16 +705,16 @@
 | RF019 | RN13, RN23       | `/auditoria`; `/historico-alteracoes`                      | GET            | Implementado         | Consulta de auditoria e histórico de alterações.                                                                   |
 | RF020 | RN14             | `/auditoria`; logs internos do backend                     | GET/Interno    | Parcial              | Operações críticas possuem suporte de auditoria; logs específicos de autenticação podem evoluir.                   |
 | RF021 | RN21             | `/dashboard/kpis`; `/dashboard`                            | GET            | Implementado         | Consulta de indicadores e informações consolidadas para dashboard.                                                 |
-| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/alteracoes`; `/aprovacoes/{id}`           | GET/PATCH      | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
-| RF023 | RN18             | `/aprovacoes/pendentes`; `/alteracoes/pendentes`           | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
+| RF022 | RN17, RN19, RN20 | `/aprovacoes`; `/aprovacoes/{id}`                          | GET/PUT        | Implementado         | Fluxo de aprovação/reprovação de alterações críticas.                                                              |
+| RF023 | RN18             | `/aprovacoes`                                              | GET            | Implementado/Parcial | Consulta de pendências existe, mas restrição por perfil depende do RBAC completo.                                  |
 | RF024 | RN21, RN22       | `/relatorios`                                              | GET            | Parcial              | Relatórios filtráveis podem existir, mas exportação PDF/Excel permanece pendente.                                  |
 | RF025 | RN25             | `/notificacoes`                                            | POST/GET       | Parcial              | Notificações ou registros relacionados ao fluxo de aprovação dependem de consolidação funcional.                   |
 | RF026 | —                | `/contratos`                                               | POST           | Implementado         | Cadastro e gerenciamento de contratos.                                                                             |
 | RF027 | —                | `/contratos`; `/contratos/{id}`                            | GET            | Implementado         | Consulta de contratos por entidade, período ou status, conforme filtros disponíveis.                               |
 | RF028 | RN21             | `/dashboard/kpis`; campos de desempenho em `/fornecedores` | GET            | Parcial              | Indicadores/metas aparecem associados ao fornecedor e ao dashboard; cadastro isolado de metas pode evoluir.        |
 | RF029 | RN17             | `/alteracoes`; `/aprovacoes`                               | POST           | Implementado         | Abertura de solicitação/alteração para registros críticos.                                                         |
-| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}/aprovar`; `/aprovacoes/{id}/reprovar`    | PATCH          | Implementado         | Aprovação ou reprovação de solicitações pendentes.                                                                 |
-| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PATCH          | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
+| RF030 | RN17, RN19, RN20 | `/aprovacoes/{id}`                                         | PUT            | Implementado         | Aprovação ou reprovação de solicitações pendentes via decisão unificada.                                           |
+| RF031 | RN19, RN20       | `/aprovacoes/{id}`                                         | PUT            | Implementado         | Registro de justificativa associada à decisão de aprovação ou reprovação.                                          |
 | RF032 | RN19, RN23       | `/aprovacoes`; `/alteracoes`; `/historico-alteracoes`      | GET            | Implementado         | Consulta do histórico de solicitações, decisões e alterações registradas.                                          |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1319,7 +1319,7 @@
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural
 
-O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura Controller-Service-Repository, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
 
 Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
 
@@ -1334,7 +1334,7 @@ Toda a organização de dados entre as camadas visa curar a dor presente na empr
 **Camada Controller**
 
 A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
-No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
+No nosso projeto, existem doze controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
 
@@ -1364,7 +1364,7 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
 
-Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+Existem nove services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
 
 `AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
 
@@ -1559,7 +1559,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
 &emsp;Na segunda etapa, o usuário solicita a visualização detalhada de uma solicitação específica. O Service verifica a existência do registro por meio do Repository. Caso a solicitação não exista, o sistema retorna erro (`404 Not Found`). Caso exista, os dados da solicitação são retornados para análise do usuário.
 
-&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente.
+&emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação via `PUT /aprovacoes/:id`, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente. **Nota:** o diagrama de imagem pode exibir o método `PATCH`; o método implementado na rota real é `PUT /aprovacoes/:id`.
 
 &emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é uma regra prevista para esse fluxo, mas deve ser tratada como ponto de consolidação técnica enquanto o RBAC não estiver plenamente aplicado em todas as rotas.
 
@@ -2467,11 +2467,11 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ### Descrição da estrutura
 
-&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
+&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **USUARIO**, **PARCEIROS**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **ALTERACAO**, **APROVACAO**, **CONTRATOS** e **SESSAO**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações de alteração, aprovações, contratos e controle de sessão. As entidades **PERFIS_DE_ACESSO** e **METAS** fazem parte da modelagem conceitual (MER), mas não foram implementadas como tabelas independentes: perfil é uma coluna VARCHAR na tabela `usuario`, e metas são colunas em `fornecedores`.
 
-&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
+&emsp;A entidade **USUARIO** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id`, `nome`, `email`, `senha`, `perfil` (VARCHAR), `status` e `data_criacao`. O perfil é armazenado diretamente como coluna na tabela, sem FK para tabela separada de perfis no estado atual da implementação.
 
-&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
+&emsp;**Nota sobre PERFIS_DE_ACESSO:** a tabela de perfis não foi implementada no banco. O campo `perfil` é uma coluna VARCHAR na tabela `usuario`. A estrutura de RBAC completa por tabela de perfis permanece como evolução técnica planejada.
 
 &emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
 
@@ -2481,13 +2481,15 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 &emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
 
-&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
+&emsp;A entidade **ALTERACAO** (nome físico da tabela: `alteracao`) representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação. No modelo conceitual (MER/DER) essa entidade pode aparecer como **SOLICITACOES**; no modelo físico e no código, corresponde à tabela `alteracao`.
 
-&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
+&emsp;A entidade **APROVACAO** (nome físico: `aprovacao`) complementa o fluxo de alterações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma alteração por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
 
 &emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
 
-&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
+&emsp;**Nota sobre METAS:** a tabela independente de metas não foi implementada no banco. Os indicadores de desempenho associados a fornecedores (meta acordada, volume entregue, percentual de cumprimento) foram incorporados como colunas na própria tabela `fornecedores`. A entidade METAS permanece no modelo conceitual como evolução planejada.
+
+&emsp;A entidade **SESSAO** (nome físico: `sessao`) registra sessões ativas de usuários autenticados. Ela armazena o token de sessão, o identificador do usuário, data de criação e data de expiração. Essa tabela existe na migration e apoia o controle de sessão por cookie utilizado no fluxo web.
 
 ### Relacionamentos representados no DER
 
@@ -2495,24 +2497,23 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 | Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
 | :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
-| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
-| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
-| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
-| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
+| **USUARIO — PARCEIROS**             | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
+| **USUARIO — FORNECEDORES**          | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
+| **USUARIO — INTERACOES**            | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
 | **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
 | **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
-| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
-| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
-| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
-| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
-| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
+| **USUARIO — HISTORICO_ALTERACOES**  | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
+| **USUARIO — ALTERACAO**             | 1:N           | Um usuário pode abrir várias solicitações de alteração; cada alteração possui um solicitante.                 |
+| **ALTERACAO — APROVACAO**           | 1:N           | Uma alteração pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação.   |
+| **USUARIO — APROVACAO**             | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
 | **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
+| **USUARIO — SESSAO**                | 1:N           | Um usuário pode possuir múltiplas sessões registradas; cada sessão pertence a um usuário autenticado.         |
 
 ### Decisões de modelagem refletidas no DER
 
 &emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
 
-&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+&emsp;A segunda decisão é a representação do perfil do usuário como coluna VARCHAR na tabela `usuario`, em vez de tabela separada. Essa abordagem simplifica o modelo físico atual e mantém os papéis do sistema acessíveis sem JOIN adicional. A evolução para uma tabela independente de perfis (RBAC completo) permanece planejada como melhoria futura.
 
 &emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
 
@@ -2520,17 +2521,17 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 &emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
 
-&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
+&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias — **ALTERACAO** e **APROVACAO** (nomes físicos das tabelas). Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre `alteracao` e `aprovacao` permite preservar o histórico das decisões vinculadas a cada solicitação.
 
-&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+&emsp;A sétima decisão é a incorporação dos indicadores de metas como colunas da tabela `fornecedores`, em vez de tabela separada. Essa escolha simplifica o modelo físico atual. A extração de metas para uma tabela independente permanece como evolução planejada para suportar múltiplas metas por fornecedor ao longo do tempo.
 
 ### Confronto entre modelagem e implementação
 
 &emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
 
-&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+&emsp;O DER alinha os nomes das entidades ao estado físico implementado: mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **ALTERACAO** e **APROVACAO** (tabelas físicas `alteracao` e `aprovacao`). As entidades conceituais **PERFIS_DE_ACESSO** e **METAS** não possuem tabelas correspondentes no banco atual e são documentadas como evolução planejada.
 
-&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
+&emsp;A tabela **SESSAO** (`sessao`) é incluída no DER por existir na migration e sustentar o fluxo de autenticação por cookie. A modelagem distingue claramente o que está implementado do que permanece como evolução técnica, preservando coerência com o estado atual da WebAPI e das migrations.
 
 ### Conclusão
 
@@ -2888,11 +2889,11 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 | Método |     Endpoint     |               Headers               |        Body        |                           Resposta esperada                           |                                    Status codes                                    |                                                         Regras de negócio                                                        |    Status    |
 | :----: | :--------------: | :---------------------------------: | :----------------: | :-------------------------------------------------------------------: | :--------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------: | :----------: |
-| `POST` |   `/auth/login`  |   `Content-Type: application/json`  | `email`<br>`senha` | Retorna token de autenticação e dados básicos do usuário autenticado. | `200` OK<br>`400` Bad Request<br>`401` Unauthorized<br>`500` Internal Server Error |        `RN01`: apenas usuários ativos e aprovados podem autenticar.<br>`RN02`: senha deve corresponder ao hash persistido.       | Implementado |
+| `POST` |   `/auth/login`  |   `Content-Type: application/json`  | `email`<br>`senha` | Processa login via formulário web e redireciona para `/inicio` em caso de sucesso. | `302` Redirect<br>`400` Bad Request<br>`401` Unauthorized<br>`500` Internal Server Error |        `RN01`: apenas usuários ativos e aprovados podem autenticar.<br>`RN02`: senha deve corresponder ao hash persistido.       | Implementado |
 |  `GET` | `/auth/validate` | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |    Valida o token informado e retorna confirmação de autenticação.    |                           `200` OK<br>`401` Unauthorized                           | `RN06`: usuário autenticado deve possuir token válido.<br>`RN24`: tokens inválidos não devem acessar funcionalidades protegidas. | Implementado |
-| `POST` |  `/auth/logout`  | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |                Encerra formalmente a sessão do usuário.               |                           `200` OK<br>`401` Unauthorized                           |                             `RN06`: sessão válida deve ser encerrada quando solicitado pelo usuário.                             |   Pendente   |
+| `POST` |    `/logout`     | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |                Encerra formalmente a sessão do usuário.               |                           `200` OK<br>`401` Unauthorized                           |                             `RN06`: sessão válida deve ser encerrada quando solicitado pelo usuário.                             | Implementado |
 
-&emsp;O fluxo de autenticação utiliza e-mail e senha para validação de credenciais. A senha não é armazenada em texto plano, sendo comparada com o hash persistido no banco. A rota `/auth/validate` representa o fluxo de validação do usuário autenticado e deve ser utilizada como referência para verificação de token. O encerramento formal de sessão por `/auth/logout` permanece documentado como evolução técnica, considerando que o MVP utiliza autenticação baseada em token.
+&emsp;O fluxo de autenticação utiliza e-mail e senha para validação de credenciais via formulário web (`POST /auth/login`), respondendo com redirect após sucesso. A senha não é armazenada em texto plano, sendo comparada com o hash persistido no banco. A rota `/auth/validate` valida o token JWT e deve ser utilizada como referência para verificação em requisições de API. O encerramento de sessão ocorre via `POST /logout`.
 
 ### 3.7.2. Gestão de Usuários
 
@@ -2907,11 +2908,10 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 |      Método      |     Endpoint     |                   Headers                  |                                                                 Body                                                                 |                           Resposta esperada                           |                                            Status codes                                           |                                                                                       Regras de negócio                                                                                       |    Status    |
 | :--------------: | :--------------: | :----------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------: |
-|      `POST`      |   `/parceiros`   |      `Content-Type: application/json`      | `nome`<br>`cpf`<br>`cnpj`<br>`telefone`<br>`email`<br>`cidade`<br>`estado`<br>`unidade`<br>`fazenda`<br>`status`<br>`responsavel_id` | Registra parceiro agrícola e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: parceiro deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
-|       `GET`      |   `/parceiros`   |    Parâmetros opcionais de busca/filtro    |                                                            Não aplicável.                                                            |          Lista parceiros válidos e não excluídos logicamente.         |                              `200` OK<br>`500` Internal Server Error                              |                            `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                            | Implementado |
-|       `GET`      | `/parceiros/:id` |              Não obrigatório.              |                                                            Não aplicável.                                                            |            Retorna dados detalhados do parceiro informado.            |                     `200` OK<br>`404` Not Found<br>`500` Internal Server Error                    |                                                              `RN15`: consulta deve considerar apenas registros válidos e ativos.                                                              | Implementado |
-| `PUT` ou `PATCH` | `/parceiros/:id` |      `Content-Type: application/json`      |                                                      Campos cadastrais editáveis                                                     |                 Atualiza dados do parceiro informado.                 | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                  `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                 | Implementado |
-|     `DELETE`     | `/parceiros/:id` | Identificação do usuário, quando aplicável |                                                            Não aplicável.                                                            |              Marca o parceiro como excluído logicamente.              |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                             `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                            | Implementado |
+|   `POST`  |         `/parceiros`          |      `Content-Type: application/json`      | `nome`<br>`cpf`<br>`cnpj`<br>`telefone`<br>`email`<br>`cidade`<br>`estado`<br>`unidade`<br>`fazenda`<br>`status`<br>`responsavel_id` | Registra parceiro agrícola e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: parceiro deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
+|   `GET`   |         `/parceiros`          |    Parâmetros opcionais de busca/filtro    |                                                            Não aplicável.                                                            |          Lista parceiros válidos e não excluídos logicamente.         |                              `200` OK<br>`500` Internal Server Error                              |                            `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                            | Implementado |
+|   `PUT`   |       `/parceiros/:id`        |      `Content-Type: application/json`      |                                                      Campos cadastrais editáveis                                                     |                 Atualiza dados do parceiro informado.                 | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                  `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                 | Implementado |
+|   `PUT`   |   `/parceiros/:id/inativar`   | Identificação do usuário, quando aplicável |                                                            Não aplicável.                                                            |              Marca o parceiro como excluído logicamente.              |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                             `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                            | Implementado |
 
 &emsp;Os endpoints de parceiros concentram operações de cadastro, consulta, atualização e exclusão lógica. A exclusão lógica preserva os dados históricos do registro e mantém coerência com os mecanismos de auditoria e rastreabilidade adotados no sistema.
 
@@ -2919,11 +2919,10 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 |      Método      |       Endpoint      |                   Headers                  |                                                                                             Body                                                                                            |                        Resposta esperada                       |                                            Status codes                                           |                                                                                        Regras de negócio                                                                                        |    Status    |
 | :--------------: | :-----------------: | :----------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------: |
-|      `POST`      |   `/fornecedores`   |      `Content-Type: application/json`      | `nome`<br>`nome_empresa`<br>`cpf`<br>`cnpj`<br>`email`<br>`telefone`<br>`cidade`<br>`estado`<br>`unidade`<br>`modalidade_contrato`<br>`volume_fornecimento`<br>`status`<br>`responsavel_id` | Registra fornecedor e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: fornecedor deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
-|       `GET`      |   `/fornecedores`   |    Parâmetros opcionais de busca/filtro    |                                                                                        Não aplicável.                                                                                       |     Lista fornecedores válidos e não excluídos logicamente.    |                              `200` OK<br>`500` Internal Server Error                              |                             `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                             | Implementado |
-|       `GET`      | `/fornecedores/:id` |              Não obrigatório.              |                                                                                        Não aplicável.                                                                                       |        Retorna dados detalhados do fornecedor informado.       |                     `200` OK<br>`404` Not Found<br>`500` Internal Server Error                    |                                                               `RN15`: consulta deve considerar apenas registros válidos e ativos.                                                               | Implementado |
-| `PUT` ou `PATCH` | `/fornecedores/:id` |      `Content-Type: application/json`      |                                                                                 Campos cadastrais editáveis                                                                                 |             Atualiza dados do fornecedor informado.            | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                   `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                  | Implementado |
-|     `DELETE`     | `/fornecedores/:id` | Identificação do usuário, quando aplicável |                                                                                        Não aplicável.                                                                                       |          Marca o fornecedor como excluído logicamente.         |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                              `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                             | Implementado |
+|   `POST`  |           `/fornecedores`            |      `Content-Type: application/json`      | `nome`<br>`nome_empresa`<br>`cpf`<br>`cnpj`<br>`email`<br>`telefone`<br>`cidade`<br>`estado`<br>`unidade`<br>`modalidade_contrato`<br>`volume_fornecimento`<br>`status`<br>`responsavel_id` | Registra fornecedor e retorna os dados principais do cadastro. |        `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error        | `RN07`: CPF/CNPJ deve ser único entre registros ativos.<br>`RN08`: fornecedor deve possuir responsável associado quando exigido pelo fluxo.<br>`RN09`: campos obrigatórios devem ser validados. | Implementado |
+|   `GET`   |           `/fornecedores`            |    Parâmetros opcionais de busca/filtro    |                                                                                        Não aplicável.                                                                                       |     Lista fornecedores válidos e não excluídos logicamente.    |                              `200` OK<br>`500` Internal Server Error                              |                             `RN11`: registros excluídos logicamente não devem aparecer nas consultas padrão.<br>`RN15`: filtros devem considerar registros válidos.                             | Implementado |
+|   `PUT`   |         `/fornecedores/:id`          |      `Content-Type: application/json`      |                                                                                 Campos cadastrais editáveis                                                                                 |             Atualiza dados do fornecedor informado.            | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error |                                   `RN09`: campos obrigatórios devem permanecer consistentes.<br>`RN13`: alterações relevantes podem gerar histórico/auditoria.                                  | Implementado |
+|   `PUT`   |     `/fornecedores/:id/inativar`     | Identificação do usuário, quando aplicável |                                                                                        Não aplicável.                                                                                       |          Marca o fornecedor como excluído logicamente.         |          `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error          |                                              `RN10`: exclusão deve ser lógica.<br>`RN11`: registro excluído não deve aparecer nas consultas padrão.                                             | Implementado |
 
 &emsp;Os endpoints de fornecedores seguem o mesmo padrão arquitetural aplicado aos parceiros, com separação entre validação de entrada, regra de negócio e persistência. Informações como volume de fornecimento, modalidade contratual e metas operacionais podem ser utilizadas em consultas e indicadores do dashboard.
 
@@ -2931,28 +2930,21 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 | Método |                 Endpoint                |                       Headers                       |                                             Body                                            |                       Resposta esperada                      |                                     Status codes                                     |                                   Regras de negócio                                  |    Status    |
 | :----: | :-------------------------------------: | :-------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------: | :----------: |
-| `POST` |              `/interacoes`              |           `Content-Type: application/json`          | `entidadeTipo`<br>`entidadeId`<br>`tipo`<br>`descricao` ou `observacao`<br>`data_interacao` |    Registra interação vinculada a parceiro ou fornecedor.    | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN12`: interação deve estar vinculada a entidade válida e ao usuário autor da ação. | Implementado |
-|  `GET` |              `/interacoes`              |          Parâmetros opcionais por entidade          |                                        Não aplicável.                                       | Retorna interações registradas conforme filtros disponíveis. |                        `200` OK<br>`500` Internal Server Error                       |             `RN12`: histórico deve preservar vínculo com entidade válida.            | Implementado |
-|  `GET` | `/interacoes/:entidadeTipo/:entidadeId` |                   Não obrigatório.                  |                                        Não aplicável.                                       |    Retorna histórico de interações da entidade informada.    |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |            `RN12`: interações devem ser exibidas por entidade cadastrada.            | Implementado |
-|  `GET` |               `/auditoria`              |            Parâmetros opcionais de filtro           |                                        Não aplicável.                                       |          Retorna registros de auditoria do sistema.          |                        `200` OK<br>`500` Internal Server Error                       |      `RN13`: alterações relevantes devem gerar trilha de auditoria ou histórico.     | Implementado |
-|  `GET` |         `/historico-alteracoes`         |            Parâmetros opcionais de filtro           |                                        Não aplicável.                                       |         Retorna histórico de alterações registradas.         |                        `200` OK<br>`500` Internal Server Error                       |     `RN23`: histórico de alterações deve ser consultável por entidade relevante.     | Implementado |
-|  `GET` |            `/dashboard/kpis`            | Quando aplicável, token ou identificação do usuário |                                        Não aplicável.                                       |           Retorna métricas agregadas do dashboard.           |             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error            |      `RN21`: indicadores devem considerar somente dados válidos e não excluídos.     | Implementado |
+| `POST` |                   `/interacoes`                   |           `Content-Type: application/json`          | `entidadeTipo`<br>`entidadeId`<br>`tipo`<br>`descricao` ou `observacao`<br>`data_interacao` |    Registra interação vinculada a parceiro ou fornecedor.    | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN12`: interação deve estar vinculada a entidade válida e ao usuário autor da ação. | Implementado |
+|  `GET` |        `/interacoes/:entidadeId/historico`        |                   Não obrigatório.                  |                                        Não aplicável.                                       |    Retorna histórico de interações da entidade informada.    |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |            `RN12`: interações devem ser exibidas por entidade cadastrada.            | Implementado |
+|  `GET` |                   `/auditoria`                    |            Parâmetros opcionais de filtro           |                                        Não aplicável.                                       |          Retorna registros de auditoria do sistema.          |                        `200` OK<br>`500` Internal Server Error                       |      `RN13`: alterações relevantes devem gerar trilha de auditoria ou histórico.     | Implementado |
+|  `GET` |                `/dashboard/kpis`                  | Quando aplicável, token ou identificação do usuário |                                        Não aplicável.                                       |           Retorna métricas agregadas do dashboard.           |             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error            |      `RN21`: indicadores devem considerar somente dados válidos e não excluídos.     | Implementado |
 
-&emsp;As rotas de interações, auditoria e dashboard apoiam a rastreabilidade operacional do sistema. As interações registram eventos de relacionamento com parceiros e fornecedores, enquanto auditoria e histórico de alterações permitem acompanhar operações relevantes. O dashboard consolida indicadores a partir de dados válidos da base.
+&emsp;As rotas de interações, auditoria e dashboard apoiam a rastreabilidade operacional do sistema. As interações registram eventos de relacionamento com parceiros e fornecedores via `POST /interacoes`, e o histórico por entidade é consultado via `GET /interacoes/:entidadeId/historico`. A auditoria geral do sistema é acessível via `GET /auditoria`. O dashboard consolida indicadores a partir de dados válidos da base.
 
 ### 3.7.6. Processo de Aprovações e Alterações
 
 |  Método |          Endpoint          |                       Headers                       |                                    Body                                    |                   Resposta esperada                  |                                                     Status codes                                                     |                                                  Regras de negócio                                                  |        Status        |
 | :-----: | :------------------------: | :-------------------------------------------------: | :------------------------------------------------------------------------: | :--------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: | :------------------: |
-|  `POST` |        `/alteracoes`       |           `Content-Type: application/json`          | `entidade_tipo`<br>`entidade_id`<br>`campos_alterados`<br>`solicitante_id` | Cria solicitação de alteração para registro crítico. |                 `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error                 |            `RN17`: alterações críticas devem passar por fluxo de solicitação e decisão quando aplicável.            |     Implementado     |
-|  `GET`  |        `/alteracoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |       Lista alterações registradas no sistema.       |                                        `200` OK<br>`500` Internal Server Error                                       |                             `RN23`: histórico de alterações deve permanecer consultável.                            |     Implementado     |
-|  `GET`  |   `/alteracoes/pendentes`  | Quando aplicável, token ou identificação do usuário |                               Não aplicável.                               |        Lista alterações pendentes de decisão.        |                             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error                            |  `RN18`: solicitações pendentes devem ser exibidas a usuários autenticados e, futuramente, autorizados por perfil.  | Implementado/Parcial |
-|  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
-| `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
-| `PATCH` |  `/aprovacoes/:id/aprovar` |           `Content-Type: application/json`          |                      `justificativa`, quando aplicável                     |             Aprova solicitação pendente.             |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                           `RN17`: alteração crítica só deve ser efetivada após aprovação.                           |     Implementado     |
-| `PATCH` | `/aprovacoes/:id/reprovar` |           `Content-Type: application/json`          |                               `justificativa`                              |             Reprova solicitação pendente.            |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                              `RN20`: reprovação deve possuir justificativa registrada.                              |     Implementado     |
+| `GET` |     `/aprovacoes`    |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
+| `PUT` |  `/aprovacoes/:id`   |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
 
-&emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP.
+&emsp;O processo de aprovações lista solicitações via `GET /aprovacoes` e processa decisões (aprovação ou reprovação) via `PUT /aprovacoes/:id`. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP. As rotas `/alteracoes`, `/aprovacoes/:id/aprovar` e `/aprovacoes/:id/reprovar` estão planejadas como evolução futura e não se encontram implementadas no estado atual.
 
 ### 3.7.7. Relatórios e Notificações
 
@@ -2968,22 +2960,18 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 |      Método      |     Endpoint     |                        Headers                       |                                                  Body                                                 |                  Resposta esperada                  |                                     Status codes                                     |                               Regras de negócio                               |    Status    |
 | :--------------: | :--------------: | :--------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :-------------------------------------------------: | :----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :----------: |
-|       `GET`      |   `/contratos`   | Parâmetros opcionais por entidade, período ou status |                                             Não aplicável.                                            |   Retorna contratos conforme filtros disponíveis.   |                        `200` OK<br>`500` Internal Server Error                       |    RF027: contratos devem ser consultáveis por entidade, período ou status.   | Implementado |
-|       `GET`      | `/contratos/:id` |                   Não obrigatório.                   |                                             Não aplicável.                                            |   Retorna dados detalhados do contrato informado.   |              `200` OK<br>`404` Not Found<br>`500` Internal Server Error              |          RF027: contrato deve ser localizado para consulta detalhada.         | Implementado |
-|      `POST`      |   `/contratos`   |           `Content-Type: application/json`           | `tipo`<br>`modalidade`<br>`entidade_tipo`<br>`entidade_id`<br>`data_inicio`<br>`data_fim`<br>`status` | Cria contrato associado a uma entidade operacional. | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | RF026: contrato deve ser criado com vínculo válido à entidade correspondente. | Implementado |
-| `PUT` ou `PATCH` | `/contratos/:id` |           `Content-Type: application/json`           |                                      Campos contratuais editáveis                                     |             Atualiza contrato existente.            |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |     RF026: alterações contratuais devem preservar consistência dos dados.     | Implementado |
-|     `DELETE`     | `/contratos/:id` |      Quando aplicável, identificação do usuário      |                                             Não aplicável.                                            |      Marca contrato como removido logicamente.      |              `200` OK<br>`404` Not Found<br>`500` Internal Server Error              |           `RN10`: exclusão deve ser lógica para preservar histórico.          | Implementado |
+| `GET`  |             `/contratos`              | Parâmetros opcionais por entidade, período ou status |                                             Não aplicável.                                            |   Retorna contratos conforme filtros disponíveis.   |                        `200` OK<br>`500` Internal Server Error                       |    RF027: contratos devem ser consultáveis por entidade, período ou status.   | Implementado |
+| `POST` |     `/contratos/fornecedor/:id`       |           `Content-Type: application/json`           |          `descricao`<br>`valor`<br>`data_inicio`<br>`data_fim`                                        | Cria contrato associado ao fornecedor informado.    | `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | RF026: contrato deve ser criado com vínculo válido à entidade correspondente. | Implementado |
+| `PUT`  |     `/contratos/fornecedor/:id`       |           `Content-Type: application/json`           |                                      Campos contratuais editáveis                                     |             Atualiza contrato existente.            |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |     RF026: alterações contratuais devem preservar consistência dos dados.     | Implementado |
+| `PUT`  |  `/contratos/fornecedor/:id/inativar` |      Quando aplicável, identificação do usuário      |                                             Não aplicável.                                            |      Marca contrato como removido logicamente.      |              `200` OK<br>`404` Not Found<br>`500` Internal Server Error              |           `RN10`: exclusão deve ser lógica para preservar histórico.          | Implementado |
+| `GET`  |    `/api/fornecedores/:id/contrato`   |                   Não obrigatório.                   |                                             Não aplicável.                                            |   Retorna contrato ativo vinculado ao fornecedor.   |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |  `RN10`: contrato deve estar vigente e não removido logicamente.              | Implementado |
+| `POST` |    `/api/fornecedores/:id/contrato`   |           `Content-Type: application/json`           |          `descricao`<br>`valor`<br>`data_inicio`<br>`data_fim`                                        |  Cria contrato e associa ao fornecedor informado.   |  `201` Created<br>`400` Bad Request<br>`500` Internal Server Error                   | RF026: descrição obrigatória; valor maior que zero; data final posterior à inicial. | Implementado |
+| `PUT`  |    `/api/fornecedores/:id/contrato`   |           `Content-Type: application/json`           |                           Campos contratuais editáveis, como `valor` e `data_fim`.                    |          Atualiza contrato ativo do fornecedor.     |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |  RF026: alteração de vigência deve manter conformidade temporal.              | Implementado |
+| `PUT`  | `/api/fornecedores/:id/contrato/inativar` |           Não obrigatório.                       |                                             Não aplicável.                                            |      Marca contrato como removido logicamente.      |    `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |  `RN10`: exclusão é lógica para preservar histórico contratual.              | Implementado |
 
-&emsp;A gestão de contratos contempla criação, consulta, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem permite associar contratos a fornecedores ou outros registros de domínio por meio de campos de tipo e identificador da entidade, mantendo flexibilidade e rastreabilidade.
+&emsp;A gestão de contratos contempla criação, consulta, atualização e exclusão lógica de contratos vinculados a fornecedores. As rotas do domínio web operam sob `/contratos/fornecedor/:id`; as rotas de API JSON operam sob `/api/fornecedores/:id/contrato`. A exclusão é sempre lógica, preservando o histórico contratual.
 
 &emsp;Em conjunto, os endpoints documentados nesta seção demonstram a organização funcional da WebAPI e sua aderência à arquitetura em camadas do backend. A separação entre rotas, controllers, services e repositories contribui para manutenção, testabilidade e evolução incremental da aplicação. Além disso, a distinção entre funcionalidades implementadas, parciais e pendentes permite acompanhar o avanço do MVP de forma objetiva, sem comprometer a rastreabilidade entre requisitos, regras de negócio, endpoints e testes.
-
-| Método | Endpoint | Headers | Body | Resposta esperada | Status codes | Regras de negócio |
-|:------:|:--------:|:-------:|:----:|:-----------------:|:------------:|:-----------------:|
-| `GET` | `/api/fornecedores/:id/contrato` | Não obrigatório. | Não aplicável. | Retorna contrato ativo vinculado ao fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato deve estar vigente e não removido logicamente. |
-| `POST` | `/api/fornecedores/:id/contrato` | `Content-Type: application/json` | `descricao`<br>`valor`<br>`data_inicio`<br>`data_fim` | Cria contrato e associa ao fornecedor informado. | `201` Created<br>`400` Bad Request<br>`500` Internal Server Error | `RN02`: descrição é obrigatória.<br>`RN03`: valor deve ser maior que zero.<br>`RN04`: data final deve ser posterior à inicial. |
-| `PATCH` | `/api/fornecedores/:id/contrato` | `Content-Type: application/json` | Campos contratuais editáveis, como `valor` e `data_fim`. | Atualiza contrato ativo do fornecedor. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato alterado deve estar ativo.<br>`RN04`: alteração de vigência deve manter conformidade temporal. |
-| `DELETE` | `/api/fornecedores/:id/contrato` | Não obrigatório. | Não aplicável. | Marca contrato como removido logicamente. | `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error | `RN01`: contrato removido deve existir e estar associado à entidade.<br>`RN08`: exclusão é lógica para preservar histórico contratual. |
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
 ### 3.8.1. Autenticação
@@ -3229,6 +3217,17 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Limpeza de estado persistido.** O helper `resetDatabase()` em `src/tests/integration/helpers/test.db.ts` centraliza a operação de limpeza. A opção `forceExit: true` no `jest.config.ts` encerra conexões pendentes com o pool ao término da suíte, evitando que processos órfãos contaminem execuções consecutivas em pipeline.
 
+---
+
+#### Nomenclatura e organização dos arquivos de teste
+
+Os arquivos de teste seguem a convenção abaixo, alinhada ao `jest.config.ts` que aceita tanto `*.spec.ts` quanto `*.test.ts`:
+
+- **Testes unitários de Service** — localizados em `src/tests/unit/`, com nome no padrão `<serviço>.service.test.ts`. Exemplo: `aprovacao.service.test.ts`.
+- **Testes de integração de Controller/endpoint** — localizados em `src/tests/integration/`, com nome no padrão `<recurso>.integration.spec.ts` ou `<recurso>.<operação>.spec.ts`. Exemplos: `aprovacao.integration.spec.ts`, `parceiros.list.spec.ts`.
+
+Testes unitários nunca são colocados dentro de `src/tests/integration/`, evitando ambiguidade entre camadas.
+
 ### 5.1.2. Testes Unitários de Service (white-box)
 
  Os testes unitários da camada Service exercitam os ramos internos dos serviços com dependências substituídas por dublês (`jest.fn()`), sem acesso direto a banco de dados, rede ou relógio do sistema. Os testes seguem o padrão AAA (*Arrange, Act, Assert*), garantindo separação clara entre preparação do cenário, execução da ação testada e verificação do resultado esperado.
@@ -3239,13 +3238,22 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
  A tabela abaixo apresenta apenas os testes unitários já implementados no repositório e executáveis por meio do comando `npm test`. Testes ainda não codificados não são contabilizados como evidência de validação.
 
-| CT RTM | Serviço            | RN coberta | Arquivo                  | Status       | Descrição                                                                                                               |
-| ------ | ------------------ | ---------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| CT26   | `AprovacaoService` | RN09       | `aprovacao.unit.spec.ts` | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
-| CT02   | `AprovacaoService` | RN03       | `aprovacao.unit.spec.ts` | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
-| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório                                   |
-| CT01   | `LoginService`     | RN01       | `login.unit.spec.ts`     | Implementado | Usuário com `status !== 'ativo'` lança `ServiceError` 403                                                               |
-| CT01   | `LoginService`     | RN02       | `login.unit.spec.ts`     | Implementado | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401                                                  |
+| CT RTM | Serviço                    | RN coberta | Arquivo                              | Status       | Descrição                                                                                                               |
+| ------ | -------------------------- | ---------- | ------------------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| CT26   | `AprovacaoService`         | RN09       | `aprovacao.service.test.ts`          | Implementado | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório                                                  |
+| CT02   | `AprovacaoService`         | RN03       | `aprovacao.service.test.ts`          | Implementado | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
+| CT03   | `UserService`              | RN04       | `user.service.test.ts`               | Implementado | E-mail já cadastrado lança erro antes de criar usuário                                                                  |
+| CT03   | `UserService`              | RN04       | `user.service.test.ts`               | Implementado | Cadastro com sucesso persiste senha hasheada e status `pendente`                                                        |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Status inválido lança erro antes de atualizar                                                                           |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Usuário não encontrado lança erro ao aprovar/reprovar                                                                   |
+| CT04   | `UserService`              | RN05       | `user.service.test.ts`               | Implementado | Aprovação com `ativo` e reprovação com `reprovado` retornam registro atualizado                                         |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | Descrição vazia lança `ValidationError`                                                                                 |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | Valor zero ou negativo lança `ValidationError`                                                                          |
+| CT26   | `ContratoService`          | RN09       | `contrato.service.test.ts`           | Implementado | `data_fim` anterior a `data_inicio` lança `ValidationError`                                                             |
+| CT-404 | `ContratoService`          | RN08       | `contrato.service.test.ts`           | Implementado | Contrato inexistente lança `NotFoundError` em busca, atualização e exclusão                                             |
+| CT26   | `AtualizaproducaoService`  | RN09       | `atualizaproducao.service.test.ts`   | Implementado | Quantidade ≤ 0 ou status vazio lança erro de validação                                                                  |
+| CT04   | `AtualizaproducaoService`  | RN05       | `atualizaproducao.service.test.ts`   | Implementado | Usuário não autenticado ou com perfil `visitante` lança `AuthorizationError`                                            |
+| CT26   | `AtualizaproducaoService`  | RN09       | `atualizaproducao.service.test.ts`   | Implementado | Campos proibidos (`id`, `created_at`) ou payload vazio lançam `ValidationError`                                         |
 
 #### Detalhamento dos testes unitários implementados
 
@@ -3254,7 +3262,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT26 — `AprovacaoService`: id de solicitação inválido**
 
 * **RN coberta:** RN09 — campos obrigatórios não podem ser inválidos na entrada de operações críticas.
-* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Arquivo:** `src/tests/unit/aprovacao.service.test.ts`.
 * **Padrão AAA:**
 
   * *Arrange:* cria-se um dublê de `AprovacaoRepository` com métodos mockados por `jest.fn()` e instancia-se `AprovacaoService` com esse repositório.
@@ -3267,7 +3275,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT02 — `AprovacaoService`: perfil não autorizado**
 
 * **RN coberta:** RN03 — ações protegidas devem validar o perfil do usuário antes da execução.
-* **Arquivo:** `src/tests/integration/aprovacao.unit.spec.ts`.
+* **Arquivo:** `src/tests/unit/aprovacao.service.test.ts`.
 * **Padrão AAA:**
 
   * *Arrange:* utiliza-se o dublê de `AprovacaoRepository`, reiniciado antes de cada teste.
@@ -3275,51 +3283,15 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
   * *Assert:* verifica-se a rejeição com erro de status 403 e confirma-se que `repository.withTransaction` não foi chamado.
 * **Caminho de falha testado:** validação de perfil fora do conjunto autorizado `{APROVADOR, ADMIN, COORDENADOR}`.
 
----
-
-**CT01 — `LoginService`: e-mail inválido**
-
-* **RN coberta:** RN01 — o login deve validar o formato das credenciais antes de consultar dados persistidos.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* cria-se um dublê de `UserRepository` com `findByEmail: jest.fn()`.
-  * *Act:* executa-se `service.authenticate('email-invalido', 'senha123')`.
-  * *Assert:* verifica-se erro de validação e confirma-se que o repositório não foi consultado.
-* **Caminho de falha testado:** validação inicial de formato de e-mail.
-
----
-
-**CT01 — `LoginService`: usuário inativo bloqueado**
-
-* **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* o dublê de `UserRepository` retorna usuário com `status: 'inativo'`.
-  * *Act:* executa-se `service.authenticate('a@b.com', 'qualquer_senha')`.
-  * *Assert:* verifica-se erro de status 403 e confirma-se que a comparação de senha não é executada.
-* **Caminho de falha testado:** bloqueio de usuário cujo status não é `ativo`.
-
----
-
-**CT01 — `LoginService`: senha incorreta**
-
-* **RN coberta:** RN02 — o sistema deve validar corretamente as credenciais antes de iniciar a sessão.
-* **Arquivo:** `src/tests/unit/login.unit.spec.ts`.
-* **Padrão AAA:**
-
-  * *Arrange:* o dublê de `UserRepository` retorna usuário ativo e o `bcrypt.compare` é mockado para retornar `false`.
-  * *Act:* executa-se `service.authenticate('a@b.com', 'senha_incorreta')`.
-  * *Assert:* verifica-se erro de autenticação e ausência de token ou sessão válida.
-* **Caminho de falha testado:** senha informada não corresponde ao hash persistido.
-
 #### Testes unitários planejados
 
  Os testes abaixo foram identificados como relevantes para ampliar a cobertura da camada Service, mas ainda não possuem implementação no repositório. Por esse motivo, não são contabilizados como testes executados nem como evidência de cobertura.
 
 | Serviço                   | RN coberta | Arquivo planejado               | Status   | Descrição                                                                                   |
 | ------------------------- | ---------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `LoginService`            | RN01       | `login.unit.spec.ts`            | Pendente | E-mail com formato inválido deve lançar `ServiceError` 400 antes de consultar o repositório |
+| `LoginService`            | RN01       | `login.unit.spec.ts`            | Pendente | Usuário com `status !== 'ativo'` deve lançar `ServiceError` 403                             |
+| `LoginService`            | RN02       | `login.unit.spec.ts`            | Pendente | Hash bcrypt não corresponde à senha informada deve lançar `ServiceError` 401                |
 | `AtualizaproducaoService` | RN03       | `atualizaproducao.unit.spec.ts` | Pendente | Perfil `visitante` na atualização deve lançar `AuthorizationError` sem chamar o repositório |
 | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Campo proibido (`id`) no payload deve lançar `ValidationError` sem chamar o repositório     |
 | `AtualizaproducaoService` | RN09       | `atualizaproducao.unit.spec.ts` | Pendente | Payload vazio (`{}`) deve lançar `ValidationError` sem chamar o repositório                 |
@@ -3359,10 +3331,11 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 | CT25   | POST `/parceiros` e POST `/fornecedores`                  | RF015          | RN07           | Validação de unicidade de CPF/CNPJ      |
 | CT26   | POST `/parceiros` e PUT `/fornecedores/{id}`              | RF016          | RN09           | Validação de campos obrigatórios        |
 | CT27   | GET `/logs/autenticacao`                                  | RF020          | RN14           | Registro de acessos                     |
+| CT-404 | PUT `/parceiros/{id}`, PUT `/fornecedores/{id}`, PUT `/aprovacoes/{id}` | RF013, RF022 | RN08 | Recurso não encontrado — retorna 404 |
 
 #### Testes executados
 
- A execução automatizada atual contempla 53 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
+ A execução automatizada atual contempla 86 testes executados pelo comando `npm test`. Esses testes são os únicos considerados como evidência real de validação nesta seção. Cenários adicionais podem ser descritos como planejamento, mas não devem ser contabilizados como testes implementados enquanto não existirem nos arquivos de teste do repositório.
 
 | Grupo de endpoint | Escopo validado                                                                                        | Status               |
 | ----------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
@@ -3380,7 +3353,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
  Durante a documentação, foram levantados cenários adicionais para ampliar a cobertura dos endpoints, incluindo variações de sucesso, falha de validação, violação de regra de negócio e recurso não encontrado. Entretanto, os cenários que ainda não possuem código correspondente não são tratados como testes executados.
 
- Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 53 testes no resultado do `npm test`.
+ Esses cenários permanecem como backlog técnico de testes e devem ser implementados antes de serem considerados evidência formal de validação. A documentação não deve declarar 96 testes implementados enquanto a execução automatizada apresentar 86 testes no resultado do `npm test`.
 
 | Pendência                                                 | Ação necessária                                                              |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -3400,7 +3373,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 **Output do comando `npm run test`**
 
-&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 13 suítes de testes, o que totaliza 53 testes unitários. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
+&emsp;O comando `npm run test` é a principal maneira de se testar a aplicação. O comando chama a suite Jest para que os testes possam ser realizados por meio dela. Ao todo, existem 17 suítes de testes, o que totaliza 86 testes. A seguir, está a saída do comando, indicando todas as execuções e indicando o resultado total ao fim.
 
 ---
 
@@ -3565,7 +3538,7 @@ npm run test
       at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
  PASS  src/tests/integration/aprovacao.integration.spec.ts
-  PATCH /aprovacoes/:id
+  PUT /aprovacoes/:id
     √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
     √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
     √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
@@ -3663,7 +3636,7 @@ npm run test
 
       at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
- PASS  src/tests/integration/aprovacao.unit.spec.ts
+ PASS  src/tests/unit/aprovacao.service.test.ts
   AprovacaoService
     √ retorna 400 quando o id da solicitacao e invalido (1 ms)
     √ retorna 403 quando o usuario nao e aprovador
@@ -3794,7 +3767,7 @@ Ran all test suites.
 | CT15, CT16 | Interações e histórico | RN12 | RF017, RF018 | `POST /interacoes`, `GET /interacoes/:entidadeId/historico` | Passou |
 | CT17 | Auditoria | RN13, RN23 | RF019 | `GET /auditoria` / `rf008.rf015.endpoints.spec.ts` | Passou |
 | CT06 | Dashboard/KPIs | RN21 | RF021 | `GET /dashboard/kpis` / `dashboard.spec.ts` | Passou |
-| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PATCH /aprovacoes/:id` | Passou |
+| CT07 | Aprovações | RN17, RN19 | RF022 | `GET /aprovacoes`, `PUT /aprovacoes/:id` | Passou |
 | CT08, CT24 | Relatórios/exportação | RN21, RN22 | RF024 | `GET /relatorios`, `POST /relatorios/export` | Passou parcial |
 | Pendente na RTM | Atualização de produção | RN03, RN10 | Não identificado | `PUT /producao/:id` / `atualizaproducao.controller.spec.ts` | Passou, mas requer alinhamento na RTM |
 | Pendente na RTM | Contratos | RN02, RN03, RN04, RN08 | RF026 | `POST/DELETE /fornecedor/:id/contrato` / `contrato.integration.spec.ts` | Passou, mas requer alinhamento na RTM |
@@ -4497,7 +4470,7 @@ SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra co
 | RF010 | RN09             | `/interacoes`                                       | POST       |
 | RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
 | RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
-| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
+| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PUT   |
 | RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
 | RF015 | RN14             | `/notificacoes`                                     | POST       |
 

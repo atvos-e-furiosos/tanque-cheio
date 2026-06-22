@@ -1,15 +1,5 @@
-CREATE TABLE IF NOT EXISTS fornecedores (
-    id SERIAL PRIMARY KEY,
-    nome VARCHAR(150) NOT NULL,
-    categoria VARCHAR(100) NOT NULL,
-    valor_contrato NUMERIC(12,2) NOT NULL CHECK (valor_contrato >= 0),
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    excluido BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_fornecedores_dashboard
-    ON fornecedores (ativo, excluido);
+-- fornecedores e definida em migrate.ts com o schema de negocio completo.
+-- Esta definicao alternativa foi removida para evitar conflito de schema.
 
 CREATE TABLE IF NOT EXISTS logs_acesso (
     id SERIAL PRIMARY KEY,
