@@ -1,10 +1,10 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import { LoginController } from '../controllers/login.controller';
 import { WebController } from '../controllers/web.controller';
 
 const router = Router();
 
-router.post('/auth/login', WebController.login);
+router.post('/auth/login', LoginController.login);
 router.get('/auth/validate', LoginController.validate);
 router.post('/logout', LoginController.logout);
 
@@ -72,3 +72,4 @@ router.get('/avaliar', (_req, res) => {
 });
 
 export default router;
+
