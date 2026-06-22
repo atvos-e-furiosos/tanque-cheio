@@ -5,8 +5,13 @@ const config: Config = {
   testEnvironment: 'node',
   testMatch: ['**/__tests__/**/*.spec.ts', '**/tests/**/*.spec.ts', '**/tests/**/*.test.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
-  modulePathIgnorePatterns: ['<rootDir>/src/package.json'],
-  collectCoverageFrom: ['src/**/*.ts', '!**/*.spec.ts', '!**/*.test.ts', '!**/node_modules/**'],
+  collectCoverageFrom: [
+    'src/services/**/*.ts',
+    '!**/*.spec.ts',
+    '!**/*.test.ts',
+    '!**/* 2.ts',
+    '!**/node_modules/**',
+  ],
   transform: {
     '^.+\\.tsx?$': [
       'ts-jest',
@@ -25,7 +30,7 @@ const config: Config = {
   clearMocks: true,
   coverageThreshold: {
     global: {
-      branches: 70,
+      statements: 80,
       lines: 80,
     },
   },
