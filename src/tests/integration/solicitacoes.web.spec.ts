@@ -114,6 +114,62 @@ describe('Fluxo web de solicitacoes', () => {
     expect(response.text).toContain('Acesso restrito');
   });
 
+  it('permite que o perfil aprovador acesse cadastro, consulta e notificacoes sem acessar solicitacoes', async () => {
+    const consulta = await request(app)
+      .get('/consulta')
+      .set('x-usuario-id', '3')
+      .set('x-usuario-nome', 'Paula Aprovadora')
+      .set('x-usuario-perfil', 'aprovador');
+
+    expect(consulta.status).toBe(200);
+    expect(consulta.text).toContain('href="/novo-cadastro"');
+    expect(consulta.text).toContain('href="/consulta"');
+    expect(consulta.text).toContain('href="/notificacoes"');
+    expect(consulta.text).toContain('href="/perfil"');
+    expect(consulta.text).toContain('href="/inicio"');
+    expect(consulta.text).not.toContain('href="/solicitacoes"');
+
+    const cadastro = await request(app)
+      .get('/novo-cadastro')
+      .set('x-usuario-id', '3')
+      .set('x-usuario-nome', 'Paula Aprovadora')
+      .set('x-usuario-perfil', 'aprovador');
+
+    expect(cadastro.status).toBe(200);
+    expect(cadastro.text).toContain('Novo Cadastro');
+    expect(cadastro.text).toContain('href="/inicio"');
+
+    const notificacoes = await request(app)
+      .get('/notificacoes')
+      .set('x-usuario-id', '3')
+      .set('x-usuario-nome', 'Paula Aprovadora')
+      .set('x-usuario-perfil', 'aprovador');
+
+    expect(notificacoes.status).toBe(200);
+    expect(notificacoes.text).toContain('Notificacoes');
+
+    const solicitacoes = await request(app)
+      .get('/solicitacoes')
+      .set('x-usuario-id', '3')
+      .set('x-usuario-nome', 'Paula Aprovadora')
+      .set('x-usuario-perfil', 'aprovador');
+
+    expect(solicitacoes.status).toBe(403);
+    expect(solicitacoes.text).toContain('Acesso restrito');
+  });
+
+  it('permite que aprovador acesse a home sem o atalho de solicitacoes', async () => {
+    const response = await request(app)
+      .get('/inicio')
+      .set('x-usuario-id', '3')
+      .set('x-usuario-nome', 'Paula Aprovadora')
+      .set('x-usuario-perfil', 'aprovador');
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain('href="/consulta"');
+    expect(response.text).not.toContain('href="/solicitacoes"');
+  });
+
   it('processa aprovacao enviada pela tela web', async () => {
     const response = await request(app)
       .post(`/solicitacoes/${solicitacaoId}/processar`)

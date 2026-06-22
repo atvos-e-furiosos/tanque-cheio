@@ -15,10 +15,12 @@
     <%- include('../partials/header') %>
 
     <main class="cs-main">
-      <a class="cs-back" href="/inicio">
-        <img src="/assets/icons/moreL-icon.svg" alt="" />
-        <span>Voltar para Inicio</span>
-      </a>
+      <% if (typeof canAccessInicio === 'undefined' || canAccessInicio) { %>
+        <a class="cs-back" href="/inicio">
+          <img src="/assets/icons/moreL-icon.svg" alt="" />
+          <span>Voltar para Inicio</span>
+        </a>
+      <% } %>
 
       <header class="cs-heading">
         <div>
