@@ -1,7 +1,18 @@
+<%
+  const headerUser = typeof usuario !== 'undefined' ? usuario : null;
+  const headerName = headerUser?.nome || 'Usuario';
+  const headerRole = headerUser?.perfil || 'Usuario';
+  const headerInitials = headerName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('') || 'US';
+%>
 <header class="hd-header">
   <div class="hd-greeting">
     <div class="hd-greeting__name-row">
-      <div class="hd-greeting__name">Olá, Ana Beatriz</div>
+      <div class="hd-greeting__name">Ola, <%= headerName %></div>
     </div>
     <div class="hd-greeting__sub"></div>
   </div>
@@ -16,14 +27,14 @@
     </div>
     <div class="hd-user-btn">
       <div class="hd-user-btn__avatar">
-        <div class="hd-user-btn__initials">AB</div>
+        <div class="hd-user-btn__initials"><%= headerInitials %></div>
       </div>
       <div class="hd-user-btn__info">
         <div class="hd-user-btn__name-row">
-          <div class="hd-user-btn__name">Ana Beatriz</div>
+          <div class="hd-user-btn__name"><%= headerName %></div>
         </div>
         <div class="hd-user-btn__role-row">
-          <div class="hd-user-btn__role">Analista Sênior</div>
+          <div class="hd-user-btn__role"><%= headerRole %></div>
         </div>
       </div>
       <div class="hd-user-btn__more">

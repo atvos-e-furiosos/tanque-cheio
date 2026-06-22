@@ -63,6 +63,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedores (
         id                  SERIAL PRIMARY KEY,
+        nome                VARCHAR(255),
         nome_empresa        VARCHAR(255),
         sigla_empresa       VARCHAR(50),
         cpf                 VARCHAR(14),
@@ -91,6 +92,7 @@ const runMigrations = async () => {
         deletado_por        INTEGER REFERENCES usuario(id)
       )
     `);
+    await query('ALTER TABLE fornecedores ADD COLUMN IF NOT EXISTS nome VARCHAR(255)');
     console.log('03 fornecedor');
 
     // 04 - sessao
@@ -193,6 +195,27 @@ const runMigrations = async () => {
     `);
     console.log('09 aprovacao');
 
+    // 09b - solicitacoes
+    // fluxo novo usado pela tela de solicitacoes e pela API /aprovacoes.
+    await query(`
+      CREATE TABLE IF NOT EXISTS solicitacoes (
+        id SERIAL PRIMARY KEY,
+        titulo VARCHAR(255) NOT NULL,
+        descricao TEXT,
+        status VARCHAR(20) NOT NULL DEFAULT 'PENDENTE',
+        dados_alteracao JSONB,
+        alteracoes_aplicadas JSONB,
+        justificativa TEXT,
+        aprovador_id INTEGER,
+        decidido_em TIMESTAMP,
+        criado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        atualizado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        CONSTRAINT solicitacoes_status_check
+          CHECK (status IN ('PENDENTE', 'APROVADA', 'REJEITADA'))
+      )
+    `);
+    console.log('09b solicitacoes');
+
     // 10 - notificacao
     // aviso pro usuario. enquanto ele nao abre, lida_em fica null.
     await query(`
@@ -229,7 +252,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor_parceiro (
         id            SERIAL PRIMARY KEY,
-        fornecedor_id INTEGER NOT NULL REFERENCES fornecedor(id),
+        fornecedor_id INTEGER NOT NULL REFERENCES fornecedores(id),
         parceiro_id   INTEGER NOT NULL REFERENCES parceiro(id),
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         UNIQUE (fornecedor_id, parceiro_id)
