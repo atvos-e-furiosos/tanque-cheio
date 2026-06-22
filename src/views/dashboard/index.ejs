@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Atvos</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8F9FA;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-container {
+      margin-left: var(--sb-sidebar-width, 240px);
+      padding: 2rem;
+      padding-top: calc(90px + 2rem); /* To account for hd-header */
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .dashboard-header {
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-header h1 {
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .dashboard-header p {
+      color: #666;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-left: 4px solid #7cb342; /* Atvos Greenish */
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .kpi-card h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-card .kpi-value {
+      margin: 0.5rem 0 0;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    /* Chart Section */
+    .chart-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .chart-section h2 {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 350px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Partial -->
+  <%- include('../partials/sidebar') %>
+  
+  <!-- Header Partial -->
+  <%- include('../partials/header') %>
+  
+  <div class="dashboard-container">
+    <main class="main-content">
+      <div class="dashboard-header">
+          <h1>Visão Geral</h1>
+          <p>Acompanhe os principais indicadores do sistema.</p>
+        </div>
+
+        <div class="kpi-board" id="kpi-cards-container">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <section class="chart-section">
+          <h2>Visão de Negócio (Quantitativo)</h2>
+          <div class="chart-container">
+            <canvas id="graficoBarras"></canvas>
+          </div>
+        </section>
+      </main>
+  </div>
+
+  <script>
+    const kpis = <%- JSON.stringify(kpis || {}) %>;
+    
+    const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+
+    const kpiBoard = document.getElementById('kpi-cards-container');
+    
+    kpiBoard.innerHTML = `
+      <div class="kpi-card">
+        <h3>Fornecedores Ativos</h3>
+        <p class="kpi-value">${kpis.totalFornecedores || 0}</p>
+      </div>
+      <div class="kpi-card" style="border-left-color: #2196f3">
+        <h3>Total Categorias</h3>
+        <p class="kpi-value">${kpis.totalCategorias || 0}</p>
+      </div>
+      <div class="kpi-card" style="border-left-color: #ff9800">
+        <h3>Total Contratos</h3>
+        <p class="kpi-value" style="font-size: 1.6rem">${formatBRL(kpis.valorTotalContratos)}</p>
+      </div>
+      <div class="kpi-card" style="border-left-color: #9c27b0">
+        <h3>Ticket Médio</h3>
+        <p class="kpi-value" style="font-size: 1.6rem">${formatBRL(kpis.ticketMedioContrato)}</p>
+      </div>
+    `;
+
+    const ctx = document.getElementById('graficoBarras').getContext('2d');
+    
+    const gradient = ctx.createLinearGradient(0, 0, 0, 350);
+    gradient.addColorStop(0, 'rgba(124, 179, 66, 0.8)');
+    gradient.addColorStop(1, 'rgba(124, 179, 66, 0.1)');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Fornecedores', 'Categorias'],
+            datasets: [{
+                label: 'Quantidade',
+                data: [kpis.totalFornecedores || 0, kpis.totalCategorias || 0],
+                backgroundColor: gradient,
+                borderColor: '#7cb342',
+                borderWidth: 2,
+                borderRadius: 6,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                backgroundColor: 'rgba(0,0,0,0.8)',
+                padding: 12,
+                displayColors: false,
+                callbacks: {
+                  label: function(context) {
+                    return 'Total: ' + context.parsed.y;
+                  }
+                }
+              }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#eee' },
+                    border: { display: false }
+                },
+                x: {
+                    grid: { display: false },
+                    border: { display: false }
+                }
+            }
+        }
+    });
+  </script>
+</body>
+</html>
