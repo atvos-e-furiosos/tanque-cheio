@@ -124,7 +124,7 @@ export const EntidadeRepository = {
         `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
         [id],
       );
-      return rows[0] ?? { id, ...dados };
+      return rows[0] ?? null;
     }
 
     const assignments = fields.map((field, index) => `${field} = $${index + 1}`);
@@ -139,7 +139,11 @@ export const EntidadeRepository = {
       values,
     );
 
-    const data = rows[0] ?? { id, ...Object.fromEntries(fields.map((field) => [field, dados[field]])) };
+    const data = rows[0] ?? null;
+    if (!data) {
+      return null;
+    }
+
     await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data);
 
     return data;
@@ -155,7 +159,11 @@ export const EntidadeRepository = {
       [usuarioId, id],
     );
 
-    const data = rows[0] ?? { id, deletado: true, deletado_por: usuarioId };
+    const data = rows[0] ?? null;
+    if (!data) {
+      return null;
+    }
+
     await registrarAuditoria(tipo, id, 'inativacao', usuarioId, data);
 
     return data;

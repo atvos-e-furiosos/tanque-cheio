@@ -157,6 +157,32 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
         message: expect.stringContaining('id'),
       });
     });
+
+    it('PUT /parceiros/:id retorna 404 quando o parceiro nao existe', async () => {
+      const response = await request(app)
+        .put('/parceiros/999')
+        .set(authHeaders())
+        .send({ nome: 'Parceiro Inexistente' });
+
+      expect(response.status).toBe(404);
+      expect(response.body).toMatchObject({
+        error: 'NotFoundError',
+        message: expect.stringContaining('parceiro'),
+      });
+    });
+
+    it('PUT /fornecedores/:id retorna 404 quando o fornecedor nao existe', async () => {
+      const response = await request(app)
+        .put('/fornecedores/999')
+        .set(authHeaders())
+        .send({ nome: 'Fornecedor Inexistente' });
+
+      expect(response.status).toBe(404);
+      expect(response.body).toMatchObject({
+        error: 'NotFoundError',
+        message: expect.stringContaining('fornecedores'),
+      });
+    });
   });
 
   describe('RF009 - Excluir parceiros e fornecedores', () => {

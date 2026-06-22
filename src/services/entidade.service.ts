@@ -1,5 +1,5 @@
 import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
-import { ConflictError, ValidationError } from '../helpers/app.error';
+import { ConflictError, NotFoundError, ValidationError } from '../helpers/app.error';
 
 function validarId(id: number): void {
   if (!Number.isInteger(id) || id <= 0) {
@@ -50,11 +50,19 @@ export const EntidadeService = {
 
   async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>, usuarioId: number | null = null) {
     validarId(id);
-    return EntidadeRepository.atualizar(tipo, id, dados, usuarioId);
+    const data = await EntidadeRepository.atualizar(tipo, id, dados, usuarioId);
+    if (!data) {
+      throw new NotFoundError(`${tipo} nao encontrado`);
+    }
+    return data;
   },
 
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {
     validarId(id);
-    return EntidadeRepository.excluir(tipo, id, usuarioId);
+    const data = await EntidadeRepository.excluir(tipo, id, usuarioId);
+    if (!data) {
+      throw new NotFoundError(`${tipo} nao encontrado`);
+    }
+    return data;
   },
 };
