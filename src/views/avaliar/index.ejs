@@ -1,269 +1,130 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="pt-BR">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta charset="utf-8" />
-  <link rel="stylesheet" href="/css/avaliar/global.css" />
-  <link rel="stylesheet" href="/css/avaliar/styleguide.css" />
-  <link rel="stylesheet" href="/css/avaliar/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+  <title>Analise de solicitacao</title>
+  <style>
+    body { margin: 0; font-family: Poppins, Arial, sans-serif; color: #26343d; background: #f4f6f8; }
+    .page { margin-left: 240px; padding: 96px 32px 32px; }
+    .back { color: #3f5b70; font-size: 13px; text-decoration: none; }
+    h1 { margin: 18px 0 4px; font-size: 24px; color: #26343d; }
+    .subtitle { margin: 0 0 22px; color: #8fa0ad; font-size: 13px; }
+    .card { margin-bottom: 22px; background: #fff; border: 1px solid #e0e6ea; border-radius: 8px; box-shadow: 0 1px 3px #0000000d; overflow: hidden; }
+    .card__header { padding: 14px 18px; background: #3f5b70; color: #fff; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    .card__body { padding: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px; }
+    .label { margin-bottom: 4px; color: #8fa0ad; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+    .value { font-size: 13px; font-weight: 500; }
+    .status { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .status.pending { background: #fff8d6; color: #b89000; }
+    .status.approved { background: #e8f5d3; color: #6f9800; }
+    .status.rejected { background: #fde8e8; color: #d64545; }
+    .alert { margin-top: 18px; padding: 12px 14px; border: 1px solid #f6d788; border-radius: 6px; background: #fff8d6; color: #8a6500; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid #f0f2f3; text-align: left; }
+    th { background: #f7f9fa; color: #8fa0ad; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+    textarea { width: 100%; min-height: 112px; resize: vertical; border: 1px solid #d8dfe3; border-radius: 6px; padding: 12px; font-family: inherit; box-sizing: border-box; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 16px; border-radius: 6px; border: 1px solid #f6811a; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .btn.reject { background: #fff; color: #f6811a; }
+    .btn.approve { background: #f6811a; color: #fff; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .error { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #f4c7c7; background: #fff2f2; border-radius: 6px; color: #b42318; }
+  </style>
 </head>
-
 <body>
-  <div class="avaliar">
-    <div class="generate-content">
-      <div class="body">
-        <div class="app">
-          <div class="container">
-            <div class="main-content">
-              <div class="div">
-                <button class="button">
-                  <div class="icon">
-                    <img class="img" src="/assets/icons/moreL-icon.svg" />
-                  </div>
-                  <div class="text-wrapper">Voltar para Solicitações</div>
-                </button>
-                <div class="container-wrapper">
-                  <div class="container-2">
-                    <div class="heading">
-                      <p class="p">Análise de solicitação de alteração</p>
-                    </div>
-                    <div class="div-wrapper">
-                      <p class="compare-os-dados">
-                        Compare os dados atuais com as alterações solicitadas
-                        e decida pela aprovação ou reprovação.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card">
-                <div class="card-header">
-                  <div class="text-wrapper-2">DADOS DA SOLICITAÇÃO</div>
-                </div>
-                <div class="container-3">
-                  <div class="field-grid">
-                    <div class="container-4">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">SOLICITANTE</div>
-                      </div>
-                      <div class="div-wrapper">
-                        <div class="text-wrapper-4">João Silva</div>
-                      </div>
-                    </div>
-                    <div class="container-6">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">DATA DA SOLICITAÇÃO</div>
-                      </div>
-                      <div class="div-wrapper">
-                        <div class="text-wrapper-4">28/05/2026</div>
-                      </div>
-                    </div>
-                    <div class="container-7">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">STATUS</div>
-                      </div>
-                      <div class="status-badge-wrapper">
-                        <div class="status-badge">
-                          <div class="text"></div>
-                          <div class="text-wrapper-5">Em análise</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="container-8">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">CONTRATO</div>
-                      </div>
-                      <div class="div-wrapper">
-                        <div class="text-wrapper-4">
-                          Fazenda Santa Clara Ltda
-                        </div>
-                      </div>
-                    </div>
-                    <div class="container-9">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">RESPONSÁVEL ATUAL</div>
-                      </div>
-                      <div class="div-wrapper">
-                        <div class="text-wrapper-4">Ana Beatriz</div>
-                      </div>
-                    </div>
-                    <div class="container-10">
-                      <div class="container-5">
-                        <div class="text-wrapper-3">MOTIVO DA ALTERAÇÃO</div>
-                      </div>
-                      <div class="div-wrapper">
-                        <div class="text-wrapper-4">
-                          Atualização cadastral
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="info-alert">
-                    <div class="icon-2">
-                      <img class="vector-2" src="/assets/icons/aviso-icon.svg" />
-                    </div>
-                    <div class="paragraph">
-                      <p class="revise">
-                        Revise cuidadosamente as alterações solicitadas
-                        comparando os valores atuais com os novos valores.
-                        Após a análise, registre seu parecer e tome uma
-                        decisão.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card-2">
-                <div class="card-header">
-                  <div class="text-wrapper-2">COMPARAÇÃO DAS ALTERAÇÕES</div>
-                </div>
-                <div class="container-11">
-                  <div class="table-wrapper">
-                    <div class="table">
-                      <div class="table-header">
-                        <div class="table-row">
-                          <div class="header-cell">
-                            <div class="text-wrapper-6">CAMPO</div>
-                          </div>
-                          <div class="valor-atual-wrapper">
-                            <div class="text-wrapper-6">VALOR ATUAL</div>
-                          </div>
-                          <div class="valor-solicitado-wrapper">
-                            <div class="text-wrapper-6">VALOR SOLICITADO</div>
-                          </div>
-                          <div class="status-wrapper">
-                            <div class="text-wrapper-6">STATUS</div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="table-row-2">
-                        <div class="text-wrapper-7">Tipo de cadastro</div>
-                        <div class="text-wrapper-8">Fornecedor</div>
-                        <div class="text-wrapper-9">Parceiro</div>
-                        <div class="status-badge-2">
-                          <div class="text-2"></div>
-                          <div class="text-wrapper-10">Alterado</div>
-                        </div>
-                      </div>
-                      <div class="table-row-3">
-                        <div class="text-wrapper-11">Nome contrato</div>
-                        <div class="text-wrapper-12">Fazenda Santa Clara</div>
-                        <div class="text-wrapper-13">
-                          Fazenda Santa Clara Ltda
-                        </div>
-                        <div class="status-badge-3">
-                          <div class="text-2"></div>
-                          <div class="text-wrapper-10">Alterado</div>
-                        </div>
-                      </div>
-                      <div class="table-row-4">
-                        <div class="text-wrapper-14">Telefone</div>
-                        <div class="text-wrapper-15">(00) 00000-0000</div>
-                        <div class="text-wrapper-16">(11) 98765-4321</div>
-                        <div class="status-badge-4">
-                          <div class="text-2"></div>
-                          <div class="text-wrapper-10">Alterado</div>
-                        </div>
-                      </div>
-                      <div class="table-row-5">
-                        <div class="text-wrapper-17">E-mail</div>
-                        <div class="text-wrapper-18">
-                          exemplo@email.com.br
-                        </div>
-                        <div class="text-wrapper-19">
-                          contato@santaclara.com.br
-                        </div>
-                        <div class="status-badge-5">
-                          <div class="text-2"></div>
-                          <div class="text-wrapper-10">Alterado</div>
-                        </div>
-                      </div>
-                      <div class="table-row-6">
-                        <div class="text-wrapper-20">Área potencial</div>
-                        <div class="text-wrapper-21">500</div>
-                        <div class="text-wrapper-22">750</div>
-                        <div class="status-badge-6">
-                          <div class="text-2"></div>
-                          <div class="text-wrapper-10">Alterado</div>
-                        </div>
-                      </div>
-                      <div class="table-row-7">
-                        <div class="text-wrapper-23">
-                          Possui acesso ao portal?
-                        </div>
-                        <div class="text-wrapper-24">Não</div>
-                        <div class="text-wrapper-25">Sim</div>
-                        <div class="status-badge-7">
-                          <div class="text-3"></div>
-                          <div class="text-wrapper-26">Novo valor</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="app-2">
-                    <div class="div-wrapper-2">
-                      <div class="justificativa-da">
-                        JUSTIFICATIVA DA SOLICITAÇÃO
-                      </div>
-                    </div>
-                    <div class="container-12">
-                      <div class="text-area"></div>
-                      <div class="text-4">
-                        <div class="text-wrapper-27">208/500</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card-3">
-                <div class="card-header">
-                  <div class="text-wrapper-2">PARECER DO ANALISTA</div>
-                </div>
-                <div class="container-13">
-                  <div class="app-3">
-                    <div class="div-wrapper-2">
-                      <p class="parecer-do-analista">
-                        <span class="span">Parecer do analista </span>
-                        <span class="text-wrapper-28">*</span>
-                      </p>
-                    </div>
-                    <div class="container-14">
-                      <div class="text-area-2">
-                        <p class="text-wrapper-29">
-                          Descreva o motivo da aprovação ou reprovação
-                        </p>
-                      </div>
-                      <div class="text-5">
-                        <div class="text-wrapper-30">0/1000</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="app-4">
-                    <div class="button-2">
-                      <div class="icon-3">
-                        <img class="vector-2" src="/assets/icons/reprova2-icon.svg" />
-                      </div>
-                      <div class="text-wrapper-31">Reprovar solicitação</div>
-                    </div>
-                    <div class="button-3">
-                      <div class="icon-4">
-                        <img class="vector-6" src="/assets/icons/aprova2-icon.svg" />
-                      </div>
-                      <div class="text-wrapper-32">Aprovar solicitação</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <%- include('../partials/header') %>
-          </div>
-        </div>
-      </div>
-    </div>
-    <%- include('../partials/sidebar') %>
-  </div>
-</body>
+  <%- include('../partials/sidebar', { usuario, activePage: 'solicitacoes', canAccessSolicitacoes }) %>
+  <%- include('../partials/header', { usuario }) %>
+  <main class="page">
+    <a class="back" href="/solicitacoes">&lt; Voltar para Solicitacoes</a>
 
+    <% if (!solicitacao) { %>
+      <h1>Solicitacao nao encontrada</h1>
+      <p class="subtitle">Nao foi possivel carregar a solicitacao selecionada.</p>
+    <% } else { %>
+      <h1>Analise de solicitacao de alteracao</h1>
+      <p class="subtitle">Compare os dados atuais com as alteracoes solicitadas e decida pela aprovacao ou reprovacao.</p>
+
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+
+      <section class="card">
+        <div class="card__header">Dados da solicitacao</div>
+        <div class="card__body">
+          <div class="grid">
+            <div>
+              <div class="label">Solicitante</div>
+              <div class="value"><%= solicitacao.solicitante %></div>
+            </div>
+            <div>
+              <div class="label">Data da solicitacao</div>
+              <div class="value"><%= solicitacao.dataSolicitacao %></div>
+            </div>
+            <div>
+              <div class="label">Status</div>
+              <span class="status <%= solicitacao.statusClasse %>"><%= solicitacao.statusLabel %></span>
+            </div>
+            <div>
+              <div class="label">Contrato</div>
+              <div class="value"><%= solicitacao.contrato %></div>
+            </div>
+            <div>
+              <div class="label">Responsavel atual</div>
+              <div class="value"><%= solicitacao.responsavel %></div>
+            </div>
+            <div>
+              <div class="label">Motivo da alteracao</div>
+              <div class="value"><%= solicitacao.tipo %></div>
+            </div>
+          </div>
+          <div class="alert">Revise cuidadosamente as alteracoes solicitadas antes de registrar o parecer.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">Comparacao das alteracoes</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Valor atual</th>
+              <th>Valor solicitado</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% solicitacao.comparacoes.forEach((row) => { %>
+              <tr>
+                <td><%= row.campo %></td>
+                <td><%= row.atual %></td>
+                <td><strong><%= row.solicitado %></strong></td>
+                <td><span class="status pending"><%= row.status %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <div class="card__body">
+          <div class="label">Justificativa da solicitacao</div>
+          <div class="value"><%= solicitacao.descricao || '-' %></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">Parecer do analista</div>
+        <form class="card__body" method="post" action="/solicitacoes/<%= solicitacao.id %>/processar">
+          <label class="label" for="justificativa">Parecer do analista *</label>
+          <textarea id="justificativa" name="justificativa" placeholder="Descreva o motivo da aprovacao ou reprovacao"><%= solicitacao.justificativa || '' %></textarea>
+          <div class="actions">
+            <button class="btn reject" type="submit" name="decisao" value="REJEITAR" <%= solicitacao.status !== 'PENDENTE' ? 'disabled' : '' %>>Reprovar solicitacao</button>
+            <button class="btn approve" type="submit" name="decisao" value="APROVAR" <%= solicitacao.status !== 'PENDENTE' ? 'disabled' : '' %>>Aprovar solicitacao</button>
+          </div>
+        </form>
+      </section>
+    <% } %>
+  </main>
+</body>
 </html>

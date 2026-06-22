@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+  <title><%= title %></title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Poppins, Arial, sans-serif;
+      color: #26343d;
+      background: #f4f6f8;
+    }
+
+    .error-page {
+      min-height: 100vh;
+    }
+
+    .error-content {
+      margin-left: 240px;
+      padding: 112px 32px 32px;
+    }
+
+    .error-panel {
+      max-width: 640px;
+      background: #fff;
+      border: 1px solid #e0e6ea;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 1px 3px #0000000d;
+    }
+
+    .error-panel h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #3f5b70;
+    }
+
+    .error-panel p {
+      margin: 0 0 20px;
+      color: #6f8190;
+      line-height: 1.5;
+    }
+
+    .error-panel a {
+      display: inline-flex;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: #f6811a;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <%- include('../partials/sidebar', { usuario, activePage: '', canAccessSolicitacoes }) %>
+    <%- include('../partials/header', { usuario }) %>
+    <main class="error-content">
+      <section class="error-panel">
+        <h1><%= title %></h1>
+        <p><%= message %></p>
+        <a href="/inicio">Voltar para o inicio</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
