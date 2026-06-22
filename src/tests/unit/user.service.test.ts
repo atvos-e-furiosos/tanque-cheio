@@ -33,10 +33,13 @@ describe('UserService', () => {
 
   it('rejeita cadastro quando o e-mail ja existe', async () => {
     jest.spyOn(UserRepository.prototype, 'findByEmail').mockResolvedValue(usuario);
+    const cadastrar = jest.spyOn(UserRepository.prototype, 'cadastrar');
 
     await expect(new UserService().cadastrar('Usuario Teste', usuario.email, 'senha123', 'admin'))
       .rejects
       .toThrow('E-mail');
+
+    expect(cadastrar).not.toHaveBeenCalled();
   });
 
   it('rejeita status invalido na aprovacao', async () => {
@@ -55,5 +58,27 @@ describe('UserService', () => {
     await expect(new UserService().aprovarOuReprovar(999, 'ativo', 99))
       .rejects
       .toThrow('Usu');
+  });
+
+  it('aprova usuario com status ativo', async () => {
+    jest.spyOn(UserRepository.prototype, 'atualizarStatus').mockResolvedValue({
+      ...usuario,
+      status: 'ativo',
+    });
+
+    const result = await new UserService().aprovarOuReprovar(usuario.id, 'ativo', 99);
+
+    expect(result.status).toBe('ativo');
+  });
+
+  it('reprova usuario com status reprovado', async () => {
+    jest.spyOn(UserRepository.prototype, 'atualizarStatus').mockResolvedValue({
+      ...usuario,
+      status: 'reprovado',
+    });
+
+    const result = await new UserService().aprovarOuReprovar(usuario.id, 'reprovado', 99);
+
+    expect(result.status).toBe('reprovado');
   });
 });

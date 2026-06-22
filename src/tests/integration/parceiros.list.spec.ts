@@ -27,4 +27,13 @@ describe('GET /parceiros', () => {
     expect(response.status).toBe(200);
     expect(Array.isArray(response.body.data)).toBe(true);
   });
+
+  it('deve retornar 404 ao atualizar parceiro inexistente (CT-404)', async () => {
+    const response = await request(app)
+      .put('/parceiros/999999')
+      .set('Authorization', `Bearer ${validToken}`)
+      .send({ nome: 'Nao Existe' });
+
+    expect(response.status).toBe(404);
+  });
 });

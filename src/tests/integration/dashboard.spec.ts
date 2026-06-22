@@ -18,7 +18,7 @@ describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('SELECT id, nome, categoria, valor_contrato, ativo, excluido')) {
+      if (sql.includes('FROM fornecedores') && sql.includes('valor_contrato')) {
         return {
           rows: [
             {
