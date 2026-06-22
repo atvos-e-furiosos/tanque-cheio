@@ -40,9 +40,67 @@ _Coloque aqui o link para o vídeo de demonstração do projeto_
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
+```
+G01/
+|
+|—— documentos/
+|   └─ outros/
+|   └─ assets/
+|—— src/
+|   └─ config/
+|   └─ controllers/
+|   └─ helpers/
+|      └─ scripts/
+|   └─ middlewares/
+|   └─ migrations/
+|      └─ sql/
+|   └─ repositories/
+|      └─ models/
+|   └─ routes/
+|   └─ services/
+|   └─ tests/
+|    └─ integration/
+|      └─ controllers/
+|      └─ helpers/
+|    └─ unit/
+|   └─ views/
+|      └─ admin/
+|      └─ avaliar/
+|      └─ consulta/
+|      └─ contrato/
+|      └─ contratos/
+|      └─ editar/
+|      └─ erro/
+|      └─ fornecedores/
+|      └─ historico/
+|      └─ inicio/
+|      └─ login/
+|      └─ notificacoes/
+|      └─ novo-cadastro/
+|      └─ parceiros/
+|      └─ partials/
+|      └─ perfil/
+|      └─ public/
+|         └─assets/
+|           └─icons/
+|             └─admin/
+|             └─avaliar/
+|             └─consulta/
+|             └─contrato/
+|             └─editar/
+|             └─historico/
+|             └─inicio/
+|             └─login/
+|             └─notificacoes/
+|             └─novo-cadastro/
+|             └─solicitacoes/
+|      └─ solicitacoes/
+|      └─ users/
+|      └─ validacao/
+```
 
-- <b>document</b>: aqui estão todos os documentos do projeto, como o Web Application  Document (WAD) bem como documentos complementares, na pasta "other".
+
+- <b>documentos</b>: aqui estão todos os documentos do projeto, como o Web Application  Document (WAD) bem como documentos complementares, na pasta "other".
 
 - <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto de aplicação web.
 
