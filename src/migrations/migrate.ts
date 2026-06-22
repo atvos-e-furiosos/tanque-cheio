@@ -1,4 +1,5 @@
 import { query, pool } from '../config/connection';
+import bcrypt from 'bcrypt';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -22,6 +23,26 @@ const runMigrations = async () => {
       )
     `);
     console.log('01 usuario');
+
+    const aprovadorSenhaHash = await bcrypt.hash(process.env.DEFAULT_APROVADOR_PASSWORD ?? 'aprovador123', 10);
+    await query(
+      `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (email) DO UPDATE
+          SET perfil = EXCLUDED.perfil,
+              status = EXCLUDED.status,
+              atualizado_em = NOW()
+        WHERE usuario.perfil <> EXCLUDED.perfil
+           OR usuario.status <> EXCLUDED.status`,
+      [
+        process.env.DEFAULT_APROVADOR_NAME ?? 'Usuario Aprovador',
+        process.env.DEFAULT_APROVADOR_EMAIL ?? 'aprovador@atvos.com',
+        aprovadorSenhaHash,
+        'aprovador',
+        'ativo',
+      ],
+    );
+    console.log('01b usuario aprovador');
 
     // 02 - parceiro
     // os produtor rural. nao apaga de verdade, so marca como deletado pra nao perder o historico.
@@ -223,11 +244,24 @@ const runMigrations = async () => {
         id              SERIAL PRIMARY KEY,
         destinatario_id INTEGER REFERENCES usuario(id),
         aprovacao_id    INTEGER REFERENCES aprovacao(id),
+        titulo          VARCHAR(255) NOT NULL DEFAULT 'Nova notificacao',
+        tipo            VARCHAR(50) NOT NULL DEFAULT 'geral',
         mensagem        TEXT NOT NULL,
         lida            BOOLEAN NOT NULL DEFAULT FALSE,
         criado_em       TIMESTAMP NOT NULL DEFAULT NOW(),
-        lida_em         TIMESTAMP
+        lida_em         TIMESTAMP,
+        email_destinatario VARCHAR(255),
+        email_status    VARCHAR(50) NOT NULL DEFAULT 'skipped',
+        email_enviado_em TIMESTAMP
       )
+    `);
+    await query(`
+      ALTER TABLE notificacao
+        ADD COLUMN IF NOT EXISTS titulo VARCHAR(255) NOT NULL DEFAULT 'Nova notificacao',
+        ADD COLUMN IF NOT EXISTS tipo VARCHAR(50) NOT NULL DEFAULT 'geral',
+        ADD COLUMN IF NOT EXISTS email_destinatario VARCHAR(255),
+        ADD COLUMN IF NOT EXISTS email_status VARCHAR(50) NOT NULL DEFAULT 'skipped',
+        ADD COLUMN IF NOT EXISTS email_enviado_em TIMESTAMP
     `);
     console.log('10 notificacao');
 

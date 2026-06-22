@@ -6,6 +6,8 @@ import { EntidadeTipo } from '../repositories/entidade.repository';
 import { AprovacaoService } from '../services/aprovacao.service';
 import { Solicitacao } from '../repositories/models/solicitacao';
 import { verifyJwtToken } from '../helpers/jwt';
+import { NotificacaoService } from '../services/notificacao.service';
+import { NotificacaoRecord } from '../repositories/notificacao.repository';
 
 type UsuarioSessao = {
   id: number | null;
@@ -46,6 +48,18 @@ type SolicitacaoView = Solicitacao & {
     solicitado: string;
     status: string;
   }>;
+};
+
+type NotificacaoView = NotificacaoRecord & {
+  categoria: string;
+  statusLabel: string;
+  tempo: string;
+  icon: string;
+};
+
+type GrupoNotificacao = {
+  titulo: string;
+  notificacoes: NotificacaoView[];
 };
 
 function wantsHtml(req: Request): boolean {
@@ -109,7 +123,16 @@ function requireUsuario(req: Request, res: Response): UsuarioSessao | null {
     res.redirect('/login?error=sessao');
     return null;
   }
+  applyPermissionLocals(res, usuario);
   return usuario;
+}
+
+function applyPermissionLocals(res: Response, usuario: UsuarioSessao): void {
+  res.locals.usuario = usuario;
+  res.locals.canAccessSolicitacoes = canAccessSolicitacoes(usuario);
+  res.locals.canAccessNotificacoes = true;
+  res.locals.canAccessPerfil = true;
+  res.locals.canAccessInicio = true;
 }
 
 function asTipo(value: unknown): EntidadeTipo {
@@ -192,14 +215,70 @@ function formatDateTime(value: unknown): string {
     });
 }
 
+function relativeDate(value: unknown): string {
+  if (!value) return '-';
+  const date = value instanceof Date ? value : new Date(String(value));
+  if (Number.isNaN(date.getTime())) return '-';
+
+  const diffMs = Date.now() - date.getTime();
+  const minute = 60 * 1000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+
+  if (diffMs < minute) return 'agora';
+  if (diffMs < hour) return `ha ${Math.floor(diffMs / minute)} min`;
+  if (diffMs < day) return `ha ${Math.floor(diffMs / hour)} hora${Math.floor(diffMs / hour) > 1 ? 's' : ''}`;
+  if (diffMs < 7 * day) return `${Math.floor(diffMs / day)} dias atras`;
+
+  return formatDateTime(date);
+}
+
 function canAccessSolicitacoes(usuario: UsuarioSessao): boolean {
-  const perfil = usuario.perfil
+  const perfil = normalizePerfil(usuario.perfil);
+
+  return ['admin', 'administrador', 'coordenador', 'gerente'].includes(perfil);
+}
+
+function normalizePerfil(perfil: string): string {
+  return perfil
     .trim()
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+}
 
-  return ['admin', 'administrador', 'aprovador', 'coordenador', 'gerente'].includes(perfil);
+function canAccessCadastroConsulta(usuario: UsuarioSessao): boolean {
+  return Boolean(usuario) && normalizePerfil(usuario.perfil).length > 0;
+}
+
+function renderAccessDenied(res: Response, usuario: UsuarioSessao, message: string): void {
+  res.status(403).render('erro/index', {
+    usuario,
+    canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+    canAccessNotificacoes: true,
+    canAccessPerfil: true,
+    title: 'Acesso restrito',
+    message,
+  });
+}
+
+function requireCadastroConsulta(req: Request, res: Response): UsuarioSessao | null {
+  const usuario = requireUsuario(req, res);
+  if (!usuario) return null;
+
+  if (!canAccessCadastroConsulta(usuario)) {
+    renderAccessDenied(res, usuario, 'Seu perfil nao possui acesso a esta area.');
+    return null;
+  }
+
+  return usuario;
+}
+
+function requireFullProfile(req: Request, res: Response): UsuarioSessao | null {
+  const usuario = requireUsuario(req, res);
+  if (!usuario) return null;
+
+  return usuario;
 }
 
 function requireAdmin(req: Request, res: Response): UsuarioSessao | null {
@@ -207,12 +286,7 @@ function requireAdmin(req: Request, res: Response): UsuarioSessao | null {
   if (!usuario) return null;
 
   if (!canAccessSolicitacoes(usuario)) {
-    res.status(403).render('erro/index', {
-      usuario,
-      canAccessSolicitacoes: false,
-      title: 'Acesso restrito',
-      message: 'A pagina de solicitacoes esta disponivel somente para administradores.',
-    });
+    renderAccessDenied(res, usuario, 'A pagina de solicitacoes esta disponivel somente para administradores.');
     return null;
   }
 
@@ -271,6 +345,79 @@ function initials(name: string): string {
     .join('');
 
   return letters || 'AD';
+}
+
+function notificacaoIcon(tipo: string, titulo: string): string {
+  const text = `${tipo} ${titulo}`.toLowerCase();
+  if (text.includes('aprov')) return '/assets/icons/aprovado-icon.svg';
+  if (text.includes('reprov') || text.includes('rejeit')) return '/assets/icons/reprova-icon.svg';
+  if (text.includes('alter')) return '/assets/icons/altera-icon.svg';
+  if (text.includes('atual')) return '/assets/icons/atualiza-icon.svg';
+  return '/assets/icons/cadastro-criado-icon.svg';
+}
+
+function notificacaoCategoria(tipo: string, titulo: string): string {
+  const text = `${tipo} ${titulo}`.toLowerCase();
+  if (text.includes('aprov') || text.includes('reprov') || text.includes('rejeit')) return 'aprovacoes';
+  if (text.includes('alter') || text.includes('atual')) return 'alteracoes';
+  if (text.includes('cadastro')) return 'cadastros';
+  return 'geral';
+}
+
+function notificacaoStatusLabel(notificacao: NotificacaoRecord): string {
+  if (notificacao.lida) return 'Lida';
+  if (notificacao.email_status === 'pending_smtp') return 'E-mail pendente';
+  return 'Nova';
+}
+
+function montarNotificacaoView(notificacao: NotificacaoRecord): NotificacaoView {
+  const categoria = notificacaoCategoria(notificacao.tipo, notificacao.titulo);
+
+  return {
+    ...notificacao,
+    categoria,
+    statusLabel: notificacaoStatusLabel(notificacao),
+    tempo: relativeDate(notificacao.criado_em),
+    icon: notificacaoIcon(notificacao.tipo, notificacao.titulo),
+  };
+}
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function agruparNotificacoes(notificacoes: NotificacaoView[]): GrupoNotificacao[] {
+  const today = startOfDay(new Date());
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  const sevenDaysAgo = new Date(today);
+  sevenDaysAgo.setDate(today.getDate() - 7);
+
+  const groups: GrupoNotificacao[] = [
+    { titulo: 'HOJE', notificacoes: [] },
+    { titulo: 'ONTEM', notificacoes: [] },
+    { titulo: 'ULTIMOS 7 DIAS', notificacoes: [] },
+  ];
+
+  for (const notificacao of notificacoes) {
+    const date = new Date(notificacao.criado_em);
+    if (date >= today) {
+      groups[0].notificacoes.push(notificacao);
+    } else if (date >= yesterday) {
+      groups[1].notificacoes.push(notificacao);
+    } else if (date >= sevenDaysAgo) {
+      groups[2].notificacoes.push(notificacao);
+    }
+  }
+
+  return groups.filter((group) => group.notificacoes.length > 0);
+}
+
+function filtrarNotificacoes(rows: NotificacaoView[], query: Request['query']): NotificacaoView[] {
+  const categoria = typeof query.tipo === 'string' ? query.tipo : 'todas';
+
+  if (categoria === 'todas') return rows;
+  return rows.filter((row) => row.categoria === categoria);
 }
 
 function montarComparacoes(solicitacao: Solicitacao): SolicitacaoView['comparacoes'] {
@@ -439,21 +586,90 @@ export const WebController = {
     res.render('inicio/index', {
       usuario,
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+      canAccessNotificacoes: true,
+      canAccessPerfil: true,
     });
   },
 
   async perfil(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     res.render('perfil/index', {
       usuario,
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+      canAccessNotificacoes: true,
+      canAccessPerfil: true,
     });
   },
 
+  async notificacoes(req: Request, res: Response): Promise<void> {
+    const usuario = requireFullProfile(req, res);
+    if (!usuario) return;
+
+    const destinatarioId = usuario.id ?? 0;
+
+    try {
+      const notificacoes = (await NotificacaoService.listar(destinatarioId)).map(montarNotificacaoView);
+      const filtradas = filtrarNotificacoes(notificacoes, req.query);
+      const naoLidas = await NotificacaoService.contarNaoLidas(destinatarioId);
+      const filtroAtivo = typeof req.query.tipo === 'string' ? req.query.tipo : 'todas';
+
+      res.render('notificacoes/index', {
+        usuario,
+        activePage: 'notificacoes',
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        grupos: agruparNotificacoes(filtradas),
+        notificacoes: filtradas,
+        totalNotificacoes: notificacoes.length,
+        naoLidas,
+        filtroAtivo,
+        error: null,
+      });
+    } catch (error) {
+      res.status(500).render('notificacoes/index', {
+        usuario,
+        activePage: 'notificacoes',
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        grupos: [],
+        notificacoes: [],
+        totalNotificacoes: 0,
+        naoLidas: 0,
+        filtroAtivo: 'todas',
+        error: getErrorMessage(error),
+      });
+    }
+  },
+
+  async marcarNotificacaoLida(req: Request, res: Response): Promise<void> {
+    const usuario = requireFullProfile(req, res);
+    if (!usuario) return;
+
+    const id = Number(req.params.id);
+    if (Number.isInteger(id) && id > 0 && usuario.id) {
+      await NotificacaoService.marcarComoLida(id, usuario.id);
+    }
+
+    res.redirect('/notificacoes');
+  },
+
+  async marcarTodasNotificacoesLidas(req: Request, res: Response): Promise<void> {
+    const usuario = requireFullProfile(req, res);
+    if (!usuario) return;
+
+    if (usuario.id) {
+      await NotificacaoService.marcarTodasComoLidas(usuario.id);
+    }
+
+    res.redirect('/notificacoes');
+  },
+
   async consulta(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     const tipo = typeof req.query.tipo === 'string' ? req.query.tipo : 'todos';
@@ -465,6 +681,8 @@ export const WebController = {
       res.render('consulta/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
         entidades,
         tipo,
         busca,
@@ -476,6 +694,8 @@ export const WebController = {
       res.render('consulta/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
         entidades: [],
         tipo,
         busca,
@@ -487,12 +707,14 @@ export const WebController = {
   },
 
   novoCadastro(req: Request, res: Response): void {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     res.render('novo-cadastro/index', {
       usuario,
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+      canAccessNotificacoes: true,
+      canAccessPerfil: true,
       values: {},
       tipo: req.query.tipo === 'fornecedores' ? 'fornecedores' : 'parceiro',
       error: null,
@@ -500,7 +722,7 @@ export const WebController = {
   },
 
   async cadastrar(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     const tipo = asCadastroTipo(req.body.tipo);
@@ -513,6 +735,9 @@ export const WebController = {
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
         usuario,
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
         values: req.body,
         tipo,
         error: getErrorMessage(error),
@@ -522,7 +747,7 @@ export const WebController = {
   },
 
   async editar(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
@@ -540,6 +765,8 @@ export const WebController = {
       res.render('editar/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
         entidade,
         tipo,
         error: null,
@@ -551,7 +778,7 @@ export const WebController = {
   },
 
   async atualizar(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
@@ -565,6 +792,8 @@ export const WebController = {
       res.status(400).render('editar/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
         entidade: { ...req.body, id },
         tipo,
         error: getErrorMessage(error),
@@ -574,7 +803,7 @@ export const WebController = {
   },
 
   async excluir(req: Request, res: Response): Promise<void> {
-    const usuario = requireUsuario(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);

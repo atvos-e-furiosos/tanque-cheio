@@ -21,10 +21,12 @@
 
     <main class="nc-main">
       <div class="nc-topbar">
-        <a class="nc-back" href="/inicio">
-          <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
-          Voltar para Inicio
-        </a>
+        <% if (typeof canAccessInicio === 'undefined' || canAccessInicio) { %>
+          <a class="nc-back" href="/inicio">
+            <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
+            Voltar para Inicio
+          </a>
+        <% } %>
         <button class="nc-submit nc-submit--top" type="submit" form="novoCadastroForm">Cadastrar</button>
       </div>
 
