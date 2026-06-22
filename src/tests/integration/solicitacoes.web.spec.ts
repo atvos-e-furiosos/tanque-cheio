@@ -138,6 +138,10 @@ describe('Fluxo web de solicitacoes', () => {
     expect(cadastro.status).toBe(200);
     expect(cadastro.text).toContain('Novo Cadastro');
     expect(cadastro.text).toContain('href="/inicio"');
+    expect(cadastro.text).toContain('name="cpf" maxlength="11"');
+    expect(cadastro.text).toContain('name="cnpj" maxlength="14"');
+    expect(cadastro.text).toContain('name="telefone" maxlength="11"');
+    expect(cadastro.text).toContain('name="email" type="email" maxlength="254"');
 
     const notificacoes = await request(app)
       .get('/notificacoes')
