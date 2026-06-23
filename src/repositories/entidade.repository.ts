@@ -1,4 +1,5 @@
 import { pool } from '../config/connection';
+import { NotFoundError } from '../helpers/app.error';
 
 export type EntidadeTipo = 'parceiro' | 'fornecedores';
 
@@ -99,35 +100,17 @@ export const EntidadeRepository = {
     return rows[0];
   },
 
-  async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}, buscaTexto?: string) {
+  async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}) {
     const table = allowedTables[tipo];
     let query = `SELECT * FROM ${table} WHERE deletado = false`;
     const values: unknown[] = [];
     
     // Filtros básicos
     const filterKeys = Object.keys(filtros).filter(k => k === 'id' || allowedFields[tipo].includes(k));
-    filterKeys.forEach((key) => {
+    filterKeys.forEach((key, index) => {
       values.push(filtros[key]);
-      query += ` AND ${key} = $${values.length}`;
+      query += ` AND ${key} = $${index + 1}`;
     });
-
-    if (buscaTexto && buscaTexto.trim() !== '') {
-      const textoLimpo = buscaTexto.replace(/[^\w\s]/g, '');
-      const searchStr = `%${buscaTexto}%`;
-      const searchNum = `%${textoLimpo}%`;
-      
-      values.push(searchStr);
-      const strIndex = values.length;
-      
-      values.push(searchNum);
-      const numIndex = values.length;
-      
-      if (tipo === 'parceiro') {
-        query += ` AND (nome ILIKE $${strIndex} OR cpf ILIKE $${numIndex} OR cnpj ILIKE $${numIndex})`;
-      } else {
-        query += ` AND (nome ILIKE $${strIndex} OR nome_empresa ILIKE $${strIndex} OR cpf ILIKE $${numIndex} OR cnpj ILIKE $${numIndex})`;
-      }
-    }
 
     const { rows } = await pool.query<Record<string, unknown>>(query, values);
     return rows;
@@ -142,7 +125,8 @@ export const EntidadeRepository = {
         `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
         [id],
       );
-      return rows[0] ?? { id, ...dados };
+      if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
+      return rows[0];
     }
 
     const assignments = fields.map((field, index) => `${field} = $${index + 1}`);
@@ -157,7 +141,8 @@ export const EntidadeRepository = {
       values,
     );
 
-    const data = rows[0] ?? { id, ...Object.fromEntries(fields.map((field) => [field, dados[field]])) };
+    if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
+    const data = rows[0];
     await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data);
 
     return data;
@@ -173,7 +158,8 @@ export const EntidadeRepository = {
       [usuarioId, id],
     );
 
-    const data = rows[0] ?? { id, deletado: true, deletado_por: usuarioId };
+    if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
+    const data = rows[0];
     await registrarAuditoria(tipo, id, 'inativacao', usuarioId, data);
 
     return data;

@@ -25,7 +25,8 @@ function tokenFromRequest(req: Request): string | null {
     return authorization.slice('Bearer '.length).trim();
   }
 
-  return parseCookies(req.header('cookie')).access_token ?? null;
+  const cookies = parseCookies(req.header('cookie'));
+  return cookies.access_token ?? cookies.atvos_token ?? null;
 }
 
 function attachUser(req: Request, res: Response, user: AuthUser): void {
@@ -51,7 +52,7 @@ function legacyTestUser(req: Request): AuthUser | null {
   return {
     id,
     nome,
-    email: `${nome.toLowerCase().replace(/\s+/g, '.')}@teste.local`,
+    email: `${nome.toLowerCase().replace(/\s+/g, '.') }@teste.local`,
     perfil,
   };
 }
@@ -71,6 +72,7 @@ export function optionalAuth(req: Request, res: Response, next: NextFunction): v
     attachUser(req, res, verifyJwtToken(token));
   } catch {
     res.clearCookie('access_token');
+    res.clearCookie('atvos_token');
   }
 
   next();

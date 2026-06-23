@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import path from 'path';
 import request from 'supertest';
+import { signJwtToken } from '../../helpers/jwt';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -13,6 +14,37 @@ jest.mock('../../config/connection', () => ({
 
 const { pool } = require('../../config/connection');
 const { app } = require('../../server');
+
+describe('GET /dashboard', () => {
+  it('deve retornar 200 com a página do dashboard', async () => {
+    const response = await request(app)
+      .get('/dashboard')
+      .set({
+        'x-usuario-id': '1',
+        'x-usuario-nome': 'Marcelo Oliveira',
+        'x-usuario-perfil': 'gerente',
+      });
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain('Dashboard');
+  });
+
+  it('deve aceitar o cookie atvos_token e renderizar o dashboard', async () => {
+    const token = signJwtToken({
+      id: 1,
+      nome: 'Marcelo Oliveira',
+      email: 'marcelo@teste.local',
+      perfil: 'gerente',
+    });
+
+    const response = await request(app)
+      .get('/dashboard')
+      .set('Cookie', [`atvos_token=${token}`]);
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain('Dashboard');
+  });
+});
 
 describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
