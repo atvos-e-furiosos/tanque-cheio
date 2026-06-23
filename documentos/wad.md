@@ -5061,11 +5061,54 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
-_Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
+### 7.1. Conclusões
 
-_Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras_
+&emsp;A solução web desenvolvida atendeu aos objetivos definidos para o MVP ao oferecer uma plataforma centralizada para o gerenciamento de parceiros agrícolas, fornecedores de cana-de-açúcar e proprietários de terra da Atvos. A aplicação contribui para reduzir a dependência de planilhas descentralizadas e registros dispersos em diferentes canais, permitindo que as informações sejam organizadas, consultadas e atualizadas em um ambiente único.
 
-_Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras_
+&emsp;O sistema também fortalece a governança da informação por meio da definição de perfis de acesso, contemplando Administrador, Editor e Observador. Essa separação permite controlar melhor as permissões de cada usuário, reduzindo riscos de alterações indevidas e tornando o uso da plataforma mais adequado ao contexto operacional da empresa.
+
+**Pontos fortes da solução:**
+* **Centralização das informações:** A aplicação reúne dados de parceiros, fornecedores e proprietários em uma base estruturada, facilitando a consulta e reduzindo a fragmentação das informações.
+* **Rastreabilidade:** O registro de alterações e interações contribui para preservar o histórico operacional e apoiar a tomada de decisão.
+* **Controle de acesso:** A separação entre Administrador, Editor e Observador permite restringir funcionalidades conforme o papel do usuário no sistema.
+* **Usabilidade:** A interface foi construída com foco no uso interno, oferecendo telas de cadastro, consulta e edição organizadas de forma clara e objetiva.
+* **Base técnica validada para o MVP:** O uso de Node.js e SQLite permitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
+
+**Pontos a melhorar:**
+* **Escalabilidade do banco de dados:** O SQLite atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
+* **Validação de dados:** Alguns campos ainda dependem fortemente do preenchimento manual, o que pode gerar inconsistências, duplicidades ou erros de digitação.
+* **Integração com sistemas externos:** A aplicação ainda não está integrada automaticamente aos sistemas corporativos da Atvos, como repositórios documentais ou sistemas de gestão já utilizados pela empresa.
+* **Automação de processos:** Algumas ações operacionais ainda dependem de acompanhamento manual, como notificações, conferência de alterações e atualização de informações sensíveis.
+
+---
+
+### 7.2. Plano de ação para pontos de melhoria
+
+&emsp;A partir das validações realizadas durante a sprint 5 e da análise dos fluxos implementados, foram identificados pontos de melhoria que podem orientar a evolução futura da aplicação. O quadro a seguir apresenta os principais gargalos observados, suas possíveis causas e os planos de ação propostos.
+
+| Gargalo evidenciado | Causa raiz | Plano de ação proposto |
+| :--- | :--- | :--- |
+| **Lentidão em consultas com maior volume de dados** | Crescimento da base de registros e ausência de estratégias mais robustas de otimização de busca. | Implementar indexação nas colunas mais consultadas, paginação na listagem de registros e carregamento gradual dos dados. |
+| **Risco de inconsistência em dados inseridos manualmente** | Ausência de validações mais rígidas em campos como CPF, CNPJ, telefone, e-mail, contrato e localização. | Adicionar máscaras de entrada, validações no front-end e validações complementares no back-end antes da persistência dos dados. |
+| **Limitação do SQLite para uso em produção** | O banco local é adequado para o MVP, mas pode limitar concorrência, escalabilidade e administração em ambiente corporativo. | Planejar a migração futura para um banco relacional em nuvem, como PostgreSQL, com controle de acesso, backup e maior suporte a acessos simultâneos. |
+| **Dependência de atualização manual das informações** | A aplicação ainda não possui integração automática com sistemas corporativos ou bases externas. | Desenvolver APIs de integração com sistemas internos da Atvos, reduzindo retrabalho e inconsistências entre fontes de dados. |
+| **Ausência de notificações automáticas** | O sistema ainda depende de acompanhamento manual para identificar alterações ou pendências. | Implementar notificações por e-mail institucional ou Microsoft Teams para informar usuários autorizados sobre alterações relevantes. |
+
+---
+
+### 7.3. Trabalhos futuros
+
+&emsp;Como evolução da solução, recomenda-se expandir o MVP para uma plataforma mais robusta, integrada e aderente ao ambiente corporativo da Atvos. As melhorias futuras propostas buscam ampliar a confiabilidade, a escalabilidade e o valor operacional do sistema.
+
+* **Migração para banco de dados em nuvem:** Substituir o SQLite por uma solução mais escalável, como PostgreSQL, permitindo maior segurança, melhor desempenho em acessos simultâneos e rotinas de backup.
+* **Integração com sistemas corporativos da Atvos:** Desenvolver APIs para sincronização com sistemas internos, repositórios documentais e bases oficiais da empresa, reduzindo a necessidade de digitação manual.
+* **Módulo de geolocalização:** Integrar mapas para visualizar fazendas, terras e regiões de atuação dos parceiros agrícolas, apoiando análises logísticas e territoriais.
+* **Dashboard de Business Intelligence:** Criar indicadores e gráficos para acompanhamento de fornecedores, metas, histórico de interações, status de cadastro e distribuição regional.
+* **Automação de notificações:** Implementar alertas automáticos para alterações relevantes, pendências de validação e atualizações em registros críticos.
+* **Aprimoramento das validações:** Adicionar regras mais completas para documentos, contratos, contatos e campos obrigatórios, reduzindo inconsistências na base.
+* **Melhoria contínua da usabilidade:** Realizar novas rodadas de testes com usuários internos para identificar pontos de atrito e aperfeiçoar os fluxos de cadastro, consulta e edição.
+
+&emsp;Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos iniciais, ao mesmo tempo em que registra caminhos claros para evolução técnica e operacional da solução.
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
