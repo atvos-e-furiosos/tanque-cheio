@@ -37,17 +37,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-&emsp;Foi identificado, no contexto da Atvos, que a gestão de parceiros de terras e fornecedores de cana-de-açúcar ainda é impactada pela utilização de planilhas descentralizadas, controles manuais e informações distribuídas entre diferentes áreas da empresa. Como consequência, ocorrem inconsistências cadastrais, duplicidade de registros e dificuldades no acompanhamento do histórico de interações realizadas ao longo das safras.
+&emsp;A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
 
-&emsp;Além disso, observou-se que parte relevante do relacionamento comercial permanece dependente do conhecimento individual de analistas e coordenadores responsáveis pelos parceiros. Esse cenário reduz a continuidade operacional em casos de mudanças de equipe, aumenta o retrabalho na consolidação de informações e dificulta a rastreabilidade das decisões tomadas durante o relacionamento comercial.
+&emsp;Esse cenário cria uma dependência direta do conhecimento individual dos analistas e coordenadores de campo. Na prática, a rotatividade de funcionários faz com que registros de negociações e visitas desapareçam. O profissional substituto é obrigado a reconstruir o relacionamento do zero a cada nova safra, o que eleva o retrabalho operacional e quebra a continuidade das parcerias.
 
-&emsp;Também foi constatada a ausência de uma base única e estruturada para armazenamento e consulta das informações estratégicas da operação. Dados relacionados a contratos, contatos, áreas e interações comerciais encontram-se dispersos em múltiplos arquivos e controles paralelos, limitando a agilidade operacional e reduzindo a confiabilidade das análises utilizadas na tomada de decisão.
+&emsp;A falta de uma base única e estruturada limita a tomada de decisões rápidas pela gestão. Para resolver essa fragmentação, propõe-se o desenvolvimento de uma aplicação web de CRM (Customer Relationship Management) baseada em três pilares: cadastro centralizado com informações de perfil e localização; histórico estruturado de interações para garantir a rastreabilidade das informações; e controle de acesso por perfil com níveis de permissão específicos para cada função.
 
-&emsp;Como resposta a esse cenário, foi proposta uma aplicação web voltada à centralização das informações de parceiros e fornecedores da Atvos. A solução foi concebida para oferecer cadastro estruturado de dados, controle de acesso por perfil de usuário, rastreabilidade de alterações e armazenamento histórico das interações realizadas na plataforma.
-
-&emsp;A aplicação busca apoiar o ciclo de consulta, cadastro e atualização de informações de forma integrada, reduzindo a dependência de controles externos e permitindo maior padronização dos processos relacionados à gestão de parceiros comerciais.
-
-&emsp;Com a implementação da solução, espera-se aumentar a confiabilidade das informações, reduzir o tempo gasto na consolidação de dados e oferecer uma visão mais integrada dos relacionamentos comerciais da empresa, contribuindo para decisões mais rápidas, rastreáveis e orientadas por dados.
+&emsp;A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -55,36 +51,30 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-&emsp;A análise das 5 Forças de Porter permitiu compreender os principais fatores competitivos que influenciam a atuação da ATVOS no setor sucroenergético. Além da estrutura operacional e logística, observou-se que a organização e a confiabilidade das informações relacionadas a parceiros e fornecedores também impactam diretamente a eficiência da empresa e sua capacidade de resposta no mercado.
+A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucroenergético e os desafios estruturais enfrentados pela Atvos frente a concorrentes como Raízen e BP Bunge (AGROADVANCE, 2025). A governança de dados e a eficiência operacional promovidas pelo CRM surgem como respostas diretas para mitigar as vulnerabilidades de mercado identificadas.
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="documentos/assets/infografico.5.forcas.de.porter.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-#### Rivalidade entre concorrentes: Alta
+Rivalidade entre concorrentes: Alta
+A disputa por áreas agrícolas, fornecedores e conformidade com créditos de descarbonização (CBIOs) é intensa. Em um mercado consolidado, ineficiências internas aumentam a vulnerabilidade da empresa. O CRM funciona como uma vantagem operacional ao centralizar cadastros e preservar o histórico de negociações, o que acelera as decisões táticas e evita a perda de oportunidades de mercado para os concorrentes.
 
-&emsp;A concorrência no setor é elevada, principalmente pela disputa por áreas agrícolas, fornecedores e eficiência logística. Além disso, os altos custos operacionais aumentam a necessidade de processos mais organizados e decisões rápidas. Nesse contexto, a centralização das informações pode contribuir para maior agilidade nas negociações, redução de retrabalho e melhor acompanhamento dos relacionamentos comerciais, evitando perda de oportunidades para concorrentes.
+Poder de barganha dos fornecedores: Moderado
+A dependência geográfica é alta para os fornecedores de terra, pois a viabilidade logística exige o processamento da cana em um raio de até 50 km do corte (Canal Rural, 2026). Por outro lado, os fornecedores de cana possuem poder limitado devido à regulação de preços feita pelo Consecana (AGROADVANCE, 2025). O CRM equilibra essas tratativas ao registrar o cumprimento de contratos e acordos de longo prazo, reduzindo a assimetria de informações nas negociações.
 
-#### Poder de barganha dos fornecedores: Média
+Ameaça de novos entrantes: Baixa a Moderada
+As barreiras de capital são elevadas, com projeções de investimento de US$ 31 bilhões no setor para cumprimento de metas ambientais (Portal da Indústria, 2023). A escassez de terras produtivas e a complexidade na obtenção de licenças ambientais também barram novos players (UDOP, 2025). Contudo, o avanço do etanol de milho, que já movimentou R$ 23 bilhões (NPagro, 2024), expande a concorrência. O CRM protege a base de fornecedores atual ao conferir maior eficiência e organização interna para reter esses parceiros.
 
-&emsp;A expansão para áreas de pastagem degradada amplia as possibilidades de cultivo e reduz parte da dependência de regiões tradicionalmente disputadas. Por outro lado, cresce a importância de fornecedores ligados à tecnologia e à gestão agrícola. Dessa forma, manter um histórico estruturado de contratos, interações e desempenho dos parceiros pode auxiliar a ATVOS na construção de relações mais previsíveis e organizadas ao longo das safras.
+Poder de barganha dos clientes: Alto
+Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 1979). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
 
-#### Ameaça de novos entrantes: Média
-
-&emsp;O setor sucroenergético exige alto investimento financeiro, grande capacidade operacional e estrutura logística complexa, fatores que dificultam a entrada de novos concorrentes. Além disso, empresas que possuem processos organizados e gestão eficiente das informações tendem a operar com maior controle e capacidade de escala. Nesse cenário, sistemas voltados à governança de dados podem representar um apoio importante para eficiência operacional e competitividade.
-
-#### Poder de barganha dos clientes: Média/Baixa
-
-&emsp;Grandes compradores possuem elevado poder de negociação devido ao volume de consumo e à capacidade de buscar diferentes fornecedores no mercado. Por isso, manter informações atualizadas sobre contratos, disponibilidade e histórico de relacionamento torna-se relevante para garantir maior confiabilidade nas operações e apoiar decisões comerciais mais rápidas e seguras.
-
-#### Ameaça de produtos substitutos: Baixa
-
-&emsp;O etanol e outras fontes de bioenergia possuem relevância estratégica diante das discussões sobre transição energética e redução da dependência de combustíveis fósseis. Nesse contexto, a rastreabilidade das informações e a organização dos dados relacionados aos parceiros e fornecedores podem fortalecer a governança operacional da empresa e contribuir para maior confiabilidade dos processos ao longo da cadeia produtiva.
-
+Ameaça de produtos substitutos: Moderada e Crescente
+Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -2899,7 +2889,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 ### 3.7.1. Autenticação
 
-| Método |     Endpoint     |               Headers               |        Body        |                           Resposta esperada                           |                                    Status codes                                    |                                                         Regras de negócio                                                        |    Status    |
+| Método |     Endpoint     |              Headers               |        Body        |                           Resposta esperada                           |                                    Status codes                                    |                                                         Regras de negócio                                                        |    Status    |
 | :----: | :--------------: | :---------------------------------: | :----------------: | :-------------------------------------------------------------------: | :--------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------: | :----------: |
 | `POST` |   `/auth/login`  |   `Content-Type: application/json`  | `email`<br>`senha` | Retorna token de autenticação e dados básicos do usuário autenticado. | `200` OK<br>`400` Bad Request<br>`401` Unauthorized<br>`500` Internal Server Error |        `RN01`: apenas usuários ativos e aprovados podem autenticar.<br>`RN02`: senha deve corresponder ao hash persistido.       | Implementado |
 |  `GET` | `/auth/validate` | `Authorization: Bearer <token_jwt>` |   Não aplicável.   |    Valida o token informado e retorna confirmação de autenticação.    |                           `200` OK<br>`401` Unauthorized                           | `RN06`: usuário autenticado deve possuir token válido.<br>`RN24`: tokens inválidos não devem acessar funcionalidades protegidas. | Implementado |
