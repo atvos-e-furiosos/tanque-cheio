@@ -37,6 +37,15 @@ export class DashboardService {
   calcularKpis(kpisRawData: FornecedorDashboardRaw[]): DashboardKpisDTO {
     const valores = kpisRawData.map((entidade) => Number(entidade.valor_contrato));
     const valorTotalContratos = valores.reduce((total, valor) => total + valor, 0);
+
+    const volumes = kpisRawData.map((entidade) => Number(entidade.volume_realizado));
+    const volumeTotalRealizado = volumes.reduce((total, vol) => total + vol, 0);
+
+    const potenciais = kpisRawData.map((entidade) => Number(entidade.area_potencial));
+    const areaPotencialTotal = potenciais.reduce((total, area) => total + area, 0);
+
+    const parceirosDigitais = kpisRawData.filter(e => e.tipo_entidade === 'parceiro' && e.acesso_portal).length;
+    const parceirosTop15 = kpisRawData.filter(e => e.tipo_entidade === 'parceiro' && e.top15).length;
     
     const totalEntidades = kpisRawData.length;
     const totalFornecedores = kpisRawData.filter(e => e.tipo_entidade === 'fornecedor').length;
@@ -47,7 +56,7 @@ export class DashboardService {
     const ticketMedioContrato = totalEntidades === 0 ? 0 : valorTotalContratos / totalEntidades;
     
     const isTicketCritico = totalEntidades > 0 && ticketMedioContrato < 5000;
-    const isVolumeCritico = totalEntidades > 0 && totalEntidades < 3;
+    const isVolumeCritico = totalFornecedores > 0 && volumeTotalRealizado < valorTotalContratos * 0.7;
 
     return {
       totalFornecedores,
@@ -55,6 +64,10 @@ export class DashboardService {
       totalEntidades,
       totalCategorias: categorias.size,
       valorTotalContratos,
+      volumeTotalRealizado,
+      areaPotencialTotal,
+      parceirosDigitais,
+      parceirosTop15,
       ticketMedioContrato,
       isTicketCritico,
       isVolumeCritico
