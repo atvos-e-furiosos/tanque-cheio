@@ -4,6 +4,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta charset="utf-8" />
+  <title>Notificacoes</title>
   <link rel="stylesheet" href="/css/notificacoes/global.css" />
   <link rel="stylesheet" href="/css/notificacoes/styleguide.css" />
   <link rel="stylesheet" href="/css/notificacoes/style.css" />
@@ -14,214 +15,89 @@
   <div class="notificaes">
     <div class="body">
       <div class="app">
-        <%- include('../partials/sidebar') %>
-          <div class="container-3">
-            <%- include('../partials/header') %>
-              <div class="main-content">
-                <div class="container-8">
-                  <div class="heading">
-                    <div class="text-wrapper-11">Notificações</div>
-                  </div>
-                  <div class="paragraph-5">
-                    <p class="text-wrapper-12">
-                      Acompanhe suas ações recentes no sistema
-                    </p>
-                  </div>
-                </div>
-                <div class="notifications-card">
-                  <div class="container-9">
-                    <button class="button-5">
-                      <div class="text-wrapper-13">Todas</div>
-                    </button>
-                    <button class="button-6">
-                      <div class="text-wrapper-14">Cadastros</div>
-                    </button>
-                    <button class="button-7">
-                      <div class="text-wrapper-15">Alterações</div>
-                    </button>
-                    <button class="button-8">
-                      <div class="text-wrapper-16">Aprovações</div>
-                    </button>
-                    <button class="button-9">
-                      <div class="icon-3">
-                        <img class="vector-12" src="/assets/icons/lido-icon.svg" />
-                      </div>
-                      <div class="text-wrapper-17">Marcar todas como lidas</div>
-                    </button>
-                  </div>
-                  <div class="container-10">
-                    <div class="container-11">
-                      <div class="container-12">
-                        <div class="hoje-wrapper">
-                          <div class="text-wrapper-18">HOJE</div>
-                        </div>
-                        <div class="container-13"></div>
-                      </div>
-                      <div class="notification-item">
-                        <div class="container-wrapper">
-                          <div class="container-14"></div>
-                        </div>
-                        <img class="container-15" src="/assets/icons/cadastro-criado-icon.svg" />
-                        <div class="container-16">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">
-                              Novo cadastro criado
-                            </div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              Você cadastrou Fazenda Santa Clara Ltda
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-5">
-                          <div class="text-wrapper-21">há 5 min</div>
-                        </div>
-                        <div class="text-6">
-                          <div class="text-wrapper-22">Concluído</div>
-                        </div>
-                      </div>
-                      <div class="notification-item-2">
-                        <div class="container-wrapper">
-                          <div class="container-14"></div>
-                        </div>
-                        <div class="container-17">
-                          <div class="icon-4">
-                            <img class="vector-2" src="/assets/icons/altera-icon.svg" />
-                          </div>
-                        </div>
-                        <div class="container-18">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">
-                              Solicitação de alteração enviada
-                            </div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              Você solicitou alteração no cadastro de Agro
-                              Fornecimentos do Cerrado
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-7">
-                          <div class="text-wrapper-23">há 18 min</div>
-                        </div>
-                        <div class="text-8">
-                          <div class="text-wrapper-24">Em análise</div>
-                        </div>
-                      </div>
-                      <div class="notification-item-3">
-                        <div class="container-wrapper">
-                          <div class="container-14"></div>
-                        </div>
-                        <img class="container-15" src="/assets/icons/atualiza-icon.svg" />
-                        <div class="container-19">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">Cadastro atualizado</div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              Você alterou os dados de Cooperativa Vale Verde
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-9">
-                          <div class="text-wrapper-25">há 1 hora</div>
-                        </div>
-                        <div class="text-10">
-                          <div class="text-wrapper-26">Atualizado</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="container-20">
-                      <div class="container-21">
-                        <div class="ontem-wrapper">
-                          <div class="ontem">ONTEM</div>
-                        </div>
-                        <div class="container-22"></div>
-                      </div>
-                      <div class="notification-item-4">
-                        <div class="container-23">
-                          <div class="icon-4">
-                            <img class="vector-15" src="/assets/icons/aprovado-icon.svg" />
-                          </div>
-                        </div>
-                        <div class="container-24">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">Cadastro aprovado</div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              A solicitação de alteração de Fazenda Boa Esperança
-                              foi aprovada
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-11">
-                          <div class="text-wrapper-27">Ontem, 16:42</div>
-                        </div>
-                        <div class="text-12">
-                          <div class="text-wrapper-28">Aprovado</div>
-                        </div>
-                      </div>
-                      <div class="notification-item-2">
-                        <div class="container-25">
-                          <div class="icon-4">
-                            <img class="vector-17" src="/assets/icons/reprova-icon.svg" />
-                          </div>
-                        </div>
-                        <div class="container-26">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">Cadastro reprovado</div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              A solicitação de alteração de Distribuidora Cerrado
-                              Oeste foi reprovada
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-13">
-                          <div class="text-wrapper-29">Ontem, 10:18</div>
-                        </div>
-                        <div class="text-14">
-                          <div class="text-wrapper-30">Reprovado</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="container-27">
-                      <div class="container-28">
-                        <div class="ltimos-dias-wrapper">
-                          <div class="text-wrapper-18">ÚLTIMOS 7 DIAS</div>
-                        </div>
-                        <div class="container-29"></div>
-                      </div>
-                      <div class="notification-item-5">
-                        <img class="container-30" src="/assets/icons/cadastro-criado-icon.svg" />
-                        <div class="container-31">
-                          <div class="paragraph-5">
-                            <div class="text-wrapper-19">
-                              Novo cadastro criado
-                            </div>
-                          </div>
-                          <div class="paragraph-6">
-                            <p class="text-wrapper-20">
-                              Você cadastrou Fazenda Nova Aliança
-                            </p>
-                          </div>
-                        </div>
-                        <div class="text-15">
-                          <div class="text-wrapper-31">3 dias atrás</div>
-                        </div>
-                        <div class="text-16">
-                          <div class="text-wrapper-22">Concluído</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+        <%- include('../partials/sidebar', { usuario, activePage: 'notificacoes', canAccessSolicitacoes }) %>
+        <main class="notif-shell">
+          <%- include('../partials/header', { usuario, unreadNotifications: naoLidas }) %>
+
+          <section class="notif-page">
+            <div class="notif-page__intro">
+              <div>
+                <h1>Notificacoes</h1>
+                <p>Acompanhe suas acoes recentes no sistema e o status dos avisos enviados por e-mail.</p>
               </div>
-          </div>
+              <div class="notif-summary">
+                <strong><%= naoLidas %></strong>
+                <span>nao lidas</span>
+              </div>
+            </div>
+
+            <section class="notif-card">
+              <div class="notif-toolbar">
+                <nav class="notif-tabs" aria-label="Filtros de notificacao">
+                  <a class="notif-tab <%= filtroAtivo === 'todas' ? 'notif-tab--active' : '' %>" href="/notificacoes?tipo=todas">Todas</a>
+                  <a class="notif-tab <%= filtroAtivo === 'cadastros' ? 'notif-tab--active' : '' %>" href="/notificacoes?tipo=cadastros">Cadastros</a>
+                  <a class="notif-tab <%= filtroAtivo === 'alteracoes' ? 'notif-tab--active' : '' %>" href="/notificacoes?tipo=alteracoes">Alteracoes</a>
+                  <a class="notif-tab <%= filtroAtivo === 'aprovacoes' ? 'notif-tab--active' : '' %>" href="/notificacoes?tipo=aprovacoes">Aprovacoes</a>
+                </nav>
+
+                <form method="post" action="/notificacoes/lidas">
+                  <button class="notif-read-all" type="submit" <%= naoLidas === 0 ? 'disabled' : '' %>>
+                    <img src="/assets/icons/lido-icon.svg" alt="" />
+                    Marcar todas como lidas
+                  </button>
+                </form>
+              </div>
+
+              <% if (error) { %>
+                <div class="notif-state notif-state--error"><%= error %></div>
+              <% } %>
+
+              <% if (notificacoes.length === 0) { %>
+                <div class="notif-state">Nenhuma notificacao encontrada.</div>
+              <% } %>
+
+              <% grupos.forEach((grupo) => { %>
+                <section class="notif-group">
+                  <div class="notif-group__header">
+                    <span><%= grupo.titulo %></span>
+                    <div></div>
+                  </div>
+
+                  <div class="notif-list">
+                    <% grupo.notificacoes.forEach((item) => { %>
+                      <article class="notif-item <%= item.lida ? 'notif-item--read' : 'notif-item--unread' %>">
+                        <div class="notif-item__indicator"></div>
+                        <div class="notif-item__icon">
+                          <img src="<%= item.icon %>" alt="" />
+                        </div>
+
+                        <div class="notif-item__content">
+                          <h2><%= item.titulo %></h2>
+                          <p><%= item.mensagem %></p>
+                          <% if (item.email_destinatario) { %>
+                            <span class="notif-item__email">
+                              E-mail: <%= item.email_destinatario %> · <%= item.email_status === 'skipped' ? 'aguardando SMTP' : item.email_status %>
+                            </span>
+                          <% } %>
+                        </div>
+
+                        <div class="notif-item__meta">
+                          <span><%= item.tempo %></span>
+                          <strong><%= item.statusLabel %></strong>
+                          <% if (!item.lida) { %>
+                            <form method="post" action="/notificacoes/<%= item.id %>/lida">
+                              <button type="submit">Marcar como lida</button>
+                            </form>
+                          <% } %>
+                        </div>
+                      </article>
+                    <% }) %>
+                  </div>
+                </section>
+              <% }) %>
+            </section>
+          </section>
+        </main>
       </div>
     </div>
   </div>
