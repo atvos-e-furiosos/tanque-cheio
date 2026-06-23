@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { DashboardUsuario } from '../repositories/models/dashboard.model';
+import { DashboardUsuario, DashboardFilters } from '../repositories/models/dashboard.model';
 import { DashboardService, PermissionError } from '../services/dashboard.service';
 
 type SessionUser = {
@@ -20,7 +20,8 @@ export class DashboardController {
     }
 
     try {
-      const kpis = await this.service.visualizarKpis(usuario);
+      const filtros = req.query as DashboardFilters;
+      const kpis = await this.service.visualizarKpis(usuario, filtros);
       res.render('dashboard/index', { usuario, kpis });
     } catch (err) {
       if (err instanceof PermissionError) {
@@ -41,7 +42,8 @@ export class DashboardController {
     }
 
     try {
-      const kpis = await this.service.visualizarKpis(usuario);
+      const filtros = req.query as DashboardFilters;
+      const kpis = await this.service.visualizarKpis(usuario, filtros);
       res.status(200).json(kpis);
     } catch (err) {
       if (err instanceof PermissionError) {
