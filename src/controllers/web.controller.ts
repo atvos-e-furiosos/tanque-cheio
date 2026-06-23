@@ -8,6 +8,8 @@ import { Solicitacao } from '../repositories/models/solicitacao';
 import { verifyJwtToken } from '../helpers/jwt';
 import { NotificacaoService } from '../services/notificacao.service';
 import { NotificacaoRecord } from '../repositories/notificacao.repository';
+import { DashboardService } from '../services/dashboard.service';
+import { DashboardRepository } from '../repositories/dashboard.repository';
 
 type UsuarioSessao = {
   id: number | null;
@@ -583,12 +585,32 @@ export const WebController = {
     const usuario = requireUsuario(req, res);
     if (!usuario) return;
 
-    res.render('inicio/index', {
-      usuario,
-      canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-      canAccessNotificacoes: true,
-      canAccessPerfil: true,
-    });
+    try {
+      const repo = new DashboardRepository();
+      const dashService = new DashboardService(repo);
+      const [kpis, opcoesFiltro] = await Promise.all([
+        dashService.visualizarKpis(usuario as any, {}),
+        dashService.obterOpcoesFiltro(usuario as any)
+      ]);
+
+      res.render('inicio/index', {
+        usuario,
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        kpis,
+        opcoesFiltro
+      });
+    } catch(e) {
+      res.render('inicio/index', {
+        usuario,
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        kpis: {},
+        opcoesFiltro: { estados: [], fazendas: [] }
+      });
+    }
   },
 
   async perfil(req: Request, res: Response): Promise<void> {
