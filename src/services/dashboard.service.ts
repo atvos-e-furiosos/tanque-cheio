@@ -48,9 +48,6 @@ export class DashboardService {
 
     const potenciais = kpisRawData.map((entidade) => Number(entidade.area_potencial));
     const areaPotencialTotal = potenciais.reduce((total, area) => total + area, 0);
-
-    const parceirosDigitais = kpisRawData.filter(e => e.tipo_entidade === 'parceiro' && e.acesso_portal).length;
-    const parceirosTop15 = kpisRawData.filter(e => e.tipo_entidade === 'parceiro' && e.top15).length;
     
     const totalEntidades = kpisRawData.length;
     const totalFornecedores = kpisRawData.filter(e => e.tipo_entidade === 'fornecedor').length;
@@ -71,8 +68,6 @@ export class DashboardService {
       valorTotalContratos,
       volumeTotalRealizado,
       areaPotencialTotal,
-      parceirosDigitais,
-      parceirosTop15,
       ticketMedioContrato,
       isTicketCritico,
       isVolumeCritico

@@ -59,8 +59,6 @@ export class DashboardRepository {
           COALESCE(meta_acordada, 0) AS valor_contrato,
           COALESCE(volume_fornecimento, 0) AS volume_realizado,
           0 AS area_potencial,
-          FALSE AS acesso_portal,
-          FALSE AS top15,
           (status <> 'inativo') AS ativo,
           deletado AS excluido,
           estado,
@@ -77,8 +75,6 @@ export class DashboardRepository {
           COALESCE(area_contratada, 0) AS valor_contrato,
           0 AS volume_realizado,
           COALESCE(area_potencial, 0) AS area_potencial,
-          COALESCE(acesso_portal, FALSE) AS acesso_portal,
-          COALESCE(top15, FALSE) AS top15,
           (status <> 'inativo') AS ativo,
           deletado AS excluido,
           estado,
@@ -95,8 +91,6 @@ export class DashboardRepository {
         valor_contrato,
         volume_realizado,
         area_potencial,
-        acesso_portal,
-        top15,
         ativo,
         excluido
       FROM entidades e

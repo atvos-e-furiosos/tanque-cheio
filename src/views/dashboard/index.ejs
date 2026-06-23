@@ -295,7 +295,6 @@
       const isTicketCritico = kpis.isTicketCritico;
       const isVolumeCritico = kpis.isVolumeCritico;
 
-      const portalPerc = kpis.totalParceiros > 0 ? Math.round((kpis.parceirosDigitais / kpis.totalParceiros) * 100) : 0;
       const taxaEntregaGeral = kpis.valorTotalContratos > 0 ? Math.round((kpis.volumeTotalRealizado / kpis.valorTotalContratos) * 100) : 0;
 
       kpiBoard.innerHTML = `
@@ -307,14 +306,6 @@
           <span class="critical-icon">⚠️</span>
           <h3>Entregas vs Acordado</h3>
           <p class="kpi-value">${taxaEntregaGeral}%</p>
-        </div>
-        <div class="kpi-card" style="border-left-color: #00bcd4">
-          <h3>Adoção Digital (Portal)</h3>
-          <p class="kpi-value">${portalPerc}%</p>
-        </div>
-        <div class="kpi-card" style="border-left-color: #e91e63">
-          <h3>Membros Top15</h3>
-          <p class="kpi-value">${kpis.parceirosTop15 || 0}</p>
         </div>
         <div class="kpi-card" style="border-left-color: #ff9800">
           <h3>Volume Total</h3>
