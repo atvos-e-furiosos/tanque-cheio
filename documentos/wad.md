@@ -2252,240 +2252,287 @@ O protótipo completo pode ser acessado publicamente pelo link abaixo:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
 
 
-## 3.6. Modelagem do banco de dados (sprints 2 e 4)
-
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprints 2 a 5)
 
 ### Introdução
 
-&emsp;O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a ATVOS, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção posterior do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
+ O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a Atvos, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
 
-&emsp;No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, solicitações, aprovações, metas e registros de auditoria, substituindo controles dispersos por uma base única, estruturada e rastreável.
+ No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, aprovações, relatórios, notificações e indicadores do dashboard, substituindo controles dispersos por uma base única, estruturada e rastreável.
 
-&emsp;A modelagem conceitual também considera as necessidades de governança da informação, como autenticação, controle de acesso por perfil, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, acompanhamento de solicitações gerenciais e manutenção de histórico de alterações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
+ Nesta revisão final da sprint 5, a modelagem foi ajustada para refletir o estado atual do MVP entregue. Dessa forma, as entidades descritas priorizam os elementos efetivamente considerados na implementação, nas rotas, nos repositories e nos fluxos de persistência da aplicação. Entidades ou estruturas associadas a evoluções futuras, como solicitações formais de alteração, metas operacionais independentes e integrações corporativas externas, são tratadas como extensões planejadas, e não como parte plenamente consolidada do escopo implementado.
 
-&emsp;Além da modelagem conceitual, esta seção foi revisada para refletir o estado atual do código entregue na sprint. Dessa forma, as entidades descritas não representam apenas o planejamento inicial do banco, mas também os elementos efetivamente considerados na implementação, nas migrations e nos fluxos de persistência da aplicação. Quando houver diferença entre o modelo inicialmente pensado e o implementado, essa diferença deve ser registrada nas seções seguintes, especialmente no DER, no modelo físico e nas migrations DDL.
+ A modelagem conceitual também considera necessidades de governança da informação, como autenticação, identificação de usuários, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, auditoria de alterações, controle de aprovações e notificações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
 
 ### Estrutura conceitual das entidades e relacionamentos
 
-&emsp;A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, aprovação, auditoria e acompanhamento operacional descritos no WAD e implementados na WebAPI.
+ A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, dashboard, contratos, interações, relatórios, notificações e aprovações descritos no WAD e documentados na WebAPI.
 
 ### Entidade Usuário
 
-&emsp;A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
+ A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
 
 | Atributo      |
 | :------------ |
-| id_usuario    |
+| id            |
 | nome          |
 | email         |
 | senha         |
-| perfil_acesso |
+| perfil        |
 | status        |
-| data_criacao  |
+| criado_em     |
+| atualizado_em |
 
-&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema possui autenticação por e-mail e senha, com comparação segura de senha e geração de token. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui pendências relacionadas ao RBAC em parte dos endpoints.
+ Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
 
 ### Entidade Parceiro
 
-&emsp;A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da ATVOS. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
-
-| Atributo          |
-| :---------------- |
-| id_parceiro       |
-| nome_razao_social |
-| cpf_cnpj          |
-| contato           |
-| localizacao       |
-| area_arrendada    |
-| status            |
-| data_cadastro     |
-| responsavel_id    |
-| deletado          |
-| deletado_em       |
-| deletado_por      |
-
-&emsp;A entidade Parceiro está relacionada aos fluxos de cadastro, consulta, visualização detalhada, edição e exclusão lógica. O CPF/CNPJ deve ser único entre registros ativos, evitando duplicidade cadastral. A exclusão lógica permite que registros sejam marcados como deletados sem remoção física imediata da base, preservando rastreabilidade e histórico operacional.
-
-### Entidade Fornecedor
-
-&emsp;A entidade **Fornecedor** representa os fornecedores de cana-de-açúcar cadastrados no sistema. Seu objetivo é centralizar dados relacionados ao fornecimento operacional, acompanhamento de desempenho, contratos e metas.
-
-| Atributo            |
-| :------------------ |
-| id_fornecedor       |
-| nome_razao_social   |
-| cpf_cnpj            |
-| contato             |
-| localizacao         |
-| volume_fornecimento |
-| status              |
-| data_cadastro       |
-| responsavel_id      |
-| deletado            |
-| deletado_em         |
-| deletado_por        |
-
-&emsp;Assim como ocorre com parceiros, a entidade Fornecedor participa dos fluxos de cadastro, consulta, visualização detalhada, edição e exclusão lógica. O CPF/CNPJ deve ser único entre registros ativos, e o fornecedor pode estar associado a contratos e metas operacionais acompanhadas pelo sistema.
-
-### Entidade Contrato
-
-&emsp;A entidade **Contrato** representa os vínculos contratuais associados aos fornecedores cadastrados na aplicação. Ela permite armazenar informações sobre vigência, status, valores, observações e controle histórico de contratos vinculados à operação.
+ A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da Atvos. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
 
 | Atributo       |
 | :------------- |
-| id_contrato    |
-| fornecedor_id  |
-| data_inicio    |
-| data_fim       |
+| id             |
+| nome           |
+| cpf            |
+| cnpj           |
+| email          |
+| telefone       |
+| cidade         |
+| estado         |
+| unidade        |
+| fazenda        |
 | status         |
-| valor_contrato |
-| observacoes    |
+| responsavel_id |
 | deletado       |
 | deletado_em    |
 | deletado_por   |
-| data_criacao   |
+| criado_em      |
+| atualizado_em  |
 
-&emsp;Cada contrato está associado a um fornecedor. Esse relacionamento permite que a aplicação consulte contratos por fornecedor, período e status contratual. A presença de campos de exclusão lógica permite que contratos sejam desativados sem remoção física imediata, preservando rastreabilidade e histórico operacional.
+ A entidade Parceiro está relacionada aos fluxos de cadastro, consulta, edição e inativação lógica. CPF e CNPJ devem ser controlados para evitar duplicidade entre registros ativos. A exclusão lógica permite que registros sejam marcados como deletados sem remoção física imediata da base, preservando rastreabilidade e histórico operacional.
+
+### Entidade Fornecedor
+
+ A entidade **Fornecedor** representa os fornecedores de cana-de-açúcar cadastrados no sistema. Seu objetivo é centralizar dados relacionados ao fornecimento operacional, acompanhamento de contratos e consolidação de indicadores utilizados pelo dashboard.
+
+| Atributo         |
+| :--------------- |
+| id               |
+| nome             |
+| cpf              |
+| cnpj             |
+| email            |
+| telefone         |
+| cidade           |
+| estado           |
+| unidade          |
+| fazenda          |
+| status           |
+| categoria        |
+| valor_contrato   |
+| volume_realizado |
+| area_potencial   |
+| responsavel_id   |
+| deletado         |
+| deletado_em      |
+| deletado_por     |
+| criado_em        |
+| atualizado_em    |
+
+ Assim como ocorre com parceiros, a entidade Fornecedor participa dos fluxos de cadastro, consulta, edição e inativação lógica. CPF e CNPJ devem ser controlados para evitar duplicidade cadastral entre registros ativos. Além disso, fornecedores podem estar associados a contratos e a métricas consolidadas exibidas no dashboard, como valor contratual, volume realizado e área potencial.
+
+### Entidade Contrato
+
+ A entidade **Contrato** representa os vínculos contratuais associados aos fornecedores cadastrados na aplicação. Ela permite armazenar informações sobre descrição, vigência, valor e controle histórico de contratos vinculados à operação.
+
+| Atributo      |
+| :------------ |
+| id            |
+| fornecedor_id |
+| descricao     |
+| valor         |
+| data_inicio   |
+| data_fim      |
+| excluido      |
+| criado_em     |
+| atualizado_em |
+
+ Cada contrato está associado a um fornecedor. Esse relacionamento permite que a aplicação consulte, cadastre, atualize e inative contratos vinculados a fornecedores específicos. A presença do campo de exclusão lógica permite que contratos sejam desativados sem remoção física imediata, preservando rastreabilidade e histórico operacional.
 
 ### Entidade Interação
 
-&emsp;A entidade **Interação** representa registros de encontros, contatos, comunicações, visitas, reuniões e observações realizadas entre usuários internos e parceiros ou fornecedores. Essa entidade é essencial para preservar o histórico de relacionamento e evitar perda de informações em caso de troca de equipe.
+ A entidade **Interação** representa registros de encontros, contatos, comunicações, visitas, reuniões e observações realizadas entre usuários internos e parceiros ou fornecedores. Essa entidade é essencial para preservar o histórico de relacionamento e evitar perda de informações em caso de troca de equipe.
 
-| Atributo            |
-| :------------------ |
-| id_interacao        |
-| entidade_tipo       |
-| entidade_id         |
-| usuario_responsavel |
-| data_interacao      |
-| tipo_interacao      |
-| observacoes         |
-| data_registro       |
+| Atributo       |
+| :------------- |
+| id             |
+| entidade_tipo  |
+| entidade_id    |
+| autor_id       |
+| data_interacao |
+| tipo           |
+| observacoes    |
+| criado_em      |
 
-&emsp;Cada interação deve estar vinculada a uma entidade válida, que pode ser um parceiro ou um fornecedor, e também ao usuário responsável pelo registro. Esse vínculo permite exibir o histórico de interações dentro da visão detalhada de cada parceiro ou fornecedor, apoiando a continuidade operacional e a rastreabilidade das ações realizadas.
+ Cada interação deve estar vinculada a uma entidade informada por tipo e identificador. Essa entidade pode representar um parceiro ou fornecedor, permitindo exibir o histórico de interações dentro da visão de cada entidade cadastrada. O autor da interação é registrado quando houver identificador de usuário disponível, contribuindo para rastreabilidade operacional.
 
-### Entidade Solicitação
+### Entidade Auditoria
 
-&emsp;A entidade **Solicitação** representa pedidos de alteração ou operações críticas submetidas para análise gerencial. Seu objetivo é garantir que mudanças sensíveis possam ser registradas, acompanhadas e decididas dentro de um fluxo formal.
+ A entidade **Auditoria** representa a trilha de rastreabilidade do sistema. Seu objetivo é registrar alterações relevantes realizadas em cadastros e operações críticas, permitindo identificar o que foi alterado, quando, por quem e em qual registro.
 
-| Atributo            |
-| :------------------ |
-| id_solicitacao      |
-| tipo_solicitacao    |
-| entidade_tipo       |
-| entidade_id         |
-| status              |
-| justificativa       |
-| usuario_solicitante |
-| data_solicitacao    |
-| usuario_decisor     |
-| data_decisao        |
+| Atributo       |
+| :------------- |
+| id             |
+| usuario_id     |
+| tabela_afetada |
+| registro_id    |
+| campo_alterado |
+| valor_anterior |
+| valor_novo     |
+| operacao       |
+| criado_em      |
 
-&emsp;As solicitações permitem registrar quem abriu o pedido, qual entidade foi afetada, qual tipo de alteração foi solicitada, qual o status do fluxo e qual decisão foi tomada. Esse mecanismo fortalece o controle sobre alterações críticas, permitindo maior transparência sobre decisões e pendências operacionais.
+ Essa entidade apoia os requisitos de auditoria e governança da informação. Sempre que uma operação crítica é realizada, a aplicação pode registrar informações suficientes para reconstruir o histórico da alteração. Dessa forma, torna-se possível rastrear modificações em parceiros, fornecedores, contratos e demais registros relevantes do sistema.
 
 ### Entidade Aprovação
 
-&emsp;A entidade **Aprovação** representa as decisões gerenciais vinculadas às solicitações submetidas no sistema. Ela registra aprovações, reprovações, justificativas e responsáveis pelas decisões tomadas no fluxo de validação.
+ A entidade **Aprovação** representa o controle de decisões relacionadas a solicitações ou alterações que exigem validação. No MVP final, a documentação considera o módulo de aprovações a partir das rotas consolidadas de consulta e atualização de decisão, evitando a criação de endpoints separados para aprovar ou reprovar quando estes não estiverem implementados no código.
+
+| Atributo       |
+| :------------- |
+| id             |
+| solicitante_id |
+| aprovador_id   |
+| entidade_tipo  |
+| entidade_id    |
+| status         |
+| justificativa  |
+| criado_em      |
+| atualizado_em  |
+| decidido_em    |
+
+ Cada aprovação registra informações sobre a entidade afetada, o usuário associado à solicitação, o responsável pela decisão, o status e a justificativa quando aplicável. Esse mecanismo fortalece o controle sobre alterações críticas e permite maior transparência sobre decisões realizadas no sistema. A abertura formal de solicitações sensíveis por endpoint próprio permanece como evolução, enquanto o fluxo atual é documentado por meio do módulo de aprovações existente.
+
+### Entidade Notificação
+
+ A entidade **Notificação** representa mensagens direcionadas a usuários específicos da aplicação. Ela permite registrar comunicações internas relacionadas a eventos operacionais, aprovações, pendências ou informações relevantes ao usuário.
 
 | Atributo           |
 | :----------------- |
-| id_aprovacao       |
-| id_solicitacao     |
-| id_usuario_decisor |
-| decisao            |
-| justificativa      |
-| data_decisao       |
+| id                 |
+| destinatario_id    |
+| aprovacao_id       |
+| titulo             |
+| tipo               |
+| mensagem           |
+| lida               |
+| criado_em          |
+| lida_em            |
+| email_destinatario |
+| email_status       |
+| email_enviado_em   |
 
-&emsp;Cada aprovação está vinculada a uma solicitação. Esse relacionamento permite manter o histórico de decisões de forma estruturada, garantindo transparência, rastreabilidade e controle sobre alterações críticas. A justificativa pode ser utilizada para documentar o motivo da aprovação ou reprovação, principalmente em situações que exigem validação gerencial.
+ Cada notificação está vinculada a um destinatário e pode, quando aplicável, estar associada a uma aprovação. A entidade também permite controlar se a notificação já foi lida e registrar o status de tentativa de envio por e-mail, contribuindo para rastreabilidade das comunicações internas.
 
-### Entidade Meta
+### Entidade Relatório
 
-&emsp;A entidade **Meta** representa indicadores de desempenho associados aos fornecedores. Seu objetivo é permitir o acompanhamento de metas operacionais, volumes entregues, percentual de cumprimento e situação do fornecedor em determinado período de referência.
+ A entidade **Relatório**, no contexto do MVP, não representa necessariamente uma tabela física isolada, mas um conjunto de consultas consolidadas sobre dados persistidos em entidades como parceiros, fornecedores, contratos, interações e aprovações. O módulo de relatórios retorna dados estruturados em JSON, permitindo consulta resumida e exportação lógica.
 
-| Atributo               |
-| :--------------------- |
-| id_meta                |
-| fornecedor_id          |
-| meta_acordada          |
-| volume_entregue        |
-| percentual_cumprimento |
-| status_meta            |
-| periodo_referencia     |
+| Informação consolidada           |
+| :------------------------------- |
+| tipo de relatório                |
+| formato solicitado               |
+| total de registros               |
+| dados retornados                 |
+| filtros aplicados, quando houver |
 
-&emsp;Cada meta está associada a um fornecedor. Essa estrutura permite que o sistema acompanhe o desempenho operacional dos fornecedores e apresente informações como meta acordada, volume entregue e percentual de cumprimento. A entidade apoia dashboards, consultas gerenciais e sinalizações visuais para fornecedores abaixo do nível esperado.
+ A exportação física de arquivos em PDF, CSV ou Excel permanece como evolução futura. No MVP final, o relatório é tratado como resultado de consultas e agregações, e não como entidade transacional principal do banco de dados.
 
-### Entidade Histórico de Alterações / Auditoria
+### Entidade Dashboard/KPI
 
-&emsp;A entidade **Histórico de Alterações**, também tratada como auditoria, representa a trilha de rastreabilidade do sistema. Seu objetivo é registrar alterações relevantes realizadas em cadastros e operações críticas, permitindo identificar o que foi alterado, quando, por quem e em qual registro.
+ A entidade **Dashboard/KPI**, assim como Relatório, representa uma visão consolidada de dados operacionais, e não necessariamente uma tabela física independente. O dashboard utiliza dados de parceiros, fornecedores e contratos para calcular indicadores exibidos em cards e widgets.
 
-| Atributo            |
-| :------------------ |
-| id_historico        |
-| entidade            |
-| entidade_id         |
-| operacao            |
-| valor_anterior      |
-| valor_novo          |
-| data_alteracao      |
-| usuario_responsavel |
+| Informação consolidada     |
+| :------------------------- |
+| total de fornecedores      |
+| total de parceiros         |
+| total de entidades         |
+| total de categorias        |
+| valor total de contratos   |
+| volume total realizado     |
+| área potencial total       |
+| ticket médio de contrato   |
+| indicadores de criticidade |
 
-&emsp;Essa entidade apoia os requisitos de auditoria e governança da informação. Sempre que uma operação crítica é realizada, o sistema deve registrar informações suficientes para reconstruir o histórico da alteração. Dessa forma, a aplicação permite rastrear modificações em parceiros, fornecedores, contratos, solicitações e demais registros relevantes.
+ Os KPIs são calculados a partir de consultas às entidades persistidas no banco de dados. Essa decisão evita duplicação desnecessária de dados e mantém o dashboard como camada de leitura e consolidação analítica.
+
+### Entidades previstas para evolução futura
+
+ Algumas entidades consideradas nas discussões iniciais do projeto permanecem relevantes para a evolução da solução, mas não devem ser tratadas como plenamente consolidadas no MVP final. Entre elas estão entidades específicas para **Solicitação formal de alteração**, **Meta operacional independente** e integrações externas com sistemas corporativos da Atvos.
+
+| Entidade prevista               | Situação                  | Justificativa                                                                                                                   |
+| :------------------------------ | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------ |
+| Solicitação formal de alteração | Parcial / evolução futura | Há fluxo de aprovação, mas não há endpoint próprio consolidado para abertura formal de solicitações sensíveis.                  |
+| Meta operacional independente   | Evolução futura           | Indicadores aparecem no dashboard e em dados operacionais, mas não há módulo CRUD próprio de metas documentado na WebAPI final. |
+| Integrações externas            | Evolução futura           | A aplicação não depende de sistemas corporativos externos para o fluxo central do MVP.                                          |
+
+ Essa distinção evita que estruturas planejadas sejam apresentadas como implementadas, mantendo coerência entre a modelagem, os requisitos funcionais, a WebAPI e a RTM.
 
 ### Relacionamentos principais do modelo
 
-&emsp;A estrutura conceitual do sistema é formada principalmente por relacionamentos do tipo um-para-muitos (1:N), garantindo que registros operacionais estejam associados aos responsáveis internos e às entidades de negócio correspondentes.
+ A estrutura conceitual do sistema é formada principalmente por relacionamentos do tipo um-para-muitos (1:N), garantindo que registros operacionais estejam associados aos responsáveis internos e às entidades de negócio correspondentes.
 
-| Relacionamento                              | Cardinalidade | Descrição                                                                                                                                         |
-| :------------------------------------------ | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Usuário — Parceiro                          | 1:N           | Um usuário responsável pode estar associado a vários parceiros; cada parceiro possui um responsável interno.                                      |
-| Usuário — Fornecedor                        | 1:N           | Um usuário responsável pode estar associado a vários fornecedores; cada fornecedor possui um responsável interno.                                 |
-| Fornecedor — Contrato                       | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                                                              |
-| Fornecedor — Meta                           | 1:N           | Um fornecedor pode possuir várias metas ao longo do tempo; cada meta pertence a um fornecedor.                                                    |
-| Parceiro/Fornecedor — Interação             | 1:N           | Um parceiro ou fornecedor pode possuir várias interações registradas; cada interação pertence a uma entidade válida.                              |
-| Usuário — Interação                         | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                                                        |
-| Solicitação — Aprovação                     | 1:1 ou 1:N    | Uma solicitação pode gerar uma decisão de aprovação ou reprovação; quando houver mais de uma decisão registrada, o histórico deve ser preservado. |
-| Usuário — Solicitação                       | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                                                                |
-| Usuário — Aprovação                         | 1:N           | Um usuário aprovador pode decidir várias solicitações; cada aprovação possui um decisor.                                                          |
-| Entidade auditada — Histórico de Alterações | 1:N           | Um registro do sistema pode possuir vários eventos de auditoria associados.                                                                       |
+| Relacionamento                                | Cardinalidade | Descrição                                                                                                                                        |
+| :-------------------------------------------- | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Usuário — Parceiro                            | 1:N           | Um usuário responsável pode estar associado a vários parceiros; cada parceiro pode possuir um responsável interno.                               |
+| Usuário — Fornecedor                          | 1:N           | Um usuário responsável pode estar associado a vários fornecedores; cada fornecedor pode possuir um responsável interno.                          |
+| Fornecedor — Contrato                         | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                                                             |
+| Parceiro/Fornecedor — Interação               | 1:N           | Um parceiro ou fornecedor pode possuir várias interações registradas; cada interação pertence a uma entidade informada por tipo e identificador. |
+| Usuário — Interação                           | 1:N           | Um usuário pode registrar várias interações; cada interação pode conter um autor identificado.                                                   |
+| Usuário — Notificação                         | 1:N           | Um usuário pode receber várias notificações; cada notificação pertence a um destinatário.                                                        |
+| Aprovação — Notificação                       | 1:N           | Uma aprovação pode estar associada a uma ou mais notificações, quando houver comunicação relacionada à decisão ou pendência.                     |
+| Usuário — Aprovação                           | 1:N           | Um usuário pode estar associado a solicitações ou decisões de aprovação, conforme seu papel no fluxo.                                            |
+| Entidade auditada — Auditoria                 | 1:N           | Um registro do sistema pode possuir vários eventos de auditoria associados.                                                                      |
+| Entidades operacionais — Relatórios/Dashboard | N:1 lógico    | Dados de parceiros, fornecedores, contratos, interações e aprovações podem ser agregados em relatórios e indicadores.                            |
 
 ### Decisões estruturais do modelo
 
 #### Separação entre usuários internos e entidades de negócio
 
-&emsp;O modelo separa os usuários internos da aplicação das entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite aplicar autenticação, associar responsáveis internos aos registros e manter rastreabilidade das ações executadas.
+ O modelo separa os usuários internos da aplicação das entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela Atvos. Essa separação permite aplicar autenticação, associar responsáveis internos aos registros e manter rastreabilidade das ações executadas.
 
 #### Controle de acesso por perfil
 
-&emsp;O perfil de acesso é tratado como atributo ou referência associada ao usuário, permitindo distinguir papéis como administrador, editor e aprovador. Essa decisão sustenta a proposta de controle de acesso baseado em papéis. No entanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois o enforcement completo de RBAC nas rotas ainda deve ser consolidado como evolução do projeto.
+ O perfil de acesso é tratado como atributo ou referência associada ao usuário, permitindo distinguir papéis de acesso dentro da aplicação. Essa decisão sustenta a proposta de controle de acesso baseado em papéis. No entanto, a documentação diferencia a modelagem planejada do estado implementado, pois o enforcement completo de RBAC em todas as rotas ainda deve ser consolidado como evolução do projeto.
 
 #### Unicidade e integridade cadastral
 
-&emsp;Parceiros e fornecedores possuem CPF/CNPJ como atributo de identificação cadastral. O modelo prevê que registros ativos não possam compartilhar o mesmo CPF/CNPJ, reduzindo duplicidades e inconsistências na base. Essa decisão está alinhada à necessidade do projeto de substituir planilhas descentralizadas por uma base única, organizada e confiável.
+ Parceiros e fornecedores possuem CPF/CNPJ como atributos de identificação cadastral. O modelo prevê que registros ativos não devem compartilhar o mesmo CPF/CNPJ, reduzindo duplicidades e inconsistências na base. Essa decisão está alinhada à necessidade do projeto de substituir planilhas descentralizadas por uma base única, organizada e confiável.
 
 #### Exclusão lógica
 
-&emsp;A modelagem considera a presença de campos de exclusão lógica em entidades operacionais, como parceiros, fornecedores e contratos. Essa decisão evita remoção física imediata de registros importantes, preservando histórico e permitindo que consultas padrão ignorem registros marcados como deletados sem comprometer a rastreabilidade.
+ A modelagem considera a presença de campos de exclusão lógica em entidades operacionais, como parceiros, fornecedores e contratos. Essa decisão evita remoção física imediata de registros importantes, preservando histórico e permitindo que consultas padrão ignorem registros marcados como deletados ou excluídos sem comprometer a rastreabilidade.
 
 #### Auditoria e rastreabilidade
 
-&emsp;A presença da entidade Histórico de Alterações permite registrar operações críticas e alterações cadastrais. Esse mecanismo fortalece a governança dos dados, pois possibilita identificar o usuário responsável, a data da alteração, a entidade afetada, o tipo de operação e os valores envolvidos.
+ A presença da entidade Auditoria permite registrar operações críticas e alterações cadastrais. Esse mecanismo fortalece a governança dos dados, pois possibilita identificar o usuário responsável, a data da alteração, a entidade afetada, o tipo de operação e os valores envolvidos.
 
-#### Gestão de solicitações e aprovações
+#### Aprovações e notificações
 
-&emsp;O modelo inclui entidades voltadas ao fluxo de solicitações e aprovações para representar operações sensíveis que dependem de validação gerencial. Essa estrutura permite controlar o ciclo de vida de uma solicitação, registrar decisões e manter justificativas associadas às aprovações ou reprovações realizadas.
+ O modelo inclui entidades voltadas ao controle de aprovações e notificações para representar operações sensíveis e comunicações internas do sistema. Essa estrutura permite controlar decisões, registrar justificativas, acompanhar pendências e comunicar usuários sobre eventos relevantes.
 
-#### Acompanhamento operacional de fornecedores
+#### Consolidação analítica por relatórios e dashboard
 
-&emsp;A entidade Meta foi incluída para representar o acompanhamento de desempenho dos fornecedores. Por meio dela, o sistema pode armazenar metas acordadas, volumes entregues, percentuais de cumprimento e status de desempenho, apoiando dashboards, consultas e análises operacionais.
+ Relatórios e dashboard foram modelados como consultas e visões consolidadas sobre entidades persistidas, e não como tabelas transacionais obrigatórias. Essa decisão evita duplicidade de dados e permite que indicadores sejam calculados a partir das informações já registradas em parceiros, fornecedores, contratos, interações e aprovações.
 
 ### Considerações finais
 
-&emsp;O MER desenvolvido estabelece a base conceitual para a construção e manutenção do banco de dados da aplicação ATVOS. A partir dele, é possível compreender quais entidades sustentam os principais fluxos do sistema e como elas se relacionam para permitir autenticação, cadastro, consulta, atualização, auditoria, solicitações, aprovações, contratos e acompanhamento de metas.
+ O MER desenvolvido estabelece a base conceitual para a construção e manutenção do banco de dados da aplicação Atvos. A partir dele, é possível compreender quais entidades sustentam os principais fluxos do sistema e como elas se relacionam para permitir autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, aprovações, notificações, contratos, relatórios e dashboard.
 
-&emsp;Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER, o modelo relacional, o modelo físico e as migrations DDL. Com isso, a documentação mantém coerência entre a visão conceitual dos dados, a implementação no banco PostgreSQL/Supabase e os fluxos funcionais descritos nas demais seções do WAD.
+ Essa estrutura sustenta as próximas etapas da modelagem, especialmente o DER, o modelo relacional, o modelo físico e as migrations DDL. Com isso, a documentação mantém coerência entre a visão conceitual dos dados, a implementação no banco PostgreSQL/Supabase e os fluxos funcionais descritos nas demais seções do WAD.
 
-&emsp;Além disso, a revisão do MER garante maior alinhamento com o estado atual do MVP, evitando omissão de entidades relevantes e reduzindo inconsistências entre requisitos, regras de negócio, banco de dados e documentação técnica da WebAPI.
+ Além disso, a revisão do MER garante maior alinhamento com o estado atual do MVP, evitando que entidades previstas para evolução futura sejam apresentadas como plenamente implementadas e reduzindo inconsistências entre requisitos, regras de negócio, banco de dados e documentação técnica da WebAPI.
+
 
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprints 2 a 5)
@@ -5294,17 +5341,32 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 
 ### 7.3. Trabalhos futuros
 
-&emsp;Como evolução da solução, recomenda-se expandir o MVP para uma plataforma mais robusta, integrada e aderente ao ambiente corporativo da Atvos. As melhorias futuras propostas buscam ampliar a confiabilidade, a escalabilidade e o valor operacional do sistema.
+ Como evolução da solução, recomenda-se expandir o MVP final para uma plataforma mais robusta, integrada e aderente ao ambiente corporativo da Atvos. As melhorias futuras propostas buscam ampliar a confiabilidade, a escalabilidade, a segurança e o valor operacional do sistema, considerando pontos que extrapolam o escopo validado nesta entrega.
 
-* **Migração para banco de dados em nuvem:** Substituir o SQLite por uma solução mais escalável, como PostgreSQL, permitindo maior segurança, melhor desempenho em acessos simultâneos e rotinas de backup.
-* **Integração com sistemas corporativos da Atvos:** Desenvolver APIs para sincronização com sistemas internos, repositórios documentais e bases oficiais da empresa, reduzindo a necessidade de digitação manual.
-* **Módulo de geolocalização:** Integrar mapas para visualizar fazendas, terras e regiões de atuação dos parceiros agrícolas, apoiando análises logísticas e territoriais.
-* **Dashboard de Business Intelligence:** Criar indicadores e gráficos para acompanhamento de fornecedores, metas, histórico de interações, status de cadastro e distribuição regional.
-* **Automação de notificações:** Implementar alertas automáticos para alterações relevantes, pendências de validação e atualizações em registros críticos.
-* **Aprimoramento das validações:** Adicionar regras mais completas para documentos, contratos, contatos e campos obrigatórios, reduzindo inconsistências na base.
-* **Melhoria contínua da usabilidade:** Realizar novas rodadas de testes com usuários internos para identificar pontos de atrito e aperfeiçoar os fluxos de cadastro, consulta e edição.
+* **Aprimoramento da infraestrutura de banco de dados:** Evoluir a configuração atual em PostgreSQL/Supabase com políticas de backup, monitoramento, indexação planejada, controle de permissões e estratégias de recuperação, fortalecendo a segurança e a disponibilidade da base em um contexto corporativo.
 
-&emsp;Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos iniciais, ao mesmo tempo em que registra caminhos claros para evolução técnica e operacional da solução.
+* **Padronização completa de autenticação e autorização por perfil:** Consolidar o controle de acesso baseado em perfis em todas as rotas sensíveis da aplicação, padronizando sessão, token, headers de usuário e permissões entre rotas web e endpoints de API.
+
+* **Paginação, ordenação e filtros avançados:** Implementar paginação parametrizável, ordenação dinâmica e filtros mais completos nas listagens de parceiros, fornecedores, contratos, auditoria, notificações e relatórios, garantindo melhor desempenho em bases com maior volume de dados.
+
+* **Exportação física de relatórios:** Evoluir o módulo de relatórios para permitir geração e download de arquivos em formatos como PDF, CSV ou Excel, além do retorno estruturado em JSON já previsto no MVP.
+
+* **Integração com sistemas corporativos da Atvos:** Desenvolver integrações com sistemas internos, repositórios documentais e bases oficiais da companhia, reduzindo retrabalho manual e aumentando a confiabilidade das informações utilizadas pela aplicação.
+
+* **Módulo de geolocalização:** Integrar mapas e recursos geoespaciais para visualizar fazendas, terras, regiões de atuação, áreas potenciais e localização de parceiros e fornecedores, apoiando análises logísticas, territoriais e estratégicas.
+
+* **Evolução do dashboard executivo:** Ampliar os indicadores do dashboard com métricas relacionadas a contratos, aprovações, interações, notificações, produtividade, distribuição regional e histórico de relacionamento com parceiros e fornecedores.
+
+* **Automação de notificações e alertas:** Expandir o módulo de notificações para gerar alertas automáticos relacionados a alterações críticas, vencimento de contratos, aprovações pendentes, registros sem atualização e eventos relevantes para a gestão operacional.
+
+* **Aprimoramento das validações de dados:** Adicionar validações mais completas para documentos, contatos, contratos, datas, valores, vínculos entre entidades e campos obrigatórios, reduzindo inconsistências cadastrais e aumentando a qualidade da base.
+
+* **Ampliação da cobertura de testes:** Expandir a suíte de testes automatizados para cobrir mais cenários de erro, autorização por perfil, paginação, exportação de arquivos, rotas web renderizadas e fluxos completos de ponta a ponta.
+
+* **Melhoria contínua da usabilidade:** Realizar novas rodadas de teste com usuários internos ou representativos para identificar pontos de atrito, melhorar mensagens de erro, reduzir etapas desnecessárias e aperfeiçoar os fluxos de cadastro, consulta, edição, dashboard e contratos.
+
+ Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos centrais definidos para a aplicação, ao mesmo tempo em que registra caminhos claros para evolução técnica, operacional e corporativa da solução.
+
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
