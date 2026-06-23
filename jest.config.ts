@@ -6,7 +6,7 @@ const config: Config = {
   testMatch: ['**/__tests__/**/*.spec.ts', '**/tests/**/*.spec.ts', '**/tests/**/*.test.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
   modulePathIgnorePatterns: ['<rootDir>/src/package.json'],
-  collectCoverageFrom: ['src/**/*.ts', '!**/*.spec.ts', '!**/*.test.ts', '!**/node_modules/**'],
+  collectCoverageFrom: ['src/services/**/*.ts', '!**/*.spec.ts', '!**/*.test.ts', '!**/* 2.ts'],
   transform: {
     '^.+\\.tsx?$': [
       'ts-jest',

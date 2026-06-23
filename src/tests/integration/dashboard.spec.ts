@@ -19,7 +19,7 @@ describe('GET /dashboard', () => {
   beforeEach(() => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('FROM entidades e')) {
+      if (sql.includes('FROM fornecedores') || sql.includes('FROM parceiro')) {
         return {
           rows: [
             {
@@ -75,7 +75,11 @@ describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('FROM entidades e')) {
+      if (sql.includes('SELECT DISTINCT')) {
+        return { rows: [] };
+      }
+
+      if (sql.includes('FROM fornecedores') || sql.includes('FROM parceiro')) {
         return {
           rows: [
             {
@@ -106,52 +110,6 @@ describe('GET /dashboard/kpis', () => {
 
       return { rows: [] };
     });
-
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS fornecedores (
-        id SERIAL PRIMARY KEY,
-        nome VARCHAR(150) NOT NULL,
-        categoria VARCHAR(100) NOT NULL,
-        valor_contrato NUMERIC(12,2) NOT NULL CHECK (valor_contrato >= 0),
-        ativo BOOLEAN NOT NULL DEFAULT TRUE,
-        excluido BOOLEAN NOT NULL DEFAULT FALSE,
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      );
-    `);
-
-    await pool.query('TRUNCATE TABLE fornecedores RESTART IDENTITY;');
-    await pool.query(
-      `
-        INSERT INTO fornecedores (nome, categoria, valor_contrato, ativo, excluido)
-        VALUES
-          ($1, $2, $3, $4, $5),
-          ($6, $7, $8, $9, $10),
-          ($11, $12, $13, $14, $15),
-          ($16, $17, $18, $19, $20);
-      `,
-      [
-        'Fornecedor Ativo A',
-        'insumos',
-        1000,
-        true,
-        false,
-        'Fornecedor Ativo B',
-        'logistica',
-        500,
-        true,
-        false,
-        'Fornecedor Inativo',
-        'insumos',
-        9000,
-        false,
-        false,
-        'Fornecedor Excluido',
-        'servicos',
-        8000,
-        true,
-        true,
-      ],
-    );
   });
 
   afterAll(async () => {
