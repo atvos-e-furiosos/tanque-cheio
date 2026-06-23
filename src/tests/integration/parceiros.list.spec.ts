@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { app } from '../../server';
+import { pool } from '../../config/connection';
 import { signJwtToken } from '../../helpers/jwt';
 
 describe('GET /parceiros', () => {
@@ -12,6 +13,12 @@ describe('GET /parceiros', () => {
       email: 'admin@teste.local',
       perfil: 'admin',
     });
+  });
+
+  afterAll(async () => {
+    if (!pool.ended) {
+      await pool.end();
+    }
   });
 
   it('deve retornar 401 sem token (RN03)', async () => {
