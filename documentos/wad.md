@@ -37,13 +37,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-&emsp;A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
+A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
 
-&emsp;Esse cenário cria uma dependência direta do conhecimento individual dos analistas e coordenadores de campo. Na prática, a rotatividade de funcionários faz com que registros de negociações e visitas desapareçam. O profissional substituto é obrigado a reconstruir o relacionamento do zero a cada nova safra, o que eleva o retrabalho operacional e quebra a continuidade das parcerias.
+Esse cenário cria uma dependência direta do conhecimento individual dos analistas e coordenadores de campo. Na prática, a rotatividade de funcionários faz com que registros de negociações e visitas desapareçam. O profissional substituto é obrigado a reconstruir o relacionamento do zero a cada nova safra, o que eleva o retrabalho operacional e quebra a continuidade das parcerias.
 
-&emsp;A falta de uma base única e estruturada limita a tomada de decisões rápidas pela gestão. Para resolver essa fragmentação, propõe-se o desenvolvimento de uma aplicação web de CRM (Customer Relationship Management) baseada em três pilares: cadastro centralizado com informações de perfil e localização; histórico estruturado de interações para garantir a rastreabilidade das informações; e controle de acesso por perfil com níveis de permissão específicos para cada função.
+A falta de uma base única e estruturada limita a tomada de decisões rápidas pela gestão. Para resolver essa fragmentação, propõe-se o desenvolvimento de uma aplicação web de CRM (Customer Relationship Management) baseada em três pilares: cadastro centralizado com informações de perfil e localização; histórico estruturado de interações para garantir a rastreabilidade das informações; e controle de acesso por perfil com níveis de permissão específicos para cada função.
 
-&emsp;A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
+A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -61,32 +61,45 @@ A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucr
 
 </div>
 
-Rivalidade entre concorrentes: Alta
+**Rivalidade entre concorrentes: Alta**
 A disputa por áreas agrícolas, fornecedores e conformidade com créditos de descarbonização (CBIOs) é intensa. Em um mercado consolidado, ineficiências internas aumentam a vulnerabilidade da empresa. O CRM funciona como uma vantagem operacional ao centralizar cadastros e preservar o histórico de negociações, o que acelera as decisões táticas e evita a perda de oportunidades de mercado para os concorrentes.
 
-Poder de barganha dos fornecedores: Moderado
+**Poder de barganha dos fornecedores: Moderado**
 A dependência geográfica é alta para os fornecedores de terra, pois a viabilidade logística exige o processamento da cana em um raio de até 50 km do corte (Canal Rural, 2026). Por outro lado, os fornecedores de cana possuem poder limitado devido à regulação de preços feita pelo Consecana (AGROADVANCE, 2025). O CRM equilibra essas tratativas ao registrar o cumprimento de contratos e acordos de longo prazo, reduzindo a assimetria de informações nas negociações.
 
-Ameaça de novos entrantes: Baixa a Moderada
+**Ameaça de novos entrantes: Baixa a Moderada**
 As barreiras de capital são elevadas, com projeções de investimento de US$ 31 bilhões no setor para cumprimento de metas ambientais (Portal da Indústria, 2023). A escassez de terras produtivas e a complexidade na obtenção de licenças ambientais também barram novos players (UDOP, 2025). Contudo, o avanço do etanol de milho, que já movimentou R$ 23 bilhões (NPagro, 2024), expande a concorrência. O CRM protege a base de fornecedores atual ao conferir maior eficiência e organização interna para reter esses parceiros.
 
-Poder de barganha dos clientes: Alto
+**Poder de barganha dos clientes: Alto**
 Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 1979). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
 
-Ameaça de produtos substitutos: Moderada e Crescente
+**Ameaça de produtos substitutos: Moderada e Crescente**
 Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-&emsp; No mercado sucroenergético brasileiro, a ATVOS destaca-se pela sua relevância na produção de etanol e pela forte atuação junto aos parceiros agrícolas. Entretanto, a gestão de informações sobre fornecedores e proprietários de terra ainda apresenta dependência de controles descentralizados. A expansão de iniciativas como RenovaBio e o crescimento da demanda por combustíveis renováveis ampliam a importância de relacionamentos agrícolas bem estruturados. Por outro lado, fatores como mudanças climáticas, oscilações de mercado e perda de conhecimento decorrente da rotatividade de colaboradores representam desafios para a continuidade e eficiência da gestão.
+No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADVANCE, 2025). Embora se destaque na integração vertical e na produção de bioeletricidade e CBIOs, a governança de sua cadeia de suprimentos enfrenta desafios operacionais devido à descentralização de informações. Nesse cenário, o CRM proposto funciona como uma ferramenta estratégica para consolidar sua eficiência interna frente a concorrentes mais capitalizados.
+
+| FORÇAS | FRAQUEZAS |
+| :--- | :--- |
+| • Líder em integração vertical na cadeia sucroenergética, otimizando custos operacionais.<br>• Escala produtiva robusta e portfólio diferenciado em energia renovável (etanol, bioeletricidade e CBIOs) com forte apelo ESG (ATVOS, 2025). | • Histórico de restrições financeiras que limita o poder de investimento frente a rivais mais capitalizados.<br>• Gestão de parceiros agrícolas fragmentada em planilhas, gerando perda crítica de histórico operacional a cada rotação de analistas. |
+
+| OPORTUNIDADES | AMEAÇAS |
+| :--- | :--- |
+| • Crescente demanda global por energia limpa, avanço do mercado de SAF e metas de descarbonização via RenovaBio.<br>• Incentivos regulatórios que premiam a rastreabilidade socioambiental rígida de fornecedores. | • Entrada de grandes grupos energéticos globais no setor renovável, acirrando a disputa por áreas agrícolas.<br>• Dependência do conhecimento tácito individual na gestão do campo, o que eleva o risco operacional e enfraquece a governança de dados. |
+
+<br>
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
   <img src="assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
+
+<br>
+
+O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
 
 
 ### 2.1.3. Solução (sprints 1 a 5)
