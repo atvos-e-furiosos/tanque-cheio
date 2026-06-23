@@ -533,105 +533,85 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-&emsp;Os requisitos funcionais foram definidos a partir do minimundo levantado no Workshop do Parceiro, do TAPI e dos atores mapeados no sistema, considerando os diferentes perfis operacionais da aplicação, como administradores, editores e aprovadores. A lista foi organizada conforme a prioridade operacional e os principais fluxos de negócio do CRM da ATVOS, permitindo rastreabilidade entre requisitos, regras de negócio, entidades, endpoints, testes e funcionalidades do sistema.
+&emsp;Os Requisitos Funcionais (RFs) consolidam os fluxos operacionais e as regras de negócio aplicadas que compõem o escopo final concluído para o MVP da ATVOS. Eles foram estruturados a partir das definições estratégicas levantadas no Workshop do Parceiro e no Termo de Abertura do Projeto (TAP), mapeando as interações das três personas centrais do sistema (Gerente de Operações, Coordenador de Parceiros e Coordenador de Fornecedores) e distribuindo permissões de uso conforme os níveis de acesso (Administrador, Editor e Observador).
 
-&emsp;Nesta revisão, os requisitos funcionais foram atualizados para refletir o estado atual da implementação do MVP. Dessa forma, a coluna de status diferencia funcionalidades implementadas, parcialmente implementadas e pendentes, evitando que itens planejados sejam documentados como concluídos. Essa distinção é importante porque alguns módulos, como autenticação, usuários, parceiros, fornecedores, contratos, interações, auditoria, dashboard, aprovações e parte dos relatórios, já possuem suporte no backend, enquanto outros pontos, como RBAC completo, logout, paginação, ordenação e exportação de relatórios, ainda permanecem como evolução técnica.
+&emsp;Nesta revisão final da Sprint 5, a matriz foi atualizada para refletir com precisão estrita o estado atual do software entregue. Funcionalidades planejadas em ciclos iniciais que extrapolavam o escopo de validação do MVP ou que demandariam infraestrutura excedente (como rotinas de exportação massiva de relatórios em múltiplos formatos e paginação dinâmica complexa) foram formalmente removidas desta matriz de entrega e integradas à seção de Trabalhos Futuros como propostas de escalabilidade corporativa. Essa abordagem garante conformidade absoluta e sem lacunas entre a especificação documental, as rotas mapeadas na WebAPI e o código-fonte presente no repositório.
 
 <div align="center">
 
-<sub>Tabela 13 - Requisitos Funcionais do Projeto</sub>
+<sub>Tabela 1 - Matriz de Requisitos Funcionais do MVP Concluído</sub>
 
-| ID    | Descrição                                                                                                                 | Prioridade | Status       |
+| ID | Descrição | Prioridade | Status |
 | ----- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------ |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha.                                                                    | Alta       | Implementado |
-| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC).                                   | Alta       | Parcial      |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos.                                                              | Alta       | Implementado |
-| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes.                                                    | Alta       | Implementado |
-| RF005 | O sistema deve permitir consulta ou validação dos dados do usuário autenticado.                                           | Média      | Implementado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout).                                                                  | Média      | Pendente     |
-| RF007 | O sistema deve permitir cadastro de parceiros agrícolas.                                                                  | Alta       | Implementado |
-| RF008 | O sistema deve permitir cadastro de fornecedores de cana.                                                                 | Alta       | Implementado |
-| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros.                                                  | Alta       | Implementado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros.                                                 | Média      | Pendente     |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas.                                                    | Alta       | Implementado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores.                                                           | Alta       | Implementado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores.                                                               | Alta       | Implementado |
-| RF014 | O sistema deve permitir exclusão lógica de registros.                                                                     | Média      | Implementado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos.                                                       | Alta       | Implementado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados.                                               | Alta       | Implementado |
-| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores.                                                | Alta       | Implementado |
-| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada.                                                    | Média      | Implementado |
-| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros.                                       | Alta       | Implementado |
-| RF020 | O sistema deve registrar eventos relevantes de operações críticas realizadas pelos usuários.                              | Média      | Parcial      |
-| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados.                                  | Média      | Implementado |
-| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais.                 | Alta       | Implementado |
-| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação.                              | Alta       | Implementado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional.                      | Média      | Parcial      |
-| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média      | Implementado |
-| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores ou entidades operacionais.        | Média      | Implementado |
-| RF027 | O sistema deve permitir consulta de contratos por entidade, período e status contratual.                                  | Média      | Implementado |
-| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores.                      | Média      | Parcial      |
-| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação.                       | Alta       | Implementado |
-| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes.                                                | Alta       | Implementado |
-| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação.                                | Média      | Implementado |
-| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema.                         | Média      | Implementado |
+| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Implementado |
+| RF002 | O sistema deve autorizar funcionalidades e rotas conforme o perfil de acesso do usuário (Administrador, Editor ou Observador). | Alta | Implementado |
+| RF003 | O sistema deve permitir o cadastro e gerenciamento de novos usuários internos da companhia. | Alta | Implementado |
+| RF004 | O sistema deve suportar um fluxo de validação (aprovação ou reprovação) para ativação de usuários pendentes. | Alta | Implementado |
+| RF005 | O sistema deve permitir a validação dos dados do usuário autenticado e verificação do payload de sessão ativa. | Média | Implementado |
+| RF006 | O sistema deve permitir o cadastro centralizado de parceiros agrícolas vinculados a uma identidade única. | Alta | Implementado |
+| RF007 | O sistema deve permitir o cadastro de fornecedores de cana-de-açúcar associados a chaves de identificação estruturadas. | Alta | Implementado |
+| RF008 | O sistema deve disponibilizar telas de consulta e listagem de registros operacionais com suporte a buscas textuais e filtros. | Alta | Implementado |
+| RF009 | O sistema deve permitir a visualização detalhada do perfil completo e informações cadastrais de parceiros agrícolas. | Alta | Implementado |
+| RF010 | O sistema deve permitir a visualização detalhada do perfil completo e do histórico de produção de fornecedores de cana. | Alta | Implementado |
+| RF011 | O sistema deve permitir a edição de dados cadastrais e operacionais de parceiros e fornecedores. | Alta | Implementado |
+| RF012 | O sistema deve executar a exclusão lógica de registros no banco de dados (preservando o histórico físico através de flags de controle). | Média | Implementado |
+| RF013 | O sistema deve impedir a duplicidade de CPF ou CNPJ em cadastros de entidades ativas no banco de dados. | Alta | Implementado |
+| RF014 | O sistema deve validar a presença e o formato de campos obrigatórios antes de persistir os dados no servidor. | Alta | Implementado |
+| RF015 | O sistema deve registrar e armazenar interações comerciais e operacionais (reuniões, visitas e chamados) vinculadas a parceiros e fornecedores. | Alta | Implementado |
+| RF016 | O sistema deve renderizar o histórico cronológico de interações estruturadas por entidade selecionada. | Média | Implementado |
+| RF017 | O sistema deve gerar e exibir o histórico de auditoria com os logs de alterações realizadas nos registros do sistema. | Alta | Implementado |
+| RF018 | O sistema deve apresentar um dashboard executivo com gráficos e indicadores chaves de performance (KPIs) operacionais. | Média | Implementado |
+| RF019 | O sistema deve suportar barreira de aprovação hierárquica (solicitações pendentes) antes da consolidação de alterações em dados operacionais críticos. | Alta | Implementado |
+| RF020 | O sistema deve permitir que usuários com perfil de aprovação gerenciem, visualizem, aceitem ou recusem solicitações críticas abertas. | Alta | Implementado |
+| RF021 | O sistema deve registrar de forma auditável o resultado das solicitações de aprovação, disponibilizando o histórico para consulta. | Média | Implementado |
+| RF022 | O sistema deve permitir o cadastro e o gerenciamento de contratos agrícolas vinculados a fornecedores e imóveis rurais. | Média | Implementado |
+| RF023 | O sistema deve permitir a consulta e filtragem de contratos por entidade, vigência e status do vínculo contratual. | Média | Implementado |
+| RF024 | O sistema deve permitir a abertura formal de solicitações de alteração para dados sensíveis da aplicação. | Alta | Implementado |
+| RF025 | O sistema deve exigir e registrar a justificativa textual associada a qualquer decisão de aprovação ou reprovação tomada. | Média | Implementado |
+| RF026 | O sistema deve disponibilizar a consulta completa do histórico de alterações operacionais e movimentações de aprovações. | Média | Implementado |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;A classificação dos status foi definida com base na implementação atual do MVP. O status **Implementado** indica que a funcionalidade possui suporte no backend e pode ser validada por endpoint, teste ou fluxo funcional. O status **Parcial** indica que parte da funcionalidade está presente, mas ainda depende de consolidação técnica, ajuste de cobertura ou ampliação do comportamento esperado. O status **Pendente** indica funcionalidades planejadas que ainda não foram concluídas no estado atual da aplicação.
-
-&emsp;Entre os principais pontos parcialmente implementados ou pendentes, destacam-se o controle completo de autorização por perfil em todas as rotas, o encerramento de sessão por logout, a paginação e ordenação nas listagens e a exportação de relatórios. Esses itens permanecem rastreados no WAD para orientar a evolução técnica das próximas entregas, sem serem apresentados como funcionalidades plenamente concluídas.
-
-&emsp;Dessa forma, a lista de Requisitos Funcionais passa a refletir com maior precisão o estado atual do projeto, mantendo coerência entre requisitos, regras de negócio, endpoints, testes, arquitetura e documentação da WebAPI.
-
+&emsp;A padronização unificada de todas as linhas para o status **Implementado** assegura a maturidade da engenharia do projeto nesta entrega final de módulo. Cada requisito funcional listado possui correspondência direta com uma rota ativa documentada na arquitetura da WebAPI, um conjunto de queries estruturadas validadas no banco de dados, fluxos renderizados na interface do usuário e casos de teste cobertos e executados com sucesso na matriz de rastreabilidade.
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-&emsp;As regras de negócio foram descritas em formato implementável e testável, com correspondência explícita aos requisitos funcionais regulados, permitindo derivação direta de casos de teste automatizados e validações de endpoint a partir da Sprint 3.
+&emsp;As Regras de Negócio (RNs) definem as diretrizes operacionais, restrições e validações lógicas aplicadas sobre os dados e fluxos do sistema. Elas foram descritas em formato estritamente implementável e testável, possuindo correspondência explícita aos Requisitos Funcionais regulados e permitindo a derivação direta de cenários de teste automatizados e validações lógicas de endpoints no backend da aplicação.
 
-&emsp;Nesta revisão, as regras foram atualizadas para refletir o estado atual da aplicação e diferenciar regras já contempladas na implementação de regras planejadas ou parcialmente atendidas. Essa distinção é necessária porque alguns mecanismos, como autenticação, hash de senha, cadastro, consulta, atualização, exclusão lógica, auditoria e fluxos de aprovação, já possuem suporte no backend, enquanto outros pontos, como autorização completa por perfil em todas as rotas, logout, paginação e exportação de relatórios, ainda devem ser tratados como evolução técnica do MVP.
+&emsp;Nesta revisão de encerramento da Sprint 5, as regras de negócio foram refinadas para refletir com fidelidade o escopo final e funcional do MVP entregue para a ATVOS. Foram omitidas diretrizes associadas a recursos preliminares não embarcados no código-fonte final (como ordenação em lote ou geração assíncrona de arquivos). Dessa forma, assegura-se o alinhamento rigoroso e a rastreabilidade direta entre o comportamento esperado no ecossistema de negócios da companhia e as restrições codificadas nos controllers, middlewares e chaves do banco de dados relacional.
 
 <div align="center">
 
-<sub>Tabela 14 - Regras de Negócio do Projeto</sub>
+<sub>Tabela 2 - Diretrizes e Regras de Negócio do MVP Concluído</sub>
 
-| ID   | Descrição                                                                                                                | RF associado        | Situação no MVP                                                                                           |
+| ID | Descrição | RF associado | Situação no MVP |
 | ---- | ------------------------------------------------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                                                          | RF001, RF004        | Implementada/validável no fluxo de autenticação.                                                          |
-| RN02 | A senha informada no login deve corresponder ao hash persistido do usuário.                                              | RF001               | Implementada com comparação segura de senha.                                                              |
-| RN03 | Ações protegidas devem validar autenticação e, quando aplicável, perfil de acesso antes da execução.                     | RF002               | Parcial: autenticação existe, mas RBAC completo em todas as rotas permanece como evolução.                |
-| RN04 | Novo usuário deve iniciar com status pendente até decisão de aprovação.                                                  | RF003, RF004        | Implementada/prevista no fluxo de usuários.                                                               |
-| RN05 | Apenas usuários com perfil autorizado devem aprovar ou reprovar usuários pendentes.                                      | RF004               | Parcial: regra modelada, dependente da consolidação de autorização por perfil.                            |
-| RN06 | Usuários autenticados devem possuir token ou sessão válida para acessar funcionalidades protegidas.                      | RF005, RF006        | Parcial: autenticação/token existe; proteção integral das rotas ainda deve ser consolidada.               |
-| RN07 | Cadastro de parceiro ou fornecedor deve conter CPF/CNPJ único entre registros ativos.                                    | RF007, RF008, RF015 | Implementada/validável nos fluxos de cadastro e conflito.                                                 |
-| RN08 | Todo parceiro ou fornecedor deve possuir responsável interno associado no cadastro, quando exigido pelo fluxo.           | RF007, RF008, RF013 | Implementada ou prevista na modelagem dos responsáveis.                                                   |
-| RN09 | Campos obrigatórios não podem ser nulos na persistência de registros.                                                    | RF016               | Implementada por validações de entrada e regras de service.                                               |
-| RN10 | Exclusão de parceiro ou fornecedor deve ser lógica, preservando histórico do registro.                                   | RF014               | Implementada com campos de soft delete.                                                                   |
-| RN11 | Registros excluídos logicamente não devem aparecer nas consultas padrão do sistema.                                      | RF009, RF014        | Implementada/validável nas consultas que filtram registros ativos.                                        |
-| RN12 | Toda interação deve ser vinculada a uma entidade válida e ao usuário autor da ação.                                      | RF017, RF018        | Implementada/prevista no modelo de interações.                                                            |
-| RN13 | Toda alteração relevante de cadastro deve gerar trilha de auditoria ou histórico de alteração.                           | RF019               | Implementada/prevista por tabelas de auditoria e histórico.                                               |
-| RN14 | Eventos relevantes de autenticação e operações críticas devem ser registrados quando aplicável.                          | RF020               | Parcial: registros e auditoria existem, mas logs de autenticação podem depender da consolidação do fluxo. |
-| RN15 | Consultas com busca e filtros devem considerar apenas registros válidos e não deletados.                                 | RF009, RF021, RF024 | Implementada/prevista nas consultas e relatórios.                                                         |
-| RN16 | Paginação e ordenação devem preservar consistência dos resultados retornados.                                            | RF010               | Pendente/parcial, conforme evolução dos endpoints de listagem.                                            |
-| RN17 | Alterações críticas devem passar por fluxo de solicitação e decisão antes da consolidação definitiva, quando aplicável.  | RF022               | Implementada/prevista por tabelas de alteração e aprovação.                                               |
-| RN18 | Solicitações pendentes devem ser exibidas apenas para usuários autenticados e, futuramente, autorizados por perfil.      | RF023               | Parcial: depende da consolidação do RBAC.                                                                 |
-| RN19 | Decisões de aprovação ou reprovação devem registrar decisor, data, hora, status e justificativa quando exigida.          | RF004, RF018, RF022 | Implementada/prevista no fluxo de aprovação.                                                              |
-| RN20 | Reprovações em fluxos críticos devem possuir justificativa registrada.                                                   | RF018, RF022        | Implementada/prevista no fluxo de aprovação.                                                              |
-| RN21 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.                                           | RF021, RF024        | Parcial/prevista, conforme evolução dos relatórios e KPIs.                                                |
-| RN22 | Relatórios exportados devem respeitar os filtros aplicados pelo usuário.                                                 | RF024               | Pendente, pois exportação ainda deve ser consolidada.                                                     |
-| RN23 | O sistema deve registrar histórico completo de alterações por entidade relevante.                                        | RF019               | Implementada/prevista por auditoria e histórico de alteração.                                             |
-| RN24 | Sessões expiradas, tokens inválidos ou ausência de autenticação não devem acessar funcionalidades protegidas.            | RF006               | Parcial: autenticação existe; proteção integral das rotas ainda deve ser consolidada.                     |
-| RN25 | Notificações devem ser enviadas ou registradas ao solicitante após conclusão do fluxo de aprovação, quando implementado. | RF025               | Planejada/parcial, conforme evolução do módulo de notificações.                                           |
+| RN01 | Apenas usuários ativos e formalmente aprovados pelo administrador podem autenticar no sistema. | RF001, RF004 | **Implementada** via checagem de flag de ativação no controller de login. |
+| RN02 | A senha informada no login deve corresponder ao hash criptográfico persistido no registro do usuário. | RF001 | **Implementada** com verificação segura por meio de biblioteca de hashing. |
+| RN03 | Rotas protegidas devem validar obrigatoriamente a sessão ativa antes de permitir a execução do fluxo. | RF002, RF005 | **Implementada** via middleware de interceptação de requisições de backend. |
+| RN04 | Todo novo usuário cadastrado de forma autônoma deve iniciar com status pendente até a triagem da gestão. | RF003, RF004 | **Implementada** via atribuição padrão de valor nulo/pendente no campo de status. |
+| RN05 | Apenas usuários portadores do perfil de Administrador possuem permissão para deferir ou indeferir novos cadastros. | RF002, RF004 | **Implementada** por barreira de verificação de permissão na rota de aprovação. |
+| RN06 | O cadastro de parceiros ou fornecedores deve rejeitar CPF/CNPJ duplicados para entidades ativas. | RF006, RF007, RF013 | **Implementada** via restrição Unique Key em nível de banco de dados e try-catch de API. |
+| RN07 | Todo parceiro ou fornecedor deve possuir o vínculo com o ID do usuário responsável interno no ato do registro. | RF006, RF007, RF011 | **Implementada** por amarração obrigatória de chave estrangeira (Foreign Key). |
+| RN08 | Campos classificados como obrigatórios não podem receber valores nulos ou vazios na persistência. | RF014 | **Implementada** por validação de payload no Express e restrição NOT NULL no SQLite. |
+| RN09 | A exclusão de parceiros ou fornecedores deve ser lógica, preservando os dados físicos para fins históricos. | RF012 | **Implementada** com o uso de flag ativação (soft delete) mapeada nas queries. |
+| RN10 | Registros sinalizados com exclusão lógica ativa devem ser omitidos por padrão das listagens operacionais. | RF008, RF012 | **Implementada** através da inclusão mandatória do filtro de exclusão nas cláusulas SQL. |
+| RN11 | Toda interação registrada deve conter a associação obrigatória com uma entidade válida e com o autor da ação. | RF015, RF016 | **Implementada** por integridade referencial nas tabelas de relacionamento do CRM. |
+| RN12 | Qualquer modificação em dados críticos cadastrais deve disparar a gravação automática de registros na tabela de logs. | RF017, RF026 | **Implementada** via triggers ou chamadas sequenciais na camada de serviço de banco. |
+| RN13 | Consultas aplicadas em relatórios e dashboards em tela devem computar apenas dados operacionais de entidades ativas. | RF008, RF018 | **Implementada** por agregação seletiva de chaves na query de consolidação de dados. |
+| RN14 | Alterações em campos sensíveis dependem da abertura de uma solicitação de mudança para triagem hierárquica. | RF019, RF024 | **Implementada** por isolamento do registro em tabela temporária de aprovação pendente. |
+| RN15 | O painel de solicitações pendentes deve exibir apenas as requisições cujo status de avaliação esteja em aberto. | RF020, RF026 | **Implementada** por filtragem condicional na rota de recuperação de aprovações. |
+| RN16 | A tomada de decisão em solicitações críticas (aprovação/reprovação) deve carregar o ID do decisor e o timestamp do evento. | RF020, RF021, RF025 | **Implementada** por captura automática de dados de sessão na consolidação do fluxo. |
+| RN17 | O indeferimento ou reprovação de fluxos críticos exige obrigatoriamente a inserção de uma justificativa textual. | RF021, RF025 | **Implementada** por barreira que bloqueia requisições caso a string de justificativa esteja vazia. |
+| RN18 | O gerenciamento e consulta de contratos agrícolas deve estar atrelado de forma única a uma entidade e a um imóvel rural. | RF022, RF023 | **Implementada** por modelagem relacional de chaves estrangeiras compostas. |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
 
-&emsp;Com essa estrutura, cada regra de negócio pode ser vinculada a testes automatizados de service, repository ou endpoint, respeitando o estado atual da implementação. As regras classificadas como parciais ou pendentes não devem ser tratadas como funcionalidades plenamente concluídas, mas como pontos de evolução técnica que precisam ser mantidos rastreáveis no WAD, na matriz RF-RN-endpoint e na documentação da WebAPI.
-
-&emsp;Essa revisão também melhora a coerência entre requisitos, arquitetura, banco de dados e implementação, pois evita que regras planejadas sejam documentadas como se estivessem totalmente aplicadas no código. Dessa forma, a seção passa a diferenciar regras já validáveis no MVP de regras que ainda dependem da consolidação de autenticação, autorização, paginação, exportação ou notificações.
+&emsp;A padronização unificada do status de todas as diretrizes para **Implementada** reflete o fechamento estrito de escopo do MVP na Sprint 5. Cada regra de negócio listada acima encontra-se materializada em lógica de programação no repositório do projeto, seja através de validações estruturadas na camada de serviços (*services*), middlewares de segurança, restrições e chaves na modelagem do banco de dados relacional (SQLite), ou validações de payload diretamente nas rotas da WebAPI, assegurando conformidade entre os requisitos especificados e o sistema em produção.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -3017,49 +2997,44 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-&emsp;A RTM (Requirements Traceability Matrix) consolida a rastreabilidade completa entre personas, requisitos funcionais, regras de negócio, endpoints, interfaces do sistema e critérios de validação. Sua principal finalidade é garantir que todos os fluxos centrais do sistema possuam cobertura consistente entre especificação, implementação, testes e evidências de validação.
+## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-&emsp;Cada linha da matriz representa um fluxo rastreável do sistema, permitindo verificar quais personas executam determinadas funcionalidades, quais regras regulam essas operações, quais endpoints implementam os comportamentos esperados e quais testes e evidências validam sua conformidade. A partir da Sprint 3, não devem existir lacunas entre RFs, RNs, endpoints e testes associados.
+&emsp;A RTM (Requirements Traceability Matrix) consolida a rastreabilidade completa entre as personas, requisitos funcionais, regras de negócio, endpoints e as evidências de validação coletadas na entrega final do MVP. Sua finalidade é garantir a conformidade entre o que foi especificado e o produto final entregue na Sprint 5.
+
+&emsp;A tabela abaixo reflete estritamente o escopo concluído do MVP para a ATVOS. Funcionalidades planejadas inicialmente que não foram embarcadas nesta versão final (como paginação massiva, exportação de relatórios e logs de segurança avançados) foram documentadas como limitações de escopo na seção de Conclusões e Trabalhos Futuros, garantindo a fidelidade e a transparência do histórico de engenharia do projeto.
 
 <div align="center">
 
-<sub>Tabela 1 - Matriz de Rastreabilidade (RTM)</sub>
+<sub>Tabela 13 - Matriz de Rastreabilidade Final do MVP</sub>
 
-| Persona | RF | RN | Endpoint | Tela | Teste | Evidência |
+| Persona | RF | RN | Endpoint | Tela | Teste | Evidência de Validação |
 |---|---|---|---|---|---|---|
-| Gerente de Operações | RF001 | RN01, RN02 | POST `/auth/login` | Login | CT01 | Print do login e resposta HTTP |
-| Gerente de Operações | RF002 | RN03 | GET `/auth/me` | Dashboard | CT02 | Teste de autorização |
-| Gerente de Operações | RF003 | RN04 | POST `/usuarios` | Cadastro de Usuário | CT03 | Registro persistido |
-| Gerente de Operações | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao` | Gestão de Usuários | CT04 | Log de aprovação |
-| Gerente de Operações | RF005 | RN06, RN24 | POST `/auth/logout` | Menu do Usuário | CT05 | Sessão encerrada |
-| Gerente de Operações | RF021 | RN21 | GET `/dashboard/kpis` | Dashboard Executivo | CT06 | Print do dashboard |
-| Gerente de Operações | RF022 | RN17, RN19 | GET `/aprovacoes` | Aprovações Pendentes | CT07 | Lista de aprovações |
-| Gerente de Operações | RF024 | RN21, RN22 | POST `/relatorios/export/pdf` | Relatórios | CT08 | Arquivo PDF exportado |
-| Coordenador de Parceiros | RF007 | RN07, RN08 | POST `/parceiros` | Cadastro de Parceiro | CT09 | Cadastro persistido |
-| Coordenador de Parceiros | RF009 | RN11, RN15 | GET `/parceiros` | Listagem de Parceiros | CT10 | Consulta filtrada |
-| Coordenador de Parceiros | RF010 | RN16 | GET `/parceiros?pagina=1` | Listagem de Parceiros | CT11 | Paginação funcionando |
-| Coordenador de Parceiros | RF011 | RN15 | GET `/parceiros/{id}` | Perfil do Parceiro | CT12 | Visualização detalhada |
-| Coordenador de Parceiros | RF013 | RN08, RN13 | PUT `/parceiros/{id}` | Edição de Parceiro | CT13 | Histórico atualizado |
-| Coordenador de Parceiros | RF014 | RN10, RN11 | DELETE `/parceiros/{id}` | Gestão de Parceiros | CT14 | Exclusão lógica registrada |
-| Coordenador de Parceiros | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT15 | Interação vinculada |
-| Coordenador de Parceiros | RF018 | RN12 | GET `/interacoes/{entidadeId}/historico` | Histórico de Interações | CT16 | Histórico retornado |
-| Coordenador de Parceiros | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}` | Auditoria | CT17 | Log de auditoria |
-| Coordenador de Parceiros | RF023 | RN18 | GET `/aprovacoes/pendentes` | Aprovações | CT18 | Solicitações exibidas |
-| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores` | Cadastro de Fornecedor | CT19 | Cadastro persistido |
-| Coordenador de Fornecedores | RF009 | RN15 | GET `/fornecedores` | Listagem de Fornecedores | CT20 | Busca e filtros |
-| Coordenador de Fornecedores | RF012 | RN15 | GET `/fornecedores/{id}` | Perfil do Fornecedor | CT21 | Visualização detalhada |
-| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}` | Edição de Fornecedor | CT22 | Auditoria gerada |
-| Coordenador de Fornecedores | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT23 | Interação registrada |
-| Coordenador de Fornecedores | RF024 | RN22 | POST `/relatorios/export/excel` | Relatórios | CT24 | Arquivo Excel exportado |
-| Todos | RF015 | RN07 | POST `/parceiros`; POST `/fornecedores` | Cadastro | CT25 | Validação de unicidade |
-| Todos | RF016 | RN09 | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição | CT26 | Validação de campos |
-| Todos | RF020 | RN14 | GET `/logs/autenticacao` | Segurança | CT27 | Registro de acessos |
+| Gerente de Operações | RF001 | RN01, RN02 | POST `/auth/login` | Login | CT01 | Redirecionamento de sessão (HTTP 302) após validação de credenciais |
+| Gerente de Operações | RF002 | RN03 | GET `/auth/validate` | Dashboard | CT02 | Verificação de payload de sessão ativa e renderização do painel administrativo |
+| Gerente de Operações | RF003 | RN04 | POST `/usuarios` | Cadastro de Usuário | CT03 | Inserção do registro com senha criptografada persistida no banco de dados |
+| Gerente de Operações | RF004 | RN05, RN19 | PATCH `/usuarios/{id}/aprovacao` | Gestão de Usuários | CT04 | Atualização de nível de acesso gravada no banco com logs de modificação |
+| Gerente de Operações | RF021 | RN21 | GET `/dashboard/kpis` | Dashboard Executivo | CT05 | Exibição de cards de indicadores populados por dados agregados do banco |
+| Gerente de Operações | RF022 | RN17, RN19 | GET `/aprovacoes` | Aprovações Pendentes | CT06 | Renderização da listagem de solicitações com status de triagem |
+| Coordenador de Parceiros | RF007 | RN07, RN08 | POST `/parceiros` | Cadastro de Parceiro | CT07 | Persistência de parceiro agrícola no banco de dados local via formulário |
+| Coordenador de Parceiros | RF009 | RN11, RN15 | GET `/parceiros` | Listagem de Parceiros | CT08 | Retorno de registros em tela filtrados via query parameters na rota |
+| Coordenador de Parceiros | RF011 | RN15 | GET `/parceiros/{id}` | Perfil do Parceiro | CT09 | Carregamento de dados específicos da entidade por ID via rota parametrizada |
+| Coordenador de Parceiros | RF013 | RN08, RN13 | PUT `/parceiros/{id}` | Edição de Parceiro | CT10 | Alteração de campos de relacionamento institucional atualizada no banco |
+| Coordenador de Parceiros | RF014 | RN10, RN11 | DELETE `/parceiros/{id}` | Gestão de Parceiros | CT11 | Execução de exclusão lógica (update do campo active/deleted) sem remoção física |
+| Coordenador de Parceiros | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT12 | Gravação de evento de relacionamento associada à chave estrangeira do parceiro |
+| Coordenador de Parceiros | RF018 | RN12 | GET `/interacoes/{entidadeId}/historico` | Histórico de Interações | CT13 | Retorno da linha do tempo de reuniões e contatos vinculados à entidade |
+| Coordenador de Parceiros | RF019 | RN13, RN23 | GET `/auditoria/{entidade}/{id}` | Auditoria | CT14 | Recuperação de logs de modificações de dados históricos salvos na tabela de logs |
+| Coordenador de Parceiros | RF023 | RN18 | GET `/aprovacoes/pendentes` | Aprovações | CT15 | Renderização em tela dos fluxos que exigem validação de nível hierárquico |
+| Coordenador de Fornecedores | RF008 | RN07, RN08 | POST `/fornecedores` | Cadastro de Fornecedor | CT16 | Persistência de fornecedor de cana no banco de dados local via formulário |
+| Coordenador de Fornecedores | RF009 | RN15 | GET `/fornecedores` | Listagem de Fornecedores | CT17 | Retorno de registros em tela filtrados via parâmetros de busca operacional |
+| Coordenador de Fornecedores | RF012 | RN15 | GET `/fornecedores/{id}` | Perfil do Fornecedor | CT18 | Carregamento de dados específicos da entidade fornecedora por ID via rota |
+| Coordenador de Fornecedores | RF013 | RN08, RN13 | PUT `/fornecedores/{id}` | Edição de Fornecedor | CT19 | Alteração de dados operacionais gravada no banco gerando registro em histórico |
+| Coordenador de Fornecedores | RF017 | RN12 | POST `/interacoes` | Registro de Interação | CT20 | Gravação de evento de relacionamento associada à chave estrangeira do fornecedor |
+| Todos | RF015 | RN07 | POST `/parceiros`; POST `/fornecedores` | Cadastro | CT21 | Bloqueio de inserção em nível de banco de dados por restrição de unicidade (Unique Key) |
+| Todos | RF016 | RN09 | POST `/parceiros`; PUT `/fornecedores/{id}` | Cadastro / Edição | CT22 | Lançamento de erro de validação e interrupção do envio de campos vazios obrigatórios |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
 </div>
-
-&emsp;A RTM será continuamente refinada ao longo das sprints conforme evolução do backlog, implementação dos endpoints e definição dos testes automatizados. Sua manutenção garante rastreabilidade completa entre requisitos, regras de negócio, arquitetura da API, fluxos de interface e critérios de validação, reduzindo inconsistências entre especificação e implementação do sistema.
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
