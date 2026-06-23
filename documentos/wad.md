@@ -3057,7 +3057,21 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  Como melhoria futura, recomenda-se evoluir o módulo para incluir filtros por tipo de entidade, tipo de interação, período e autor responsável. Também se recomenda padronizar a nomenclatura dos arquivos técnicos, substituindo referências internas a `alteracao` por `interacao`, de modo a reduzir ambiguidade entre histórico operacional e fluxo de aprovação/alteração de dados sensíveis.
 
+### 3.7.12. Auditoria
 
+ O módulo de auditoria foi estruturado para permitir a consulta dos registros de rastreabilidade gerados pela aplicação. Diferentemente do módulo de interações, que registra contatos e observações operacionais vinculadas a parceiros ou fornecedores, a auditoria tem como objetivo apoiar o acompanhamento técnico das ações realizadas no sistema, registrando alterações em dados persistidos na base.
+
+ A implementação utiliza `AuditoriaController` e `AuditoriaRepository`. No controller, a requisição de listagem é recebida e encaminhada ao repository. No repository, é realizada a consulta à tabela `auditoria`, retornando os registros mais recentes com informações sobre usuário responsável, entidade afetada, campo alterado, valores anterior e novo, operação realizada e data de criação do registro.
+
+| Método |   Endpoint   |                              Headers                              | Body/Parâmetros | Resposta esperada                                                                                                       |                                   Status codes                                   | Regras de negócio                                                                                                                                                                                                                             |    Status    |
+| :----: | :----------: | :---------------------------------------------------------------: | :-------------: | :---------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------: |
+|  `GET` | `/auditoria` | Sessão autenticada ou token válido, conforme middleware aplicado. |  Não aplicável. | Retorna, em JSON, a listagem dos registros de auditoria armazenados no sistema, limitada aos 100 eventos mais recentes. | `200` OK<br>`401` Unauthorized<br>`403` Forbidden<br>`500` Internal Server Error | `RNXX`: registros de auditoria devem ser preservados para fins de rastreabilidade.<br>`RNXX`: apenas usuários autorizados devem consultar registros de auditoria.<br>`RNXX`: a listagem deve priorizar os eventos mais recentes da aplicação. | Implementado |
+
+ A rota `/auditoria` permite consultar os eventos registrados pela aplicação, apoiando a rastreabilidade das ações realizadas no sistema. A resposta é padronizada no formato `{ data: [...] }`, contendo campos como `id`, `usuario_id`, `entidade`, `entidade_id`, `campo_alterado`, `valor_anterior`, `valor_novo`, `acao` e `criado_em`.
+
+ A consulta é ordenada pela data de criação do registro em ordem decrescente, retornando os 100 eventos mais recentes. Essa limitação contribui para manter a resposta mais objetiva e adequada ao contexto do MVP, evitando carregamento excessivo de dados em uma única requisição.
+
+ Como melhoria futura, recomenda-se evoluir o módulo com filtros por usuário, período, tipo de ação, entidade afetada e campo alterado. Também se recomenda adicionar paginação e ordenação parametrizável, principalmente caso o volume de registros de auditoria cresça com o uso contínuo da aplicação.
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
