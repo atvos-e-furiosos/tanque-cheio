@@ -40,6 +40,19 @@ describe('Fluxo web de solicitacoes', () => {
       )
     `);
     await pool.query(`
+      CREATE TABLE IF NOT EXISTS auditoria (
+        id SERIAL PRIMARY KEY,
+        usuario_id INTEGER,
+        tabela_afetada VARCHAR(100) NOT NULL,
+        registro_id INTEGER NOT NULL,
+        campo_alterado VARCHAR(100),
+        valor_anterior TEXT,
+        valor_novo TEXT,
+        operacao VARCHAR(20) NOT NULL,
+        criado_em TIMESTAMP NOT NULL DEFAULT NOW()
+      )
+    `);
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS notificacao (
         id SERIAL PRIMARY KEY,
         destinatario_id INTEGER REFERENCES usuario(id),
@@ -317,6 +330,69 @@ describe('Fluxo web de solicitacoes', () => {
     expect(result.rows[0]).toEqual({
       status: 'APROVADA',
       aprovador_id: 1,
+    });
+  });
+
+  it('aplica automaticamente a alteracao no cadastro quando admin aprova solicitacao do coordenador', async () => {
+    const solicitacao = await pool.query<{ id: number }>(
+      `INSERT INTO solicitacoes (titulo, descricao, status, dados_alteracao)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id`,
+      [
+        'Alteracao cadastral',
+        'Solicitacao gerada pela edicao do coordenador',
+        'PENDENTE',
+        {
+          tipo: 'Alteracao cadastral',
+          entidade_tipo: 'parceiro',
+          entidade_id: 910001,
+          solicitante: 'Coordenador Teste',
+          solicitante_id: 102,
+          dados_solicitados: {
+            nome: 'Parceiro Aprovado',
+            cpf: '12345678901',
+            telefone: '11999999999',
+            email: 'aprovado@teste.com',
+            cidade: 'Sao Paulo',
+            estado: 'SP',
+            status: 'ativo',
+          },
+        },
+      ],
+    );
+
+    const response = await request(app)
+      .post(`/solicitacoes/${solicitacao.rows[0].id}/processar`)
+      .set('x-usuario-id', '101')
+      .set('x-usuario-nome', 'Admin Teste')
+      .set('x-usuario-perfil', 'administrador')
+      .send({
+        decisao: 'APROVAR',
+        justificativa: 'Alteracao conferida.',
+      });
+
+    expect(response.status).toBe(302);
+    expect(response.headers.location).toBe('/solicitacoes');
+
+    const parceiro = await pool.query<{ nome: string; email: string }>(
+      'SELECT nome, email FROM parceiro WHERE id = $1',
+      [910001],
+    );
+    expect(parceiro.rows[0]).toMatchObject({
+      nome: 'Parceiro Aprovado',
+      email: 'aprovado@teste.com',
+    });
+
+    const status = await pool.query<{ status: string; alteracoes_aplicadas: any }>(
+      'SELECT status, alteracoes_aplicadas FROM solicitacoes WHERE id = $1',
+      [solicitacao.rows[0].id],
+    );
+    expect(status.rows[0]).toMatchObject({
+      status: 'APROVADA',
+    });
+    expect(status.rows[0].alteracoes_aplicadas).toMatchObject({
+      entidade_tipo: 'parceiro',
+      entidade_id: 910001,
     });
   });
 });

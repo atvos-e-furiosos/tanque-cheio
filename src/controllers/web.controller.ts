@@ -413,6 +413,8 @@ function notificacaoCategoria(tipo: string, titulo: string): string {
 
 function notificacaoStatusLabel(notificacao: NotificacaoRecord): string {
   if (notificacao.lida) return 'Lida';
+  if (notificacao.email_status === 'sent') return 'E-mail enviado';
+  if (notificacao.email_status === 'failed') return 'Falha no e-mail';
   if (notificacao.email_status === 'pending_smtp') return 'E-mail pendente';
   return 'Nova';
 }

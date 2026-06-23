@@ -1,8 +1,41 @@
 import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
+import { EntidadeRepository, EntidadeTipo } from '../repositories/entidade.repository';
 import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
 const PERFIS_APROVADORES = new Set(['ADMINISTRADOR', 'ADMIN']);
+const ENTIDADE_TIPOS = new Set<EntidadeTipo>(['parceiro', 'fornecedores']);
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
+function extrairAlteracaoAplicavel(solicitacao: Solicitacao): {
+  tipo: EntidadeTipo;
+  id: number;
+  dados: Record<string, unknown>;
+} | null {
+  const data = asRecord(solicitacao.dados_alteracao);
+  const tipo = data.entidade_tipo;
+  const id = Number(data.entidade_id);
+  const dados = asRecord(data.dados_solicitados);
+
+  if (typeof tipo !== 'string' || !ENTIDADE_TIPOS.has(tipo as EntidadeTipo)) {
+    return null;
+  }
+
+  if (!Number.isInteger(id) || id <= 0 || Object.keys(dados).length === 0) {
+    return null;
+  }
+
+  return {
+    tipo: tipo as EntidadeTipo,
+    id,
+    dados,
+  };
+}
 
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
@@ -37,6 +70,20 @@ export class AprovacaoService {
 
       if (solicitacao.status !== 'PENDENTE') {
         throw new AppError('Solicitacao ja processada', 409);
+      }
+
+      if (input.decisao === 'APROVAR') {
+        const alteracao = extrairAlteracaoAplicavel(solicitacao);
+
+        if (alteracao) {
+          await EntidadeRepository.atualizar(
+            alteracao.tipo,
+            alteracao.id,
+            alteracao.dados,
+            input.aprovadorId,
+            client,
+          );
+        }
       }
 
       return this.aprovacaoRepository.processar(

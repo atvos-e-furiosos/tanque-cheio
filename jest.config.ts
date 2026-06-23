@@ -21,7 +21,6 @@ const config: Config = {
     ],
   },
   verbose: true,
-  forceExit: true,
   clearMocks: true,
   coverageThreshold: {
     global: {
