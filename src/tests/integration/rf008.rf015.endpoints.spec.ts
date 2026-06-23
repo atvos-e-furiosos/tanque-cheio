@@ -67,7 +67,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING id, nome, email, perfil`,
-      ['Usuario Teste RF008', 'usuario.rf008.rf015@teste.com', 'hash-de-teste', 'gerente', 'ativo'],
+      ['Usuario Teste RF008', 'usuario.rf008.rf015@teste.com', 'hash-de-teste', 'administrador', 'ativo'],
     );
 
     authUserId = result.rows[0].id;

@@ -27,7 +27,7 @@ export class ValidationError extends Error {
 export interface Usuario {
   id: string;
   nome: string;
-  perfil: 'admin' | 'operador' | 'visitante';
+  perfil: 'administrador' | 'coordenador' | 'operador';
 }
 
 export class AtualizaproducaoService {
@@ -56,7 +56,7 @@ export class AtualizaproducaoService {
       throw new AuthorizationError('Usuario nao autenticado');
     }
 
-    if (usuario.perfil === 'visitante') {
+    if (usuario.perfil === 'operador') {
       throw new AuthorizationError('Usuario nao autorizado');
     }
 

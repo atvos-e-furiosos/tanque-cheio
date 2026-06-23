@@ -24,25 +24,48 @@ const runMigrations = async () => {
     `);
     console.log('01 usuario');
 
-    const aprovadorSenhaHash = await bcrypt.hash(process.env.DEFAULT_APROVADOR_PASSWORD ?? 'aprovador123', 10);
-    await query(
-      `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
-       VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (email) DO UPDATE
-          SET perfil = EXCLUDED.perfil,
-              status = EXCLUDED.status,
-              atualizado_em = NOW()
-        WHERE usuario.perfil <> EXCLUDED.perfil
-           OR usuario.status <> EXCLUDED.status`,
-      [
-        process.env.DEFAULT_APROVADOR_NAME ?? 'Usuario Aprovador',
-        process.env.DEFAULT_APROVADOR_EMAIL ?? 'aprovador@atvos.com',
-        aprovadorSenhaHash,
-        'aprovador',
-        'ativo',
-      ],
-    );
-    console.log('01b usuario aprovador');
+    const usuariosPadrao = [
+      {
+        nome: process.env.DEFAULT_ADMIN_NAME ?? 'Usuario Administrador',
+        email: process.env.DEFAULT_ADMIN_EMAIL ?? 'administrador@atvos.com',
+        senha: process.env.DEFAULT_ADMIN_PASSWORD ?? 'admin123',
+        perfil: 'administrador',
+      },
+      {
+        nome: process.env.DEFAULT_COORDENADOR_NAME ?? 'Usuario Coordenador',
+        email: process.env.DEFAULT_COORDENADOR_EMAIL ?? 'coordenador@atvos.com',
+        senha: process.env.DEFAULT_COORDENADOR_PASSWORD ?? 'coordenador123',
+        perfil: 'coordenador',
+      },
+      {
+        nome: process.env.DEFAULT_OPERADOR_NAME ?? 'Usuario Operador',
+        email: process.env.DEFAULT_OPERADOR_EMAIL ?? 'operador@atvos.com',
+        senha: process.env.DEFAULT_OPERADOR_PASSWORD ?? 'operador123',
+        perfil: 'operador',
+      },
+    ];
+
+    for (const usuario of usuariosPadrao) {
+      const senhaHash = await bcrypt.hash(usuario.senha, 10);
+      await query(
+        `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (email) DO UPDATE
+            SET nome = EXCLUDED.nome,
+                senha_hash = EXCLUDED.senha_hash,
+                perfil = EXCLUDED.perfil,
+                status = EXCLUDED.status,
+                atualizado_em = NOW()`,
+        [
+          usuario.nome,
+          usuario.email,
+          senhaHash,
+          usuario.perfil,
+          'ativo',
+        ],
+      );
+    }
+    console.log('01b usuarios padrao');
 
     // 02 - parceiro
     // os produtor rural. nao apaga de verdade, so marca como deletado pra nao perder o historico.
