@@ -205,12 +205,48 @@
           </select>
         </div>
         <div class="filter-group">
-          <label for="unidade">Região (Unidade)</label>
-          <input type="text" id="unidade" name="unidade" placeholder="Ex: Piracicaba">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="">Todos</option>
+            <option value="AC">Acre</option>
+            <option value="AL">Alagoas</option>
+            <option value="AP">Amapá</option>
+            <option value="AM">Amazonas</option>
+            <option value="BA">Bahia</option>
+            <option value="CE">Ceará</option>
+            <option value="DF">Distrito Federal</option>
+            <option value="ES">Espírito Santo</option>
+            <option value="GO">Goiás</option>
+            <option value="MA">Maranhão</option>
+            <option value="MT">Mato Grosso</option>
+            <option value="MS">Mato Grosso do Sul</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PA">Pará</option>
+            <option value="PB">Paraíba</option>
+            <option value="PR">Paraná</option>
+            <option value="PE">Pernambuco</option>
+            <option value="PI">Piauí</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="RN">Rio Grande do Norte</option>
+            <option value="RS">Rio Grande do Sul</option>
+            <option value="RO">Rondônia</option>
+            <option value="RR">Roraima</option>
+            <option value="SC">Santa Catarina</option>
+            <option value="SP">São Paulo</option>
+            <option value="SE">Sergipe</option>
+            <option value="TO">Tocantins</option>
+          </select>
         </div>
         <div class="filter-group">
-          <label for="responsavel_id">Gerente (ID)</label>
-          <input type="number" id="responsavel_id" name="responsavel_id" placeholder="Ex: 1">
+          <label for="fazenda">Fazenda</label>
+          <input type="text" id="fazenda" name="fazenda" list="fazendasList" placeholder="Escreva para buscar...">
+          <datalist id="fazendasList">
+            <% if (typeof opcoesFiltro !== 'undefined' && opcoesFiltro.fazendas) { %>
+              <% opcoesFiltro.fazendas.forEach(faz => { %>
+                <option value="<%= faz %>">
+              <% }) %>
+            <% } %>
+          </datalist>
         </div>
         <div class="filter-group">
           <label for="dataInicio">Período Início</label>
@@ -227,20 +263,31 @@
         <!-- Dynamically populated via JS -->
       </div>
 
-      <section class="chart-section">
-        <h2>Visão de Negócio (Quantitativo)</h2>
-        <div class="chart-container">
-          <canvas id="graficoBarras"></canvas>
-        </div>
-      </section>
+      <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <section class="chart-section">
+          <h2>Quantidade de Entidades</h2>
+          <div class="chart-container">
+            <canvas id="graficoQuantidades"></canvas>
+          </div>
+        </section>
+
+        <section class="chart-section">
+          <h2 id="tituloGraficoValores">Valores de Negócio</h2>
+          <div class="chart-container">
+            <canvas id="graficoValores"></canvas>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 
   <script>
     let currentKpis = <%- JSON.stringify(kpis || {}) %>;
-    let chartInstance = null;
+    let chartQuantidades = null;
+    let chartValores = null;
     
     const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+    const formatNumber = (val) => new Intl.NumberFormat('pt-BR').format(val || 0);
 
     function renderKpis(kpis) {
       const kpiBoard = document.getElementById('kpi-cards-container');
@@ -281,50 +328,90 @@
       `;
     }
 
-    function renderChart(kpis) {
-      const ctx = document.getElementById('graficoBarras').getContext('2d');
-      if (chartInstance) {
-        chartInstance.destroy();
+    function renderCharts(kpis) {
+      const tipo = document.getElementById('tipo').value;
+      
+      // 1. Chart Quantidades
+      const ctxQ = document.getElementById('graficoQuantidades').getContext('2d');
+      if (chartQuantidades) chartQuantidades.destroy();
+      
+      const gradQ = ctxQ.createLinearGradient(0, 0, 0, 350);
+      gradQ.addColorStop(0, 'rgba(33, 150, 243, 0.8)');
+      gradQ.addColorStop(1, 'rgba(33, 150, 243, 0.1)');
+
+      let labelsQ = [];
+      let dataQ = [];
+      if (tipo === 'ambos') {
+        labelsQ = ['Fornecedores', 'Parceiros'];
+        dataQ = [kpis.totalFornecedores || 0, kpis.totalParceiros || 0];
+      } else if (tipo === 'fornecedor') {
+        labelsQ = ['Fornecedores (Ativos)'];
+        dataQ = [kpis.totalFornecedores || 0];
+      } else {
+        labelsQ = ['Parceiros (Ativos)'];
+        dataQ = [kpis.totalParceiros || 0];
       }
 
-      const gradient = ctx.createLinearGradient(0, 0, 0, 350);
-      gradient.addColorStop(0, 'rgba(124, 179, 66, 0.8)');
-      gradient.addColorStop(1, 'rgba(124, 179, 66, 0.1)');
-
-      chartInstance = new Chart(ctx, {
+      chartQuantidades = new Chart(ctxQ, {
           type: 'bar',
           data: {
-              labels: ['Fornecedores', 'Parceiros', 'Categorias'],
+              labels: labelsQ,
               datasets: [{
-                  label: 'Quantidade',
-                  data: [kpis.totalFornecedores || 0, kpis.totalParceiros || 0, kpis.totalCategorias || 0],
-                  backgroundColor: gradient,
-                  borderColor: '#7cb342',
-                  borderWidth: 2,
-                  borderRadius: 6,
-                  borderSkipped: false,
+                  label: 'Quantidade', data: dataQ,
+                  backgroundColor: gradQ, borderColor: '#2196f3', borderWidth: 2, borderRadius: 6
               }]
           },
           options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, grid: { color: '#eee' }, border: { display: false } }, x: { grid: { display: false }, border: { display: false } } }
+          }
+      });
+
+      // 2. Chart Valores
+      const ctxV = document.getElementById('graficoValores').getContext('2d');
+      if (chartValores) chartValores.destroy();
+
+      const gradV = ctxV.createLinearGradient(0, 0, 0, 350);
+      gradV.addColorStop(0, 'rgba(124, 179, 66, 0.8)');
+      gradV.addColorStop(1, 'rgba(124, 179, 66, 0.1)');
+
+      let labelsV = [];
+      let dataV = [];
+
+      if (tipo === 'ambos') {
+         document.getElementById('tituloGraficoValores').innerText = 'Valores de Negócio (R$ e ha)';
+         labelsV = ['Total Acordado (R$/ha)', 'Estimado/Realizado (R$/ha)'];
+         dataV = [kpis.valorTotalContratos || 0, (kpis.volumeTotalRealizado + kpis.areaPotencialTotal) || 0];
+      } else if (tipo === 'fornecedor') {
+         document.getElementById('tituloGraficoValores').innerText = 'Indicadores Financeiros (R$)';
+         labelsV = ['Meta Acordada', 'Volume Realizado'];
+         dataV = [kpis.valorTotalContratos || 0, kpis.volumeTotalRealizado || 0];
+      } else if (tipo === 'parceiro') {
+         document.getElementById('tituloGraficoValores').innerText = 'Ocupação de Terra (ha)';
+         labelsV = ['Área Contratada', 'Área Potencial'];
+         dataV = [kpis.valorTotalContratos || 0, kpis.areaPotencialTotal || 0];
+      }
+
+      chartValores = new Chart(ctxV, {
+          type: 'bar',
+          data: {
+              labels: labelsV,
+              datasets: [{
+                  label: 'Montante', data: dataV,
+                  backgroundColor: gradV, borderColor: '#7cb342', borderWidth: 2, borderRadius: 6
+              }]
+          },
+          options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { 
                 legend: { display: false },
                 tooltip: {
-                  backgroundColor: 'rgba(0,0,0,0.8)',
-                  padding: 12,
-                  displayColors: false,
-                  callbacks: {
-                    label: function(context) {
-                      return 'Total: ' + context.parsed.y;
-                    }
-                  }
+                  backgroundColor: 'rgba(0,0,0,0.8)', padding: 12, displayColors: false,
+                  callbacks: { label: function(context) { return 'Valor: ' + formatNumber(context.parsed.y); } }
                 }
               },
-              scales: {
-                  y: { beginAtZero: true, grid: { color: '#eee' }, border: { display: false } },
-                  x: { grid: { display: false }, border: { display: false } }
-              }
+              scales: { y: { beginAtZero: true, grid: { color: '#eee' }, border: { display: false } }, x: { grid: { display: false }, border: { display: false } } }
           }
       });
     }
@@ -346,7 +433,7 @@
         if (response.ok) {
           const newData = await response.json();
           renderKpis(newData);
-          renderChart(newData);
+          renderCharts(newData);
         } else {
           console.error("Failed to fetch KPIs.");
         }
@@ -367,7 +454,7 @@
 
     // Initial render
     renderKpis(currentKpis);
-    renderChart(currentKpis);
+    renderCharts(currentKpis);
   </script>
 </body>
 </html>

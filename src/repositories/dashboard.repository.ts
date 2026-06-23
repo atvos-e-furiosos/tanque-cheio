@@ -2,6 +2,25 @@ import { pool } from '../config/connection';
 import { DashboardFilters, FornecedorDashboardRaw } from './models/dashboard.model';
 
 export class DashboardRepository {
+  async buscarOpcoesFiltro(): Promise<{ estados: string[]; fazendas: string[] }> {
+    const estadosResult = await pool.query<{ estado: string }>(`
+      SELECT DISTINCT estado FROM fornecedores WHERE estado IS NOT NULL AND estado <> '' AND status <> 'inativo' AND deletado = false
+      UNION
+      SELECT DISTINCT estado FROM parceiro WHERE estado IS NOT NULL AND estado <> '' AND status <> 'inativo' AND deletado = false
+      ORDER BY estado ASC
+    `);
+
+    const fazendasResult = await pool.query<{ fazenda: string }>(`
+      SELECT DISTINCT fazenda FROM parceiro WHERE fazenda IS NOT NULL AND fazenda <> '' AND status <> 'inativo' AND deletado = false
+      ORDER BY fazenda ASC
+    `);
+
+    return {
+      estados: estadosResult.rows.map(r => r.estado),
+      fazendas: fazendasResult.rows.map(r => r.fazenda)
+    };
+  }
+
   async buscarFornecedoresAtivos(filtros?: DashboardFilters): Promise<FornecedorDashboardRaw[]> {
     const values: any[] = [];
     let paramsIdx = 1;
@@ -11,13 +30,13 @@ export class DashboardRepository {
       filtersSql.push(`e.tipo_entidade = $${paramsIdx++}`);
       values.push(filtros.tipo);
     }
-    if (filtros?.unidade) {
-      filtersSql.push(`e.unidade = $${paramsIdx++}`);
-      values.push(filtros.unidade);
+    if (filtros?.estado) {
+      filtersSql.push(`e.estado ILIKE $${paramsIdx++}`);
+      values.push(`%${filtros.estado}%`);
     }
-    if (filtros?.responsavel_id) {
-      filtersSql.push(`e.responsavel_id = $${paramsIdx++}`);
-      values.push(Number(filtros.responsavel_id));
+    if (filtros?.fazenda) {
+      filtersSql.push(`e.fazenda ILIKE $${paramsIdx++}`);
+      values.push(`%${filtros.fazenda}%`);
     }
     if (filtros?.dataInicio) {
       filtersSql.push(`e.criado_em >= $${paramsIdx++}`);
@@ -44,8 +63,8 @@ export class DashboardRepository {
           FALSE AS top15,
           (status <> 'inativo') AS ativo,
           deletado AS excluido,
-          unidade,
-          responsavel_id,
+          estado,
+          '' AS fazenda,
           criado_em
         FROM fornecedores
         WHERE status <> 'inativo' AND deletado = false
@@ -62,8 +81,8 @@ export class DashboardRepository {
           COALESCE(top15, FALSE) AS top15,
           (status <> 'inativo') AS ativo,
           deletado AS excluido,
-          unidade,
-          responsavel_id,
+          estado,
+          COALESCE(fazenda, '') AS fazenda,
           criado_em
         FROM parceiro
         WHERE status <> 'inativo' AND deletado = false

@@ -6,8 +6,8 @@ export interface DashboardUsuario {
 
 export interface DashboardFilters {
   tipo?: string;
-  unidade?: string;
-  responsavel_id?: string;
+  estado?: string;
+  fazenda?: string;
   dataInicio?: string;
   dataFim?: string;
 }

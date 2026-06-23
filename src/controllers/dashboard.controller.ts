@@ -21,8 +21,11 @@ export class DashboardController {
 
     try {
       const filtros = req.query as DashboardFilters;
-      const kpis = await this.service.visualizarKpis(usuario, filtros);
-      res.render('dashboard/index', { usuario, kpis });
+      const [kpis, opcoesFiltro] = await Promise.all([
+        this.service.visualizarKpis(usuario, filtros),
+        this.service.obterOpcoesFiltro(usuario)
+      ]);
+      res.render('dashboard/index', { usuario, kpis, opcoesFiltro });
     } catch (err) {
       if (err instanceof PermissionError) {
         res.status(403).send(err.message);

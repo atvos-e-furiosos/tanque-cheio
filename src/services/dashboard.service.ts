@@ -17,6 +17,11 @@ export class PermissionError extends Error {
 export class DashboardService {
   constructor(private readonly repo: DashboardRepository) {}
 
+  async obterOpcoesFiltro(usuario: DashboardUsuario) {
+    this.validarPermissao(usuario);
+    return this.repo.buscarOpcoesFiltro();
+  }
+
   async visualizarKpis(usuario: DashboardUsuario, filtros: DashboardFilters = {}): Promise<DashboardKpisDTO> {
     this.validarPermissao(usuario);
 
