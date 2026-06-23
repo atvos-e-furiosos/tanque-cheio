@@ -66,11 +66,11 @@
           <div class="nc-card__body nc-grid nc-grid--2">
             <label class="nc-field">
               <span>Nome contrato *</span>
-              <input name="nome_contrato" value="<%= formValues.nome_contrato || '' %>" placeholder="Fazenda Santa Clara" required />
+              <input name="nome_contrato" maxlength="150" value="<%= formValues.nome_contrato || '' %>" placeholder="Fazenda Santa Clara" required />
             </label>
             <label class="nc-field">
               <span>Nome fantasia *</span>
-              <input name="nome" value="<%= formValues.nome || '' %>" placeholder="Santa Clara Agro" required />
+              <input name="nome" maxlength="150" value="<%= formValues.nome || '' %>" placeholder="Santa Clara Agro" required />
             </label>
           </div>
         </section>
@@ -83,15 +83,15 @@
           <div class="nc-card__body nc-grid nc-grid--4">
             <label class="nc-field">
               <span>Telefone *</span>
-              <input name="telefone" value="<%= formValues.telefone || '' %>" placeholder="(00) 00000-0000" />
+              <input name="telefone" maxlength="11" inputmode="numeric" data-digits-only value="<%= formValues.telefone || '' %>" placeholder="11999999999" />
             </label>
             <label class="nc-field nc-field--wide">
               <span>E-mail *</span>
-              <input name="email" type="email" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
+              <input name="email" type="email" maxlength="254" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
             </label>
             <label class="nc-field">
               <span>Cidade</span>
-              <input name="cidade" value="<%= formValues.cidade || '' %>" placeholder="Ribeirao Preto" />
+              <input name="cidade" maxlength="100" value="<%= formValues.cidade || '' %>" placeholder="Ribeirao Preto" />
             </label>
             <label class="nc-field">
               <span>Estado</span>
@@ -113,15 +113,15 @@
           <div class="nc-card__body nc-grid nc-grid--3">
             <label class="nc-field">
               <span>Data de nascimento</span>
-              <input name="data_nascimento" value="<%= formValues.data_nascimento || '' %>" placeholder="01/01/2000" />
+              <input name="data_nascimento" type="date" maxlength="10" value="<%= formValues.data_nascimento || '' %>" />
             </label>
             <label class="nc-field">
               <span>CPF</span>
-              <input name="cpf" value="<%= formValues.cpf || '' %>" placeholder="000.000.000-00" />
+              <input name="cpf" maxlength="11" inputmode="numeric" data-digits-only value="<%= formValues.cpf || '' %>" placeholder="00000000000" />
             </label>
             <label class="nc-field">
               <span>CNPJ</span>
-              <input name="cnpj" value="<%= formValues.cnpj || '' %>" placeholder="00.000.000/0000-00" />
+              <input name="cnpj" maxlength="14" inputmode="numeric" data-digits-only value="<%= formValues.cnpj || '' %>" placeholder="00000000000000" />
             </label>
           </div>
         </section>
@@ -138,11 +138,11 @@
             </label>
             <label class="nc-field">
               <span>Nome parceiro</span>
-              <input name="unidade" value="<%= formValues.unidade || '' %>" placeholder="Joao Silva" />
+              <input name="unidade" maxlength="100" value="<%= formValues.unidade || '' %>" placeholder="Joao Silva" />
             </label>
             <label class="nc-field">
               <span>Nome fazenda</span>
-              <input name="fazenda" value="<%= formValues.fazenda || '' %>" placeholder="Fazenda Boa Vista" />
+              <input name="fazenda" maxlength="100" value="<%= formValues.fazenda || '' %>" placeholder="Fazenda Boa Vista" />
             </label>
             <label class="nc-field">
               <span>Area potencial</span>
@@ -174,6 +174,13 @@
       </form>
     </main>
   </div>
+  <script>
+    document.querySelectorAll('[data-digits-only]').forEach((input) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/\D/g, '').slice(0, input.maxLength);
+      });
+    });
+  </script>
 </body>
 
 </html>
