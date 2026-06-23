@@ -324,12 +324,33 @@
 <body>
   <%
     const homeUser = typeof usuario !== 'undefined' ? usuario : null;
+    const homeCanAccessCadastro = typeof canAccessCadastro !== 'undefined'
+      ? canAccessCadastro
+      : true;
+    const homeCanAccessConsulta = typeof canAccessConsulta !== 'undefined'
+      ? canAccessConsulta
+      : false;
     const homeCanAccessSolicitacoes = typeof canAccessSolicitacoes !== 'undefined'
       ? canAccessSolicitacoes
       : false;
+    const homeCanAccessNotificacoes = typeof canAccessNotificacoes !== 'undefined'
+      ? canAccessNotificacoes
+      : false;
   %>
-  <%- include('../partials/sidebar', { usuario: homeUser, activePage: 'inicio', canAccessSolicitacoes: homeCanAccessSolicitacoes }) %>
-  <%- include('../partials/header', { usuario: homeUser }) %>
+  <%- include('../partials/sidebar', {
+    usuario: homeUser,
+    activePage: 'inicio',
+    canAccessCadastro: homeCanAccessCadastro,
+    canAccessConsulta: homeCanAccessConsulta,
+    canAccessSolicitacoes: homeCanAccessSolicitacoes,
+    canAccessNotificacoes: homeCanAccessNotificacoes
+  }) %>
+  <%- include('../partials/header', {
+    usuario: homeUser,
+    canAccessCadastro: homeCanAccessCadastro,
+    canAccessConsulta: homeCanAccessConsulta,
+    canAccessNotificacoes: homeCanAccessNotificacoes
+  }) %>
   <main class="home-main">
   <div id="loadingOverlay" class="loading-overlay">Atualizando dashboard...</div>
   <div class="dashboard-inline-container" style="margin-bottom:40px;">
@@ -434,14 +455,16 @@
         </span>
         <span class="home-action__arrow"><img src="/assets/icons/redirect-icon.svg" alt="" /></span>
       </a>
-      <a class="home-action" href="/consulta">
-        <span class="home-action__icon"><img src="/assets/icons/consulta-icon.svg" alt="" /></span>
-        <span>
-          <h2>Consultar</h2>
-          <p>Busque e realize acoes nos cadastros existentes de parceiros e fornecedores</p>
-        </span>
-        <span class="home-action__arrow"><img src="/assets/icons/redirect-icon.svg" alt="" /></span>
-      </a>
+      <% if (homeCanAccessConsulta) { %>
+        <a class="home-action" href="/consulta">
+          <span class="home-action__icon"><img src="/assets/icons/consulta-icon.svg" alt="" /></span>
+          <span>
+            <h2>Consultar</h2>
+            <p>Busque e realize acoes nos cadastros existentes de parceiros e fornecedores</p>
+          </span>
+          <span class="home-action__arrow"><img src="/assets/icons/redirect-icon.svg" alt="" /></span>
+        </a>
+      <% } %>
       <% if (homeCanAccessSolicitacoes) { %>
         <a class="home-action" href="/solicitacoes">
           <span class="home-action__icon"><img src="/assets/icons/solicitacoes2-icon.svg" alt="" /></span>
@@ -460,7 +483,9 @@
           <img src="/assets/icons/recentes-icon.svg" alt="" />
           Movimentacoes Recentes
         </div>
-        <a href="/consulta" style="color:#f6811a;text-decoration:none;font-weight:600;font-size:12px;">Ver todos</a>
+        <% if (homeCanAccessConsulta) { %>
+          <a href="/consulta" style="color:#f6811a;text-decoration:none;font-weight:600;font-size:12px;">Ver todos</a>
+        <% } %>
       </div>
       <table>
         <thead>

@@ -5,7 +5,7 @@ import { closeDatabase, findFornecedorByCnpj, resetDatabase } from '../helpers/t
 const authHeaders = {
   'x-usuario-id': '1',
   'x-usuario-nome': 'Fornecedor Teste',
-  'x-usuario-perfil': 'gerente',
+  'x-usuario-perfil': 'administrador',
 };
 
 

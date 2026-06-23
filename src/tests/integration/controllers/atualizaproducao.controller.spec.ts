@@ -58,13 +58,13 @@ const makeController = () => {
 const usuarioAdmin: Usuario = {
   id: '1',
   nome: 'Admin',
-  perfil: 'admin',
+  perfil: 'administrador',
 };
 
-const usuarioVisitante: Usuario = {
+const usuarioOperador: Usuario = {
   id: '3',
-  nome: 'Visitante',
-  perfil: 'visitante',
+  nome: 'Operador',
+  perfil: 'operador',
 };
 
 const dadosAtualizacao = {
@@ -80,9 +80,9 @@ const headersAdmin = {
 };
 
 const headersVisitante = {
-  'x-usuario-id': usuarioVisitante.id,
-  'x-usuario-nome': usuarioVisitante.nome,
-  'x-usuario-perfil': usuarioVisitante.perfil,
+  'x-usuario-id': usuarioOperador.id,
+  'x-usuario-nome': usuarioOperador.nome,
+  'x-usuario-perfil': usuarioOperador.perfil,
 };
 
 describe('Atualizar producao - PUT /producao/:id', () => {
@@ -166,9 +166,9 @@ describe('Atualizar producao - PUT /producao/:id', () => {
     );
   });
 
-  it('regra de negocio violada - usuario visitante nao pode atualizar producao', async () => {
+  it('regra de negocio violada - usuario operador nao pode atualizar producao', async () => {
     const controller = makeController();
-    const req = makeReq({ id: String(idsTeste[0]) }, dadosAtualizacao, usuarioVisitante);
+    const req = makeReq({ id: String(idsTeste[0]) }, dadosAtualizacao, usuarioOperador);
     const res = makeRes();
 
     await controller.atualizar(req, res);
@@ -248,7 +248,7 @@ describe('Atualizar producao - PUT /producao/:id', () => {
     expect(result.rows[0].updated_at).toBeTruthy();
   });
 
-  it('rota HTTP - PUT /producao/:id retorna 403 para usuario visitante', async () => {
+  it('rota HTTP - PUT /producao/:id retorna 403 para usuario operador', async () => {
     const response = await request(app)
       .put(`/producao/${idsTeste[0]}`)
       .set(headersVisitante)

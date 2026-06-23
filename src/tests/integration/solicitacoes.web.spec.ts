@@ -7,6 +7,55 @@ describe('Fluxo web de solicitacoes', () => {
 
   beforeAll(async () => {
     await pool.query(`
+      CREATE TABLE IF NOT EXISTS usuario (
+        id SERIAL PRIMARY KEY,
+        nome VARCHAR(255) NOT NULL,
+        email VARCHAR(255) NOT NULL UNIQUE,
+        senha_hash VARCHAR(255) NOT NULL,
+        perfil VARCHAR(50) NOT NULL,
+        status VARCHAR(50) NOT NULL DEFAULT 'pendente'
+      )
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS parceiro (
+        id SERIAL PRIMARY KEY,
+        nome VARCHAR(255),
+        cpf VARCHAR(14),
+        cnpj VARCHAR(18),
+        telefone VARCHAR(20),
+        email VARCHAR(255),
+        cidade VARCHAR(100),
+        estado VARCHAR(50),
+        status VARCHAR(50) NOT NULL DEFAULT 'ativo',
+        responsavel_id INTEGER,
+        atualizado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        deletado BOOLEAN NOT NULL DEFAULT FALSE
+      )
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS aprovacao (
+        id SERIAL PRIMARY KEY,
+        entidade_id INTEGER NOT NULL,
+        status VARCHAR(50) NOT NULL DEFAULT 'pendente'
+      )
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS notificacao (
+        id SERIAL PRIMARY KEY,
+        destinatario_id INTEGER REFERENCES usuario(id),
+        aprovacao_id INTEGER REFERENCES aprovacao(id),
+        titulo VARCHAR(255) NOT NULL DEFAULT 'Nova notificacao',
+        tipo VARCHAR(50) NOT NULL DEFAULT 'geral',
+        mensagem TEXT NOT NULL,
+        lida BOOLEAN NOT NULL DEFAULT FALSE,
+        criado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        lida_em TIMESTAMP,
+        email_destinatario VARCHAR(255),
+        email_status VARCHAR(50) NOT NULL DEFAULT 'skipped',
+        email_enviado_em TIMESTAMP
+      )
+    `);
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS solicitacoes (
         id SERIAL PRIMARY KEY,
         titulo VARCHAR(255) NOT NULL,
@@ -26,7 +75,25 @@ describe('Fluxo web de solicitacoes', () => {
   });
 
   beforeEach(async () => {
+    await pool.query('DELETE FROM notificacao WHERE destinatario_id IN (101)');
+    await pool.query('DELETE FROM usuario WHERE id IN (101, 102)');
+    await pool.query('DELETE FROM parceiro WHERE id = 910001');
     await pool.query('TRUNCATE TABLE solicitacoes RESTART IDENTITY');
+    await pool.query(
+      `INSERT INTO usuario (id, nome, email, senha_hash, perfil, status)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [101, 'Admin Teste', 'admin.web@teste.com', 'hash', 'administrador', 'ativo'],
+    );
+    await pool.query(
+      `INSERT INTO usuario (id, nome, email, senha_hash, perfil, status)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [102, 'Coordenador Teste', 'coordenador.web@teste.com', 'hash', 'coordenador', 'ativo'],
+    );
+    await pool.query(
+      `INSERT INTO parceiro (id, nome, cpf, telefone, email, cidade, estado, status, responsavel_id)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [910001, 'Parceiro Original', '12345678901', '11999999999', 'original@teste.com', 'Sao Paulo', 'SP', 'ativo', 101],
+    );
 
     const result = await pool.query<{ id: number }>(
       `
@@ -69,7 +136,7 @@ describe('Fluxo web de solicitacoes', () => {
       .get('/solicitacoes')
       .set('x-usuario-id', '1')
       .set('x-usuario-nome', 'Ana Beatriz')
-      .set('x-usuario-perfil', 'gerente');
+      .set('x-usuario-perfil', 'administrador');
 
     expect(response.status).toBe(200);
     expect(response.text).toContain('Solicitacoes para analise');
@@ -82,7 +149,7 @@ describe('Fluxo web de solicitacoes', () => {
       .get('/inicio')
       .set('x-usuario-id', '1')
       .set('x-usuario-nome', 'Ana Beatriz')
-      .set('x-usuario-perfil', 'gerente');
+      .set('x-usuario-perfil', 'administrador');
 
     expect(response.status).toBe(200);
     expect(response.text).toContain('href="/solicitacoes"');
@@ -95,7 +162,7 @@ describe('Fluxo web de solicitacoes', () => {
       .set('x-usuario-id', '1')
       .set('x-usuario-nome', 'Ana Beatriz')
       .set('x-usuario-email', 'ana@example.com')
-      .set('x-usuario-perfil', 'gerente');
+      .set('x-usuario-perfil', 'administrador');
 
     expect(response.status).toBe(200);
     expect(response.text).toContain('Perfil');
@@ -107,24 +174,24 @@ describe('Fluxo web de solicitacoes', () => {
     const response = await request(app)
       .get('/solicitacoes')
       .set('x-usuario-id', '2')
-      .set('x-usuario-nome', 'Carlos Analista')
-      .set('x-usuario-perfil', 'analista');
+      .set('x-usuario-nome', 'Carlos Coordenador')
+      .set('x-usuario-perfil', 'coordenador');
 
     expect(response.status).toBe(403);
     expect(response.text).toContain('Acesso restrito');
   });
 
-  it('permite que o perfil aprovador acesse cadastro, consulta e notificacoes sem acessar solicitacoes', async () => {
+  it('permite que coordenador acesse cadastro e consulta sem acessar notificacoes ou solicitacoes', async () => {
     const consulta = await request(app)
       .get('/consulta')
       .set('x-usuario-id', '3')
-      .set('x-usuario-nome', 'Paula Aprovadora')
-      .set('x-usuario-perfil', 'aprovador');
+      .set('x-usuario-nome', 'Paula Coordenadora')
+      .set('x-usuario-perfil', 'coordenador');
 
     expect(consulta.status).toBe(200);
     expect(consulta.text).toContain('href="/novo-cadastro"');
     expect(consulta.text).toContain('href="/consulta"');
-    expect(consulta.text).toContain('href="/notificacoes"');
+    expect(consulta.text).not.toContain('href="/notificacoes"');
     expect(consulta.text).toContain('href="/perfil"');
     expect(consulta.text).toContain('href="/inicio"');
     expect(consulta.text).not.toContain('href="/solicitacoes"');
@@ -132,8 +199,8 @@ describe('Fluxo web de solicitacoes', () => {
     const cadastro = await request(app)
       .get('/novo-cadastro')
       .set('x-usuario-id', '3')
-      .set('x-usuario-nome', 'Paula Aprovadora')
-      .set('x-usuario-perfil', 'aprovador');
+      .set('x-usuario-nome', 'Paula Coordenadora')
+      .set('x-usuario-perfil', 'coordenador');
 
     expect(cadastro.status).toBe(200);
     expect(cadastro.text).toContain('Novo Cadastro');
@@ -146,32 +213,86 @@ describe('Fluxo web de solicitacoes', () => {
     const notificacoes = await request(app)
       .get('/notificacoes')
       .set('x-usuario-id', '3')
-      .set('x-usuario-nome', 'Paula Aprovadora')
-      .set('x-usuario-perfil', 'aprovador');
+      .set('x-usuario-nome', 'Paula Coordenadora')
+      .set('x-usuario-perfil', 'coordenador');
 
-    expect(notificacoes.status).toBe(200);
-    expect(notificacoes.text).toContain('Notificacoes');
+    expect(notificacoes.status).toBe(403);
+    expect(notificacoes.text).toContain('Acesso restrito');
 
     const solicitacoes = await request(app)
       .get('/solicitacoes')
       .set('x-usuario-id', '3')
-      .set('x-usuario-nome', 'Paula Aprovadora')
-      .set('x-usuario-perfil', 'aprovador');
+      .set('x-usuario-nome', 'Paula Coordenadora')
+      .set('x-usuario-perfil', 'coordenador');
 
     expect(solicitacoes.status).toBe(403);
     expect(solicitacoes.text).toContain('Acesso restrito');
   });
 
-  it('permite que aprovador acesse a home sem o atalho de solicitacoes', async () => {
+  it('permite que operador acesse a home apenas com atalho de cadastro', async () => {
     const response = await request(app)
       .get('/inicio')
       .set('x-usuario-id', '3')
-      .set('x-usuario-nome', 'Paula Aprovadora')
-      .set('x-usuario-perfil', 'aprovador');
+      .set('x-usuario-nome', 'Paula Operadora')
+      .set('x-usuario-perfil', 'operador');
 
     expect(response.status).toBe(200);
-    expect(response.text).toContain('href="/consulta"');
+    expect(response.text).toContain('href="/novo-cadastro"');
+    expect(response.text).not.toContain('href="/consulta"');
     expect(response.text).not.toContain('href="/solicitacoes"');
+    expect(response.text).not.toContain('href="/notificacoes"');
+  });
+
+  it('cria solicitacao e notificacao quando coordenador tenta editar um cadastro', async () => {
+    const response = await request(app)
+      .post('/editar/parceiro/910001')
+      .set('x-usuario-id', '102')
+      .set('x-usuario-nome', 'Coordenador Teste')
+      .set('x-usuario-perfil', 'coordenador')
+      .send({
+        nome: 'Parceiro Alterado',
+        cpf: '12345678901',
+        telefone: '11999999999',
+        email: 'alterado@teste.com',
+        cidade: 'Sao Paulo',
+        estado: 'SP',
+        status: 'ativo',
+      });
+
+    expect(response.status).toBe(302);
+    expect(response.headers.location).toBe('/consulta?tipo=parceiro&success=solicitacao');
+
+    const parceiro = await pool.query<{ nome: string; email: string }>(
+      'SELECT nome, email FROM parceiro WHERE id = $1',
+      [910001],
+    );
+    expect(parceiro.rows[0]).toMatchObject({
+      nome: 'Parceiro Original',
+      email: 'original@teste.com',
+    });
+
+    const solicitacoes = await pool.query<{ dados_alteracao: any }>(
+      'SELECT dados_alteracao FROM solicitacoes WHERE titulo = $1 ORDER BY id DESC LIMIT 1',
+      ['Alteracao cadastral'],
+    );
+    expect(solicitacoes.rows[0].dados_alteracao).toMatchObject({
+      entidade_tipo: 'parceiro',
+      entidade_id: 910001,
+      solicitante: 'Coordenador Teste',
+    });
+
+    const notificacoes = await pool.query<{ titulo: string; destinatario_id: number }>(
+      'SELECT titulo, destinatario_id FROM notificacao WHERE destinatario_id = $1',
+      [101],
+    );
+    expect(notificacoes.rows).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          titulo: 'Nova solicitacao de alteracao',
+          destinatario_id: 101,
+        }),
+      ]),
+    );
   });
 
   it('processa aprovacao enviada pela tela web', async () => {
@@ -179,7 +300,7 @@ describe('Fluxo web de solicitacoes', () => {
       .post(`/solicitacoes/${solicitacaoId}/processar`)
       .set('x-usuario-id', '1')
       .set('x-usuario-nome', 'Ana Beatriz')
-      .set('x-usuario-perfil', 'gerente')
+      .set('x-usuario-perfil', 'administrador')
       .send({
         decisao: 'APROVAR',
         justificativa: 'Dados conferidos.',

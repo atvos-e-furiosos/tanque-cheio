@@ -16,13 +16,38 @@ const { pool } = require('../../config/connection');
 const { app } = require('../../server');
 
 describe('GET /dashboard', () => {
+  beforeEach(() => {
+    pool.query.mockReset();
+    pool.query.mockImplementation(async (sql: string) => {
+      if (sql.includes('FROM entidades e')) {
+        return {
+          rows: [
+            {
+              id: 1,
+              tipo_entidade: 'fornecedor',
+              nome: 'Fornecedor Ativo A',
+              categoria: 'insumos',
+              valor_contrato: '1000.00',
+              volume_realizado: 0,
+              area_potencial: 0,
+              ativo: true,
+              excluido: false,
+            },
+          ],
+        };
+      }
+
+      return { rows: [] };
+    });
+  });
+
   it('deve retornar 200 com a página do dashboard', async () => {
     const response = await request(app)
       .get('/dashboard')
       .set({
         'x-usuario-id': '1',
         'x-usuario-nome': 'Marcelo Oliveira',
-        'x-usuario-perfil': 'gerente',
+        'x-usuario-perfil': 'administrador',
       });
 
     expect(response.status).toBe(200);
@@ -34,7 +59,7 @@ describe('GET /dashboard', () => {
       id: 1,
       nome: 'Marcelo Oliveira',
       email: 'marcelo@teste.local',
-      perfil: 'gerente',
+      perfil: 'administrador',
     });
 
     const response = await request(app)
@@ -50,22 +75,28 @@ describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('SELECT id, nome, categoria, valor_contrato, ativo, excluido')) {
+      if (sql.includes('FROM entidades e')) {
         return {
           rows: [
             {
               id: 1,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo A',
               categoria: 'insumos',
               valor_contrato: '1000.00',
+              volume_realizado: 0,
+              area_potencial: 0,
               ativo: true,
               excluido: false,
             },
             {
               id: 2,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo B',
               categoria: 'logistica',
               valor_contrato: '500.00',
+              volume_realizado: 0,
+              area_potencial: 0,
               ativo: true,
               excluido: false,
             },
@@ -133,15 +164,21 @@ describe('GET /dashboard/kpis', () => {
       .set({
         'x-usuario-id': '1',
         'x-usuario-nome': 'Marcelo Oliveira',
-        'x-usuario-perfil': 'gerente',
+        'x-usuario-perfil': 'administrador',
       });
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({
       totalFornecedores: 2,
+      totalParceiros: 0,
+      totalEntidades: 2,
       totalCategorias: 2,
       valorTotalContratos: 1500,
+      volumeTotalRealizado: 0,
+      areaPotencialTotal: 0,
       ticketMedioContrato: 750,
+      isTicketCritico: true,
+      isVolumeCritico: true,
     });
   });
 });

@@ -1,16 +1,23 @@
 <%
   const sidebarUser = typeof usuario !== 'undefined' ? usuario : null;
   const sidebarActive = typeof activePage !== 'undefined' ? activePage : 'inicio';
+  const normalizedPerfil = String(sidebarUser?.perfil || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const sidebarCanAccessCadastro = typeof canAccessCadastro !== 'undefined'
+    ? canAccessCadastro
+    : ['admin', 'administrador', 'coordenador', 'operador'].includes(normalizedPerfil);
+  const sidebarCanAccessConsulta = typeof canAccessConsulta !== 'undefined'
+    ? canAccessConsulta
+    : ['admin', 'administrador', 'coordenador'].includes(normalizedPerfil);
   const sidebarCanAccessSolicitacoes = typeof canAccessSolicitacoes !== 'undefined'
     ? canAccessSolicitacoes
-    : ['admin', 'administrador', 'coordenador', 'gerente'].includes(
-      String(sidebarUser?.perfil || '')
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-    );
-  const sidebarCanAccessNotificacoes = typeof canAccessNotificacoes !== 'undefined' ? canAccessNotificacoes : true;
+    : ['admin', 'administrador'].includes(normalizedPerfil);
+  const sidebarCanAccessNotificacoes = typeof canAccessNotificacoes !== 'undefined'
+    ? canAccessNotificacoes
+    : ['admin', 'administrador'].includes(normalizedPerfil);
   const sidebarCanAccessPerfil = typeof canAccessPerfil !== 'undefined' ? canAccessPerfil : true;
   const sidebarCanAccessInicio = typeof canAccessInicio !== 'undefined' ? canAccessInicio : true;
   const navClass = (page) => `sb-nav-btn${sidebarActive === page ? ' sb-nav-btn--active' : ''}`;
@@ -31,22 +38,26 @@
         </div>
       </a>
     <% } %>
-    <a class="<%= navClass('cadastro') %>" href="/novo-cadastro">
-      <div class="sb-nav-icon">
-        <img class="sb-nav-icon__img" src="/assets/icons/cadastro-icon.svg" />
-      </div>
-      <div class="sb-nav-label">
-        <div class="sb-nav-label__text">Cadastro</div>
-      </div>
-    </a>
-    <a class="<%= navClass('consulta') %>" href="/consulta">
-      <div class="sb-nav-icon">
-        <img class="sb-nav-icon__img" src="/assets/icons/consultar-icon.svg" />
-      </div>
-      <div class="sb-nav-label sb-nav-label--wide">
-        <div class="sb-nav-label__text">Consultas</div>
-      </div>
-    </a>
+    <% if (sidebarCanAccessCadastro) { %>
+      <a class="<%= navClass('cadastro') %>" href="/novo-cadastro">
+        <div class="sb-nav-icon">
+          <img class="sb-nav-icon__img" src="/assets/icons/cadastro-icon.svg" />
+        </div>
+        <div class="sb-nav-label">
+          <div class="sb-nav-label__text">Cadastro</div>
+        </div>
+      </a>
+    <% } %>
+    <% if (sidebarCanAccessConsulta) { %>
+      <a class="<%= navClass('consulta') %>" href="/consulta">
+        <div class="sb-nav-icon">
+          <img class="sb-nav-icon__img" src="/assets/icons/consultar-icon.svg" />
+        </div>
+        <div class="sb-nav-label sb-nav-label--wide">
+          <div class="sb-nav-label__text">Consultas</div>
+        </div>
+      </a>
+    <% } %>
     <% if (sidebarCanAccessSolicitacoes) { %>
       <a class="<%= navClass('solicitacoes') %>" href="/solicitacoes">
         <div class="sb-nav-icon">

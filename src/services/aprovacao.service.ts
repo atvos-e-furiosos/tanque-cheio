@@ -2,13 +2,21 @@ import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
 import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
-const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR', 'GERENTE']);
+const PERFIS_APROVADORES = new Set(['ADMINISTRADOR', 'ADMIN']);
 
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
 
   async listar(): Promise<Solicitacao[]> {
     return this.aprovacaoRepository.findAll();
+  }
+
+  async criarSolicitacao(dados: {
+    titulo: string;
+    descricao: string;
+    dados_alteracao: Record<string, unknown>;
+  }): Promise<Solicitacao> {
+    return this.aprovacaoRepository.criarSolicitacao(dados);
   }
 
   async processar(id: number, input: ProcessarAprovacaoInput): Promise<Solicitacao> {
