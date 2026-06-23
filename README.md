@@ -4,7 +4,7 @@
 <a href= "https://www.inteli.edu.br/"><img src="/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
 </p>
 
-# Nome do projeto
+# Operação Tanque Cheio
 
 ## Atvos e furiosos
 
@@ -108,43 +108,61 @@ G01/
 
 ## 💻 Configuração para desenvolvimento e execução do código
 
-*Acrescentar as informações necessárias sobre pré-requisitos (IDEs, bibliotecas, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar a aplicação a partir de sua máquina local.*
-
-*exemplo de instruções*
-
 Aqui encontram-se todas as instruções necessárias para a instalação de todos os programas, bibliotecas e ferramentas imprescindíveis para a configuração do ambiente de desenvolvimento.
 
-1. Baixar e instalar o node.js: [https://nodejs.org/pt-br/](https://nodejs.org/pt-br/) (versão 16.15.1 LTS)
-2. Clone o repositório em questão.
-3. No modo administrador, abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src/backend" no diretório raiz do repositório clonado e digite o segundo comando:
+1. Baixar e instalar o [node.js](https://nodejs.org/pt-br/) (versão 24.15.0 LTS ou superior).
+2. Cadastre-se no [Supabase](https://supabase.com) e crie uma nova base de dados.
+3. Obtenha o link de conexão da sua base de dados clicando no botão "Connect". Dentro do menu de conexão, selecione a conexão "Direct" e selecione "Transaction pooler" como método de conexão. Desça a página e copie o link que inicia com `postgres://...` . 
+3. Clone o repositório em questão utilizando:
+```bash
+git clone "https://git.inteli.edu.br/graduacao/2026-1b/t28/g01.git"
+```
+3. Na raiz do projeto, crie um arquivo .ENV e nele insira: 
+```env
+DATABASE_URL= [link_da_sua_base_de_dados]
+PORT=3000
+JWT_SECRET=troque-este-valor-em-desenvolvimento
+JWT_EXPIRES_IN=1h
+``` 
+No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha definida na sua criação, removendo os colchetes.
+
+4. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
 
 ```sh
 npm install
 ```
+Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto.
 
-Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto. Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
+5. Após instalar as dependências, realize as migrações para seu banco de dados criado com
+
+```sh
+npm run migrate
+```
+
+Assim as tabelas presentes serão enviadas ao banco de dados, permitindo que a aplicação funcione corretamente.
+ 
+Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
 
 ```sh
 npm start
 ```
-5. Agora você pode acessar a aplicação através do link http://localhost:1234/
-6. O servidor está online.
+6. Agora você pode acessar a aplicação através do link http://localhost:3000/
+7. O servidor está online.
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2024
-    * 
-* 0.4.0 - XX/XX/2024
-    * 
-* 0.3.0 - XX/XX/2024
-    * 
-* 0.2.0 - XX/XX/2024
-    * 
-* 0.1.0 - XX/XX/2024
-    *
+* 0.5.0 - 26/06/2026
+    * Finalização do MVP.
+* 0.4.0 - 12/06/2026
+    * Integração do back-end com o front-end e estudo de mercado.
+* 0.3.0 - 29/05/2026
+    * Primeira versão do sistema back-end e prototipação de alta fidelidade com guia de estilos.
+* 0.2.0 - 15/05/2026
+    * Prototipação de baixa fidelidade (wireframes) e modelagem do banco de dados.
+* 0.1.0 - 30/04/2026
+    * Análise do setor de mercado, entendimento do usuário e formulação de requisitos funcionais e não funcionais.
 
 ## 📋 Licença/License
 <a href="https://git.inteli.edu.br/graduacao/2026-1b/t28/g01">Tanque Cheio</a> © 2026 by <a href="https://git.inteli.edu.br/graduacao/2026-1b/t28/g01">INTELI, Ana Alicia Medina Santos da Rocha Nunes, Felipe Limonge Macedo, Gabriel Thomas Correia Scatolin, Guilherme Ludovico Fraga, Júlia Silva Sales, Leonardo Galdino Carioca Braz, Pedro Estellita Leal</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M2/">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.yggbrasil.com.br/vr">Inteli, Nome do integrante 1, Nome do integrante 2, Nome do integrante 3, Nome do integrante 4, Nome do integrante 5, Nome do integrante 6, Nome do integrante 7</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
-
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
