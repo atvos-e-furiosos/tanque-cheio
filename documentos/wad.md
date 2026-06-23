@@ -5145,15 +5145,20 @@ g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 b
 g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
 
 PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
-.
 
 Reuters. (2025, 25 de junho). Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters. https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/
 
+Codd, E. F. (1970). A relational model of data for large shared data banks. *Communications of the ACM*, 13(6), 377–387. https://doi.org/10.1145/362384.362685
+
+Elmasri, R., & Navathe, S. B. (2011). *Sistemas de banco de dados* (6ª ed.). Pearson.
+
+Express. (2026). *Express: Fast, unopinionated, minimalist web framework for Node.js*. https://expressjs.com/
+
+Node.js Foundation. (2026). *Node.js JavaScript runtime*. https://nodejs.org/
+
+SQLite. (2026). *About SQLite*. https://www.sqlite.org/about.html
+
 Ministério da Fazenda. (2025, 2 de julho). Governo Federal lança Plano Safra 2025/2026 com foco em transformação ecológica e justiça social. Governo Federal. https://www.gov.br/fazenda/pt-br/assuntos/noticias/2025/julho/governo-federal-lanca-plano-safra-2025-2026-com-foco-em-transformacao-ecologica-e-justica-social
-
-Salesforce. (s.d.). Salesforce CRM: The world’s #1 AI CRM. Salesforce. https://www.salesforce.com/crm/
-
-Grand View Research. (2025). Customer relationship management market size, share & trends analysis report, 2030. Grand View Research. https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market
 
 SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira
 . <br><br>
