@@ -101,140 +101,137 @@ No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADV
 
 O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
 
-
 ### 2.1.3. Solução (sprints 1 a 5)
 
-#### Problema Identificado
+#### a) Problema a ser resolvido
+A gestão de parceiros de terras e fornecedores de cana-de-açúcar da Atvos é prejudicada pelo uso de planilhas dispersas e controles manuais. Essa fragmentação elimina o histórico de relacionamento quando há rotatividade na equipe de campo, gera inconsistência nos registros e atrasa a tomada de decisão estratégica da gestão por falta de uma base confiável.
 
-&emsp;O modelo atual de armazenamento de dados da Atvos é baseado em planilhas dispersas, o que compromete a organização das informações e dificulta sua visualização e interpretação de forma consolidada. Por essa fragmentação, a tomada de decisões ágil é impedida e o risco de inconsistências nos dados de parceiros e fornecedores é aumentado.
+#### b) Dados disponíveis
+Os dados operacionais estão alocados no SharePoint confidencial da área de Estratégia de Terras da Atvos. O volume de informações engloba bases cadastrais de fornecedores de cana, registros de contatos de proprietários de terra, históricos de contratos vigentes e estruturas de permissões do antigo portal de parceiros.
 
-#### Dados Disponíveis
+#### c) Solução proposta
+Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional SQLite para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
 
-&emsp;Os dados estão disponíveis no SharePoint da área de Estratégia de Terras da ATVOS, de caráter confidencial. Os arquivos incluem bases cadastrais de fornecedores de cana, registros de contatos de parceiros e proprietários de terra, estruturas de cadastro existentes e informações de acesso ao portal de gestão de parceiros.
+#### d) Forma de utilização da solução
+Os times da área de Negócios Agrícolas acessarão a aplicação via navegador web mediante autenticação segura. O uso do sistema será restrito por três níveis de permissão:
+• **Administrador:** Controle total do sistema, gerenciamento de usuários e auditoria.
+• **Editor:** Cadastro, edição de parceiros, registro de novas visitas e interações de campo.
+• **Observador:** Consulta de dados, aplicação de filtros regionais e exportação de relatórios para suporte tático.
 
-#### Solução Proposta
+#### e) Benefícios esperados
+A solução elimina a dependência de controles individuais ao transformar o histórico de campo em um ativo institucional. Os principais ganhos incluem a padronização cadastral entre as safras, redução do retrabalho operacional na consolidação de relatórios e garantia de conformidade para auditorias de créditos de descarbonização (CBIOs).
 
-&emsp;É proposta uma plataforma web centralizada, composta por dois dashboards principais destinados à visualização de dados de parceiros e fornecedores. Pela plataforma, o cadastro, a edição e a consulta de registros poderão ser realizados por usuários administradores de forma livre e estruturada. Os dados cadastrados poderão ser acessados por meio de mecanismo de busca integrado, garantindo navegabilidade eficiente entre os registros.
+#### f) Critério de sucesso e como será avaliado
+O sucesso do projeto será determinado pela entrega do MVP funcional integrando os módulos de cadastro, histórico e níveis de acesso na branch principal (`main`). A avaliação prática ocorrerá por meio de testes de usabilidade com os usuários internos da Atvos, estabelecendo como meta uma taxa de conclusão de tarefas básicas (como buscar e atualizar um parceiro) superior a 80%, além de uma redução mensurável no tempo de consulta comparado ao modelo atual de planilhas.
 
-#### Forma de Utilização da Solução
+### 2.1.4. Value Proposition Canvas (sprint 1)
 
-&emsp;O acesso à plataforma será realizado por meio de autenticação via tela de login, com credenciais previamente cadastradas. Após o acesso, o registro de informações sobre parceiros e fornecedores poderá ser realizado pelo usuário, bem como sua visualização nos dashboards correspondentes e sua consulta por meio do mecanismo de busca disponível na interface. O cadastro de novos registros também será realizável diretamente pela plataforma.
+O Value Proposition Canvas foi estruturado com base nas informações validadas no Kick-off com a Atvos. O segmento-cliente mapeado foca nos coordenadores de campo e gerentes regionais da área de Negócios Agrícolas, profissionais responsáveis por manter o relacionamento com fornecedores de cana-de-açúcar e proprietários de terra ao longo das safras.
 
-#### Benefícios Esperados
-
-&emsp;Espera-se que a solução proporcione à Atvos maior controle sobre seus dados operacionais, possibilitando a centralização, manipulação e visualização das informações em um único ambiente digital, de forma clara, organizada e intuitiva. Pela redução da dispersão de dados, contribuição direta deverá ser gerada para a eficiência dos processos internos e para a confiabilidade das informações utilizadas na tomada de decisão.
-
-#### Critérios de Sucesso e Forma de Avaliação
-
-&emsp;A solução será considerada bem-sucedida quando forem atendidos os KPIs (Key Performance Indicators) e OKRs (Objectives and Key Results) definidos para o projeto. A avaliação será conduzida por meio da verificação do funcionamento dos mecanismos da plataforma e da qualificação de suas funcionalidades, com base em critérios de usabilidade, desempenho e aderência aos requisitos estabelecidos.
-
-### 2.1.4. Value Proposition Canvas (sprint 1):
-
-&emsp;O Value Proposition Canvas (Canvas de Proposta de Valor) é uma ferramenta utilizada para analisar a relação entre o cliente e a solução proposta. Por ele, as principais dores, necessidades e expectativas do cliente podem ser identificadas, com conexão desses pontos aos benefícios e valores que o produto ou serviço oferece.
-
+<br>
 <div align="center">
-  <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
-  <img src="assets/value.proposition.canvas.png">
-  <br>
-  <sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Figura 2.1.4 - Value Proposition Canvas</sub><br>
+  <img src="assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
+  <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
+<br>
 
-&emsp;Neste projeto, o Canvas será utilizado para avaliar o alinhamento entre o site proposto e as necessidades da Atvos. A partir da identificação das tarefas, dores e ganhos esperados pela empresa, esses aspectos foram relacionados às funcionalidades da aplicação, garantindo que a solução esteja aderente ao escopo definido e gere valor real para o cliente.
+#### 1. O Perfil do Cliente
+O trabalho diário do segmento-cliente exige garantir a continuidade dos contratos agrícolas e a qualidade das informações em campo. Contudo, o modelo descentralizado atual limita a eficiência dessas operações.
+
+* **Tarefas do Cliente:** Cadastrar e atualizar dados de fornecedores e proprietários de terra; registrar e consultar o histórico de visitas e interações; acessar perfis rapidamente para subsidiar negociações; e segmentar permissões de visualização para a equipe.
+* **Dores:** Fragmentação de dados em planilhas e anotações individuais, gerando perda do histórico comercial quando há rotatividade na equipe. A falta de padronização nos cadastros exige consultas lentas, causa retrabalho operacional e expõe informações sensíveis a acessos não controlados.
+* **Ganhos Esperados:** Centralização em uma visão única e confiável dos parceiros; preservação institucional do histórico de relacionamento; agilidade na consulta de dados para suporte a decisões de safra; e rastreabilidade de alterações.
+
+#### 2. O Mapa de Valor
+O CRM web proposto foi projetado sob medida para responder às necessidades específicas da área de Negócios Agrícolas da Atvos, dividindo-se em três frentes:
+
+* **Produtos e Serviços:** Aplicação web de CRM agrícola com controle de acesso segmentado (administrador, editor e observador), filtros dinâmicos de busca e módulos para exportação de listas de contatos operacionais.
+* **Aliviadores de Dor:** O sistema elimina a dependência do conhecimento individual ao registrar interações de forma permanente e cronológica. A validação de campos obrigatórios extingue a despadronização dos cadastros, enquanto a inativação de usuários sem exclusão de histórico impede a perda de dados em desligamentos.
+* **Criadores de Ganho:** O mecanismo de busca indexado reduz o tempo de localização de parceiros por nome ou região. O registro de auditoria garante rastreabilidade completa das modificações, e o acesso direto via navegador elimina barreiras de instalação, assegurando a continuidade operacional no campo.
+
+#### 3. Conclusão do Alinhamento
+O mapeamento demonstra que o gargalo da Atvos é a perda de inteligência de negócio na transição de equipes. O CRM proposto resolve essa vulnerabilidade ao transformar o histórico de relacionamento em um ativo institucional e auditável. Cada funcionalidade do MVP mitiga diretamente uma dor ou potencializa um ganho mapeado, validando a aderência do escopo do projeto às necessidades reais do cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-&emsp;A Matriz de Risco é classificada como uma ferramenta de gestão visual utilizada para gerenciar ameaças e oportunidades com base na probabilidade de ocorrência e no tamanho de seu impacto nos negócios. Pela organização desses fatores e pelo cruzamento dessas informações, é gerado um gráfico em que a ocorrência é relacionada ao impacto de determinado risco ou oportunidade. Dessa forma, fica explícito quais ameaças exigem medidas imediatas e quais podem ser monitoradas com menor urgência. O mesmo princípio se aplica às oportunidades, garantindo uma tomada de decisão estratégica que protege os recursos e a continuidade da empresa.
+A matriz de riscos mapeia e prioriza os eventos que podem impactar o desenvolvimento da aplicação web, dividindo-se entre ameaças a serem mitigadas e oportunidades a serem alavancadas. Essa análise contínua orienta o planejamento das sprints e garante o cumprimento do escopo do MVP dentro do prazo estipulado.
+
+#### 2.1.5.1. Classificação de Impacto, Probabilidade e Criticidade
+Os critérios de avaliação utilizam uma escala de cinco níveis (Muito Baixo, Baixo, Médio, Alto e Muito Alto) para medir o impacto sobre o cronograma ou a qualidade do produto, cruzando-os com a probabilidade de ocorrência. A intersecção dessas duas variáveis define o nível de criticidade de cada risco na matriz, priorizando as ações do time de engenharia.
+
+<br>
+<div align="center">
+  <sub>Figura 2.1.5.1 - Classificação de Impacto</sub><br>
+  <img src="./assets/matriz_de_risco/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
+  <sup>Fonte: Elaboração própria (2026).</sup>
+</div>
+<br>
 
 <div align="center">
-  <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
-  <img src="assets/matriz.de.risco.png">
-  <br>
-  <sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Figura 2.1.5.2 - Classificação de Probabilidade</sub><br>
+  <img src="./assets/matriz_de_risco/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
+  <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
+<br>
 
-#### Ameaças (Riscos)
+<div align="center">
+  <sub>Figura 2.1.5.3 - Matriz de Risco</sub><br>
+  <img src="./assets/matriz_de_risco/matriz_de_risco.png" width="100%" alt="Matriz de Risco"><br>
+  <sup>Fonte: Elaboração própria (2026).</sup>
+</div>
+<br>
 
-###### Problema com banco de dados
+#### 2.1.5.2. Lista de Riscos (Ameaças)
 
-- Probabilidade: 30
-- Impacto: Muito alto
-- Justificativa: A aplicação depende do banco de dados para armazenamento de informações e centralização dos dados, bem como para a geração de dashboards e metadados para análise por parte da empresa.
-- **Plano de ação**:
-  - Prevenção: Modelagem dos dados de acordo com os modelos de uso e backups regulares.
-  - Mitigação/Contingência: Plano de recuperação de desastres
+##### A. Exposição de dados confidenciais estratégicos
+O vazamento de dados de proprietários de terra ou valores de contratos do SharePoint da Atvos viola a governança corporativa e regras de confidencialidade de mercado.
+* **Impacto:** Muito Alto
+* **Probabilidade:** Baixa
+* **Ação Preventiva:** Utilizar bases de dados estritamente anonimizadas no ambiente de desenvolvimento local.
+* **Ação de Contingência:** Configurar o arquivo `.gitignore` para impedir o envio acidental de arquivos de produção ou chaves de credenciais para o repositório público do GitLab.
 
-##### Erro técnico de aplicação
+##### B. Inconsistência ou obsolescência dos dados cadastrados
+A base de parceiros se tornar obsoleta ou conter dados duplicados devido a erros de preenchimento, invalidando o CRM como fonte única da verdade.
+* **Impacto:** Alto
+* **Probabilidade:** Média
+* **Ação Preventiva:** Implementar validação de dados rígida no front-end e máscaras de preenchimento obrigatório para campos cruciais (CNPJ/CPF, e-mail e localização).
+* **Ação de Contingência:** Desenvolver um sistema de alertas visuais para cadastros que não sofrem interação ou atualização técnica há mais de 90 dias.
 
-- Probabilidade: 70
-- Impacto: Alto
-- Justificativa: Bugs e falhas graves que podem comprometer toda estrutura e funcionamento do projeto
-- **Plano de ação**:
-  - Prevenção: Implementar testes abrangentes e revisões de código.
-  - Mitigação/Contingência: Manter controle de versão (Git) para rollback e processo ágil de hotfix.
+##### C. Falhas técnicas de arquitetura e perda de dados
+Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (SQLite), paralisando o funcionamento da plataforma.
+* **Impacto:** Alto
+* **Probabilidade:** Média
+* **Ação Preventiva:** Escrever testes de integração para as rotas da API e realizar revisões de código cruzadas em todos os Merge Requests.
+* **Ação de Contingência:** Utilizar rotinas automatizadas de backup do arquivo `.db` e estruturar scripts de migração (*migrations*) para reconstrução rápida do banco.
 
-##### Erro de design
+##### D. Interface ineficiente e rejeição do usuário final
+O design dos dashboards ou do mecanismo de busca ser pouco intuitivo para os coordenadores de campo, fazendo-os abandonar o CRM e retornar para as planilhas.
+* **Impacto:** Médio
+* **Probabilidade:** Média
+* **Ação Preventiva:** Basear as interfaces em heurísticas de usabilidade e validar os protótipos de tela com o time de design.
+* **Ação de Contingência:** Executar testes de usabilidade acompanhados com usuários reais da Atvos, medindo o tempo de execução de tarefas essenciais e aplicando correções na sprint seguinte.
 
-- Probabilidade: 10
-- Impacto: Muito baixo
-- Justificativa: UI mal desenvolvido que pode prejudicar a interação do usuário com o produto.
-- **Plano de ação**:
-  - Prevenção: Basear design em princípios de UI, validar com usuários e seguir guia de estilos
-  - Mitigação/Contingência: Usar variáveis de CSS de fácil alteração
+##### E. Atraso nas entregas das sprints (MVP)
+Perda de prazos nas funcionalidades principais (cadastro, histórico e controle de acesso), comprometendo a avaliação do projeto.
+* **Impacto:** Alto
+* **Probabilidade:** Baixa
+* **Ação Preventiva:** Planejar o backlog com tarefas realistas de tamanho adequado (estimadas no Kanban) e monitorar gargalos semanalmente.
+* **Ação de Contingência:** Acionar a redistribuição emergencial de tarefas e priorizar estritamente o código do núcleo operacional em detrimento de perfumarias visuais.
 
-##### Interface mal otimizada
+#### 2.1.5.3. Lista de Riscos (Oportunidades)
 
-- Probabilidade: 50
-- Impacto: Moderado
-- Justificativa: Poderia ocorrer uma má otimização da interface para o usuário, impactando a experiência de usuário
-- **Plano de ação**:
-  - Prevenção: Seguir guia de estilos e realizar revisões de design.
-  - Mitigação/Contingência: Auditorias de UI periódicas para identificar e corrigir inconsistências.
+##### F. Eliminação de planilhas e centralização do conhecimento
+A substituição completa do ecossistema fragmentado de arquivos por um ambiente digital único e auditável.
+* **Impacto:** Alto
+* **Probabilidade:** Muito Alta
+* **Estratégia de Captura:** Validar a eficiência do MVP apresentando métricas comparativas de tempo de busca entre o modelo antigo do SharePoint e o novo CRM indexado.
 
-##### Problemas de desempenho
-
-- Probabilidade: 30
-- Impacto: Baixo
-- Justificativa: Problemas em relação ao desempenho da aplicação, no caso, a lentidão do sistema iria atrapalhar o trabalho do cliente.
-- **Plano de ação**:
-  - Prevenção: Realizar testes e projetar otimização do sistema
-  - Mitigação/Contingência: Priorizar correções críticas
-
-##### Atraso nos entregáveis do projeto
-
-- Probabilidade: 50
-- Impacto: Alto
-- Justificativa: Atrasos podem comprometer o cronograma do módulo e prejudicar a entrega do produto final
-- **Plano de ação**:
-  - Prevenção: Planejar sprints com tarefas realistas e manter contato constante com o parceiro de projeto
-  - Mitigação/Contingência: Realizar um planejamento conciso e manter backlog flexível para ajustes e feedbacks
-
-#### Oportunidades
-
-##### Aprender segurança e integração de dados
-
-- Probabilidade: 50
-- Impacto: Moderado
-- Justificativa: Ao compreender como proteger e integrar dados a aplicações de sistemas futuros, o projeto é melhor arquitetado e aplicável a contextos reais.
-
-##### Melhorar a experiência do usuário
-
-- Probabilidade: 50
-- Impacto: Moderado
-- Justificativa: Criar um design coeso e limpo, de forma a ser intuitivo para o usuário e facilitar sua navegação
-
-##### Solução completa e alinhada às expectativas do parceiro
-
-- Probabilidade: 70
-- Impacto: Muito alto
-- Justificativa: Foco em entregar uma solução que atenda todas as dores do parceiro e alinhado às suas expectativas
-
-##### Integração de Inteligência Artificial
-
-- Probabilidade: 10
-- Impacto: Alto
-- Justificativa: Entregar uma solução integrada com Inteligência Artificial superaria as expectativas do parceiro e aumentaria a credibilidade do projeto.
+##### G. Blindagem institucional do histórico de relacionamento
+O conhecimento sobre as negociações agrícolas deixar de ser dependente do analista de campo e passar a pertencer à Atvos de forma perpétua.
+* **Impacto:** Alto
+* **Probabilidade:** Alta
+* **Estratégia de Captura:** Priorizar o desenvolvimento cronológico do módulo de histórico de interações já nas primeiras entregas, garantindo que a rotatividade de pessoal não cause impactos nas safras futuras.
 
 ## 2.2. Personas (sprint 1)
 
