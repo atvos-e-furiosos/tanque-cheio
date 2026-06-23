@@ -30,7 +30,15 @@
 
 ## 📝 Descrição
 
-_Descreva seu projeto (até 600 palavras)_
+## Descrição do Projeto
+
+Operação Tanque Cheio é uma aplicação web desenvolvida para centralizar e organizar os dados de fornecedores de cana e fazendas parceiras da [Atvos](https://www.atvos.com/), uma das empresas líderes do setor de bioenergia no Brasil, com atuação na produção e exportação de biocombustíveis, combustíveis sustentáveis e açúcar.
+
+O sistema nasce para resolver um problema recorrente de gestão dispersa e pouco estruturada de informações estratégicas da empresa. Por meio da plataforma, cadastros de fornecedores e fazendas parceiras podem ser criados, editados e excluídos com segurança, seguindo um fluxo de aprovação controlado por um usuário administrador. Além disso, é possível visualizar e editar as informações contratuais de cada entidade cadastrada, bem como exportá-las no formato desejado, facilitando a gestão documental do negócio.
+
+Um dashboard interativo complementa a aplicação, permitindo que os usuários visualizem métricas relevantes de forma dinâmica, com base em dados reais provenientes do banco de dados.
+
+A solução foi construída com a stack EJS + Node.js + Express.js + TypeScript e banco de dados PostgreSQL via Supabase, contando ainda com testes automatizados implementados via Jest para garantir a qualidade, o funcionamento correto e a confiabilidade do sistema como um todo.
 
 ## 📝 Link de demonstração
 
