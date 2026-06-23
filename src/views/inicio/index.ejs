@@ -146,6 +146,180 @@
       font-weight: 700;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8F9FA;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-container {
+      margin-left: var(--sb-sidebar-width, 240px);
+      padding: 2rem;
+      padding-top: calc(90px + 2rem);
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .dashboard-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .dashboard-header h1 {
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .dashboard-header p {
+      color: #666;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Filters Section */
+    .filters-bar {
+      display: flex;
+      gap: 1rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .filter-group label {
+      font-size: 0.8rem;
+      color: #555;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .filter-group select, .filter-group input {
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-group select:focus, .filter-group input:focus {
+      border-color: #7cb342;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-left: 4px solid #7cb342;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .kpi-card.critical-alert {
+      border-left-color: #e53935;
+      background-color: #ffebee;
+      color: #b71c1c;
+    }
+
+    .kpi-card.critical-alert h3 {
+      color: #c62828;
+    }
+
+    .kpi-card.critical-alert .kpi-value {
+      color: #d32f2f;
+    }
+
+    .critical-icon {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #e53935;
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .kpi-card.critical-alert .critical-icon {
+      display: block;
+    }
+
+    .kpi-card h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-card .kpi-value {
+      margin: 0.5rem 0 0;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    /* Chart Section */
+    .chart-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .chart-section h2 {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 350px;
+      width: 100%;
+    }
+    
+    .loading-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      font-size: 1.5rem;
+      color: #7cb342;
+    }
+  </style>
 </head>
 <body>
   <%
@@ -157,6 +331,100 @@
   <%- include('../partials/sidebar', { usuario: homeUser, activePage: 'inicio', canAccessSolicitacoes: homeCanAccessSolicitacoes }) %>
   <%- include('../partials/header', { usuario: homeUser }) %>
   <main class="home-main">
+  <div id="loadingOverlay" class="loading-overlay">Atualizando dashboard...</div>
+  <div class="dashboard-inline-container" style="margin-bottom:40px;">
+<div class="dashboard-header">
+          <h1>Visão Geral</h1>
+          <p>Acompanhe os principais indicadores do sistema com filtros em tempo real.</p>
+      </div>
+
+      <!-- Filters Form -->
+      <form id="filtersForm" class="filters-bar" onsubmit="event.preventDefault();">
+        <div class="filter-group">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo">
+            <option value="ambos">Ambos</option>
+            <option value="fornecedor">Fornecedores</option>
+            <option value="parceiro">Parceiros</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="">Todos</option>
+            <option value="AC">Acre</option>
+            <option value="AL">Alagoas</option>
+            <option value="AP">Amapá</option>
+            <option value="AM">Amazonas</option>
+            <option value="BA">Bahia</option>
+            <option value="CE">Ceará</option>
+            <option value="DF">Distrito Federal</option>
+            <option value="ES">Espírito Santo</option>
+            <option value="GO">Goiás</option>
+            <option value="MA">Maranhão</option>
+            <option value="MT">Mato Grosso</option>
+            <option value="MS">Mato Grosso do Sul</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PA">Pará</option>
+            <option value="PB">Paraíba</option>
+            <option value="PR">Paraná</option>
+            <option value="PE">Pernambuco</option>
+            <option value="PI">Piauí</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="RN">Rio Grande do Norte</option>
+            <option value="RS">Rio Grande do Sul</option>
+            <option value="RO">Rondônia</option>
+            <option value="RR">Roraima</option>
+            <option value="SC">Santa Catarina</option>
+            <option value="SP">São Paulo</option>
+            <option value="SE">Sergipe</option>
+            <option value="TO">Tocantins</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="fazenda">Fazenda</label>
+          <input type="text" id="fazenda" name="fazenda" list="fazendasList" placeholder="Escreva para buscar...">
+          <datalist id="fazendasList">
+            <% if (typeof opcoesFiltro !== 'undefined' && opcoesFiltro.fazendas) { %>
+              <% opcoesFiltro.fazendas.forEach(faz => { %>
+                <option value="<%= faz %>">
+              <% }) %>
+            <% } %>
+          </datalist>
+        </div>
+        <div class="filter-group">
+          <label for="dataInicio">Período Início</label>
+          <input type="date" id="dataInicio" name="dataInicio">
+        </div>
+        <div class="filter-group">
+          <label for="dataFim">Período Fim</label>
+          <input type="date" id="dataFim" name="dataFim">
+        </div>
+        <button type="submit" style="padding: 0.6rem 1.5rem; background: #7cb342; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Filtrar</button>
+      </form>
+
+      <div class="kpi-board" id="kpi-cards-container">
+        <!-- Dynamically populated via JS -->
+      </div>
+
+      <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <section class="chart-section">
+          <h2>Quantidade de Entidades</h2>
+          <div class="chart-container">
+            <canvas id="graficoQuantidades"></canvas>
+          </div>
+        </section>
+
+        <section class="chart-section">
+          <h2 id="tituloGraficoValores">Valores de Negócio</h2>
+          <div class="chart-container">
+            <canvas id="graficoValores"></canvas>
+          </div>
+        </section>
+      </div>
+
+  </div><hr style="border:1px solid #e0e6ea; margin: 40px 0;">
+
     <section class="home-actions">
       <a class="home-action" href="/novo-cadastro">
         <span class="home-action__icon"><img src="/assets/icons/cadastrar-icon.svg" alt="" /></span>
@@ -230,5 +498,171 @@
       </table>
     </section>
   </main>
+<script>
+    let currentKpis = <%- JSON.stringify(kpis || {}) %>;
+    let chartQuantidades = null;
+    let chartValores = null;
+    
+    const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+    const formatNumber = (val) => new Intl.NumberFormat('pt-BR').format(val || 0);
+
+    function renderKpis(kpis) {
+      const kpiBoard = document.getElementById('kpi-cards-container');
+      
+      const isTicketCritico = kpis.isTicketCritico;
+      const isVolumeCritico = kpis.isVolumeCritico;
+
+      const taxaEntregaGeral = kpis.valorTotalContratos > 0 ? Math.round((kpis.volumeTotalRealizado / kpis.valorTotalContratos) * 100) : 0;
+
+      kpiBoard.innerHTML = `
+        <div class="kpi-card" style="border-left-color: #2196f3">
+          <h3>Entidades Ativas</h3>
+          <p class="kpi-value">${kpis.totalEntidades || 0}</p>
+        </div>
+        <div class="kpi-card ${isVolumeCritico ? 'critical-alert' : ''}" style="border-left-color: #8bc34a">
+          <span class="critical-icon">⚠️</span>
+          <h3>Entregas vs Acordado</h3>
+          <p class="kpi-value">${taxaEntregaGeral}%</p>
+        </div>
+        <div class="kpi-card" style="border-left-color: #ff9800">
+          <h3>Volume Total</h3>
+          <p class="kpi-value" style="font-size: 1.6rem">${formatBRL(kpis.valorTotalContratos)}</p>
+        </div>
+        <div class="kpi-card ${isTicketCritico ? 'critical-alert' : ''}" style="border-left-color: #9c27b0">
+          <span class="critical-icon">📉</span>
+          <h3>Ticket Médio</h3>
+          <p class="kpi-value" style="font-size: 1.6rem">${formatBRL(kpis.ticketMedioContrato)}</p>
+        </div>
+      `;
+    }
+
+    function renderCharts(kpis) {
+      const tipo = document.getElementById('tipo').value;
+      
+      // 1. Chart Quantidades
+      const ctxQ = document.getElementById('graficoQuantidades').getContext('2d');
+      if (chartQuantidades) chartQuantidades.destroy();
+      
+      const gradQ = ctxQ.createLinearGradient(0, 0, 0, 350);
+      gradQ.addColorStop(0, 'rgba(33, 150, 243, 0.8)');
+      gradQ.addColorStop(1, 'rgba(33, 150, 243, 0.1)');
+
+      let labelsQ = [];
+      let dataQ = [];
+      if (tipo === 'ambos') {
+        labelsQ = ['Fornecedores', 'Parceiros'];
+        dataQ = [kpis.totalFornecedores || 0, kpis.totalParceiros || 0];
+      } else if (tipo === 'fornecedor') {
+        labelsQ = ['Fornecedores (Ativos)'];
+        dataQ = [kpis.totalFornecedores || 0];
+      } else {
+        labelsQ = ['Parceiros (Ativos)'];
+        dataQ = [kpis.totalParceiros || 0];
+      }
+
+      chartQuantidades = new Chart(ctxQ, {
+          type: 'bar',
+          data: {
+              labels: labelsQ,
+              datasets: [{
+                  label: 'Quantidade', data: dataQ,
+                  backgroundColor: gradQ, borderColor: '#2196f3', borderWidth: 2, borderRadius: 6
+              }]
+          },
+          options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, grid: { color: '#eee' }, border: { display: false } }, x: { grid: { display: false }, border: { display: false } } }
+          }
+      });
+
+      // 2. Chart Valores
+      const ctxV = document.getElementById('graficoValores').getContext('2d');
+      if (chartValores) chartValores.destroy();
+
+      const gradV = ctxV.createLinearGradient(0, 0, 0, 350);
+      gradV.addColorStop(0, 'rgba(124, 179, 66, 0.8)');
+      gradV.addColorStop(1, 'rgba(124, 179, 66, 0.1)');
+
+      let labelsV = [];
+      let dataV = [];
+
+      if (tipo === 'ambos') {
+         document.getElementById('tituloGraficoValores').innerText = 'Valores de Negócio (R$ e ha)';
+         labelsV = ['Total Acordado (R$/ha)', 'Estimado/Realizado (R$/ha)'];
+         dataV = [kpis.valorTotalContratos || 0, (kpis.volumeTotalRealizado + kpis.areaPotencialTotal) || 0];
+      } else if (tipo === 'fornecedor') {
+         document.getElementById('tituloGraficoValores').innerText = 'Indicadores Financeiros (R$)';
+         labelsV = ['Meta Acordada', 'Volume Realizado'];
+         dataV = [kpis.valorTotalContratos || 0, kpis.volumeTotalRealizado || 0];
+      } else if (tipo === 'parceiro') {
+         document.getElementById('tituloGraficoValores').innerText = 'Ocupação de Terra (ha)';
+         labelsV = ['Área Contratada', 'Área Potencial'];
+         dataV = [kpis.valorTotalContratos || 0, kpis.areaPotencialTotal || 0];
+      }
+
+      chartValores = new Chart(ctxV, {
+          type: 'bar',
+          data: {
+              labels: labelsV,
+              datasets: [{
+                  label: 'Montante', data: dataV,
+                  backgroundColor: gradV, borderColor: '#7cb342', borderWidth: 2, borderRadius: 6
+              }]
+          },
+          options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { 
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: 'rgba(0,0,0,0.8)', padding: 12, displayColors: false,
+                  callbacks: { label: function(context) { return 'Valor: ' + formatNumber(context.parsed.y); } }
+                }
+              },
+              scales: { y: { beginAtZero: true, grid: { color: '#eee' }, border: { display: false } }, x: { grid: { display: false }, border: { display: false } } }
+          }
+      });
+    }
+
+    async function fetchAndUpdateDashboard() {
+      const form = document.getElementById('filtersForm');
+      const formData = new FormData(form);
+      const queryParams = new URLSearchParams();
+
+      for (const [key, value] of formData.entries()) {
+        if (value) queryParams.append(key, value);
+      }
+
+      document.getElementById('loadingOverlay').style.display = 'flex';
+      try {
+        const response = await fetch('/dashboard/kpis?' + queryParams.toString(), {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          const newData = await response.json();
+          renderKpis(newData);
+          renderCharts(newData);
+        } else {
+          console.error("Failed to fetch KPIs.");
+        }
+      } catch (e) {
+        console.error("Error fetching KPIs:", e);
+      } finally {
+        document.getElementById('loadingOverlay').style.display = 'none';
+      }
+    }
+
+    // Attach form submit to fetching data
+    document.getElementById('filtersForm').addEventListener('submit', fetchAndUpdateDashboard);
+    
+    // Auto-update when inputs lose focus / select changes
+    document.querySelectorAll('#filtersForm input, #filtersForm select').forEach(el => {
+      el.addEventListener('change', fetchAndUpdateDashboard);
+    });
+
+    // Initial render
+    renderKpis(currentKpis);
+    renderCharts(currentKpis);
+  </script>
 </body>
 </html>

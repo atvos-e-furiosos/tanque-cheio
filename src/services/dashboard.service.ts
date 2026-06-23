@@ -1,4 +1,5 @@
 import {
+  DashboardFilters,
   DashboardKpisDTO,
   DashboardUsuario,
   FornecedorDashboardRaw,
@@ -16,12 +17,17 @@ export class PermissionError extends Error {
 export class DashboardService {
   constructor(private readonly repo: DashboardRepository) {}
 
-  async visualizarKpis(usuario: DashboardUsuario): Promise<DashboardKpisDTO> {
+  async obterOpcoesFiltro(usuario: DashboardUsuario) {
+    this.validarPermissao(usuario);
+    return this.repo.buscarOpcoesFiltro();
+  }
+
+  async visualizarKpis(usuario: DashboardUsuario, filtros: DashboardFilters = {}): Promise<DashboardKpisDTO> {
     this.validarPermissao(usuario);
 
     void registrarAcesso(new Date(), usuario, 'dashboard-kpis').catch(() => undefined);
 
-    const kpisRawData = await this.repo.buscarFornecedoresAtivos();
+    const kpisRawData = await this.repo.buscarFornecedoresAtivos(filtros);
     return this.calcularKpis(kpisRawData);
   }
 
@@ -34,16 +40,37 @@ export class DashboardService {
   }
 
   calcularKpis(kpisRawData: FornecedorDashboardRaw[]): DashboardKpisDTO {
-    const valores = kpisRawData.map((fornecedor) => Number(fornecedor.valor_contrato));
+    const valores = kpisRawData.map((entidade) => Number(entidade.valor_contrato));
     const valorTotalContratos = valores.reduce((total, valor) => total + valor, 0);
-    const totalFornecedores = kpisRawData.length;
-    const categorias = new Set(kpisRawData.map((fornecedor) => fornecedor.categoria));
+
+    const volumes = kpisRawData.map((entidade) => Number(entidade.volume_realizado));
+    const volumeTotalRealizado = volumes.reduce((total, vol) => total + vol, 0);
+
+    const potenciais = kpisRawData.map((entidade) => Number(entidade.area_potencial));
+    const areaPotencialTotal = potenciais.reduce((total, area) => total + area, 0);
+    
+    const totalEntidades = kpisRawData.length;
+    const totalFornecedores = kpisRawData.filter(e => e.tipo_entidade === 'fornecedor').length;
+    const totalParceiros = kpisRawData.filter(e => e.tipo_entidade === 'parceiro').length;
+    
+    const categorias = new Set(kpisRawData.map((entidade) => entidade.categoria));
+
+    const ticketMedioContrato = totalEntidades === 0 ? 0 : valorTotalContratos / totalEntidades;
+    
+    const isTicketCritico = totalEntidades > 0 && ticketMedioContrato < 5000;
+    const isVolumeCritico = totalFornecedores > 0 && volumeTotalRealizado < valorTotalContratos * 0.7;
 
     return {
       totalFornecedores,
+      totalParceiros,
+      totalEntidades,
       totalCategorias: categorias.size,
       valorTotalContratos,
-      ticketMedioContrato: totalFornecedores === 0 ? 0 : valorTotalContratos / totalFornecedores,
+      volumeTotalRealizado,
+      areaPotencialTotal,
+      ticketMedioContrato,
+      isTicketCritico,
+      isVolumeCritico
     };
   }
 }
