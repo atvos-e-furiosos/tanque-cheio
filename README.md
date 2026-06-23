@@ -9,11 +9,10 @@
 ## Atvos e furiosos
 
 ## :student: Integrantes: 
-- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
-- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a> 
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
+- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
+- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a> 
 - <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a> 
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
@@ -121,41 +120,59 @@ Aqui encontram-se todas as instruções necessárias para a instalação de todo
 1. Baixar e instalar o [node.js](https://nodejs.org/pt-br/) (versão 24.15.0 LTS ou superior).
 2. Cadastre-se no [Supabase](https://supabase.com) e crie uma nova base de dados.
 3. Obtenha o link de conexão da sua base de dados clicando no botão "Connect". Dentro do menu de conexão, selecione a conexão "Direct" e selecione "Transaction pooler" como método de conexão. Desça a página e copie o link que inicia com `postgres://...` . 
-3. Clone o repositório em questão utilizando:
+4. Clone o repositório em questão utilizando:
 ```bash
 git clone "https://git.inteli.edu.br/graduacao/2026-1b/t28/g01.git"
 ```
-3. Na raiz do projeto, crie um arquivo .ENV e nele insira: 
+5. Na raiz do projeto, crie um arquivo .ENV e nele insira: 
 ```env
 DATABASE_URL= [link_da_sua_base_de_dados]
 PORT=3000
-JWT_SECRET=troque-este-valor-em-desenvolvimento
+JWT_SECRET=minha-chave-secreta-de-desenvolvimento
 JWT_EXPIRES_IN=1h
 ``` 
 No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha definida na sua criação, removendo os colchetes.
 
-4. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
+6. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
 
 ```sh
 npm install
 ```
 Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto.
 
-5. Após instalar as dependências, realize as migrações para seu banco de dados criado com
+7. Após instalar as dependências, realize as migrações para seu banco de dados criado com
 
 ```sh
 npm run migrate
 ```
 
 Assim as tabelas presentes serão enviadas ao banco de dados, permitindo que a aplicação funcione corretamente.
- 
-Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
 
-```sh
-npm start
+8. Com as tabelas já presentes no banco de dados, abra o editor SQL do Supabase, presente na barra lateral como "SQL Editor" e insira o código a seguir para criar seu usuário
+
+```sql
+create extension if not exists pgcrypto;
+
+insert into usuario (
+  nome,
+  email,
+  senha_hash,
+  perfil,
+  status
+)
+values (
+  'Seu Nome', -- Troque por um nome de sua escolha
+  'seu@email.com', -- Troque por um email de sua escolha
+  crypt('SuaSenha', gen_salt('bf', 10)), -- Insira uma senha de sua escolha
+  'admin', -- Troque por 'user' se quiser criar um usuário comum
+  'ativo'
+)
+returning id, nome, email, perfil, status;
 ```
-6. Agora você pode acessar a aplicação através do link http://localhost:3000/
-7. O servidor está online.
+Você criará um usuário para conseguir realizar a autenticação na plataforma.
+ 
+9. Agora você pode acessar a aplicação executando o comando `npm start` na pasta src e inserindo o link http://localhost:3000/ no seu navegador de preferência.
+10. O servidor está online.
 
 ## 🗃 Histórico de lançamentos
 
