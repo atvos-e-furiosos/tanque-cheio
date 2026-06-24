@@ -6,7 +6,7 @@ const router = Router();
 
 router.post('/auth/login', LoginController.login);
 router.get('/auth/validate', LoginController.validate);
-router.post('/logout', LoginController.logout);
+router.post('/auth/logout', LoginController.logout);
 
 router.get('/login', WebController.loginPage);
 router.post('/login', WebController.login);
