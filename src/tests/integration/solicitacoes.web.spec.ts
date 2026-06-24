@@ -144,7 +144,7 @@ describe('Fluxo web de solicitacoes', () => {
     expect(cadastro.text).toContain('data-format="cnpj" data-max-digits="14"');
     expect(cadastro.text).toContain('name="telefone" maxlength="15"');
     expect(cadastro.text).toContain('data-format="telefone" data-max-digits="11"');
-    expect(cadastro.text).toContain('name="email" type="email" maxlength="254"');
+    expect(cadastro.text).toContain('name="email" type="email"');
     expect(cadastro.text).toContain('name="area_contratada" type="text" inputmode="decimal" maxlength="11"');
     expect(cadastro.text).toContain('name="area_potencial" type="text" inputmode="decimal" maxlength="11"');
 

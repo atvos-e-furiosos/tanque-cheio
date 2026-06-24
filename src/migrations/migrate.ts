@@ -162,24 +162,21 @@ const runMigrations = async () => {
     `);
     console.log('06 historico_alteracao');
 
-    // 07 - contrato
+    // 07 - contratos
     // serve pra parceiro e pra fornecedor. o campo entidade_tipo diz qual dos dois.
     await query(`
-      CREATE TABLE IF NOT EXISTS contrato (
+      CREATE TABLE IF NOT EXISTS contratos (
         id            SERIAL PRIMARY KEY,
-        tipo          VARCHAR(100),
-        modalidade    VARCHAR(100),
-        entidade_tipo VARCHAR(100),
-        entidade_id   INTEGER NOT NULL,
-        data_inicio   DATE,
-        data_fim      DATE,
-        status        VARCHAR(50) NOT NULL DEFAULT 'ativo',
-        criado_por    INTEGER REFERENCES usuario(id),
-        criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
-        atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
+        fornecedor_id INTEGER NOT NULL,
+        descricao     TEXT NOT NULL,
+        valor         NUMERIC(12,2) NOT NULL CHECK (valor > 0),
+        data_inicio   DATE NOT NULL,
+        data_fim      DATE NOT NULL,
+        excluido      BOOLEAN NOT NULL DEFAULT false,
+        created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('07 contrato');
+    console.log('07 contratos');
 
     // 08 - alteracao
     // quando alguem pede pra mudar um cadastro cai aqui. os campos novos vao em json.
