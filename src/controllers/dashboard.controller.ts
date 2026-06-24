@@ -11,22 +11,6 @@ type SessionUser = {
 export class DashboardController {
   constructor(private readonly service: DashboardService) {}
 
-  private montarPermissoes(usuario: DashboardUsuario) {
-    const perfil = usuario.perfil.trim().toLowerCase();
-    const isAdmin = ['admin', 'administrador'].includes(perfil);
-    const isCoordenador = perfil === 'coordenador';
-    const isOperador = perfil === 'operador';
-
-    return {
-      canAccessInicio: true,
-      canAccessPerfil: true,
-      canAccessCadastro: isAdmin || isCoordenador || isOperador,
-      canAccessConsulta: isAdmin || isCoordenador,
-      canAccessSolicitacoes: isAdmin,
-      canAccessNotificacoes: isAdmin,
-    };
-  }
-
   index = async (req: Request, res: Response): Promise<void> => {
     const usuario = this.extrairUsuario(req, res);
 
@@ -41,12 +25,7 @@ export class DashboardController {
         this.service.visualizarKpis(usuario, filtros),
         this.service.obterOpcoesFiltro(usuario)
       ]);
-      res.render('dashboard/index', {
-        usuario,
-        kpis,
-        opcoesFiltro,
-        ...this.montarPermissoes(usuario),
-      });
+      res.render('dashboard/index', { usuario, kpis, opcoesFiltro });
     } catch (err) {
       if (err instanceof PermissionError) {
         res.status(403).send(err.message);

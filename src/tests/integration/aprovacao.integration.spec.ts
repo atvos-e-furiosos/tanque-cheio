@@ -93,8 +93,8 @@ describe('PUT /aprovacoes/:id', () => {
     const response = await request(app)
       .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' });
 
     expect(response.status).toBe(200);
@@ -109,8 +109,8 @@ describe('PUT /aprovacoes/:id', () => {
     const response = await request(app)
       .get('/aprovacoes')
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR');
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR');
 
     expect(response.status).toBe(200);
     expect(response.body.data).toEqual(
@@ -131,8 +131,8 @@ describe('PUT /aprovacoes/:id', () => {
     const response = await request(app)
       .put(`/aprovacoes/${solicitacaoProcessadaId}`)
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' });
 
     expect(response.status).toBe(409);
@@ -143,8 +143,8 @@ describe('PUT /aprovacoes/:id', () => {
     const response = await request(app)
       .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'REJEITAR' });
 
     expect(response.status).toBe(400);
@@ -155,8 +155,8 @@ describe('PUT /aprovacoes/:id', () => {
     const response = await request(app)
       .put('/aprovacoes/999999')
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' });
 
     expect(response.status).toBe(404);
@@ -166,8 +166,8 @@ describe('PUT /aprovacoes/:id', () => {
     await request(app)
       .put(`/aprovacoes/${solicitacaoPendenteId}`)
       .set('x-usuario-id', '10')
-      .set('x-usuario-nome', 'Administrador Teste')
-      .set('x-usuario-perfil', 'ADMINISTRADOR')
+      .set('x-usuario-nome', 'Aprovador Teste')
+      .set('x-usuario-perfil', 'APROVADOR')
       .send({ decisao: 'APROVAR' })
       .expect(200);
 

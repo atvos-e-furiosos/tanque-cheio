@@ -10,7 +10,6 @@ import { NotificacaoService } from '../services/notificacao.service';
 import { NotificacaoRecord } from '../repositories/notificacao.repository';
 import { DashboardService } from '../services/dashboard.service';
 import { DashboardRepository } from '../repositories/dashboard.repository';
-import { UserRepository } from '../repositories/user.repository';
 
 type UsuarioSessao = {
   id: number | null;
@@ -133,9 +132,7 @@ function requireUsuario(req: Request, res: Response): UsuarioSessao | null {
 function applyPermissionLocals(res: Response, usuario: UsuarioSessao): void {
   res.locals.usuario = usuario;
   res.locals.canAccessSolicitacoes = canAccessSolicitacoes(usuario);
-  res.locals.canAccessNotificacoes = canAccessNotificacoes(usuario);
-  res.locals.canAccessConsulta = canAccessConsulta(usuario);
-  res.locals.canAccessCadastro = canAccessCadastro(usuario);
+  res.locals.canAccessNotificacoes = true;
   res.locals.canAccessPerfil = true;
   res.locals.canAccessInicio = true;
 }
@@ -239,19 +236,9 @@ function relativeDate(value: unknown): string {
 }
 
 function canAccessSolicitacoes(usuario: UsuarioSessao): boolean {
-  return isAdministrador(usuario);
-}
+  const perfil = normalizePerfil(usuario.perfil);
 
-function canAccessNotificacoes(usuario: UsuarioSessao): boolean {
-  return isAdministrador(usuario);
-}
-
-function canAccessConsulta(usuario: UsuarioSessao): boolean {
-  return isAdministrador(usuario) || isCoordenador(usuario);
-}
-
-function canAccessCadastro(usuario: UsuarioSessao): boolean {
-  return isAdministrador(usuario) || isCoordenador(usuario) || isOperador(usuario);
+  return ['admin', 'administrador', 'coordenador', 'gerente'].includes(perfil);
 }
 
 function normalizePerfil(perfil: string): string {
@@ -262,58 +249,26 @@ function normalizePerfil(perfil: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-function isAdministrador(usuario: UsuarioSessao): boolean {
-  return ['administrador', 'admin'].includes(normalizePerfil(usuario.perfil));
-}
-
-function isCoordenador(usuario: UsuarioSessao): boolean {
-  return normalizePerfil(usuario.perfil) === 'coordenador';
-}
-
-function isOperador(usuario: UsuarioSessao): boolean {
-  return normalizePerfil(usuario.perfil) === 'operador';
+function canAccessCadastroConsulta(usuario: UsuarioSessao): boolean {
+  return Boolean(usuario) && normalizePerfil(usuario.perfil).length > 0;
 }
 
 function renderAccessDenied(res: Response, usuario: UsuarioSessao, message: string): void {
   res.status(403).render('erro/index', {
     usuario,
     canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-    canAccessNotificacoes: canAccessNotificacoes(usuario),
+    canAccessNotificacoes: true,
     canAccessPerfil: true,
     title: 'Acesso restrito',
     message,
   });
 }
 
-function requireCadastro(req: Request, res: Response): UsuarioSessao | null {
+function requireCadastroConsulta(req: Request, res: Response): UsuarioSessao | null {
   const usuario = requireUsuario(req, res);
   if (!usuario) return null;
 
-  if (!canAccessCadastro(usuario)) {
-    renderAccessDenied(res, usuario, 'Seu perfil nao possui acesso a esta area.');
-    return null;
-  }
-
-  return usuario;
-}
-
-function requireConsulta(req: Request, res: Response): UsuarioSessao | null {
-  const usuario = requireUsuario(req, res);
-  if (!usuario) return null;
-
-  if (!canAccessConsulta(usuario)) {
-    renderAccessDenied(res, usuario, 'Seu perfil nao possui acesso a esta area.');
-    return null;
-  }
-
-  return usuario;
-}
-
-function requireEdicao(req: Request, res: Response): UsuarioSessao | null {
-  const usuario = requireUsuario(req, res);
-  if (!usuario) return null;
-
-  if (!isAdministrador(usuario) && !isCoordenador(usuario)) {
+  if (!canAccessCadastroConsulta(usuario)) {
     renderAccessDenied(res, usuario, 'Seu perfil nao possui acesso a esta area.');
     return null;
   }
@@ -332,8 +287,8 @@ function requireAdmin(req: Request, res: Response): UsuarioSessao | null {
   const usuario = requireUsuario(req, res);
   if (!usuario) return null;
 
-  if (!isAdministrador(usuario)) {
-    renderAccessDenied(res, usuario, 'Esta area esta disponivel somente para administradores.');
+  if (!canAccessSolicitacoes(usuario)) {
+    renderAccessDenied(res, usuario, 'A pagina de solicitacoes esta disponivel somente para administradores.');
     return null;
   }
 
@@ -413,8 +368,6 @@ function notificacaoCategoria(tipo: string, titulo: string): string {
 
 function notificacaoStatusLabel(notificacao: NotificacaoRecord): string {
   if (notificacao.lida) return 'Lida';
-  if (notificacao.email_status === 'sent') return 'E-mail enviado';
-  if (notificacao.email_status === 'failed') return 'Falha no e-mail';
   if (notificacao.email_status === 'pending_smtp') return 'E-mail pendente';
   return 'Nova';
 }
@@ -532,33 +485,6 @@ function montarSolicitacaoView(solicitacao: Solicitacao, usuario: UsuarioSessao)
   };
 }
 
-function montarComparacoesAlteracao(
-  atual: Record<string, unknown>,
-  solicitado: Record<string, unknown>,
-): SolicitacaoView['comparacoes'] {
-  return Object.entries(solicitado).map(([campo, valorSolicitado]) => ({
-    campo,
-    atual: valueAsText(atual[campo]),
-    solicitado: valueAsText(valorSolicitado),
-    status: 'Pendente',
-  }));
-}
-
-async function notificarAdministradores(solicitacao: Solicitacao, usuario: UsuarioSessao): Promise<void> {
-  const repository = new UserRepository();
-  const administradores = await repository.listarPorPerfis(['administrador', 'admin']);
-
-  await Promise.all(administradores.map((administrador) =>
-    NotificacaoService.criar({
-      destinatarioId: administrador.id,
-      titulo: 'Nova solicitacao de alteracao',
-      tipo: 'alteracoes',
-      mensagem: `${usuario.nome} enviou a solicitacao #${solicitacao.id} para analise administrativa.`,
-      aprovacaoId: null,
-    }),
-  ));
-}
-
 function filtrarSolicitacoes(rows: SolicitacaoView[], query: Request['query']): SolicitacaoView[] {
   const busca = typeof query.busca === 'string' ? query.busca.trim().toLowerCase() : '';
   const status = typeof query.status === 'string' ? query.status.toUpperCase() : 'TODOS';
@@ -669,9 +595,8 @@ export const WebController = {
 
       res.render('inicio/index', {
         usuario,
-        activePage: 'inicio',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         kpis,
         opcoesFiltro
@@ -679,9 +604,8 @@ export const WebController = {
     } catch(e) {
       res.render('inicio/index', {
         usuario,
-        activePage: 'inicio',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         kpis: {},
         opcoesFiltro: { estados: [], fazendas: [] }
@@ -695,15 +619,14 @@ export const WebController = {
 
     res.render('perfil/index', {
       usuario,
-      activePage: 'perfil',
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-      canAccessNotificacoes: canAccessNotificacoes(usuario),
+      canAccessNotificacoes: true,
       canAccessPerfil: true,
     });
   },
 
   async notificacoes(req: Request, res: Response): Promise<void> {
-    const usuario = requireAdmin(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const destinatarioId = usuario.id ?? 0;
@@ -718,7 +641,7 @@ export const WebController = {
         usuario,
         activePage: 'notificacoes',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         grupos: agruparNotificacoes(filtradas),
         notificacoes: filtradas,
@@ -732,7 +655,7 @@ export const WebController = {
         usuario,
         activePage: 'notificacoes',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         grupos: [],
         notificacoes: [],
@@ -745,7 +668,7 @@ export const WebController = {
   },
 
   async marcarNotificacaoLida(req: Request, res: Response): Promise<void> {
-    const usuario = requireAdmin(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const id = Number(req.params.id);
@@ -757,7 +680,7 @@ export const WebController = {
   },
 
   async marcarTodasNotificacoesLidas(req: Request, res: Response): Promise<void> {
-    const usuario = requireAdmin(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     if (usuario.id) {
@@ -768,7 +691,7 @@ export const WebController = {
   },
 
   async consulta(req: Request, res: Response): Promise<void> {
-    const usuario = requireConsulta(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     const tipo = typeof req.query.tipo === 'string' ? req.query.tipo : 'todos';
@@ -779,9 +702,8 @@ export const WebController = {
       const entidades = await carregarEntidades(tipo, busca);
       res.render('consulta/index', {
         usuario,
-        activePage: 'consulta',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         entidades,
         tipo,
@@ -793,9 +715,8 @@ export const WebController = {
     } catch (error) {
       res.render('consulta/index', {
         usuario,
-        activePage: 'consulta',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         entidades: [],
         tipo,
@@ -808,14 +729,13 @@ export const WebController = {
   },
 
   novoCadastro(req: Request, res: Response): void {
-    const usuario = requireCadastro(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     res.render('novo-cadastro/index', {
       usuario,
-      activePage: 'cadastro',
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-      canAccessNotificacoes: canAccessNotificacoes(usuario),
+      canAccessNotificacoes: true,
       canAccessPerfil: true,
       values: {},
       tipo: req.query.tipo === 'fornecedores' ? 'fornecedores' : 'parceiro',
@@ -824,7 +744,7 @@ export const WebController = {
   },
 
   async cadastrar(req: Request, res: Response): Promise<void> {
-    const usuario = requireCadastro(req, res);
+    const usuario = requireCadastroConsulta(req, res);
     if (!usuario) return;
 
     const tipo = asCadastroTipo(req.body.tipo);
@@ -837,9 +757,8 @@ export const WebController = {
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
         usuario,
-        activePage: 'cadastro',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         values: req.body,
         tipo,
@@ -850,7 +769,7 @@ export const WebController = {
   },
 
   async editar(req: Request, res: Response): Promise<void> {
-    const usuario = requireEdicao(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
@@ -868,7 +787,7 @@ export const WebController = {
       res.render('editar/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         entidade,
         tipo,
@@ -881,7 +800,7 @@ export const WebController = {
   },
 
   async atualizar(req: Request, res: Response): Promise<void> {
-    const usuario = requireEdicao(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
@@ -889,46 +808,13 @@ export const WebController = {
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      if (isCoordenador(usuario)) {
-        const rows = await EntidadeService.listar(tipo, { id });
-        const entidadeAtual = rows[0] ?? null;
-
-        if (!entidadeAtual) {
-          res.redirect('/consulta?error=nao-encontrado');
-          return;
-        }
-
-        const service = new AprovacaoService();
-        const solicitacao = await service.criarSolicitacao({
-          titulo: 'Alteracao cadastral',
-          descricao: `Solicitacao de alteracao de ${tipo} #${id}`,
-          dados_alteracao: {
-            tipo: 'Alteracao cadastral',
-            entidade_tipo: tipo,
-            entidade_id: id,
-            entidade: String(entidadeAtual.nome ?? entidadeAtual.nome_contrato ?? `Registro ${id}`),
-            contrato: String(entidadeAtual.nome_contrato ?? entidadeAtual.nome ?? `Registro ${id}`),
-            solicitante: usuario.nome,
-            solicitante_id: usuario.id,
-            responsavel: 'Administrador',
-            dados_atuais: entidadeAtual,
-            dados_solicitados: payload,
-            comparacoes: montarComparacoesAlteracao(entidadeAtual, payload),
-          },
-        });
-
-        await notificarAdministradores(solicitacao, usuario);
-        res.redirect(`/consulta?tipo=${tipo}&success=solicitacao`);
-        return;
-      }
-
       await EntidadeService.atualizar(tipo, id, payload, usuario.id);
       res.redirect(`/consulta?tipo=${tipo}&success=atualizado`);
     } catch (error) {
       res.status(400).render('editar/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
-        canAccessNotificacoes: canAccessNotificacoes(usuario),
+        canAccessNotificacoes: true,
         canAccessPerfil: true,
         entidade: { ...req.body, id },
         tipo,
@@ -939,7 +825,7 @@ export const WebController = {
   },
 
   async excluir(req: Request, res: Response): Promise<void> {
-    const usuario = requireAdmin(req, res);
+    const usuario = requireFullProfile(req, res);
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
@@ -964,7 +850,6 @@ export const WebController = {
 
       res.render('solicitacoes/index', {
         usuario,
-        activePage: 'solicitacoes',
         canAccessSolicitacoes: true,
         solicitacoes: filtradas,
         totalSolicitacoes: solicitacoes.length,
@@ -977,7 +862,6 @@ export const WebController = {
     } catch (error) {
       res.status(500).render('solicitacoes/index', {
         usuario,
-        activePage: 'solicitacoes',
         canAccessSolicitacoes: true,
         solicitacoes: [],
         totalSolicitacoes: 0,
