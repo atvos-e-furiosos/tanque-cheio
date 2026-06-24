@@ -83,7 +83,7 @@ async function main() {
         `${marker} - Usuário teste`,
         `${marker.toLowerCase()}@teste.local`,
         'hash_teste_nao_usar_em_producao',
-        'gerente',
+        'administrador',
         'aprovado',
       ],
     );

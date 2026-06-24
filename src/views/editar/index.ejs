@@ -95,18 +95,18 @@
             </div>
 
             <div class="ed-fields">
-              <label>Nome contrato *<input name="nome_contrato" value="<%= row.nome_contrato || row.nome_empresa || '' %>" /></label>
-              <label>Nome fantasia *<input name="nome" value="<%= row.nome || '' %>" required /></label>
-              <label>Telefone *<input name="telefone" value="<%= row.telefone || '' %>" /></label>
-              <label>E-mail *<input name="email" type="email" value="<%= row.email || '' %>" /></label>
-              <label>Cidade *<input name="cidade" value="<%= row.cidade || '' %>" /></label>
+              <label>Nome contrato *<input name="nome_contrato" maxlength="150" value="<%= row.nome_contrato || row.nome_empresa || '' %>" /></label>
+              <label>Nome fantasia *<input name="nome" maxlength="150" value="<%= row.nome || '' %>" required /></label>
+              <label>Telefone *<input name="telefone" maxlength="11" inputmode="numeric" data-digits-only value="<%= row.telefone || '' %>" /></label>
+              <label>E-mail *<input name="email" type="email" maxlength="254" value="<%= row.email || '' %>" /></label>
+              <label>Cidade *<input name="cidade" maxlength="100" value="<%= row.cidade || '' %>" /></label>
               <label>Estado *<input name="estado" maxlength="2" value="<%= row.estado || '' %>" /></label>
               <label>Data de nascimento<input name="data_nascimento" type="date" value="<%= dateValue %>" /></label>
-              <label>CPF *<input name="cpf" value="<%= row.cpf || '' %>" /></label>
-              <label>CNPJ *<input name="cnpj" value="<%= row.cnpj || '' %>" /></label>
+              <label>CPF *<input name="cpf" maxlength="11" inputmode="numeric" data-digits-only value="<%= row.cpf || '' %>" /></label>
+              <label>CNPJ *<input name="cnpj" maxlength="14" inputmode="numeric" data-digits-only value="<%= row.cnpj || '' %>" /></label>
               <label>Area (ha) *<input name="area_contratada" type="number" step="0.01" value="<%= row.area_contratada || row.volume_fornecimento || '' %>" /></label>
-              <label>Nome parceiro *<input name="unidade" value="<%= row.unidade || '' %>" /></label>
-              <label>Nome fazenda *<input name="fazenda" value="<%= row.fazenda || row.instancia || '' %>" /></label>
+              <label>Nome parceiro *<input name="unidade" maxlength="100" value="<%= row.unidade || '' %>" /></label>
+              <label>Nome fazenda *<input name="fazenda" maxlength="100" value="<%= row.fazenda || row.instancia || '' %>" /></label>
               <label>Area potencial *<input name="area_potencial" type="number" step="0.01" value="<%= row.area_potencial || row.meta_acordada || '' %>" /></label>
               <label>Status<input name="status" value="<%= row.status || 'ativo' %>" /></label>
             </div>
@@ -126,5 +126,12 @@
       </div>
     </main>
   </div>
+  <script>
+    document.querySelectorAll('[data-digits-only]').forEach((input) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/\D/g, '').slice(0, input.maxLength);
+      });
+    });
+  </script>
 </body>
 </html>

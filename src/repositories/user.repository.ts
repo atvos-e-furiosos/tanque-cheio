@@ -41,4 +41,20 @@ export class UserRepository {
     );
     return result.rows[0] ?? null;
   }
+
+  async listarPorPerfis(perfis: string[]): Promise<UserRecord[]> {
+    if (perfis.length === 0) {
+      return [];
+    }
+
+    const result = await pool.query<UserRecord>(
+      `SELECT id, nome, email, senha_hash, perfil, status
+       FROM usuario
+       WHERE LOWER(perfil) = ANY($1)
+         AND status = 'ativo'`,
+      [perfis.map((perfil) => perfil.toLowerCase())],
+    );
+
+    return result.rows;
+  }
 }

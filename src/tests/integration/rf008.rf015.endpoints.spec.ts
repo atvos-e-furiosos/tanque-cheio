@@ -67,7 +67,7 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING id, nome, email, perfil`,
-      ['Usuario Teste RF008', 'usuario.rf008.rf015@teste.com', 'hash-de-teste', 'gerente', 'ativo'],
+      ['Usuario Teste RF008', 'usuario.rf008.rf015@teste.com', 'hash-de-teste', 'administrador', 'ativo'],
     );
 
     authUserId = result.rows[0].id;
@@ -205,6 +205,79 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
   });
 
   describe('RF015/RF016 - Duplicidade e campos obrigatorios', () => {
+    it('POST /parceiros aceita dados no tamanho limite e normaliza documentos mascarados', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'A'.repeat(150),
+          cpf: '123.456.789-01',
+          cnpj: '12.345.678/0001-95',
+          telefone: '(11)99999-0000',
+          email: 'limite@teste.com',
+          responsavel_id: authUserId,
+        });
+
+      expect(response.status).toBe(201);
+      expect(response.body.data).toMatchObject({
+        nome: 'A'.repeat(150),
+        cpf: '12345678901',
+        cnpj: '12345678000195',
+        telefone: '11999990000',
+      });
+    });
+
+    it('POST /parceiros rejeita CPF com um digito acima do limite', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'Parceiro CPF Invalido',
+          cpf: '123456789012',
+          email: 'cpf.invalido@teste.com',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('CPF'),
+      });
+    });
+
+    it('POST /parceiros rejeita telefone abaixo do minimo brasileiro', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'Parceiro Telefone Invalido',
+          telefone: '119999999',
+          email: 'telefone.invalido@teste.com',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('telefone'),
+      });
+    });
+
+    it('POST /fornecedores rejeita nome fantasia acima de 150 caracteres', async () => {
+      const response = await request(app)
+        .post('/fornecedores')
+        .set(authHeaders())
+        .send({
+          nome: 'F'.repeat(151),
+          cnpj: '55555555000155',
+          email: 'nome.longo@teste.com',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('nome'),
+      });
+    });
+
     it('POST /parceiros rejeita CPF/CNPJ duplicado', async () => {
       await criarParceiro({ cnpj: '33333333000133' });
 

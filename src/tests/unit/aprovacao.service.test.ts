@@ -19,7 +19,7 @@ describe('AprovacaoService', () => {
       service.processar(0, {
         decisao: 'APROVAR',
         aprovadorId: 10,
-        perfilUsuario: 'APROVADOR',
+        perfilUsuario: 'ADMINISTRADOR',
       }),
     ).rejects.toMatchObject<AppError>({
       statusCode: 400,
@@ -29,14 +29,14 @@ describe('AprovacaoService', () => {
     expect(repository.withTransaction).not.toHaveBeenCalled();
   });
 
-  it('retorna 403 quando o usuario nao e aprovador', async () => {
+  it('retorna 403 quando o usuario nao e administrador', async () => {
     const service = new AprovacaoService(repository);
 
     await expect(
       service.processar(1, {
         decisao: 'APROVAR',
         aprovadorId: 10,
-        perfilUsuario: 'SOLICITANTE',
+        perfilUsuario: 'COORDENADOR',
       }),
     ).rejects.toMatchObject<AppError>({
       statusCode: 403,
