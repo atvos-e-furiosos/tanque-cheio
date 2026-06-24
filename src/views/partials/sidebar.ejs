@@ -98,13 +98,15 @@
         <div class="sb-footer__label-text">Configuracoes</div>
       </div>
     </div>
-    <form class="sb-footer__item" method="post" action="/logout">
-      <div class="sb-footer__icon">
+    <form method="post" action="/logout">
+      <button class="sb-footer__item" type="submit" aria-label="Sair da plataforma">
+      <span class="sb-footer__icon">
         <img class="sb-footer__icon-img" src="/assets/icons/sair-icon.svg" />
-      </div>
-      <div class="sb-footer__label">
-        <button type="submit" class="sb-footer__label-text sb-footer__label-text--danger">Sair</button>
-      </div>
+      </span>
+      <span class="sb-footer__label">
+        <span class="sb-footer__label-text sb-footer__label-text--danger">Sair</span>
+      </span>
+      </button>
     </form>
   </div>
 </div>
