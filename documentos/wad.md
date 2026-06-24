@@ -3215,7 +3215,94 @@ sequenceDiagram
 
 ### 3.8.4. Estratégias de Resiliência
 
-_Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.)._
+ As estratégias de resiliência foram definidas para reduzir o impacto de falhas durante a execução da aplicação, especialmente em operações críticas, chamadas sujeitas a instabilidade e fluxos que dependem de persistência no banco de dados. No contexto do MVP final da Atvos, a resiliência foi trabalhada principalmente por meio de validação de entrada, tratamento padronizado de erros, uso adequado de status HTTP, preservação de dados por inativação lógica, idempotência em operações de atualização e definição de diretrizes para chamadas externas.
+
+ Como o sistema opera majoritariamente sobre fluxos internos e persistência em PostgreSQL/Supabase, sem dependência central de múltiplas APIs externas no fluxo principal, as estratégias foram organizadas em dois grupos: mecanismos aplicados diretamente no MVP e estratégias previstas para integrações externas futuras. Essa separação foi adotada para manter coerência entre a documentação e o estado real da aplicação, evitando apresentar como implementados mecanismos que só seriam exigidos em cenários com dependência de serviços externos instáveis.
+
+<div align="center">
+
+<sub>Tabela X - Estratégias de resiliência consideradas no MVP</sub>
+
+| Estratégia                             | Aplicação no sistema                                                           | Finalidade                                                                           | Situação no MVP                                   |
+| :------------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :------------------------------------------------ |
+| Validação de entrada                   | Cadastros, atualizações, contratos, notificações, relatórios e autenticação    | Impedir que dados inválidos avancem para a camada de persistência                    | Aplicada                                          |
+| Tratamento padronizado de erros        | Controllers, services e respostas HTTP                                         | Retornar falhas de forma previsível e rastreável                                     | Aplicada                                          |
+| Idempotência em `PUT`                  | Atualização de parceiros, fornecedores, contratos e demais registros editáveis | Garantir que requisições repetidas com o mesmo payload produzam o mesmo estado final | Aplicada conceitualmente ao desenho das operações |
+| Inativação lógica                      | Parceiros, fornecedores e contratos                                            | Evitar perda irreversível de dados e preservar histórico operacional                 | Aplicada                                          |
+| Controle de autenticação e autorização | Rotas protegidas e operações sensíveis                                         | Bloquear execução indevida de operações críticas                                     | Aplicada                                          |
+| Timeout                                | Chamadas externas, envio de e-mail e integrações futuras                       | Evitar espera indefinida por serviços indisponíveis                                  | Diretriz técnica                                  |
+| Retry com backoff exponencial          | Falhas transitórias em serviços externos                                       | Reexecutar chamadas temporariamente indisponíveis sem sobrecarga                     | Diretriz técnica                                  |
+| Circuit breaker                        | Integrações corporativas ou serviços externos críticos                         | Interromper chamadas repetidamente falhas e permitir degradação controlada           | Diretriz técnica                                  |
+| Chave de idempotência                  | Operações externas com risco de duplicidade                                    | Evitar repetição indevida em operações não naturalmente idempotentes                 | Diretriz técnica                                  |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ A primeira camada de resiliência foi aplicada na validação das entradas recebidas pela aplicação. Antes da persistência dos dados, são verificados campos obrigatórios, identificadores válidos, duplicidade de CPF/CNPJ, formatos esperados, datas contratuais, valores numéricos e regras específicas de cada módulo. Essa estratégia reduz a ocorrência de falhas previsíveis e impede que dados inconsistentes sejam gravados na base.
+
+ O tratamento padronizado de erros também foi utilizado como mecanismo de resiliência. As falhas são classificadas conforme sua causa e retornadas com status HTTP compatíveis. Requisições inválidas são tratadas com respostas da família `400`; falhas de autenticação retornam `401 Unauthorized`; falhas de autorização retornam `403 Forbidden`; recursos inexistentes retornam `404 Not Found`; e conflitos de regra de negócio, como duplicidade ou tentativa de processar um registro já tratado, retornam `409 Conflict`. Essa padronização melhora a previsibilidade da WebAPI e facilita a manutenção do frontend.
+
+ A idempotência foi considerada principalmente em operações `PUT`, pois esse método deve produzir o mesmo estado final quando repetido com o mesmo payload. Dessa forma, atualizações de parceiros, fornecedores e contratos foram concebidas para alterar o estado do registro existente, sem criar duplicidades. A repetição da mesma atualização deve manter o mesmo resultado final, desde que os dados enviados sejam equivalentes e a regra de negócio permaneça válida.
+
+ Nas operações de remoção, foi adotada a inativação lógica em vez da exclusão física. Embora o enunciado cite `DELETE` como exemplo de operação crítica, no MVP da aplicação foram priorizadas rotas de inativação, como `PUT /parceiros/:id/inativar`, `PUT /fornecedores/:id/inativar` e `PUT /api/fornecedores/:id/contrato/inativar`, quando aplicável. Essa abordagem preserva o histórico, evita perda irreversível de dados e reduz riscos de quebra de integridade referencial. Caso a requisição de inativação seja repetida, o estado final esperado permanece o mesmo: o registro continua inativo.
+
+ Em fluxos autenticados, a resiliência também foi reforçada pela verificação do estado de autenticação e autorização antes da execução da regra de negócio. Assim, requisições sem credencial válida são bloqueadas antes de atingir operações sensíveis. Da mesma forma, usuários autenticados sem permissão adequada devem receber resposta de autorização negada, impedindo alterações indevidas em dados operacionais.
+
+ Para falhas de rede, foram definidas diretrizes técnicas específicas para integrações externas e funcionalidades que dependam de serviços fora do núcleo da aplicação, como envio de e-mail, consumo de APIs corporativas ou integração com sistemas internos da Atvos. Nessas situações, devem ser aplicados mecanismos de `timeout`, `retry` com backoff exponencial e circuit breaker.
+
+ O `timeout` deve ser utilizado para impedir que uma requisição permaneça indefinidamente aguardando resposta de um serviço externo. Com isso, a aplicação pode encerrar a tentativa após um limite definido e retornar uma resposta controlada ao usuário. Essa estratégia evita bloqueios prolongados no backend e reduz o risco de degradação do sistema em caso de indisponibilidade de terceiros.
+
+ O `retry` com backoff exponencial deve ser aplicado apenas a falhas transitórias e em operações seguras para repetição. Nesse modelo, a aplicação realiza uma nova tentativa após intervalos progressivamente maiores, por exemplo, 1 segundo, 2 segundos e 4 segundos, respeitando um limite máximo de tentativas. Essa abordagem evita sobrecarregar um serviço instável e aumenta a chance de recuperação em falhas temporárias.
+
+ O circuit breaker deve ser utilizado quando houver dependência de serviços externos críticos. Caso um serviço apresente falhas sucessivas, o circuito é aberto temporariamente e novas chamadas deixam de ser enviadas por um período definido. Com isso, evita-se que a aplicação acumule requisições falhas, permitindo uma degradação controlada do sistema até que o serviço externo volte a responder de forma estável.
+
+ Essas estratégias devem ser aplicadas com atenção à idempotência. Operações naturalmente idempotentes, como `PUT` e inativação lógica, são mais seguras para repetição. Já operações de criação, envio de e-mail, geração de arquivos, pagamentos ou qualquer ação com efeito externo não devem receber retry indiscriminado sem uma chave de idempotência. Essa chave permite identificar uma tentativa já processada e impedir duplicidade de efeitos.
+
+ O fluxo geral de tratamento resiliente pode ser representado da seguinte forma:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Cliente Web ou API
+    participant R as Rota Express
+    participant M as Middleware
+    participant S as Service
+    participant DB as PostgreSQL/Supabase
+    participant E as Serviço Externo
+
+    C->>R: Envia requisição
+    R->>M: Valida autenticação e autorização
+
+    alt Credencial inválida ou sem permissão
+        M-->>C: Retorna 401 ou 403
+    else Acesso permitido
+        M->>S: Encaminha operação
+        S->>S: Valida payload e regra de negócio
+
+        alt Payload inválido ou conflito
+            S-->>C: Retorna 400, 422 ou 409
+        else Operação válida
+            S->>DB: Executa consulta ou persistência
+            DB-->>S: Retorna resultado
+
+            opt Integração externa quando aplicável
+                S->>E: Executa chamada com timeout
+                alt Falha transitória
+                    S->>E: Executa retry com backoff controlado
+                else Falhas recorrentes
+                    S-->>S: Aciona circuit breaker e degrada resposta
+                end
+            end
+
+            S-->>C: Retorna resposta controlada
+        end
+    end
+```
+
+ A resiliência também se relaciona à suíte de testes automatizados, pois fluxos críticos foram validados para verificar respostas esperadas em cenários de sucesso, payload inválido, conflito de regra de negócio, ausência de recurso e restrição de acesso. Esses testes reduzem o risco de regressão funcional durante refatorações e contribuem para a estabilidade da entrega final.
+
+ Conclui-se que as estratégias de resiliência do MVP foram direcionadas à prevenção de falhas previsíveis, à preservação de dados críticos, ao tratamento coerente de erros e à segurança das operações protegidas. Para evoluções futuras, especialmente em integrações com sistemas corporativos da Atvos, recomenda-se complementar a arquitetura com políticas explícitas de timeout, retry com backoff exponencial, circuit breaker, observabilidade e chaves de idempotência para operações com efeitos externos.
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
@@ -4214,6 +4301,40 @@ SAP. (2026). Agribusiness industry software. https://www.sap.com/industries/agri
 SAP. (s.d.-b). SAP Ariba Supplier Lifecycle and Performance. Recuperado em 12 de junho de 2026, de https://www.sap.com/products/spend-management/supplier-lifecycle.html
 
 Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION. ISO/IEC 25010: Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models. Genebra: ISO/IEC, 2011.
+
+WORLD WIDE WEB CONSORTIUM. Web Content Accessibility Guidelines (WCAG) 2.2. Disponível em: https://www.w3.org/TR/WCAG22/. Acesso em: 17 jun. 2026.
+
+OWASP FOUNDATION. OWASP Top Ten Web Application Security Risks. Disponível em: https://owasp.org/www-project-top-ten/. Acesso em: 25 jun. 2026.
+
+OWASP FOUNDATION. OWASP Top 10:2025. Disponível em: https://owasp.org/Top10/2025/en/. Acesso em: 20 jun. 2026.
+
+JWT.IO. JSON Web Token Introduction. Disponível em: https://jwt.io/introduction. Acesso em: 24 jun. 2026.
+
+NODE.JS. Node.js documentation. Disponível em: https://nodejs.org/docs/latest/api/. Acesso em: 5 mai. 2026.
+
+NODE.JS. Node.js — Run JavaScript Everywhere. Disponível em: https://nodejs.org/en. Acesso em: 3 mar. 2026.
+
+EXPRESS. Express — Node.js web application framework. Disponível em: https://expressjs.com/. Acesso em: 21jun. 2026.
+
+MICROSOFT. The TypeScript Handbook. Disponível em: https://www.typescriptlang.org/docs/handbook/intro.html. Acesso em: 24 jun. 2026.
+
+POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL documentation. Disponível em: https://www.postgresql.org/docs/. Acesso em: 5 jun. 2026.
+
+SUPABASE. Supabase documentation. Disponível em: https://supabase.com/docs. Acesso em: 24 jun. 2026.
+
+SUPABASE. JavaScript API Reference. Disponível em: https://supabase.com/docs/reference/javascript/introduction. Acesso em: 2 jun. 2026.
+
+EJS. Embedded JavaScript templates. Disponível em: https://ejs.co/. Acesso em: 24 jun. 2026.
+
+DOTENV. dotenv. Disponível em: https://www.npmjs.com/package/dotenv. Acesso em: 24 jun. 2026.
+
+BCRYPT. node.bcrypt.js. Disponível em: https://www.npmjs.com/package/bcrypt. Acesso em: 24 jun. 2026.
+
+JSONWEBTOKEN. jsonwebtoken. Disponível em: https://www.npmjs.com/package/jsonwebtoken. Acesso em: 10 jun. 2026.
+
+NIELSEN NORMAN GROUP. 10 Usability Heuristics for User Interface Design. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. Acesso em: 24 jun. 2026.
 
 Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
 
