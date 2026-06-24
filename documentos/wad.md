@@ -2992,7 +2992,75 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 ### 3.8.1. Autenticação
 
-_Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas._
+ O módulo de autenticação tem como objetivo garantir que apenas usuários cadastrados, válidos e identificados possam acessar os recursos protegidos da aplicação desenvolvida para a Atvos. No MVP final, esse processo foi estruturado a partir da validação de credenciais de e-mail e senha, do armazenamento seguro das senhas em formato de hash e da manutenção do estado autenticado do usuário durante a navegação ou consumo de endpoints protegidos.
+
+ A autenticação foi implementada no backend da aplicação, desenvolvido em Node.js, Express e TypeScript, com persistência dos dados em PostgreSQL/Supabase. O fluxo diferencia a autenticação utilizada pelas telas web renderizadas em EJS e a autenticação exposta por endpoints de API, mantendo separação entre rotas de interface e rotas de validação estruturada. Essa separação evita respostas híbridas e permite que cada fluxo responda de acordo com sua finalidade: redirecionamento e sessão no fluxo web; resposta estruturada e validação de token no fluxo de API.
+
+<div align="center">
+
+<sub>Tabela X - Fluxos de autenticação implementados no MVP</sub>
+
+| Fluxo | Rota             | Método | Finalidade operacional                                                                                                              | Regras de negócio relacionadas |
+| :---: | :--------------- | :----: | :---------------------------------------------------------------------------------------------------------------------------------- | :----------------------------- |
+|  Web  | `/login`         | `POST` | Receber as credenciais enviadas pelo formulário de login, validar o usuário e iniciar o acesso às telas internas da aplicação.      | `RN01`, `RN02`, `RN03`         |
+|  API  | `/auth/login`    | `POST` | Validar e-mail e senha enviados em payload estruturado e retornar uma resposta compatível com autenticação por API.                 | `RN01`, `RN02`, `RN03`         |
+|  API  | `/auth/validate` |  `GET` | Verificar se a credencial enviada na requisição representa um usuário autenticado e apto a continuar acessando recursos protegidos. | `RN03`                         |
+|  Web  | `/logout`        | `POST` | Encerrar o estado autenticado do usuário no fluxo web e retornar ao fluxo público da aplicação.                                     | `RN03`                         |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ O fluxo de login inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pela camada de rotas do Express, encaminhada ao controller responsável e processada pela camada de serviço. O serviço consulta a base de dados para localizar o usuário associado ao e-mail informado e, em seguida, compara a senha recebida com o hash armazenado no banco.
+
+ A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado é de **12 rounds**, configurável por variável de ambiente, como `BCRYPT_SALT_ROUNDS=12`. Esse valor foi escolhido por oferecer equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
+
+ Durante a autenticação, a senha digitada pelo usuário é utilizada apenas para comparação com o hash persistido. Ela não é retornada em respostas HTTP, não é registrada em logs, não é gravada em auditoria e não é armazenada novamente em texto plano. Dessa forma, mesmo em caso de acesso indevido à base de dados, a senha original não fica diretamente exposta.
+
+ A sequência operacional do processo de autenticação pode ser representada pelo seguinte diagrama:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant V as Interface Web ou Cliente API
+    participant R as Rota Express
+    participant C as Controller de Autenticação
+    participant S as Service de Autenticação
+    participant DB as PostgreSQL/Supabase
+
+    U->>V: Informa e-mail e senha
+    V->>R: Envia requisição de login
+    R->>C: Encaminha credenciais recebidas
+    C->>S: Solicita validação das credenciais
+    S->>DB: Consulta usuário pelo e-mail informado
+    DB-->>S: Retorna usuário e hash da senha
+
+    alt Usuário inexistente ou inativo
+        S-->>C: Retorna falha de autenticação
+        C-->>V: Responde com mensagem genérica de erro
+    else Usuário localizado
+        S->>S: Compara senha informada com hash persistido via Bcrypt
+        alt Senha inválida
+            S-->>C: Retorna falha de autenticação
+            C-->>V: Responde com mensagem genérica de erro
+        else Senha válida
+            S-->>C: Retorna usuário autenticado
+            C-->>V: Cria sessão ou token de autenticação
+            V-->>U: Permite acesso aos recursos protegidos
+        end
+    end
+```
+
+ Em caso de falha, a aplicação retorna uma mensagem genérica de autenticação, sem indicar se o erro ocorreu por e-mail inexistente, usuário inativo ou senha incorreta. Essa decisão reduz o risco de enumeração de contas, pois impede que um agente externo descubra quais e-mails estão cadastrados na plataforma a partir das mensagens de erro.
+
+ Após autenticação bem-sucedida, o sistema mantém o estado autenticado do usuário para as requisições seguintes. No fluxo web, esse estado apoia a navegação entre telas internas renderizadas pela aplicação. No fluxo de API, a rota `GET /auth/validate` permite verificar se a credencial enviada continua válida antes de permitir o acesso a recursos protegidos.
+
+ A autenticação está diretamente relacionada às regras de negócio de controle de acesso. A `RN01` estabelece que apenas usuários cadastrados e válidos podem autenticar na plataforma; a `RN02` define que a senha informada deve corresponder ao hash armazenado; e a `RN03` orienta a validação do estado autenticado para acesso a rotas protegidas.
+
+ Como medida adicional de segurança, a aplicação também deve manter consistência entre o identificador utilizado na criação da sessão ou token e o identificador lido pelos middlewares de autenticação. Essa padronização garante que o estado criado no login seja reconhecido corretamente nas rotas protegidas, evitando falhas de acesso decorrentes de divergência entre controller, middleware e configuração de ambiente.
+
+ Dessa forma, o módulo de autenticação atende ao objetivo de proteger o acesso à aplicação, impedir a persistência de senhas em texto plano, validar credenciais com hash seguro e manter o estado autenticado do usuário durante o uso do sistema. A implementação contribui para a segurança geral da plataforma e sustenta os demais mecanismos de autorização e proteção de rotas descritos nas seções seguintes.
 
 ### 3.8.2. Controle de sessão
 
