@@ -3129,10 +3129,89 @@ sequenceDiagram
 
  Dessa forma, o controle de sessão adotado no MVP equilibra simplicidade arquitetural, compatibilidade com rotas web e API, e segurança operacional. A solução mantém o usuário autenticado durante o uso do sistema, valida credenciais em rotas protegidas e registra os principais cuidados necessários ao uso de tokens, especialmente expiração, payload mínimo, segredo seguro e limitação de exposição de dados sensíveis.
 
-
 ### 3.8.3. Autorização
 
-_Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização._
+ A autorização define quais ações um usuário autenticado pode executar dentro da aplicação, considerando seu perfil de acesso e a criticidade da operação solicitada. Enquanto a autenticação confirma a identidade do usuário, a autorização verifica se esse usuário possui permissão para acessar determinada rota, consultar determinado recurso ou executar determinada operação.
+
+ No MVP final, a autorização é tratada no backend da aplicação, em camadas de rota, middleware, controller ou service. Essa decisão é essencial para a segurança do sistema, pois o frontend não pode ser considerado fonte de verdade para controle de acesso. Elementos visuais, como botões, menus e links, podem ser ocultados conforme o perfil do usuário para melhorar a experiência de uso, mas a permissão real deve ser verificada obrigatoriamente no servidor antes da execução da operação.
+
+ A aplicação utiliza o perfil associado ao usuário autenticado para controlar o acesso a rotas sensíveis. Esse perfil pode ser obtido a partir da sessão, token ou metadados da requisição autenticada, e deve ser validado antes da execução da regra de negócio. Dessa forma, mesmo que um usuário tente acessar diretamente uma URL protegida, manipular uma requisição HTTP ou chamar um endpoint sem passar pela interface, o backend continua responsável por permitir ou bloquear a ação.
+
+<div align="center">
+
+<sub>Tabela X - Matriz de autorização por módulo e operação</sub>
+
+| Módulo / fluxo | Rotas relacionadas                                                                                                     | Operação protegida                                   | Perfis autorizados                                 | Regra aplicada no backend                                                                            |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| Autenticação   | `/auth/validate`                                                                                                       | Validar estado autenticado do usuário                | Usuário autenticado                                | A requisição deve conter credencial válida antes de acessar recursos protegidos.                     |
+| Parceiros      | `/parceiros`; `/parceiros/:id`; `/parceiros/:id/inativar`                                                              | Cadastrar, consultar, editar e inativar parceiros    | Perfis com permissão operacional ou administrativa | O backend valida o usuário autenticado antes de permitir alterações em registros de parceiros.       |
+| Fornecedores   | `/fornecedores`; `/fornecedores/:id`; `/fornecedores/:id/inativar`                                                     | Cadastrar, consultar, editar e inativar fornecedores | Perfis com permissão operacional ou administrativa | O backend valida o perfil antes de executar operações cadastrais e de inativação lógica.             |
+| Contratos      | `/contratos`; `/contratos/fornecedor/:id`; `/api/fornecedores/:id/contrato`; `/api/fornecedores/:id/contrato/inativar` | Criar, consultar, atualizar e inativar contratos     | Perfis com permissão operacional ou administrativa | O backend valida o usuário antes de permitir alterações em vínculos contratuais.                     |
+| Interações     | `/interacoes`; `/interacoes/:entidadeId/historico`                                                                     | Registrar interação e consultar histórico            | Usuários autenticados com acesso ao módulo         | O backend associa a interação ao usuário quando disponível e valida a requisição antes do registro.  |
+| Auditoria      | `/auditoria`                                                                                                           | Consultar trilha de alterações                       | Perfis administrativos ou autorizados              | A consulta de eventos de auditoria deve ser restrita a usuários com permissão para rastreabilidade.  |
+| Dashboard      | `/dashboard`; `/dashboard/kpis`                                                                                        | Visualizar indicadores e KPIs                        | Perfis autorizados para análise gerencial          | O backend valida o perfil antes de retornar indicadores consolidados.                                |
+| Aprovações     | `/aprovacoes`; `/aprovacoes/:id`                                                                                       | Consultar solicitações e registrar decisão           | Perfis autorizados para decisão ou gestão          | O backend valida se o usuário possui permissão para consultar ou atualizar o status da aprovação.    |
+| Relatórios     | `/relatorios`; `/relatorios/export`                                                                                    | Consultar e exportar dados estruturados              | Perfis autorizados para consulta gerencial         | O backend controla o acesso aos dados agregados antes de retornar o relatório.                       |
+| Notificações   | `/api/notificacoes`; `/notificacoes`; `/notificacoes/:id/lida`; `/notificacoes/lidas`                                  | Criar, listar e marcar notificações como lidas       | Usuário autenticado e destinatário autorizado      | O backend garante que o usuário consulte ou atualize apenas notificações compatíveis com seu acesso. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ A autorização por operação considera o nível de risco de cada ação. Operações de leitura, como listagem de registros e consulta de dashboards, possuem menor impacto direto sobre a integridade dos dados, mas ainda assim exigem usuário autenticado. Operações de escrita, como cadastro, edição, inativação lógica, criação de contratos, registro de interações e decisão de aprovações, exigem controle mais rigoroso, pois alteram o estado da aplicação e podem afetar registros operacionais relevantes.
+
+ A aplicação diferencia falhas de autenticação e falhas de autorização. Quando a requisição não possui credencial válida, o retorno adequado é `401 Unauthorized`, indicando que o usuário não foi autenticado. Quando o usuário está autenticado, mas não possui permissão para executar a operação solicitada, o retorno adequado é `403 Forbidden`, indicando bloqueio por regra de autorização. Essa separação melhora a clareza do contrato HTTP e facilita a identificação de problemas durante testes e manutenção.
+
+<div align="center">
+
+<sub>Tabela X - Tratamento de falhas de acesso</sub>
+
+| Situação                          | Exemplo                                                   | Resposta esperada                               |
+| :-------------------------------- | :-------------------------------------------------------- | :---------------------------------------------- |
+| Usuário não autenticado           | Requisição sem token, sessão ou credencial válida         | `401 Unauthorized`                              |
+| Usuário autenticado sem permissão | Perfil sem autorização tenta acessar recurso restrito     | `403 Forbidden`                                 |
+| Recurso inexistente               | Usuário autorizado consulta registro que não existe       | `404 Not Found`                                 |
+| Operação inválida                 | Payload ou parâmetro incompatível com a regra da operação | `400 Bad Request` ou `422 Unprocessable Entity` |
+| Conflito de regra de negócio      | Tentativa de duplicidade ou decisão já processada         | `409 Conflict`                                  |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ O fluxo de autorização ocorre após a autenticação. Primeiro, o sistema valida se a requisição pertence a um usuário autenticado. Em seguida, identifica o perfil associado a esse usuário. Por fim, compara o perfil e a operação solicitada com a política de acesso definida para a rota. Apenas quando essas validações são satisfeitas a requisição é encaminhada para execução da regra de negócio.
+
+```mermaid id="h7vskq"
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant C as Cliente Web ou API
+    participant R as Rota Protegida
+    participant M as Middleware de Autenticação
+    participant A as Verificação de Autorização
+    participant S as Service do Módulo
+
+    U->>C: Solicita ação protegida
+    C->>R: Envia requisição com credencial
+    R->>M: Valida autenticação
+    alt Credencial ausente ou inválida
+        M-->>C: Retorna 401 Unauthorized
+    else Usuário autenticado
+        M->>A: Encaminha perfil e operação solicitada
+        alt Perfil sem permissão
+            A-->>C: Retorna 403 Forbidden
+        else Perfil autorizado
+            A->>S: Libera execução da regra de negócio
+            S-->>C: Retorna resultado da operação
+        end
+    end
+```
+
+ O frontend pode utilizar o perfil do usuário para melhorar a usabilidade, exibindo ou ocultando botões, menus e páginas conforme o nível de acesso. No entanto, essa lógica visual não substitui a validação no backend. Mesmo que um botão de edição, inativação ou aprovação não seja exibido para determinado perfil, a rota correspondente ainda deve validar a permissão do usuário no servidor antes de executar qualquer alteração.
+
+ Essa decisão reduz riscos de escalonamento indevido de privilégio, acesso direto a URLs internas, manipulação de payloads e execução de operações sensíveis por usuários sem autorização. Também contribui para a rastreabilidade do sistema, pois ações críticas podem ser associadas ao usuário autenticado e, quando aplicável, registradas em auditoria.
+
+ Dessa forma, a autorização do sistema complementa o fluxo de autenticação, garantindo que o acesso aos recursos da aplicação não dependa apenas da interface visual. A verificação no backend protege os módulos de parceiros, fornecedores, contratos, interações, auditoria, dashboard, aprovações, relatórios e notificações, mantendo coerência com as regras de negócio e com a necessidade de governança dos dados da Atvos.
+
 
 ### 3.8.4. Estratégias de Resiliência
 
