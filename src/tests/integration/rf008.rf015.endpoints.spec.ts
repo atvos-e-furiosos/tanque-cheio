@@ -278,6 +278,59 @@ describe('RF008 a RF015 - endpoints funcionais', () => {
       });
     });
 
+    it('POST /parceiros rejeita area em notacao cientifica', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'Parceiro Area Invalida',
+          cpf: '77777777777',
+          email: 'area.invalida@teste.com',
+          area_contratada: '1e10',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('area contratada'),
+      });
+    });
+
+    it('POST /parceiros rejeita area potencial acima do limite', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'Parceiro Area Potencial Invalida',
+          cpf: '88888888888',
+          email: 'area.potencial.invalida@teste.com',
+          area_potencial: '100000000',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('area potencial'),
+      });
+    });
+
+    it('POST /parceiros rejeita email acima de 254 caracteres', async () => {
+      const response = await request(app)
+        .post('/parceiros')
+        .set(authHeaders())
+        .send({
+          nome: 'Parceiro Email Invalido',
+          cpf: '66666666666',
+          email: `${'a'.repeat(245)}@teste.com`,
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'ValidationError',
+        message: expect.stringContaining('email'),
+      });
+    });
+
     it('POST /parceiros rejeita CPF/CNPJ duplicado', async () => {
       await criarParceiro({ cnpj: '33333333000133' });
 
