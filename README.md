@@ -130,6 +130,17 @@ DATABASE_URL= [link_da_sua_base_de_dados]
 PORT=3000
 JWT_SECRET=minha-chave-secreta-de-desenvolvimento
 JWT_EXPIRES_IN=1h
+
+# SMTP para envio de notificacoes por e-mail - preencha as informações de acordo com o seu servidor SMTP
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_STARTTLS=true
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
+SMTP_HELO_DOMAIN=localhost
+SMTP_TIMEOUT_MS=10000
 ``` 
 No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha definida na sua criação, removendo os colchetes.
 
