@@ -1,10 +1,7 @@
-import { PoolLike, pool } from '../config/connection';
+import { pool } from '../config/connection';
 import { NotFoundError } from '../helpers/app.error';
 
 export type EntidadeTipo = 'parceiro' | 'fornecedores';
-
-type DatabaseClient = Awaited<ReturnType<PoolLike['connect']>>;
-type Queryable = Pick<PoolLike, 'query'> | DatabaseClient;
 
 const allowedTables: Record<EntidadeTipo, string> = {
   parceiro: 'parceiro',
@@ -65,10 +62,8 @@ async function registrarAuditoria(
   operacao: 'atualizacao' | 'inativacao',
   usuarioId: number | null,
   valorNovo?: unknown,
-  client?: Queryable,
 ) {
-  const database = client ?? pool;
-  await database.query(
+  await pool.query(
     `INSERT INTO auditoria (usuario_id, tabela_afetada, registro_id, campo_alterado, valor_anterior, valor_novo, operacao)
      VALUES ($1, $2, $3, $4, $5, $6, $7)`,
     [
@@ -121,19 +116,12 @@ export const EntidadeRepository = {
     return rows;
   },
 
-  async atualizar(
-    tipo: EntidadeTipo,
-    id: number,
-    dados: Record<string, unknown>,
-    usuarioId: number | null = null,
-    client?: Queryable,
-  ) {
-    const database = client ?? pool;
+  async atualizar(tipo: EntidadeTipo, id: number, dados: Record<string, unknown>, usuarioId: number | null = null) {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
 
     if (fields.length === 0) {
-      const { rows } = await database.query<Record<string, unknown>>(
+      const { rows } = await pool.query<Record<string, unknown>>(
         `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
         [id],
       );
@@ -145,7 +133,7 @@ export const EntidadeRepository = {
     const values = fields.map((field) => dados[field]);
     values.push(id);
 
-    const { rows } = await database.query<Record<string, unknown>>(
+    const { rows } = await pool.query<Record<string, unknown>>(
       `UPDATE ${table}
        SET ${assignments.join(', ')}, atualizado_em = NOW()
        WHERE id = $${values.length} AND deletado = false
@@ -155,7 +143,7 @@ export const EntidadeRepository = {
 
     if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
     const data = rows[0];
-    await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data, database);
+    await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data);
 
     return data;
   },

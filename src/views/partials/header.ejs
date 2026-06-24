@@ -4,15 +4,6 @@
   const headerRole = headerUser?.perfil || 'Usuario';
   const headerUnread = typeof unreadNotifications !== 'undefined' ? Number(unreadNotifications) : 0;
   const headerCanAccessNotificacoes = typeof canAccessNotificacoes !== 'undefined' ? canAccessNotificacoes : true;
-  const headerCanAccessConsulta = typeof canAccessConsulta !== 'undefined' ? canAccessConsulta : true;
-  const headerCanAccessCadastro = typeof canAccessCadastro !== 'undefined' ? canAccessCadastro : true;
-  const headerNotificationHref = headerCanAccessNotificacoes
-    ? '/notificacoes'
-    : headerCanAccessConsulta
-      ? '/consulta'
-      : headerCanAccessCadastro
-        ? '/novo-cadastro'
-        : '/perfil';
   const headerInitials = headerName
     .split(/\s+/)
     .filter(Boolean)
@@ -28,7 +19,7 @@
     <div class="hd-greeting__sub"></div>
   </div>
   <div class="hd-actions">
-    <a class="hd-notif-btn" href="<%= headerNotificationHref %>" aria-label="Abrir notificacoes">
+    <a class="hd-notif-btn" href="<%= headerCanAccessNotificacoes ? '/notificacoes' : '/consulta' %>" aria-label="Abrir notificacoes">
       <div class="hd-notif-btn__icon">
         <img class="hd-notif-btn__icon-img" src="/assets/icons/notificacao-icon.svg" />
       </div>

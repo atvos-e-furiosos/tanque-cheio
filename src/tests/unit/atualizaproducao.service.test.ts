@@ -18,9 +18,9 @@ describe('AtualizaproducaoService', () => {
 
   let service: AtualizaproducaoService;
 
-  const admin: Usuario = { id: '1', nome: 'Admin', perfil: 'administrador' };
-  const coordenador: Usuario = { id: '2', nome: 'Coord', perfil: 'coordenador' };
+  const admin: Usuario = { id: '1', nome: 'Admin', perfil: 'admin' };
   const operador: Usuario = { id: '2', nome: 'Op', perfil: 'operador' };
+  const visitante: Usuario = { id: '3', nome: 'Vis', perfil: 'visitante' };
 
   const registroBase = {
     id: 1,
@@ -87,8 +87,8 @@ describe('AtualizaproducaoService', () => {
     );
   });
 
-  it('lanca AuthorizationError para perfil operador', async () => {
-    await expect(service.atualizar(operador, 1, { status: 'finalizado' })).rejects.toBeInstanceOf(
+  it('lanca AuthorizationError para perfil visitante', async () => {
+    await expect(service.atualizar(visitante, 1, { status: 'finalizado' })).rejects.toBeInstanceOf(
       AuthorizationError,
     );
   });
@@ -114,10 +114,10 @@ describe('AtualizaproducaoService', () => {
     expect(result.status).toBe('finalizado');
   });
 
-  it('atualiza com perfil coordenador e dados validos', async () => {
+  it('atualiza com perfil operador e dados validos', async () => {
     mockRepo.update.mockResolvedValue({ ...registroBase, quantidade: 20 });
 
-    const result = await service.atualizar(coordenador, 1, { quantidade: 20 });
+    const result = await service.atualizar(operador, 1, { quantidade: 20 });
     expect(result.quantidade).toBe(20);
   });
 });
