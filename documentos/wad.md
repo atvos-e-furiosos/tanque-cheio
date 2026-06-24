@@ -5370,56 +5370,48 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-Atvos. (2025). Relatório anual 2024/2025. https://relatorioanual2024-2025.atvos.com/
+ATVOS. Relatório anual 2024/2025. São Paulo: Atvos, 2025. Disponível em: https://relatorioanual2024-2025.atvos.com/. Acesso em: 24 jun. 2026.
 
-Autoridade Nacional de Proteção de Dados. (2021). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Governo Federal. https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf
+AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (ANPD). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Brasília, DF: Governo Federal, 2021. Disponível em: https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf. Acesso em: 24 jun. 2026.
 
-Grand View Research. (2025a). Customer relationship management market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market
+GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report. San Francisco, 2025a. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
 
-Grand View Research. (2025b). Farm management software market size, share & trends analysis report. https://www.grandviewresearch.com/industry-analysis/farm-management-software-market
+GRAND VIEW RESEARCH. Farm management software market size, share & trends analysis report. San Francisco, 2025b. Disponível em: https://www.grandviewresearch.com/industry-analysis/farm-management-software-market. Acesso em: 24 jun. 2026.
 
-Governo Federal. (2025). Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026
+GOVERNO FEDERAL. Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. Brasília, DF, 2025. Disponível em: https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026. Acesso em: 24 jun. 2026.
 
-Presidência da República. (2018). Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.html
+BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.html. Acesso em: 24 jun. 2026.
 
-Microsoft. (2026). Dynamics 365 products. https://www.microsoft.com/en-us/dynamics-365/products
+MICROSOFT. Dynamics 365 products. Redmond, 2026. Disponível em: https://www.microsoft.com/en-us/dynamics-365/products. Acesso em: 24 jun. 2026.
 
-Salesforce. (s.d.). Salesforce CRM: Try the world’s number one agentic CRM. Recuperado em 12 de junho de 2026, de https://www.salesforce.com/crm/
+SALESFORCE. Salesforce CRM: try the world's number one agentic CRM. [S. l.], [s. d.]. Disponível em: https://www.salesforce.com/crm/. Acesso em: 12 jun. 2026.
 
-Salesforce. (2026). Agentforce 360 Platform. https://www.salesforce.com/platform/
+SALESFORCE. Agentforce 360 Platform. San Francisco, 2026. Disponível em: https://www.salesforce.com/platform/. Acesso em: 24 jun. 2026.
 
-SAP. (2026). Agribusiness industry software. https://www.sap.com/industries/agribusiness.html
+SAP. Agribusiness industry software. Walldorf, 2026. Disponível em: https://www.sap.com/industries/agribusiness.html. Acesso em: 24 jun. 2026.
 
-SAP. (s.d.-b). SAP Ariba Supplier Lifecycle and Performance. Recuperado em 12 de junho de 2026, de https://www.sap.com/products/spend-management/supplier-lifecycle.html
+SAP. SAP Ariba Supplier Lifecycle and Performance. [S. l.], [s. d.]. Disponível em: https://www.sap.com/products/spend-management/supplier-lifecycle.html. Acesso em: 12 jun. 2026.
 
-Alisson, E. (2025, 23 de novembro). Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta. https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml
+ALISSON, Elton. Expandir o cultivo de cana, milho e soja em terras degradadas pode triplicar produção de bioenergia no Brasil. Um Só Planeta, 23 nov. 2025. Disponível em: https://umsoplaneta.globo.com/clima/noticia/2025/11/23/expandir-o-cultivo-de-cana-milho-e-soja-em-terras-degradadas-pode-triplicar-producao-de-bioenergia-no-brasil.ghtml. Acesso em: 24 jun. 2026.
 
-Basso, E. (2025, 1 de novembro). Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil. https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/
+BASSO, Eduardo. Raízen aprova reorganização bilionária para consolidar operações de bioenergia. Times Brasil, 1 nov. 2025. Disponível em: https://timesbrasil.com.br/empresas-e-negocios/raizen-aprova-reorganizacao-bilionaria-para-consolidar-operacoes-de-bioenergia/. Acesso em: 24 jun. 2026.
 
-Cruz, D. M. (s.d.). Crescem as opções de mercado para a eletricidade feita a partir da cana. Fenasucro. https://www.fenasucro.com.br/pt-br/blog/bioenergia/crescem-as-opcoes-de-mercado-para-a-eletricidade-feita-a-partir-.html
+CRUZ, D. M. Crescem as opções de mercado para a eletricidade feita a partir da cana. Fenasucro, [s. d.]. Disponível em: https://www.fenasucro.com.br/pt-br/blog/bioenergia/crescem-as-opcoes-de-mercado-para-a-eletricidade-feita-a-partir-.html. Acesso em: 24 jun. 2026.
 
-g1. (2025, 16 de agosto). Indústrias do setor de bioenergia faturaram R$ 37,1 bilhões em 2024 no interior de SP, aponta estudo inédito. G1. https://g1.globo.com/sp/ribeirao-preto-franca/estacao-agro/noticia/2025/08/16/industrias-do-setor-de-bioenergia-faturaram-r-371-bilhoes-em-2024-no-interior-de-sp-aponta-estudo-inedito.ghtml
+G1. Indústrias do setor de bioenergia faturaram R$ 37,1 bilhões em 2024 no interior de SP, aponta estudo inédito. G1, 16 ago. 2025. Disponível em: https://g1.globo.com/sp/ribeirao-preto-franca/estacao-agro/noticia/2025/08/16/industrias-do-setor-de-bioenergia-faturaram-r-371-bilhoes-em-2024-no-interior-de-sp-aponta-estudo-inedito.ghtml. Acesso em: 24 jun. 2026.
 
-g1. (2026, 31 de março). Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1. https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml
+G1. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. G1, 31 mar. 2026. Disponível em: https://g1.globo.com/economia/agronegocios/noticia/2026/03/31/etanol-ajuda-brasil-a-conter-impacto-da-alta-do-petroleo-em-meio-a-guerra-com-o-ira.ghtml. Acesso em: 24 jun. 2026.
 
-PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, v. 86, n. 1, p. 78–93, 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
+PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, Boston, v. 86, n. 1, p. 78–93, jan. 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy. Acesso em: 24 jun. 2026.
 
-Reuters. (2025, 25 de junho). Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters. https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/
+REUTERS. Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters, 25 jun. 2025. Disponível em: https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/. Acesso em: 24 jun. 2026.
 
-Codd, E. F. (1970). A relational model of data for large shared data banks. *Communications of the ACM*, 13(6), 377–387. https://doi.org/10.1145/362384.362685
+BRASIL. Ministério da Fazenda. Governo Federal lança Plano Safra 2025/2026 com foco em transformação ecológica e justiça social. Brasília, DF, 2 jul. 2025. Disponível em: https://www.gov.br/fazenda/pt-br/assuntos/noticias/2025/julho/governo-federal-lanca-plano-safra-2025-2026-com-foco-em-transformacao-ecologica-e-justica-social. Acesso em: 24 jun. 2026.
 
-Elmasri, R., & Navathe, S. B. (2011). *Sistemas de banco de dados* (6ª ed.). Pearson.
+GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report, 2030. San Francisco, 2025. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
 
-Express. (2026). *Express: Fast, unopinionated, minimalist web framework for Node.js*. https://expressjs.com/
+SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira. Acesso em: 24 jun. 2026.
 
-Node.js Foundation. (2026). *Node.js JavaScript runtime*. https://nodejs.org/
-
-SQLite. (2026). *About SQLite*. https://www.sqlite.org/about.html
-
-Ministério da Fazenda. (2025, 2 de julho). Governo Federal lança Plano Safra 2025/2026 com foco em transformação ecológica e justiça social. Governo Federal. https://www.gov.br/fazenda/pt-br/assuntos/noticias/2025/julho/governo-federal-lanca-plano-safra-2025-2026-com-foco-em-transformacao-ecologica-e-justica-social
-
-SAVARESE, M. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira
-. <br><br>
 
 # <a name="c9"></a>Anexos
 
