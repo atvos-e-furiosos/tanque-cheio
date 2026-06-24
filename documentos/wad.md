@@ -3226,21 +3226,322 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
+ Esta seção apresenta os mecanismos adotados para proteger o acesso ao sistema, controlar o estado autenticado dos usuários, restringir operações conforme perfil e aumentar a resiliência da aplicação diante de falhas previsíveis. A análise considera o backend desenvolvido em Node.js, Express e TypeScript, a persistência em PostgreSQL/Supabase e os fluxos implementados no MVP final.
+
+ Foram documentados os fluxos de autenticação, controle de sessão, autorização e resiliência de forma alinhada às regras de negócio, aos endpoints reais e às decisões arquiteturais do projeto. Também foram indicados cuidados técnicos necessários para manter segurança, rastreabilidade, previsibilidade das respostas HTTP e estabilidade durante a execução de operações críticas.
+
 ### 3.8.1. Autenticação
 
-_Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas._
+ O módulo de autenticação tem como objetivo garantir que apenas usuários cadastrados, válidos e identificados possam acessar os recursos protegidos da aplicação desenvolvida para a Atvos. No MVP final, esse processo foi estruturado a partir da validação de credenciais de e-mail e senha, do armazenamento seguro das senhas em formato de hash e da manutenção do estado autenticado do usuário durante a navegação ou consumo de endpoints protegidos.
+
+ A autenticação foi implementada no backend da aplicação, desenvolvido em Node.js, Express e TypeScript, com persistência dos dados em PostgreSQL/Supabase. O fluxo diferencia a autenticação utilizada pelas telas web renderizadas em EJS e a autenticação exposta por endpoints de API, mantendo separação entre rotas de interface e rotas de validação estruturada. Essa separação evita respostas híbridas e permite que cada fluxo responda de acordo com sua finalidade: redirecionamento e sessão no fluxo web; resposta estruturada e validação de token no fluxo de API.
+
+<div align="center">
+
+<sub>Tabela X - Fluxos de autenticação implementados no MVP</sub>
+
+| Fluxo | Rota             | Método | Finalidade operacional                                                                                                              | Regras de negócio relacionadas |
+| :---: | :--------------- | :----: | :---------------------------------------------------------------------------------------------------------------------------------- | :----------------------------- |
+|  Web  | `/login`         | `POST` | Receber as credenciais enviadas pelo formulário de login, validar o usuário e iniciar o acesso às telas internas da aplicação.      | `RN01`, `RN02`, `RN03`         |
+|  API  | `/auth/login`    | `POST` | Validar e-mail e senha enviados em payload estruturado e retornar uma resposta compatível com autenticação por API.                 | `RN01`, `RN02`, `RN03`         |
+|  API  | `/auth/validate` |  `GET` | Verificar se a credencial enviada na requisição representa um usuário autenticado e apto a continuar acessando recursos protegidos. | `RN03`                         |
+|  Web  | `/logout`        | `POST` | Encerrar o estado autenticado do usuário no fluxo web e retornar ao fluxo público da aplicação.                                     | `RN03`                         |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ O fluxo de login inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pela camada de rotas do Express, encaminhada ao controller responsável e processada pela camada de serviço. O serviço consulta a base de dados para localizar o usuário associado ao e-mail informado e, em seguida, compara a senha recebida com o hash armazenado no banco.
+
+ A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado deve permanecer explícito no código ou em variável de ambiente, como `BCRYPT_SALT_ROUNDS`. Caso esteja configurado como 12 rounds no repositório, esse valor oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
+
+ Durante a autenticação, a senha digitada pelo usuário é utilizada apenas para comparação com o hash persistido. Ela não é retornada em respostas HTTP, não é registrada em logs, não é gravada em auditoria e não é armazenada novamente em texto plano. Dessa forma, mesmo em caso de acesso indevido à base de dados, a senha original não fica diretamente exposta.
+
+ A sequência operacional do processo de autenticação pode ser representada pelo seguinte diagrama:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant V as Interface Web ou Cliente API
+    participant R as Rota Express
+    participant C as Controller de Autenticação
+    participant S as Service de Autenticação
+    participant DB as PostgreSQL/Supabase
+
+    U->>V: Informa e-mail e senha
+    V->>R: Envia requisição de login
+    R->>C: Encaminha credenciais recebidas
+    C->>S: Solicita validação das credenciais
+    S->>DB: Consulta usuário pelo e-mail informado
+    DB-->>S: Retorna usuário e hash da senha
+
+    alt Usuário inexistente ou inativo
+        S-->>C: Retorna falha de autenticação
+        C-->>V: Responde com mensagem genérica de erro
+    else Usuário localizado
+        S->>S: Compara senha informada com hash persistido via Bcrypt
+        alt Senha inválida
+            S-->>C: Retorna falha de autenticação
+            C-->>V: Responde com mensagem genérica de erro
+        else Senha válida
+            S-->>C: Retorna usuário autenticado
+            C-->>V: Cria sessão ou token de autenticação
+            V-->>U: Permite acesso aos recursos protegidos
+        end
+    end
+```
+
+ Em caso de falha, a aplicação retorna uma mensagem genérica de autenticação, sem indicar se o erro ocorreu por e-mail inexistente, usuário inativo ou senha incorreta. Essa decisão reduz o risco de enumeração de contas, pois impede que um agente externo descubra quais e-mails estão cadastrados na plataforma a partir das mensagens de erro.
+
+ Após autenticação bem-sucedida, o sistema mantém o estado autenticado do usuário para as requisições seguintes. No fluxo web, esse estado apoia a navegação entre telas internas renderizadas pela aplicação. No fluxo de API, a rota `GET /auth/validate` permite verificar se a credencial enviada continua válida antes de permitir o acesso a recursos protegidos.
+
+ A autenticação está diretamente relacionada às regras de negócio de controle de acesso. A `RN01` estabelece que apenas usuários cadastrados e válidos podem autenticar na plataforma; a `RN02` define que a senha informada deve corresponder ao hash armazenado; e a `RN03` orienta a validação do estado autenticado para acesso a rotas protegidas.
+
+ Como medida adicional de segurança, a aplicação também deve manter consistência entre o identificador utilizado na criação da sessão ou token e o identificador lido pelos middlewares de autenticação. Essa padronização garante que o estado criado no login seja reconhecido corretamente nas rotas protegidas, evitando falhas de acesso decorrentes de divergência entre controller, middleware e configuração de ambiente.
+
+ Dessa forma, o módulo de autenticação atende ao objetivo de proteger o acesso à aplicação, impedir a persistência de senhas em texto plano, validar credenciais com hash seguro e manter o estado autenticado do usuário durante o uso do sistema. A implementação contribui para a segurança geral da plataforma e sustenta os demais mecanismos de autorização e proteção de rotas descritos nas seções seguintes.
 
 ### 3.8.2. Controle de sessão
 
-_Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto)._
+ O controle de sessão da aplicação tem como objetivo manter o estado autenticado do usuário após o login, permitindo que as rotas protegidas identifiquem o usuário responsável pela requisição e impeçam acessos não autorizados. No MVP final, esse controle é realizado por meio de token de autenticação, validado nas requisições subsequentes, em vez de um modelo tradicional baseado exclusivamente em `session_id` persistido em tabela própria.
+
+ A adoção de token, como JWT, foi escolhida por se adequar à arquitetura da aplicação em Node.js, Express e TypeScript, especialmente pela necessidade de atender tanto fluxos web quanto endpoints de API. Essa abordagem permite que a autenticação seja verificada sem depender de uma sessão mantida continuamente em memória pelo servidor, favorecendo a separação entre cliente, rotas e serviços.
+
+<div align="center">
+
+<sub>Tabela X - Estratégia de controle de sessão adotada no MVP</sub>
+
+| Estratégia                                | Aplicação no MVP                             | Justificativa técnica                                                                                                          | Cuidados necessários                                                                        |
+| :---------------------------------------- | :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
+| `session_id` persistido em tabela própria | Não adotado como estratégia principal        | Exigiria uma tabela exclusiva de sessões, controle transacional de expiração, limpeza periódica e revogação manual de sessões. | Seria adequado para cenários em que a revogação imediata de sessão fosse requisito central. |
+| Token/JWT                                 | Adotado para validação do estado autenticado | Permite validação do usuário em requisições web e API, sem manter estado de sessão exclusivamente no servidor.                 | Exige expiração, segredo seguro, payload mínimo e validação cuidadosa em middleware.        |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ Ao autenticar com sucesso, a aplicação cria uma credencial de autenticação associada ao usuário. Essa credencial é enviada nas requisições posteriores e validada pelas rotas protegidas ou por middleware responsável por verificar a autenticidade do acesso. A rota `GET /auth/validate` atua como ponto de validação do estado autenticado, verificando se a credencial enviada ainda representa um usuário válido para continuar navegando ou consumindo recursos internos da aplicação.
+
+ O uso de JWT apresenta vantagens e limitações importantes. A principal vantagem é seu caráter **stateless**, pois o servidor consegue validar a assinatura do token sem precisar consultar uma tabela de sessão a cada requisição. Isso simplifica a arquitetura, facilita o uso em APIs e reduz acoplamento com armazenamento de sessão. Além disso, o token permite carregar metadados mínimos do usuário, como identificador e perfil, apoiando a identificação do solicitante nas rotas protegidas.
+
+ Por outro lado, o JWT também exige cuidados específicos. Por padrão, ele **não é imediatamente revogável**, ou seja, uma vez emitido, permanece válido até sua expiração, salvo se a aplicação implementar uma lista de bloqueio ou controle adicional de revogação. Além disso, o payload do JWT é apenas codificado, não criptografado. Portanto, ele não deve conter informações sensíveis, como senha, hash de senha, documentos pessoais, telefone, e-mail completo quando desnecessário ou qualquer dado sigiloso da operação.
+
+ Para reduzir esses riscos, o MVP adota as seguintes decisões de segurança:
+
+| Medida                          | Aplicação                                                                                                            |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
+| Payload mínimo                  | O token deve conter apenas dados necessários para identificação e autorização, como `id` e `perfil`.                 |
+| Segredo em variável de ambiente | A chave de assinatura deve ser armazenada em variável de ambiente, evitando exposição no código-fonte.               |
+| Expiração do token              | O token deve possuir tempo de validade definido, reduzindo a janela de risco em caso de vazamento.                   |
+| Validação em rotas protegidas   | As rotas internas devem validar a credencial antes de permitir acesso a recursos sensíveis.                          |
+| Mensagens genéricas de erro     | Falhas de autenticação devem retornar respostas genéricas, sem expor detalhes sobre usuário, token ou regra interna. |
+| Não inclusão de dados sensíveis | Senhas, hashes e dados críticos não devem ser inseridos no payload do token.                                         |
+
+ O fluxo de controle de sessão após o login pode ser representado da seguinte forma:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant C as Cliente Web ou API
+    participant R as Rota Protegida
+    participant M as Middleware de Autenticação
+    participant S as Service de Autenticação
+    participant DB as PostgreSQL/Supabase
+
+    U->>C: Realiza login com sucesso
+    C->>C: Armazena credencial de autenticação
+    U->>C: Solicita acesso a recurso protegido
+    C->>R: Envia requisição com credencial
+    R->>M: Aciona validação de autenticação
+    M->>S: Verifica assinatura, expiração e dados do token
+    S->>DB: Confirma usuário quando necessário
+    DB-->>S: Retorna usuário válido
+    S-->>M: Confirma autenticação
+    M-->>R: Libera acesso à rota
+    R-->>C: Retorna recurso protegido
+```
+
+ Caso a credencial esteja ausente, expirada, malformada ou inválida, a aplicação deve bloquear o acesso ao recurso protegido e retornar status HTTP compatível com falha de autenticação, como `401 Unauthorized`. Quando a credencial for válida, mas o usuário não possuir permissão adequada para a ação solicitada, o retorno apropriado passa a ser `403 Forbidden`, tratado na seção de autorização.
+
+ O encerramento de sessão no fluxo web ocorre por meio da rota `POST /logout`, responsável por remover o estado autenticado utilizado na navegação interna. Em fluxos baseados em JWT, o logout no cliente remove a credencial armazenada, impedindo seu uso em novas requisições a partir daquele navegador ou cliente. Como o JWT é stateless, a revogação imediata no servidor exigiria uma estrutura complementar, como lista de bloqueio de tokens ou tabela de sessões revogadas. Essa decisão deve ser considerada em versões futuras caso a Atvos demande revogação centralizada e imediata de sessões.
+
+ Dessa forma, o controle de sessão adotado no MVP equilibra simplicidade arquitetural, compatibilidade com rotas web e API, e segurança operacional. A solução mantém o usuário autenticado durante o uso do sistema, valida credenciais em rotas protegidas e registra os principais cuidados necessários ao uso de tokens, especialmente expiração, payload mínimo, segredo seguro e limitação de exposição de dados sensíveis.
 
 ### 3.8.3. Autorização
 
-_Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização._
+ A autorização define quais ações um usuário autenticado pode executar dentro da aplicação, considerando seu perfil de acesso e a criticidade da operação solicitada. Enquanto a autenticação confirma a identidade do usuário, a autorização verifica se esse usuário possui permissão para acessar determinada rota, consultar determinado recurso ou executar determinada operação.
+
+ No MVP final, a autorização é tratada no backend da aplicação, em camadas de rota, middleware, controller ou service. Essa decisão é essencial para a segurança do sistema, pois o frontend não pode ser considerado fonte de verdade para controle de acesso. Elementos visuais, como botões, menus e links, podem ser ocultados conforme o perfil do usuário para melhorar a experiência de uso, mas a permissão real deve ser verificada obrigatoriamente no servidor antes da execução da operação.
+
+ A aplicação utiliza o perfil associado ao usuário autenticado para controlar o acesso a rotas sensíveis. Esse perfil pode ser obtido a partir da sessão, token ou metadados da requisição autenticada, e deve ser validado antes da execução da regra de negócio. Dessa forma, mesmo que um usuário tente acessar diretamente uma URL protegida, manipular uma requisição HTTP ou chamar um endpoint sem passar pela interface, o backend continua responsável por permitir ou bloquear a ação.
+
+<div align="center">
+
+<sub>Tabela X - Matriz de autorização por módulo e operação</sub>
+
+| Módulo / fluxo | Rotas relacionadas                                                                                                     | Operação protegida                                   | Perfis autorizados                                 | Regra aplicada no backend                                                                            |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| Autenticação   | `/auth/validate`                                                                                                       | Validar estado autenticado do usuário                | Usuário autenticado                                | A requisição deve conter credencial válida antes de acessar recursos protegidos.                     |
+| Parceiros      | `/parceiros`; `/parceiros/:id`; `/parceiros/:id/inativar`                                                              | Cadastrar, consultar, editar e inativar parceiros    | Perfis com permissão operacional ou administrativa | O backend valida o usuário autenticado antes de permitir alterações em registros de parceiros.       |
+| Fornecedores   | `/fornecedores`; `/fornecedores/:id`; `/fornecedores/:id/inativar`                                                     | Cadastrar, consultar, editar e inativar fornecedores | Perfis com permissão operacional ou administrativa | O backend valida o perfil antes de executar operações cadastrais e de inativação lógica.             |
+| Contratos      | `/contratos`; `/contratos/fornecedor/:id`; `/api/fornecedores/:id/contrato`; `/api/fornecedores/:id/contrato/inativar` | Criar, consultar, atualizar e inativar contratos     | Perfis com permissão operacional ou administrativa | O backend valida o usuário antes de permitir alterações em vínculos contratuais.                     |
+| Interações     | `/interacoes`; `/interacoes/:entidadeId/historico`                                                                     | Registrar interação e consultar histórico            | Usuários autenticados com acesso ao módulo         | O backend associa a interação ao usuário quando disponível e valida a requisição antes do registro.  |
+| Auditoria      | `/auditoria`                                                                                                           | Consultar trilha de alterações                       | Perfis administrativos ou autorizados              | A consulta de eventos de auditoria deve ser restrita a usuários com permissão para rastreabilidade.  |
+| Dashboard      | `/dashboard`; `/dashboard/kpis`                                                                                        | Visualizar indicadores e KPIs                        | Perfis autorizados para análise gerencial          | O backend valida o perfil antes de retornar indicadores consolidados.                                |
+| Aprovações     | `/aprovacoes`; `/aprovacoes/:id`                                                                                       | Consultar solicitações e registrar decisão           | Perfis autorizados para decisão ou gestão          | O backend valida se o usuário possui permissão para consultar ou atualizar o status da aprovação.    |
+| Relatórios     | `/relatorios`; `/relatorios/export`                                                                                    | Consultar e exportar dados estruturados              | Perfis autorizados para consulta gerencial         | O backend controla o acesso aos dados agregados antes de retornar o relatório.                       |
+| Notificações   | `/api/notificacoes`; `/notificacoes`; `/notificacoes/:id/lida`; `/notificacoes/lidas`                                  | Criar, listar e marcar notificações como lidas       | Usuário autenticado e destinatário autorizado      | O backend garante que o usuário consulte ou atualize apenas notificações compatíveis com seu acesso. |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ A autorização por operação considera o nível de risco de cada ação. Operações de leitura, como listagem de registros e consulta de dashboards, possuem menor impacto direto sobre a integridade dos dados, mas ainda assim exigem usuário autenticado. Operações de escrita, como cadastro, edição, inativação lógica, criação de contratos, registro de interações e decisão de aprovações, exigem controle mais rigoroso, pois alteram o estado da aplicação e podem afetar registros operacionais relevantes.
+
+ A aplicação diferencia falhas de autenticação e falhas de autorização. Quando a requisição não possui credencial válida, o retorno adequado é `401 Unauthorized`, indicando que o usuário não foi autenticado. Quando o usuário está autenticado, mas não possui permissão para executar a operação solicitada, o retorno adequado é `403 Forbidden`, indicando bloqueio por regra de autorização. Essa separação melhora a clareza do contrato HTTP e facilita a identificação de problemas durante testes e manutenção.
+
+<div align="center">
+
+<sub>Tabela X - Tratamento de falhas de acesso</sub>
+
+| Situação                          | Exemplo                                                   | Resposta esperada                               |
+| :-------------------------------- | :-------------------------------------------------------- | :---------------------------------------------- |
+| Usuário não autenticado           | Requisição sem token, sessão ou credencial válida         | `401 Unauthorized`                              |
+| Usuário autenticado sem permissão | Perfil sem autorização tenta acessar recurso restrito     | `403 Forbidden`                                 |
+| Recurso inexistente               | Usuário autorizado consulta registro que não existe       | `404 Not Found`                                 |
+| Operação inválida                 | Payload ou parâmetro incompatível com a regra da operação | `400 Bad Request` ou `422 Unprocessable Entity` |
+| Conflito de regra de negócio      | Tentativa de duplicidade ou decisão já processada         | `409 Conflict`                                  |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ O fluxo de autorização ocorre após a autenticação. Primeiro, o sistema valida se a requisição pertence a um usuário autenticado. Em seguida, identifica o perfil associado a esse usuário. Por fim, compara o perfil e a operação solicitada com a política de acesso definida para a rota. Apenas quando essas validações são satisfeitas a requisição é encaminhada para execução da regra de negócio.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant C as Cliente Web ou API
+    participant R as Rota Protegida
+    participant M as Middleware de Autenticação
+    participant A as Verificação de Autorização
+    participant S as Service do Módulo
+
+    U->>C: Solicita ação protegida
+    C->>R: Envia requisição com credencial
+    R->>M: Valida autenticação
+    alt Credencial ausente ou inválida
+        M-->>C: Retorna 401 Unauthorized
+    else Usuário autenticado
+        M->>A: Encaminha perfil e operação solicitada
+        alt Perfil sem permissão
+            A-->>C: Retorna 403 Forbidden
+        else Perfil autorizado
+            A->>S: Libera execução da regra de negócio
+            S-->>C: Retorna resultado da operação
+        end
+    end
+```
+
+ O frontend pode utilizar o perfil do usuário para melhorar a usabilidade, exibindo ou ocultando botões, menus e páginas conforme o nível de acesso. No entanto, essa lógica visual não substitui a validação no backend. Mesmo que um botão de edição, inativação ou aprovação não seja exibido para determinado perfil, a rota correspondente ainda deve validar a permissão do usuário no servidor antes de executar qualquer alteração.
+
+ Essa decisão reduz riscos de escalonamento indevido de privilégio, acesso direto a URLs internas, manipulação de payloads e execução de operações sensíveis por usuários sem autorização. Também contribui para a rastreabilidade do sistema, pois ações críticas podem ser associadas ao usuário autenticado e, quando aplicável, registradas em auditoria.
+
+ Dessa forma, a autorização do sistema complementa o fluxo de autenticação, garantindo que o acesso aos recursos da aplicação não dependa apenas da interface visual. A verificação no backend protege os módulos de parceiros, fornecedores, contratos, interações, auditoria, dashboard, aprovações, relatórios e notificações, mantendo coerência com as regras de negócio e com a necessidade de governança dos dados da Atvos.
 
 ### 3.8.4. Estratégias de Resiliência
 
-_Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.)._
+ As estratégias de resiliência foram definidas para reduzir o impacto de falhas durante a execução da aplicação, especialmente em operações críticas, chamadas sujeitas a instabilidade e fluxos que dependem de persistência no banco de dados. No contexto do MVP final da Atvos, a resiliência foi trabalhada principalmente por meio de validação de entrada, tratamento padronizado de erros, uso adequado de status HTTP, preservação de dados por inativação lógica, idempotência em operações de atualização e definição de diretrizes para chamadas externas.
+
+ Como o sistema opera majoritariamente sobre fluxos internos e persistência em PostgreSQL/Supabase, sem dependência central de múltiplas APIs externas no fluxo principal, as estratégias foram organizadas em dois grupos: mecanismos aplicados diretamente no MVP e estratégias previstas para integrações externas futuras. Essa separação foi adotada para manter coerência entre a documentação e o estado real da aplicação, evitando apresentar como implementados mecanismos que só seriam exigidos em cenários com dependência de serviços externos instáveis.
+
+<div align="center">
+
+<sub>Tabela X - Estratégias de resiliência consideradas no MVP</sub>
+
+| Estratégia                             | Aplicação no sistema                                                           | Finalidade                                                                           | Situação no MVP                                   |
+| :------------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :------------------------------------------------ |
+| Validação de entrada                   | Cadastros, atualizações, contratos, notificações, relatórios e autenticação    | Impedir que dados inválidos avancem para a camada de persistência                    | Aplicada                                          |
+| Tratamento padronizado de erros        | Controllers, services e respostas HTTP                                         | Retornar falhas de forma previsível e rastreável                                     | Aplicada                                          |
+| Idempotência em `PUT`                  | Atualização de parceiros, fornecedores, contratos e demais registros editáveis | Garantir que requisições repetidas com o mesmo payload produzam o mesmo estado final | Aplicada conceitualmente ao desenho das operações |
+| Inativação lógica                      | Parceiros, fornecedores e contratos                                            | Evitar perda irreversível de dados e preservar histórico operacional                 | Aplicada                                          |
+| Controle de autenticação e autorização | Rotas protegidas e operações sensíveis                                         | Bloquear execução indevida de operações críticas                                     | Aplicada                                          |
+| Timeout                                | Chamadas externas, envio de e-mail e integrações futuras                       | Evitar espera indefinida por serviços indisponíveis                                  | Diretriz técnica                                  |
+| Retry com backoff exponencial          | Falhas transitórias em serviços externos                                       | Reexecutar chamadas temporariamente indisponíveis sem sobrecarga                     | Diretriz técnica                                  |
+| Circuit breaker                        | Integrações corporativas ou serviços externos críticos                         | Interromper chamadas repetidamente falhas e permitir degradação controlada           | Diretriz técnica                                  |
+| Chave de idempotência                  | Operações externas com risco de duplicidade                                    | Evitar repetição indevida em operações não naturalmente idempotentes                 | Diretriz técnica                                  |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ A primeira camada de resiliência foi aplicada na validação das entradas recebidas pela aplicação. Antes da persistência dos dados, são verificados campos obrigatórios, identificadores válidos, duplicidade de CPF/CNPJ, formatos esperados, datas contratuais, valores numéricos e regras específicas de cada módulo. Essa estratégia reduz a ocorrência de falhas previsíveis e impede que dados inconsistentes sejam gravados na base.
+
+ O tratamento padronizado de erros também foi utilizado como mecanismo de resiliência. As falhas são classificadas conforme sua causa e retornadas com status HTTP compatíveis. Requisições inválidas são tratadas com respostas da família `400`; falhas de autenticação retornam `401 Unauthorized`; falhas de autorização retornam `403 Forbidden`; recursos inexistentes retornam `404 Not Found`; e conflitos de regra de negócio, como duplicidade ou tentativa de processar um registro já tratado, retornam `409 Conflict`. Essa padronização melhora a previsibilidade da WebAPI e facilita a manutenção do frontend.
+
+ A idempotência foi considerada principalmente em operações `PUT`, pois esse método deve produzir o mesmo estado final quando repetido com o mesmo payload. Dessa forma, atualizações de parceiros, fornecedores e contratos foram concebidas para alterar o estado do registro existente, sem criar duplicidades. A repetição da mesma atualização deve manter o mesmo resultado final, desde que os dados enviados sejam equivalentes e a regra de negócio permaneça válida.
+
+ Nas operações de remoção, foi adotada a inativação lógica em vez da exclusão física. Embora o enunciado cite `DELETE` como exemplo de operação crítica, no MVP da aplicação foram priorizadas rotas de inativação, como `PUT /parceiros/:id/inativar`, `PUT /fornecedores/:id/inativar` e `PUT /api/fornecedores/:id/contrato/inativar`, quando aplicável. Essa abordagem preserva o histórico, evita perda irreversível de dados e reduz riscos de quebra de integridade referencial. Caso a requisição de inativação seja repetida, o estado final esperado permanece o mesmo: o registro continua inativo.
+
+ Em fluxos autenticados, a resiliência também foi reforçada pela verificação do estado de autenticação e autorização antes da execução da regra de negócio. Assim, requisições sem credencial válida são bloqueadas antes de atingir operações sensíveis. Da mesma forma, usuários autenticados sem permissão adequada devem receber resposta de autorização negada, impedindo alterações indevidas em dados operacionais.
+
+ Para falhas de rede, foram definidas diretrizes técnicas específicas para integrações externas e funcionalidades que dependam de serviços fora do núcleo da aplicação, como envio de e-mail, consumo de APIs corporativas ou integração com sistemas internos da Atvos. Nessas situações, devem ser aplicados mecanismos de `timeout`, `retry` com backoff exponencial e circuit breaker.
+
+ O `timeout` deve ser utilizado para impedir que uma requisição permaneça indefinidamente aguardando resposta de um serviço externo. Com isso, a aplicação pode encerrar a tentativa após um limite definido e retornar uma resposta controlada ao usuário. Essa estratégia evita bloqueios prolongados no backend e reduz o risco de degradação do sistema em caso de indisponibilidade de terceiros.
+
+ O `retry` com backoff exponencial deve ser aplicado apenas a falhas transitórias e em operações seguras para repetição. Nesse modelo, a aplicação realiza uma nova tentativa após intervalos progressivamente maiores, por exemplo, 1 segundo, 2 segundos e 4 segundos, respeitando um limite máximo de tentativas. Essa abordagem evita sobrecarregar um serviço instável e aumenta a chance de recuperação em falhas temporárias.
+
+ O circuit breaker deve ser utilizado quando houver dependência de serviços externos críticos. Caso um serviço apresente falhas sucessivas, o circuito é aberto temporariamente e novas chamadas deixam de ser enviadas por um período definido. Com isso, evita-se que a aplicação acumule requisições falhas, permitindo uma degradação controlada do sistema até que o serviço externo volte a responder de forma estável.
+
+ Essas estratégias devem ser aplicadas com atenção à idempotência. Operações naturalmente idempotentes, como `PUT` e inativação lógica, são mais seguras para repetição. Já operações de criação, envio de e-mail, geração de arquivos, pagamentos ou qualquer ação com efeito externo não devem receber retry indiscriminado sem uma chave de idempotência. Essa chave permite identificar uma tentativa já processada e impedir duplicidade de efeitos.
+
+ O fluxo geral de tratamento resiliente pode ser representado da seguinte forma:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Cliente Web ou API
+    participant R as Rota Express
+    participant M as Middleware
+    participant S as Service
+    participant DB as PostgreSQL/Supabase
+    participant E as Serviço Externo
+
+    C->>R: Envia requisição
+    R->>M: Valida autenticação e autorização
+
+    alt Credencial inválida ou sem permissão
+        M-->>C: Retorna 401 ou 403
+    else Acesso permitido
+        M->>S: Encaminha operação
+        S->>S: Valida payload e regra de negócio
+
+        alt Payload inválido ou conflito
+            S-->>C: Retorna 400, 422 ou 409
+        else Operação válida
+            S->>DB: Executa consulta ou persistência
+            DB-->>S: Retorna resultado
+
+            opt Integração externa quando aplicável
+                S->>E: Executa chamada com timeout
+                alt Falha transitória
+                    S->>E: Executa retry com backoff controlado
+                else Falhas recorrentes
+                    S-->>S: Aciona circuit breaker e degrada resposta
+                end
+            end
+
+            S-->>C: Retorna resposta controlada
+        end
+    end
+```
+
+ A resiliência também se relaciona à suíte de testes automatizados, pois fluxos críticos foram validados para verificar respostas esperadas em cenários de sucesso, payload inválido, conflito de regra de negócio, ausência de recurso e restrição de acesso. Esses testes reduzem o risco de regressão funcional durante refatorações e contribuem para a estabilidade da entrega final.
+
+ Conclui-se que as estratégias de resiliência do MVP foram direcionadas à prevenção de falhas previsíveis, à preservação de dados críticos, ao tratamento coerente de erros e à segurança das operações protegidas. Para evoluções futuras, especialmente em integrações com sistemas corporativos da Atvos, recomenda-se complementar a arquitetura com políticas explícitas de timeout, retry com backoff exponencial, circuit breaker, observabilidade e chaves de idempotência para operações com efeitos externos.
 
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
