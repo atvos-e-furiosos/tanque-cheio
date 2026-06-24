@@ -29,7 +29,7 @@
         <div class="hd-notif-badge__count"><%= headerUnread > 9 ? '9+' : headerUnread %></div>
       </div>
     <% } %>
-    <div class="hd-user-btn">
+    <a class="hd-user-btn" href="/perfil">
       <div class="hd-user-btn__avatar">
         <div class="hd-user-btn__initials"><%= headerInitials %></div>
       </div>
@@ -44,6 +44,6 @@
       <div class="hd-user-btn__more">
         <img class="hd-user-btn__more-icon" src="/assets/icons/more-icon.svg" />
       </div>
-    </div>
+    </a>
   </div>
 </header>
