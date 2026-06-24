@@ -16,7 +16,7 @@
   <% const portalValue = formValues.acesso_portal === 'nao' || formValues.acesso_portal === false ? 'nao' : 'sim'; %>
 
   <div class="novo-cadastro">
-    <%- include('../partials/sidebar') %>
+    <%- include('../partials/sidebar', { activePage: 'cadastro' }) %>
     <%- include('../partials/header') %>
 
     <main class="nc-main">
