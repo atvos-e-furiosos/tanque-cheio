@@ -27,6 +27,13 @@ const DIGIT_LIMITS: Record<string, { min: number; max: number; label: string }> 
   telefone: { min: 10, max: 11, label: 'telefone' },
 };
 
+const NUMBER_LIMITS: Record<string, { min: number; max: number; decimals: number; label: string }> = {
+  area_contratada: { min: 0, max: 99999999.99, decimals: 2, label: 'area contratada' },
+  area_potencial: { min: 0, max: 99999999.99, decimals: 2, label: 'area potencial' },
+  meta_acordada: { min: 0, max: 99999999.99, decimals: 2, label: 'meta acordada' },
+  volume_fornecimento: { min: 0, max: 99999999.99, decimals: 2, label: 'volume de fornecimento' },
+};
+
 function validarId(id: number): void {
   if (!Number.isInteger(id) || id <= 0) {
     throw new ValidationError('id inválido');
@@ -67,6 +74,30 @@ function validarCampoTexto(field: string, value: unknown): void {
   }
 }
 
+function normalizarNumero(field: string, value: unknown, rule: { min: number; max: number; decimals: number; label: string }): number | undefined {
+  if (value === undefined || value === null || value === '') {
+    return undefined;
+  }
+
+  const text = String(value).trim().replace(',', '.');
+  const decimalPattern = new RegExp(`^\\d+(\\.\\d{1,${rule.decimals}})?$`);
+
+  if (!decimalPattern.test(text)) {
+    throw new ValidationError(`${rule.label} deve ser um numero decimal valido`);
+  }
+
+  if (text.length > String(rule.max).length) {
+    throw new ValidationError(`${rule.label} deve ter no maximo ${String(rule.max).length} caracteres`);
+  }
+
+  const numberValue = Number(text);
+  if (!Number.isFinite(numberValue) || numberValue < rule.min || numberValue > rule.max) {
+    throw new ValidationError(`${rule.label} deve estar entre ${rule.min} e ${rule.max}`);
+  }
+
+  return numberValue;
+}
+
 function normalizarEValidarDados(dados: Record<string, unknown>): Record<string, unknown> {
   const normalizados = { ...dados };
 
@@ -82,6 +113,13 @@ function normalizarEValidarDados(dados: Record<string, unknown>): Record<string,
     }
 
     normalizados[field] = digits;
+  }
+
+  for (const [field, rule] of Object.entries(NUMBER_LIMITS)) {
+    const numberValue = normalizarNumero(field, normalizados[field], rule);
+    if (numberValue !== undefined) {
+      normalizados[field] = numberValue;
+    }
   }
 
   for (const [field, value] of Object.entries(normalizados)) {

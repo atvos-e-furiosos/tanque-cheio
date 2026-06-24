@@ -4,16 +4,15 @@
 <a href= "https://www.inteli.edu.br/"><img src="/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
 </p>
 
-# Nome do projeto
+# Operação Tanque Cheio
 
 ## Atvos e furiosos
 
 ## :student: Integrantes: 
-- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
-- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a> 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a> 
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
+- <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
+- <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a> 
 - <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a> 
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
@@ -30,7 +29,15 @@
 
 ## 📝 Descrição
 
-_Descreva seu projeto (até 600 palavras)_
+## Descrição do Projeto
+
+Operação Tanque Cheio é uma aplicação web desenvolvida para centralizar e organizar os dados de fornecedores de cana e fazendas parceiras da [Atvos](https://www.atvos.com/), uma das empresas líderes do setor de bioenergia no Brasil, com atuação na produção e exportação de biocombustíveis, combustíveis sustentáveis e açúcar.
+
+O sistema nasce para resolver um problema recorrente de gestão dispersa e pouco estruturada de informações estratégicas da empresa. Por meio da plataforma, cadastros de fornecedores e fazendas parceiras podem ser criados, editados e excluídos com segurança, seguindo um fluxo de aprovação controlado por um usuário administrador. Além disso, é possível visualizar e editar as informações contratuais de cada entidade cadastrada, bem como exportá-las no formato desejado, facilitando a gestão documental do negócio.
+
+Um dashboard interativo complementa a aplicação, permitindo que os usuários visualizem métricas relevantes de forma dinâmica, com base em dados reais provenientes do banco de dados.
+
+A solução foi construída com a stack EJS + Node.js + Express.js + TypeScript e banco de dados PostgreSQL via Supabase, contando ainda com testes automatizados implementados via Jest para garantir a qualidade, o funcionamento correto e a confiabilidade do sistema como um todo.
 
 ## 📝 Link de demonstração
 
@@ -40,9 +47,67 @@ _Coloque aqui o link para o vídeo de demonstração do projeto_
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
+```
+G01/
+|
+|—— documentos/
+|   └─ outros/
+|   └─ assets/
+|—— src/
+|   └─ config/
+|   └─ controllers/
+|   └─ helpers/
+|      └─ scripts/
+|   └─ middlewares/
+|   └─ migrations/
+|      └─ sql/
+|   └─ repositories/
+|      └─ models/
+|   └─ routes/
+|   └─ services/
+|   └─ tests/
+|    └─ integration/
+|      └─ controllers/
+|      └─ helpers/
+|    └─ unit/
+|   └─ views/
+|      └─ admin/
+|      └─ avaliar/
+|      └─ consulta/
+|      └─ contrato/
+|      └─ contratos/
+|      └─ editar/
+|      └─ erro/
+|      └─ fornecedores/
+|      └─ historico/
+|      └─ inicio/
+|      └─ login/
+|      └─ notificacoes/
+|      └─ novo-cadastro/
+|      └─ parceiros/
+|      └─ partials/
+|      └─ perfil/
+|      └─ public/
+|         └─assets/
+|           └─icons/
+|             └─admin/
+|             └─avaliar/
+|             └─consulta/
+|             └─contrato/
+|             └─editar/
+|             └─historico/
+|             └─inicio/
+|             └─login/
+|             └─notificacoes/
+|             └─novo-cadastro/
+|             └─solicitacoes/
+|      └─ solicitacoes/
+|      └─ users/
+|      └─ validacao/
+```
 
-- <b>document</b>: aqui estão todos os documentos do projeto, como o Web Application  Document (WAD) bem como documentos complementares, na pasta "other".
+
+- <b>documentos</b>: aqui estão todos os documentos do projeto, como o Web Application  Document (WAD) bem como documentos complementares, na pasta "other".
 
 - <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto de aplicação web.
 
@@ -50,47 +115,79 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 💻 Configuração para desenvolvimento e execução do código
 
-*Acrescentar as informações necessárias sobre pré-requisitos (IDEs, bibliotecas, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar a aplicação a partir de sua máquina local.*
-
-*exemplo de instruções*
-
 Aqui encontram-se todas as instruções necessárias para a instalação de todos os programas, bibliotecas e ferramentas imprescindíveis para a configuração do ambiente de desenvolvimento.
 
-1. Baixar e instalar o node.js: [https://nodejs.org/pt-br/](https://nodejs.org/pt-br/) (versão 16.15.1 LTS)
-2. Clone o repositório em questão.
-3. No modo administrador, abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src/backend" no diretório raiz do repositório clonado e digite o segundo comando:
+1. Baixar e instalar o [node.js](https://nodejs.org/pt-br/) (versão 24.15.0 LTS ou superior).
+2. Cadastre-se no [Supabase](https://supabase.com) e crie uma nova base de dados.
+3. Obtenha o link de conexão da sua base de dados clicando no botão "Connect". Dentro do menu de conexão, selecione a conexão "Direct" e selecione "Transaction pooler" como método de conexão. Desça a página e copie o link que inicia com `postgres://...` . 
+4. Clone o repositório em questão utilizando:
+```bash
+git clone "https://git.inteli.edu.br/graduacao/2026-1b/t28/g01.git"
+```
+5. Na raiz do projeto, crie um arquivo .ENV e nele insira: 
+```env
+DATABASE_URL= [link_da_sua_base_de_dados]
+PORT=3000
+JWT_SECRET=minha-chave-secreta-de-desenvolvimento
+JWT_EXPIRES_IN=1h
+``` 
+No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha definida na sua criação, removendo os colchetes.
+
+6. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
 
 ```sh
 npm install
 ```
+Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto.
 
-Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto. Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
+7. Após instalar as dependências, realize as migrações para seu banco de dados criado com
 
 ```sh
-npm start
+npm run migrate
 ```
-5. Agora você pode acessar a aplicação através do link http://localhost:1234/
-6. O servidor está online.
+
+Assim as tabelas presentes serão enviadas ao banco de dados, permitindo que a aplicação funcione corretamente.
+
+8. Com as tabelas já presentes no banco de dados, abra o editor SQL do Supabase, presente na barra lateral como "SQL Editor" e insira o código a seguir para criar seu usuário
+
+```sql
+create extension if not exists pgcrypto;
+
+insert into usuario (
+  nome,
+  email,
+  senha_hash,
+  perfil,
+  status
+)
+values (
+  'Seu Nome', -- Troque por um nome de sua escolha
+  'seu@email.com', -- Troque por um email de sua escolha
+  crypt('SuaSenha', gen_salt('bf', 10)), -- Insira uma senha de sua escolha
+  'admin', -- Troque por 'user' se quiser criar um usuário comum
+  'ativo'
+)
+returning id, nome, email, perfil, status;
+```
+Você criará um usuário para conseguir realizar a autenticação na plataforma.
+ 
+9. Agora você pode acessar a aplicação executando o comando `npm start` na pasta src e inserindo o link http://localhost:3000/ no seu navegador de preferência.
+10. O servidor está online.
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2024
-    * 
-* 0.4.0 - XX/XX/2024
-    * 
-* 0.3.0 - XX/XX/2024
-    * 
-* 0.2.0 - XX/XX/2024
-    * 
-* 0.1.0 - XX/XX/2024
-    *
+* 0.5.0 - 26/06/2026
+    * Finalização do MVP.
+* 0.4.0 - 12/06/2026
+    * Integração do back-end com o front-end e estudo de mercado.
+* 0.3.0 - 29/05/2026
+    * Primeira versão do sistema back-end e prototipação de alta fidelidade com guia de estilos.
+* 0.2.0 - 15/05/2026
+    * Prototipação de baixa fidelidade (wireframes) e modelagem do banco de dados.
+* 0.1.0 - 30/04/2026
+    * Análise do setor de mercado, entendimento do usuário e formulação de requisitos funcionais e não funcionais.
 
 ## 📋 Licença/License
-```
-Alunos inteli (remover essa observação do readme.md após leitura e execução, junto com o link para o tutorial):
+<a href="https://git.inteli.edu.br/graduacao/2026-1b/t28/g01">Tanque Cheio</a> © 2026 by <a href="https://git.inteli.edu.br/graduacao/2026-1b/t28/g01">INTELI, Ana Alicia Medina Santos da Rocha Nunes, Felipe Limonge Macedo, Gabriel Thomas Correia Scatolin, Guilherme Ludovico Fraga, Júlia Silva Sales, Leonardo Galdino Carioca Braz, Pedro Estellita Leal</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
 
-1. Siga o tutorial para criação da licença: https://drive.google.com/file/d/1hXWLHUhjBkPVuGqeE2LZKozFntnJZzlx/view
-```
-
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M2/">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.yggbrasil.com.br/vr">Inteli, Nome do integrante 1, Nome do integrante 2, Nome do integrante 3, Nome do integrante 4, Nome do integrante 5, Nome do integrante 6, Nome do integrante 7</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
-
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">

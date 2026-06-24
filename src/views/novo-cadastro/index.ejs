@@ -16,7 +16,7 @@
   <% const portalValue = formValues.acesso_portal === 'nao' || formValues.acesso_portal === false ? 'nao' : 'sim'; %>
 
   <div class="novo-cadastro">
-    <%- include('../partials/sidebar') %>
+    <%- include('../partials/sidebar', { activePage: 'cadastro' }) %>
     <%- include('../partials/header') %>
 
     <main class="nc-main">
@@ -66,11 +66,11 @@
           <div class="nc-card__body nc-grid nc-grid--2">
             <label class="nc-field">
               <span>Nome contrato *</span>
-              <input name="nome_contrato" maxlength="150" value="<%= formValues.nome_contrato || '' %>" placeholder="Fazenda Santa Clara" required />
+              <input name="nome_contrato" value="<%= formValues.nome_contrato || '' %>" placeholder="Fazenda Santa Clara" required />
             </label>
             <label class="nc-field">
               <span>Nome fantasia *</span>
-              <input name="nome" maxlength="150" value="<%= formValues.nome || '' %>" placeholder="Santa Clara Agro" required />
+              <input name="nome" value="<%= formValues.nome || '' %>" placeholder="Santa Clara Agro" required />
             </label>
           </div>
         </section>
@@ -83,15 +83,15 @@
           <div class="nc-card__body nc-grid nc-grid--4">
             <label class="nc-field">
               <span>Telefone *</span>
-              <input name="telefone" maxlength="11" inputmode="numeric" data-digits-only value="<%= formValues.telefone || '' %>" placeholder="11999999999" />
+              <input name="telefone" maxlength="15" inputmode="numeric" data-format="telefone" data-max-digits="11" value="<%= formValues.telefone || '' %>" placeholder="(11) 99999-0000" />
             </label>
             <label class="nc-field nc-field--wide">
               <span>E-mail *</span>
-              <input name="email" type="email" maxlength="254" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
+              <input name="email" type="email" value="<%= formValues.email || '' %>" placeholder="exemplo@email.com.br" />
             </label>
             <label class="nc-field">
               <span>Cidade</span>
-              <input name="cidade" maxlength="100" value="<%= formValues.cidade || '' %>" placeholder="Ribeirao Preto" />
+              <input name="cidade" value="<%= formValues.cidade || '' %>" placeholder="Ribeirao Preto" />
             </label>
             <label class="nc-field">
               <span>Estado</span>
@@ -113,15 +113,15 @@
           <div class="nc-card__body nc-grid nc-grid--3">
             <label class="nc-field">
               <span>Data de nascimento</span>
-              <input name="data_nascimento" type="date" maxlength="10" value="<%= formValues.data_nascimento || '' %>" />
+              <input name="data_nascimento" value="<%= formValues.data_nascimento || '' %>" placeholder="01/01/2000" />
             </label>
             <label class="nc-field">
               <span>CPF</span>
-              <input name="cpf" maxlength="11" inputmode="numeric" data-digits-only value="<%= formValues.cpf || '' %>" placeholder="00000000000" />
+              <input name="cpf" maxlength="14" inputmode="numeric" data-format="cpf" data-max-digits="11" value="<%= formValues.cpf || '' %>" placeholder="000.000.000-00" />
             </label>
             <label class="nc-field">
               <span>CNPJ</span>
-              <input name="cnpj" maxlength="14" inputmode="numeric" data-digits-only value="<%= formValues.cnpj || '' %>" placeholder="00000000000000" />
+              <input name="cnpj" maxlength="18" inputmode="numeric" data-format="cnpj" data-max-digits="14" value="<%= formValues.cnpj || '' %>" placeholder="00.000.000/0001-00" />
             </label>
           </div>
         </section>
@@ -134,19 +134,19 @@
           <div class="nc-card__body nc-grid nc-grid--4">
             <label class="nc-field">
               <span>Area (ha)</span>
-              <input name="area_contratada" type="number" step="0.01" value="<%= formValues.area_contratada || '' %>" placeholder="250" />
+              <input name="area_contratada" type="text" inputmode="decimal" maxlength="11" data-format="decimal" value="<%= formValues.area_contratada || '' %>" placeholder="250,00" />
             </label>
             <label class="nc-field">
               <span>Nome parceiro</span>
-              <input name="unidade" maxlength="100" value="<%= formValues.unidade || '' %>" placeholder="Joao Silva" />
+              <input name="unidade" value="<%= formValues.unidade || '' %>" placeholder="Joao Silva" />
             </label>
             <label class="nc-field">
               <span>Nome fazenda</span>
-              <input name="fazenda" maxlength="100" value="<%= formValues.fazenda || '' %>" placeholder="Fazenda Boa Vista" />
+              <input name="fazenda" value="<%= formValues.fazenda || '' %>" placeholder="Fazenda Boa Vista" />
             </label>
             <label class="nc-field">
               <span>Area potencial</span>
-              <input name="area_potencial" type="number" step="0.01" value="<%= formValues.area_potencial || '' %>" placeholder="500" />
+              <input name="area_potencial" type="text" inputmode="decimal" maxlength="11" data-format="decimal" value="<%= formValues.area_potencial || '' %>" placeholder="500,00" />
             </label>
           </div>
         </section>
@@ -175,10 +175,56 @@
     </main>
   </div>
   <script>
-    document.querySelectorAll('[data-digits-only]').forEach((input) => {
-      input.addEventListener('input', () => {
-        input.value = input.value.replace(/\D/g, '').slice(0, input.maxLength);
-      });
+    const onlyDigits = (value, limit) => value.replace(/\D/g, '').slice(0, limit);
+
+    const masks = {
+      cpf(value) {
+        const digits = onlyDigits(value, 11);
+        return digits
+          .replace(/^(\d{3})(\d)/, '$1.$2')
+          .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+          .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+      },
+      cnpj(value) {
+        const digits = onlyDigits(value, 14);
+        return digits
+          .replace(/^(\d{2})(\d)/, '$1.$2')
+          .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+          .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
+          .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
+      },
+      telefone(value) {
+        const digits = onlyDigits(value, 11);
+        if (digits.length <= 10) {
+          return digits
+            .replace(/^(\d{2})(\d)/, '($1) $2')
+            .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
+        }
+
+        return digits
+          .replace(/^(\d{2})(\d)/, '($1) $2')
+          .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
+      },
+      cep(value) {
+        return onlyDigits(value, 8).replace(/^(\d{5})(\d)/, '$1-$2');
+      },
+      decimal(value) {
+        const normalized = value.replace(/[^\d,.]/g, '').replace(/\./g, ',');
+        const [integerPart = '', decimalPart = ''] = normalized.split(',');
+        const integer = integerPart.slice(0, 8);
+        const decimal = decimalPart.slice(0, 2);
+        return normalized.includes(',') ? `${integer},${decimal}` : integer;
+      },
+    };
+
+    document.querySelectorAll('[data-format]').forEach((input) => {
+      const applyMask = () => {
+        const formatter = masks[input.dataset.format];
+        input.value = formatter ? formatter(input.value) : onlyDigits(input.value, Number(input.dataset.maxDigits || input.maxLength));
+      };
+
+      input.addEventListener('input', applyMask);
+      applyMask();
     });
   </script>
 </body>
