@@ -3064,7 +3064,71 @@ sequenceDiagram
 
 ### 3.8.2. Controle de sessão
 
-_Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto)._
+ O controle de sessão da aplicação tem como objetivo manter o estado autenticado do usuário após o login, permitindo que as rotas protegidas identifiquem o usuário responsável pela requisição e impeçam acessos não autorizados. No MVP final, esse controle é realizado por meio de token de autenticação, validado nas requisições subsequentes, em vez de um modelo tradicional baseado exclusivamente em `session_id` persistido em tabela própria.
+
+ A adoção de token, como JWT, foi escolhida por se adequar melhor à arquitetura da aplicação em Node.js, Express e TypeScript, especialmente pela necessidade de atender tanto fluxos web quanto endpoints de API. Essa abordagem permite que a autenticação seja verificada sem depender de uma sessão mantida continuamente em memória pelo servidor, favorecendo a separação entre cliente, rotas e serviços.
+
+<div align="center">
+
+<sub>Tabela X - Estratégia de controle de sessão adotada no MVP</sub>
+
+| Estratégia                                | Aplicação no MVP                             | Justificativa técnica                                                                                                          | Cuidados necessários                                                                        |
+| :---------------------------------------- | :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
+| `session_id` persistido em tabela própria | Não adotado como estratégia principal        | Exigiria uma tabela exclusiva de sessões, controle transacional de expiração, limpeza periódica e revogação manual de sessões. | Seria adequado para cenários em que a revogação imediata de sessão fosse requisito central. |
+| Token/JWT                                 | Adotado para validação do estado autenticado | Permite validação do usuário em requisições web e API, sem manter estado de sessão exclusivamente no servidor.                 | Exige expiração, segredo seguro, payload mínimo e validação cuidadosa em middleware.        |
+
+<sub>Fonte: Elaboração própria (2026).</sub>
+
+</div>
+
+ Ao autenticar com sucesso, a aplicação cria uma credencial de autenticação associada ao usuário. Essa credencial é enviada nas requisições posteriores e validada pelas rotas protegidas ou por middleware responsável por verificar a autenticidade do acesso. A rota `GET /auth/validate` atua como ponto de validação do estado autenticado, verificando se a credencial enviada ainda representa um usuário válido para continuar navegando ou consumindo recursos internos da aplicação.
+
+ O uso de JWT apresenta vantagens e limitações importantes. A principal vantagem é seu caráter **stateless**, pois o servidor consegue validar a assinatura do token sem precisar consultar uma tabela de sessão a cada requisição. Isso simplifica a arquitetura, facilita o uso em APIs e reduz acoplamento com armazenamento de sessão. Além disso, o token permite carregar metadados mínimos do usuário, como identificador e perfil, apoiando a identificação do solicitante nas rotas protegidas.
+
+ Por outro lado, o JWT também exige cuidados específicos. Por padrão, ele **não é imediatamente revogável**, ou seja, uma vez emitido, permanece válido até sua expiração, salvo se a aplicação implementar uma lista de bloqueio ou controle adicional de revogação. Além disso, o payload do JWT é apenas codificado, não criptografado. Portanto, ele não deve conter informações sensíveis, como senha, hash de senha, documentos pessoais, telefone, e-mail completo quando desnecessário ou qualquer dado sigiloso da operação.
+
+ Para reduzir esses riscos, o MVP adota as seguintes decisões de segurança:
+
+| Medida                          | Aplicação                                                                                                            |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
+| Payload mínimo                  | O token deve conter apenas dados necessários para identificação e autorização, como `id` e `perfil`.                 |
+| Segredo em variável de ambiente | A chave de assinatura deve ser armazenada em variável de ambiente, evitando exposição no código-fonte.               |
+| Expiração do token              | O token deve possuir tempo de validade definido, reduzindo a janela de risco em caso de vazamento.                   |
+| Validação em rotas protegidas   | As rotas internas devem validar a credencial antes de permitir acesso a recursos sensíveis.                          |
+| Mensagens genéricas de erro     | Falhas de autenticação devem retornar respostas genéricas, sem expor detalhes sobre usuário, token ou regra interna. |
+| Não inclusão de dados sensíveis | Senhas, hashes e dados críticos não devem ser inseridos no payload do token.                                         |
+
+ O fluxo de controle de sessão após o login pode ser representado da seguinte forma:
+
+```mermaid id="h7ks4p"
+sequenceDiagram
+    autonumber
+    participant U as Usuário
+    participant C as Cliente Web ou API
+    participant R as Rota Protegida
+    participant M as Middleware de Autenticação
+    participant S as Service de Autenticação
+    participant DB as PostgreSQL/Supabase
+
+    U->>C: Realiza login com sucesso
+    C->>C: Armazena credencial de autenticação
+    U->>C: Solicita acesso a recurso protegido
+    C->>R: Envia requisição com credencial
+    R->>M: Aciona validação de autenticação
+    M->>S: Verifica assinatura, expiração e dados do token
+    S->>DB: Confirma usuário quando necessário
+    DB-->>S: Retorna usuário válido
+    S-->>M: Confirma autenticação
+    M-->>R: Libera acesso à rota
+    R-->>C: Retorna recurso protegido
+```
+
+ Caso a credencial esteja ausente, expirada, malformada ou inválida, a aplicação deve bloquear o acesso ao recurso protegido e retornar status HTTP compatível com falha de autenticação, como `401 Unauthorized`. Quando a credencial for válida, mas o usuário não possuir permissão adequada para a ação solicitada, o retorno apropriado passa a ser `403 Forbidden`, tratado na seção de autorização.
+
+ O encerramento de sessão no fluxo web ocorre por meio da rota `POST /logout`, responsável por remover o estado autenticado utilizado na navegação interna. Em fluxos baseados em JWT, o logout no cliente remove a credencial armazenada, impedindo seu uso em novas requisições a partir daquele navegador ou cliente. Como o JWT é stateless, a revogação imediata no servidor exigiria uma estrutura complementar, como lista de bloqueio de tokens ou tabela de sessões revogadas. Essa decisão deve ser considerada em versões futuras caso a Atvos demande revogação centralizada e imediata de sessões.
+
+ Dessa forma, o controle de sessão adotado no MVP equilibra simplicidade arquitetural, compatibilidade com rotas web e API, e segurança operacional. A solução mantém o usuário autenticado durante o uso do sistema, valida credenciais em rotas protegidas e registra os principais cuidados necessários ao uso de tokens, especialmente expiração, payload mínimo, segredo seguro e limitação de exposição de dados sensíveis.
+
 
 ### 3.8.3. Autorização
 
