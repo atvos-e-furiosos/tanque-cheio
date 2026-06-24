@@ -1660,6 +1660,9 @@
 
 /* Botão de usuário */
 .hd-header .hd-user-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
   display: flex;
   width: 173px;
   height: 51.33px;
@@ -1672,6 +1675,8 @@
   border-radius: 10px;
   border: 0.67px solid;
   border-color: #d8dfe3;
+  text-decoration: none;
+  color: inherit;
 }
 
 .hd-header .hd-user-btn__avatar {
@@ -1708,6 +1713,7 @@
   height: 36px;
   align-items: flex-start;
   position: relative;
+  overflow: hidden;
 }
 
 .hd-header .hd-user-btn__name-row {
@@ -1721,6 +1727,7 @@
   position: absolute;
   top: 2px;
   left: 0;
+  right: 0;
   font-family: "Poppins", Helvetica;
   font-weight: 600;
   color: #26343d;
@@ -1728,6 +1735,8 @@
   line-height: 19.5px;
   letter-spacing: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hd-header .hd-user-btn__role-row {
