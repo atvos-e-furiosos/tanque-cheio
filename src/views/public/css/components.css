@@ -149,6 +149,21 @@
   color: #ffffff;
 }
 
+/* No btn ativo o ícone SVG fica branco */
+.sb-sidebar .sb-nav-btn--active .sb-nav-icon__img {
+  filter: brightness(0) invert(1);
+}
+
+/* No btn inativo o texto usa a cor padrão (azul escuro) */
+.sb-sidebar .sb-nav-btn:not(.sb-nav-btn--active) .sb-nav-label__text {
+  color: #26343d;
+}
+
+/* No btn inativo o ícone volta ao estado original */
+.sb-sidebar .sb-nav-btn:not(.sb-nav-btn--active) .sb-nav-icon__img {
+  filter: none;
+}
+
 /* Rodapé (Configurações / Sair) */
 .sb-sidebar .sb-footer {
   display: flex;
@@ -210,7 +225,14 @@
   letter-spacing: 0;
   line-height: 19.5px;
   white-space: nowrap;
+  /* reset estilos nativos do <button> */
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
 }
+
 
 .sb-sidebar .sb-footer__label-text--danger {
   color: #d64545;

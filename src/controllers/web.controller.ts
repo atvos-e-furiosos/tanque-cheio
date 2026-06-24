@@ -669,6 +669,7 @@ export const WebController = {
 
       res.render('inicio/index', {
         usuario,
+        activePage: 'inicio',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
         canAccessNotificacoes: canAccessNotificacoes(usuario),
         canAccessPerfil: true,
@@ -678,6 +679,7 @@ export const WebController = {
     } catch(e) {
       res.render('inicio/index', {
         usuario,
+        activePage: 'inicio',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
         canAccessNotificacoes: canAccessNotificacoes(usuario),
         canAccessPerfil: true,
@@ -693,6 +695,7 @@ export const WebController = {
 
     res.render('perfil/index', {
       usuario,
+      activePage: 'perfil',
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
       canAccessNotificacoes: canAccessNotificacoes(usuario),
       canAccessPerfil: true,
@@ -776,6 +779,7 @@ export const WebController = {
       const entidades = await carregarEntidades(tipo, busca);
       res.render('consulta/index', {
         usuario,
+        activePage: 'consulta',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
         canAccessNotificacoes: canAccessNotificacoes(usuario),
         canAccessPerfil: true,
@@ -789,6 +793,7 @@ export const WebController = {
     } catch (error) {
       res.render('consulta/index', {
         usuario,
+        activePage: 'consulta',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
         canAccessNotificacoes: canAccessNotificacoes(usuario),
         canAccessPerfil: true,
@@ -808,6 +813,7 @@ export const WebController = {
 
     res.render('novo-cadastro/index', {
       usuario,
+      activePage: 'cadastro',
       canAccessSolicitacoes: canAccessSolicitacoes(usuario),
       canAccessNotificacoes: canAccessNotificacoes(usuario),
       canAccessPerfil: true,
@@ -831,6 +837,7 @@ export const WebController = {
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
         usuario,
+        activePage: 'cadastro',
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
         canAccessNotificacoes: canAccessNotificacoes(usuario),
         canAccessPerfil: true,
@@ -957,6 +964,7 @@ export const WebController = {
 
       res.render('solicitacoes/index', {
         usuario,
+        activePage: 'solicitacoes',
         canAccessSolicitacoes: true,
         solicitacoes: filtradas,
         totalSolicitacoes: solicitacoes.length,
@@ -969,6 +977,7 @@ export const WebController = {
     } catch (error) {
       res.status(500).render('solicitacoes/index', {
         usuario,
+        activePage: 'solicitacoes',
         canAccessSolicitacoes: true,
         solicitacoes: [],
         totalSolicitacoes: 0,
