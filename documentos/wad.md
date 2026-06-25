@@ -6478,7 +6478,7 @@ Ran all test suites.
 
 &emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
-A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
+&emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
 [text](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
 
@@ -6491,6 +6491,11 @@ A planilha pública com o relatório completo dos testes está disponível no li
 &emsp;O objetivo da segunda leva foi validar se os erros identificados anteriormente haviam sido corrigidos e testar a versão mais completa da aplicação disponível naquele momento. Foram avaliados os fluxos de cadastro, consulta, edição e a nova funcionalidade de visualização do histórico de alterações.
 
 &emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
+
+
+&emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
+
+[text](https://docs.google.com/spreadsheets/d/194lcDcPuR_wR-3GbDd8qnn_vHoaz4Wnrcjgvp3n_vuE/edit?gid=0#gid=0)
 
 &emsp;Os resultados da segunda rodada indicaram bom desempenho nas tarefas de consulta, edição e visualização do histórico de alterações. Todos os participantes conseguiram localizar cadastros existentes, alterar informações, registrar justificativas e consultar o histórico das modificações realizadas, compreendendo dados como data, autor, informação alterada e justificativa da mudança.
 
