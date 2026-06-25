@@ -32,11 +32,18 @@
                 .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
                 .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
                 .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
-                const formatTelefone = (value) => {
-                const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
-                if (digits.length <= 10) { return digits .replace(/^(\d{2})(\d)/, '($1) $2' ) .replace(/^(\(\d{2}\)
-                  )(\d{4})(\d)/, '$1$2-$3' ); } return digits .replace(/^(\d{2})(\d)/, '($1) $2' ) .replace(/^(\(\d{2}\)
-                  )(\d{5})(\d)/, '$1$2-$3' ); }; %>
+    const formatTelefone = (value) => {
+      const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 10) {
+        return digits
+          .replace(/^(\d{2})(\d)/, '($1) $2')
+          .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
+      }
+      return digits
+        .replace(/^(\d{2})(\d)/, '($1) $2')
+        .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
+    };
+  %>
 
                   <div class="editar-page">
                     <%- include('../partials/sidebar') %>
@@ -45,7 +52,7 @@
                         <main class="ed-main">
                           <a class="ed-back" href="/visualizacao/<%= tipoAtual %>/<%= row.id || '' %>">
                             <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
-                            <span>Voltar para Detalhes</span>
+                            <span>Voltar para Visualização</span>
                           </a>
 
                           <header class="ed-heading">
@@ -72,13 +79,13 @@
                                       <span class="ed-label-title">Tipo de cadastro</span>
                                       <div class="ed-segments" aria-label="Tipo de cadastro atual">
                                         <label class="<%= tipoAtual === 'fornecedores' ? 'is-active' : '' %>">
-                                          <input type="radio" name="tipo_visual" value="fornecedores"
-                                            <%=tipoAtual==='fornecedores' ? 'checked' : '' %> disabled />
+                                          <input type="radio" name="tipo" value="fornecedores"
+                                            <%=tipoAtual==='fornecedores' ? 'checked' : '' %> />
                                           Fornecedor
                                         </label>
                                         <label class="<%= tipoAtual === 'parceiro' ? 'is-active' : '' %>">
-                                          <input type="radio" name="tipo_visual" value="parceiro"
-                                            <%=tipoAtual==='parceiro' ? 'checked' : '' %> disabled />
+                                          <input type="radio" name="tipo" value="parceiro"
+                                            <%=tipoAtual==='parceiro' ? 'checked' : '' %> />
                                           Parceiro
                                         </label>
                                       </div>
@@ -134,7 +141,12 @@
                                           inputmode="decimal" maxlength="11" data-format="decimal"
                                           value="<%= row.area_potencial || row.meta_acordada || '' %>"
                                           placeholder="500,00" /></label>
-                                      <label>Status<input name="status" value="<%= row.status || 'ativo' %>" /></label>
+                                      <label>Status
+                                        <select name="status" style="width: 100%; border: 1px solid #d8dfe3; border-radius: 6px; background: #ffffff; color: #26343d; font-size: 13px; outline: 0; padding: 9px 10px; font-family: inherit;">
+                                          <option value="ativo" <%= (!row.status || row.status === 'ativo') ? 'selected' : '' %>>Ativo</option>
+                                          <option value="inativo" <%= row.status === 'inativo' ? 'selected' : '' %>>Inativo</option>
+                                        </select>
+                                      </label>
                                     </div>
 
                                     <label class="ed-textarea-label">
@@ -154,6 +166,16 @@
                         </main>
                   </div>
                   <script>
+                    document.querySelectorAll('.ed-segments input[type="radio"]').forEach(radio => {
+                      radio.addEventListener('change', (e) => {
+                        const name = e.target.name;
+                        document.querySelectorAll(`.ed-segments input[name="${name}"]`).forEach(r => {
+                          r.parentElement.classList.remove('is-active');
+                        });
+                        e.target.parentElement.classList.add('is-active');
+                      });
+                    });
+
                     const onlyDigits = (value, limit) => value.replace(/\D/g, '').slice(0, limit);
 
                     const masks = {
