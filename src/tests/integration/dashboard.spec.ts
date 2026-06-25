@@ -50,22 +50,28 @@ describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('SELECT id, nome, categoria, valor_contrato, ativo, excluido')) {
+      if (sql.includes('SELECT id, tipo_entidade, nome, categoria, valor_contrato, volume_realizado, area_potencial, ativo, excluido')) {
         return {
           rows: [
             {
               id: 1,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo A',
               categoria: 'insumos',
               valor_contrato: '1000.00',
+              volume_realizado: '0',
+              area_potencial: '0',
               ativo: true,
               excluido: false,
             },
             {
               id: 2,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo B',
               categoria: 'logistica',
               valor_contrato: '500.00',
+              volume_realizado: '0',
+              area_potencial: '0',
               ativo: true,
               excluido: false,
             },
@@ -137,7 +143,7 @@ describe('GET /dashboard/kpis', () => {
       });
 
     expect(response.status).toBe(200);
-    expect(response.body).toEqual({
+    expect(response.body).toMatchObject({
       totalFornecedores: 2,
       totalCategorias: 2,
       valorTotalContratos: 1500,

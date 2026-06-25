@@ -3,6 +3,6 @@ import { AuditoriaController } from '../controllers/auditoria.controller';
 
 const router = Router();
 
-router.get('/auditoria', AuditoriaController.listar);
+router.get(['/auditoria', '/historico/cadastros'], AuditoriaController.listar);
 
 export default router;

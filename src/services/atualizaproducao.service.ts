@@ -56,7 +56,8 @@ export class AtualizaproducaoService {
       throw new AuthorizationError('Usuario nao autenticado');
     }
 
-    if (usuario.perfil === 'operador') {
+    const perfisPermitidos = new Set(['administrador', 'coordenador', 'operador']);
+    if (!perfisPermitidos.has(usuario.perfil)) {
       throw new AuthorizationError('Usuario nao autorizado');
     }
 
