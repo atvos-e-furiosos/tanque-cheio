@@ -1929,11 +1929,46 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub><br>
-  <img src="../documentos/assets/diagrama.uml.png">
-  <br>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    Usuario->>Controller: PUT /producao/:id (dados)
+    Controller->>Service: atualizarProducao(id, dados)
+    Service->>Service: verificarAutorizacao(usuario)
+
+    alt Usuário não autorizado
+        Service-->>Controller: AuthorizationError
+        Controller-->>Usuario: 403 Forbidden
+    else Autorizado
+        Service->>Service: validarDados(dados)
+        Service->>Repository: atualizarRegistro(id, dados)
+        Repository->>Banco: UPDATE producao SET ... WHERE id=:id
+        Banco-->>Repository: 1 row updated
+        Repository-->>Service: atualizado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarAtualizacao(timestamp, usuario, id, payload)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de atualização de registro operacional representa o fluxo de alteração de dados de parceiros, fornecedores ou registros relacionados ao domínio da aplicação. O processo inicia quando o usuário envia uma requisição de atualização ao Controller, informando o identificador do registro e os campos que deseja alterar.
 
@@ -1946,11 +1981,51 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagrama.umlconsulta.png">
-  <br>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaMonitoramento
+
+    Usuario->>Controller: GET /fornecedores
+    Controller->>Service: listarFornecedores()
+    Service->>Repository: buscarFornecedores()
+    Repository->>Banco: SELECT * FROM fornecedores
+
+    alt Erro no banco
+        Banco-->>Repository: ConnectionError
+        Repository-->>Service: DatabaseError
+        Service-->>Controller: erro controlado
+        Controller-->>Usuario: 500 Internal Server Error
+    else Lista vazia
+        Banco-->>Repository: 0 registros
+        Repository-->>Service: listaVazia
+        Service-->>Controller: sem conteúdo
+        Controller-->>Usuario: 204 No Content
+    else Sucesso
+        Banco-->>Repository: listaDados
+        Repository-->>Service: List<Fornecedor>
+
+        par Monitoramento assíncrono
+            Service-)SistemaMonitoramento: registrarConsulta(timestamp, total)
+        end
+
+        Service-->>Controller: respostaFormatada
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de consulta de fornecedores representa o fluxo de leitura dos registros cadastrados no sistema. O processo inicia quando o usuário solicita uma listagem ou consulta ao Controller. A requisição pode conter filtros, busca textual ou parâmetros relacionados aos dados operacionais disponíveis.
 
@@ -1963,11 +2038,118 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub><br>
-  <img src="../documentos/assets/diagrama.umlsolicitacao.png">
-  <br>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    %% =========================
+    %% LISTAR SOLICITAÇÕES
+    %% =========================
+
+    Usuario->>Controller: GET /aprovacoes (filtros)
+    Controller->>Service: listarSolicitacoes(filtros)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacoesPendentes(filtros)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE status = 'PENDENTE'
+        Banco-->>Repository: lista de solicitações
+        Repository-->>Service: List
+        Service-->>Controller: List
+        Controller-->>Usuario: 200 OK (body: { data, total, pagina })
+    end
+
+    %% =========================
+    %% OBTER SOLICITAÇÃO
+    %% =========================
+
+    Usuario->>Controller: GET /aprovacoes/:id
+    Controller->>Service: obterSolicitacao(id)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacaoPorId(id)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE id = ?
+        Banco-->>Repository: solicitação
+        Repository-->>Service: Solicitacao
+
+        alt Não encontrada
+            Service-->>Controller: NotFoundError
+            Controller-->>Usuario: 404 Not Found
+        else Encontrada
+            Service-->>Controller: SolicitacaoDetalheDTO
+            Controller-->>Usuario: 200 OK (body: solicitação detalhada)
+        end
+    end
+
+    %% =========================
+    %% PROCESSAR DECISÃO
+    %% =========================
+
+    Usuario->>Controller: PATCH /aprovacoes/:id (decisao, justificativa)
+    Controller->>Service: processarDecisao(id, decisao, justificativa)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacao(id)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE id = ?
+        Banco-->>Repository: dados da solicitação
+        Repository-->>Service: Solicitacao
+        Service->>Service: validarStatusSolicitacao(solicitacao)
+
+        alt Solicitação já processada
+            Service-->>Controller: ConflictError
+            Controller-->>Usuario: 409 Conflict
+        else Solicitação pendente
+            alt Decisão = APROVADA
+                Service->>Repository: aplicarAlteracoes(solicitacao)
+                Repository->>Banco: UPDATE fornecedores SET ... WHERE id = ?
+                Banco-->>Repository: Sucesso
+                Repository-->>Service: Alterações aplicadas
+            else Decisão = REJEITADA
+                Service->>Repository: registrarRejeicao(id, justificativa)
+                Repository->>Banco: UPDATE solicitacoes SET status = 'REJEITADA'
+                Banco-->>Repository: Sucesso
+                Repository-->>Service: Rejeição registrada
+            end
+
+            Service->>Repository: atualizarStatusSolicitacao(id, decisao)
+            Repository->>Banco: UPDATE solicitacoes SET status = decisao
+            Banco-->>Repository: Sucesso
+            Repository-->>Service: Status atualizado
+
+            par Log assíncrono
+                Service-)SistemaLog: registrarDecisao(timestamp, usuario, id, decisao)
+            end
+
+            Service-->>Controller: sucesso
+            Controller-->>Usuario: 200 OK
+        end
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de aprovação ou reprovação de solicitações representa o fluxo de decisão sobre alterações críticas realizadas no sistema. Esse fluxo envolve a consulta de solicitações pendentes, a visualização detalhada de uma solicitação e a decisão de aprovação ou reprovação.
 
@@ -1982,11 +2164,51 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub><br>
-  <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
-  <br>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    Usuario->>Controller: GET /dashboard/kpis
+    Controller->>Service: obterKpisDashboard(filtros)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de acesso
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Usuário autorizado
+        Service->>Repository: buscarKpisOperacionais(filtros)
+        Repository->>Banco: SELECT ... FROM fornecedores WHERE ativo = true AND excluido = false
+        Banco-->>Repository: dados brutos dos KPIs
+        Repository-->>Service: KpisRawData
+        Service->>Service: calcularKpis(kpisRawData)
+
+        alt Erro ao processar dados
+            Service-->>Controller: InternalError
+            Controller-->>Usuario: 500 Internal Server Error
+        else Dados processados com sucesso
+            par Log assíncrono
+                Service-)SistemaLog: registrarAcesso(timestamp, usuario, dashboard)
+            end
+
+            Service-->>Controller: DashboardKpisDTO
+            Controller-->>Usuario: 200 OK (body: { kpis, geradoEm })
+        end
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de visualização do dashboard representa o fluxo de recuperação e consolidação de indicadores operacionais do sistema. O processo inicia quando o usuário solicita os KPIs ao Controller, por meio da rota de dashboard correspondente, como `/dashboard/kpis`.
 
@@ -1999,11 +2221,117 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub><br>
-  <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-  <br>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    %% =========================
+    %% CONSULTAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: GET /fornecedor/{id}/contrato
+    Controller->>Service: obterContrato(fornecedorId)
+    Service->>Repository: buscarContrato(fornecedorId)
+    Repository->>Banco: SELECT * FROM contratos WHERE fornecedor_id = ? AND excluido = false
+    Banco-->>Repository: contrato
+    Repository-->>Service: Contrato
+
+    alt Não encontrado
+        Service-->>Controller: NotFoundError
+        Controller-->>Usuario: 404 Not Found
+    else Encontrado
+        Service-->>Controller: ContratoDTO
+        Controller-->>Usuario: 200 OK
+    end
+
+    %% =========================
+    %% CADASTRAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: POST /fornecedor/{id}/contrato (dados)
+    Controller->>Service: cadastrarContrato(fornecedorId, dados)
+    Service->>Service: validarDados(dados)
+
+    alt Dados inválidos
+        Service-->>Controller: ValidationError
+        Controller-->>Usuario: 400 Bad Request
+    else Dados válidos
+        Service->>Repository: salvarContrato(fornecedorId, dados)
+        Repository->>Banco: INSERT INTO contratos VALUES (...)
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato cadastrado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarCadastro(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 201 Created
+    end
+
+    %% =========================
+    %% ATUALIZAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: PATCH /fornecedor/{id}/contrato (dados)
+    Controller->>Service: atualizarContrato(fornecedorId, dados)
+    Service->>Service: validarDados(dados)
+
+    alt Dados inválidos ou contrato não encontrado
+        Service-->>Controller: ValidationError / NotFoundError
+        Controller-->>Usuario: 400 / 404
+    else Dados válidos
+        Service->>Repository: atualizarContrato(fornecedorId, dados)
+        Repository->>Banco: UPDATE contratos SET ... WHERE fornecedor_id = ?
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato atualizado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarAtualizacao(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+
+    %% =========================
+    %% EXCLUIR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: DELETE /fornecedor/{id}/contrato
+    Controller->>Service: excluirContrato(fornecedorId)
+
+    alt Não encontrado
+        Service-->>Controller: NotFoundError
+        Controller-->>Usuario: 404 Not Found
+    else Encontrado
+        Service->>Repository: excluirContrato(fornecedorId)
+        Repository->>Banco: UPDATE contratos SET excluido = true WHERE fornecedor_id = ?
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato excluído
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarExclusao(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de gerenciamento de contratos representa os fluxos relacionados à consulta, cadastro, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem evidencia a interação entre Controller, Service, Repository e Banco de Dados, mantendo a separação de responsabilidades adotada na arquitetura do backend.
 
@@ -2030,7 +2358,7 @@ sequenceDiagram
 &emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras. O fluxo central da solução ocorre entre o usuário, o frontend, a API backend e o banco de dados, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
+  <sub>Imagem 22 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
   <br>
 
 ```mermaid
@@ -2141,7 +2469,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 ### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 19 - Fluxo de login</sub>
+  <sub>Imagem 23 - Fluxo de login</sub>
   <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2150,14 +2478,14 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 ---
 
-O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
+&emsp;O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
 
-. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
+&emsp;O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
 ### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 20 - Notificações </sub>
+  <sub>Imagem 24 - Notificações </sub>
   <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2166,14 +2494,14 @@ O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa est�
 
 ---
 
-O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
+&emsp;O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
 
-Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
+&emsp;Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
 
 ### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 21 - Cadastro de fornecedor/parceiro</sub>
+  <sub>Imagem 25 - Cadastro de fornecedor/parceiro</sub>
   <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2189,7 +2517,7 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 ### Fluxo 4: Consulta de Contrato
 
 <div align="center">
-  <sub>Imagem 22 - Consulta de cadastros</sub>
+  <sub>Imagem 26 - Consulta de cadastros</sub>
   <img src="assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2205,7 +2533,7 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 ### Fluxo 5: Editar Cadastro
 
 <div align="center">
-  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <sub>Imagem 27 - Fluxo de alteração de cadastro</sub>
   <img src="assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2223,7 +2551,7 @@ Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro
 ### Fluxo 6: Visualizar Histórico
 
 <div align="center">
-  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <sub>Imagem 28 - Visualizar Histórico</sub>
   <img src="assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2239,7 +2567,7 @@ Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pe
 ### Fluxo 7: Aprovar Edições
 
 <div align="center">
-  <sub>Imagem 25 - Aprovar Edições</sub>
+  <sub>Imagem 29 - Aprovar Edições</sub>
   <img src="assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2278,7 +2606,7 @@ A paleta de cores do sistema foi desenvolvida com base na identidade visual da *
 Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
 
 <div align="center">
-  <sub>Imagem 22 - Cores</sub><br>
+  <sub>Imagem 30 - Cores</sub><br>
   <img src="../documentos/assets/Cores.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2424,7 +2752,7 @@ Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-
 Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
 
 <div align="center">
-  <sub>Imagem 23 - Tipografia</sub><br>
+  <sub>Imagem 31 - Tipografia</sub><br>
   <img src="../documentos/assets/Tipografia.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2499,12 +2827,14 @@ A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, se
 **Cor principal:** Azul Atvos `#3F5B70`
 
 <div align="center">
-  <sub>Imagem 24 - Ícones</sub><br>
+  <sub>Imagem 32 - Ícones</sub><br>
   <img src="../documentos/assets/Icones.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ##### Navegação
+
+<div align="center">
 
 Usados na barra lateral do sistema.
 
@@ -2516,6 +2846,8 @@ Usados na barra lateral do sistema.
 | User          | Perfil         |
 | Settings      | Configurações  |
 | LogOut        | Sair           |
+
+</div>
 
 ##### Header e ações gerais
 
@@ -2594,37 +2926,37 @@ As telas demonstram os principais fluxos de uso do sistema, desde o acesso inici
 Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
 
 <div align="center">
-  <sub>Imagem 25 - Tela de login</sub><br>
+  <sub>Imagem 33 - Tela de login</sub><br>
   <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <sub>Imagem 34 - Tela inicial do sistema</sub><br>
   <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <sub>Imagem 35 - Tela de cadastro de parceiro/fornecedor</sub><br>
   <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <sub>Imagem 36 - Tela de consulta de cadastros</sub><br>
   <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <sub>Imagem 37 - Tela de solicitação de alteração cadastral</sub><br>
   <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <sub>Imagem 38 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
   <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2644,21 +2976,21 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ### Introdução
 
- O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a Atvos, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
+&emsp;O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a Atvos, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
 
- No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, aprovações, relatórios, notificações e indicadores do dashboard, substituindo controles dispersos por uma base única, estruturada e rastreável.
+&emsp;No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, aprovações, relatórios, notificações e indicadores do dashboard, substituindo controles dispersos por uma base única, estruturada e rastreável.
 
- Nesta revisão final da sprint 5, a modelagem foi ajustada para refletir o estado atual do MVP entregue. Dessa forma, as entidades descritas priorizam os elementos efetivamente considerados na implementação, nas rotas, nos repositories e nos fluxos de persistência da aplicação. Entidades ou estruturas associadas a evoluções futuras, como solicitações formais de alteração, metas operacionais independentes e integrações corporativas externas, são tratadas como extensões planejadas, e não como parte plenamente consolidada do escopo implementado.
+&emsp;Nesta revisão final da sprint 5, a modelagem foi ajustada para refletir o estado atual do MVP entregue. Dessa forma, as entidades descritas priorizam os elementos efetivamente considerados na implementação, nas rotas, nos repositories e nos fluxos de persistência da aplicação. Entidades ou estruturas associadas a evoluções futuras, como solicitações formais de alteração, metas operacionais independentes e integrações corporativas externas, são tratadas como extensões planejadas, e não como parte plenamente consolidada do escopo implementado.
 
- A modelagem conceitual também considera necessidades de governança da informação, como autenticação, identificação de usuários, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, auditoria de alterações, controle de aprovações e notificações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
+&emsp;A modelagem conceitual também considera necessidades de governança da informação, como autenticação, identificação de usuários, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, auditoria de alterações, controle de aprovações e notificações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
 
 ### Estrutura conceitual das entidades e relacionamentos
 
- A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, dashboard, contratos, interações, relatórios, notificações e aprovações descritos no WAD e documentados na WebAPI.
+&emsp;A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, dashboard, contratos, interações, relatórios, notificações e aprovações descritos no WAD e documentados na WebAPI.
 
 ### Entidade Usuário
 
- A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
+&emsp;A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
 
 | Atributo      |
 | :------------ |
@@ -2671,11 +3003,11 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 | criado_em     |
 | atualizado_em |
 
- Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
+&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
 
 ### Entidade Parceiro
 
- A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da Atvos. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
+&emsp;A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da Atvos. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
 
 | Atributo       |
 | :------------- |
@@ -2930,9 +3262,135 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 &emsp;Nesta revisão, o DER foi atualizado para refletir o estado atual do MVP e sua implementação com banco de dados PostgreSQL hospedado no Supabase. Dessa forma, a modelagem busca manter coerência entre as entidades descritas no MER, os relacionamentos necessários para os fluxos da aplicação, as migrations DDL e a persistência utilizada pela WebAPI.
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub><br>
-  <img src="assets/diagrama.deratvos.png" width="85%">
-  <br>
+  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub>
+</div>
+
+```mermaid
+erDiagram
+    USUARIOS {
+        int id_usuario PK
+        int id_perfil FK
+        string nome
+        string email
+        string senha
+        string status
+        datetime data_criacao
+    }
+
+    PARCEIROS {
+        int id_parceiro PK
+        int id_usuario_responsavel FK
+        string cpf_cnpj
+        string nome_razao_social
+        string contato
+        string endereco
+        string municipio
+        string estado
+        string status
+        boolean deletado
+        datetime data_cadastro
+        datetime data_exclusao
+    }
+
+    FORNECEDORES {
+        int id_fornecedor PK
+        int id_usuario_responsavel FK
+        string cpf_cnpj
+        string nome_razao_social
+        string contato
+        string municipio
+        string estado
+        decimal volume_fornecimento
+        string status
+        boolean deletado
+        datetime data_cadastro
+        datetime data_exclusao
+    }
+
+    INTERACOES {
+        int id_interacao PK
+        int id_usuario FK
+        int id_parceiro FK
+        int id_fornecedor FK
+        string tipo_interacao
+        datetime data_interacao
+        string descricao
+        string canal
+    }
+
+    HISTORICO_ALTERACOES {
+        int id_historico PK
+        int id_usuario FK
+        string entidade
+        int entidade_id
+        string operacao
+        string valor_anterior
+        string valor_novo
+        datetime data_alteracao
+    }
+
+    SOLICITACOES {
+        int id_solicitacao PK
+        int id_usuario_solicitante FK
+        string entidade
+        int entidade_id
+        string tipo_solicitacao
+        string status
+        string justificativa
+        datetime data_solicitacao
+        datetime data_decisao
+    }
+
+    APROVACOES {
+        int id_aprovacao PK
+        int id_solicitacao FK
+        int id_usuario_decisor FK
+        string decisao
+        string justificativa
+        datetime data_decisao
+    }
+
+    METAS {
+        int id_meta PK
+        int id_fornecedor FK
+        string descricao_meta
+        date periodo_inicio
+        date periodo_fim
+        decimal meta_acordada
+        decimal volume_entregue
+        decimal percentual_cumprimento
+        string status_meta
+    }
+
+    CONTRATOS {
+        int id_contrato PK
+        int id_fornecedor FK
+        date data_inicio
+        date data_fim
+        string status
+        decimal valor_contrato
+        string observacoes
+        boolean deletado
+        datetime data_criacao
+        datetime data_exclusao
+    }
+
+    USUARIOS ||--o{ PARCEIROS : gerencia
+    USUARIOS ||--o{ FORNECEDORES : gerencia
+    USUARIOS ||--o{ INTERACOES : registra
+    USUARIOS ||--o{ HISTORICO_ALTERACOES : registra
+    USUARIOS ||--o{ SOLICITACOES : solicita
+    USUARIOS ||--o{ APROVACOES : decide
+
+    PARCEIROS ||--o{ INTERACOES : possui
+    FORNECEDORES ||--o{ INTERACOES : possui
+    FORNECEDORES ||--o{ METAS : possui
+    FORNECEDORES ||--o{ CONTRATOS : possui
+
+    SOLICITACOES ||--o{ APROVACOES : recebe
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -3028,9 +3486,189 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 &emsp;Portanto, o modelo relacional atua como ponte entre a visão conceitual do domínio e a estrutura efetivamente utilizada pela aplicação. Ele evidencia quais dados são persistidos, como se relacionam e quais regras de integridade sustentam o funcionamento do sistema.
 
 <div align="center">
-  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub><br>
-  <img src="../documentos/assets/modelo.relacional.png" width="90%">
-  <br>
+  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub>
+</div>
+
+```mermaid
+erDiagram
+    USUARIO {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        varchar perfil
+        varchar status
+        int aprovado_por FK
+        datetime aprovado_em
+        datetime criado_em
+        datetime atualizado_em
+    }
+
+    PARCEIRO {
+        int id PK
+        varchar nome
+        varchar cpf
+        varchar cnpj
+        varchar telefone
+        varchar email
+        varchar cidade
+        varchar estado
+        varchar unidade
+        varchar fazenda
+        float area_contratada
+        float area_potencial
+        varchar modalidade_contrato
+        boolean top15
+        float relevancia_area
+        boolean acesso_portal
+        varchar nome_portal
+        date data_nascimento
+        text observacoes
+        varchar status
+        int responsavel_id FK
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+        boolean deletado
+        datetime deletado_em
+        int deletado_por FK
+    }
+
+    FORNECEDOR {
+        int id PK
+        varchar nome_empresa
+        varchar sigla_empresa
+        varchar cpf
+        varchar cnpj
+        varchar telefone
+        varchar email
+        varchar cidade
+        varchar estado
+        varchar unidade
+        varchar instancia
+        varchar embaixador_unidade
+        varchar nome_contrato
+        varchar bp
+        varchar codigo_fornecedor UK
+        date data_nascimento
+        varchar modalidade_contrato
+        float meta_acordada
+        float volume_fornecimento
+        varchar status
+        int responsavel_id FK
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+        boolean deletado
+        datetime deletado_em
+        int deletado_por FK
+    }
+
+    FORNECEDOR_PARCEIRO {
+        int id PK
+        int parceiro_id FK
+        int fornecedor_id FK
+        datetime criado_em
+    }
+
+    CONTRATO {
+        int id PK
+        varchar tipo
+        varchar modalidade
+        varchar entidade_tipo
+        int entidade_id
+        date data_inicio
+        date data_fim
+        varchar status
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+    }
+
+    ALTERACAO {
+        int id PK
+        varchar entidade_tipo
+        int entidade_id
+        int solicitante_id FK
+        json campos_alterados
+        varchar status
+        datetime criado_em
+    }
+
+    HISTORICO_ALTERACAO {
+        int id PK
+        int alteracao_id FK
+        varchar entidade_tipo
+        int entidade_id
+        text descricao_resumida
+        datetime criado_em
+    }
+
+    APROVACAO {
+        int id PK
+        int alteracao_id FK
+        varchar tipo_solicitacao
+        varchar entidade_tipo
+        int entidade_id
+        int solicitante_id FK
+        int decisor_id FK
+        json dados_anteriores
+        json dados_novos
+        varchar status
+        text justificativa
+        datetime solicitado_em
+        datetime decidido_em
+    }
+
+    AUDITORIA {
+        int id PK
+        int usuario_id FK
+        varchar tabela_afetada
+        int registro_id
+        varchar campo_alterado
+        text valor_anterior
+        text valor_novo
+        varchar operacao
+        datetime criado_em
+    }
+
+    INTERACAO {
+        int id PK
+        varchar entidade_tipo
+        int entidade_id
+        int autor_id FK
+        datetime data_interacao
+        varchar tipo
+        text observacoes
+        datetime criado_em
+    }
+
+    USUARIO ||--o{ PARCEIRO : responsavel_por
+    USUARIO ||--o{ PARCEIRO : cria
+    USUARIO ||--o{ PARCEIRO : deleta
+
+    USUARIO ||--o{ FORNECEDOR : responsavel_por
+    USUARIO ||--o{ FORNECEDOR : cria
+    USUARIO ||--o{ FORNECEDOR : deleta
+
+    USUARIO ||--o{ ALTERACAO : solicita
+    USUARIO ||--o{ APROVACAO : solicita
+    USUARIO ||--o{ APROVACAO : decide
+    USUARIO ||--o{ AUDITORIA : executa
+    USUARIO ||--o{ INTERACAO : registra
+    USUARIO ||--o{ CONTRATO : cria
+
+    PARCEIRO ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ FORNECEDOR_PARCEIRO : possui
+
+    PARCEIRO ||--o{ CONTRATO : possui
+    FORNECEDOR ||--o{ CONTRATO : possui
+
+    ALTERACAO ||--o{ HISTORICO_ALTERACAO : gera
+    ALTERACAO ||--o{ APROVACAO : gera
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
