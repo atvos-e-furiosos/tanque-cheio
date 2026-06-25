@@ -65,210 +65,73 @@
                   </div>
                 </div>
                 <div class="container8">
-                  <div class="container9">
-                    <div class="container10">
-                      <div class="container11">
-                        <div class="container12">
-                          <b class="b">2026/01</b>
-                        </div>
-                        <div class="container13">
-                          <b class="b2">15</b>
-                        </div>
-                      </div>
-                      <div class="container14"></div>
-                    </div>
-                    <div class="container15">
-                      <div class="container16">
-                        <div class="container17">
-                          <div class="container18">
-                            <img class="icon2" alt="" src="/assets/icons/aprovado-icon.svg" />
-                          </div>
-                          <div class="text3">
-                            <b class="criao2">Criação</b>
-                          </div>
-                        </div>
-                        <div class="text4">
-                          <div class="todos">09:32</div>
-                        </div>
-                      </div>
-                      <div class="paragraph">
-                        <div class="cadastro-criado-no">
-                          Cadastro criado no sistema com todos os dados iniciais
-                          preenchidos
-                        </div>
-                      </div>
-                      <div class="container19">
-                        <div class="container20">
-                          <div class="container21">
-                            <b class="js">JS</b>
-                          </div>
-                          <div class="container22">
-                            <div class="container23">
-                              <div class="joo-silva">João Silva</div>
+                  <% if (historico && historico.length > 0) { %>
+                    <% historico.forEach((item, index) => { 
+                         const data = new Date(item.data_interacao || item.criado_em);
+                         const anoMes = data.getFullYear() + '/' + String(data.getMonth() + 1).padStart(2, '0');
+                         const dia = String(data.getDate()).padStart(2, '0');
+                         const horaMinuto = String(data.getHours()).padStart(2, '0') + ':' + String(data.getMinutes()).padStart(2, '0');
+                         const mapLabels = { aprovacao: 'Aprovação', cadastro: 'Criação', edicao: 'Atualização', solicitacao: 'Solicitação' };
+                         const label = mapLabels[item.tipo] || item.tipo || 'Atualização';
+                         const mapIcons = { aprovacao: 'aprovado-icon', cadastro: 'cadastro-criado-icon', edicao: 'atualiza-escrita-icon', solicitacao: 'solicitacao-icon' };
+                         const icon = mapIcons[item.tipo] || 'atualiza-escrita-icon';
+                    %>
+                      <div class="container25">
+                        <div class="container10">
+                          <div class="container27">
+                            <div class="container12">
+                              <b class="b"><%= anoMes %></b>
                             </div>
-                            <div class="container24">
-                              <div class="analista-de-campo">
-                                Analista de Campo
+                            <div class="container13">
+                              <b class="b4"><%= dia %></b>
+                            </div>
+                          </div>
+                          <% if (index !== historico.length - 1) { %>
+                            <div class="container14"></div>
+                          <% } %>
+                        </div>
+                        <div class="container31">
+                          <div class="container16">
+                            <div class="container33">
+                              <div class="container34">
+                                <img class="icon2" alt="" src="/assets/icons/<%= icon %>.svg" />
+                              </div>
+                              <div class="text5">
+                                <b class="criao2"><%= label %></b>
+                              </div>
+                            </div>
+                            <div class="text6">
+                              <div class="todos"><%= horaMinuto %></div>
+                            </div>
+                          </div>
+                          <div class="paragraph">
+                            <div class="cadastro-criado-no">
+                              <%= item.observacoes || 'Atualização de registro.' %>
+                            </div>
+                          </div>
+                          <div class="container19">
+                            <div class="container36">
+                              <div class="container21">
+                                <b class="js"><%= item.autor_iniciais %></b>
+                              </div>
+                              <div class="container38">
+                                <div class="container23">
+                                  <div class="joo-silva"><%= item.autor_nome %></div>
+                                </div>
+                                <div class="container24">
+                                  <div class="analista-de-campo">
+                                    <%= item.autor_perfil %>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <div class="container25">
-                    <div class="container10">
-                      <div class="container27">
-                        <div class="container12">
-                          <b class="b">2026/02</b>
-                        </div>
-                        <div class="container13">
-                          <b class="b4">20</b>
-                        </div>
-                      </div>
-                      <div class="container14"></div>
-                    </div>
-                    <div class="container31">
-                      <div class="container16">
-                        <div class="container33">
-                          <div class="container34">
-                            <img class="icon2" alt="" src="/assets/icons/atualiza-escrita-icon.svg" />
-                          </div>
-                          <div class="text5">
-                            <b class="criao2">Atualização</b>
-                          </div>
-                        </div>
-                        <div class="text6">
-                          <div class="todos">14:15</div>
-                        </div>
-                      </div>
-                      <div class="paragraph">
-                        <div class="cadastro-criado-no">
-                          Telefone de contato atualizado de (16) 98765-4321 para
-                          (16) 99876-5432
-                        </div>
-                      </div>
-                      <div class="container19">
-                        <div class="container36">
-                          <div class="container21">
-                            <b class="js">MS</b>
-                          </div>
-                          <div class="container38">
-                            <div class="container23">
-                              <div class="joo-silva">Maria Santos</div>
-                            </div>
-                            <div class="container24">
-                              <div class="analista-de-campo">
-                                Gestora de Parceiros
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="container25">
-                    <div class="container10">
-                      <div class="container27">
-                        <div class="container12">
-                          <b class="b">2026/02</b>
-                        </div>
-                        <div class="container13">
-                          <b class="b6">22</b>
-                        </div>
-                      </div>
-                      <div class="container14"></div>
-                    </div>
-                    <div class="container31">
-                      <div class="container16">
-                        <div class="container33">
-                          <div class="container34">
-                            <img class="icon2" alt="" src="/assets/icons/atualiza-escrita-icon.svg"/>
-                          </div>
-                          <div class="text5">
-                            <b class="criao2">Atualização</b>
-                          </div>
-                        </div>
-                        <div class="text8">
-                          <div class="todos">10:40</div>
-                        </div>
-                      </div>
-                      <div class="paragraph">
-                        <div class="cadastro-criado-no">
-                          Endereço de e-mail atualizado para
-                          joao.silva@santaclara.com.br
-                        </div>
-                      </div>
-                      <div class="container19">
-                        <div class="container36">
-                          <div class="container21">
-                            <b class="js">MS</b>
-                          </div>
-                          <div class="container38">
-                            <div class="container23">
-                              <div class="joo-silva">Maria Santos</div>
-                            </div>
-                            <div class="container24">
-                              <div class="analista-de-campo">
-                                Gestora de Parceiros
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="container57">
-                    <div class="container10">
-                      <div class="container59">
-                        <div class="container12">
-                          <b class="b">2026/04</b>
-                        </div>
-                        <div class="container13">
-                          <b class="b8">10</b>
-                        </div>
-                      </div>
-                      <div class="container14"></div>
-                    </div>
-                    <div class="container63">
-                      <div class="container16">
-                        <div class="container65">
-                          <div class="container66">
-                            <img class="icon2" alt="" src="/assets/icons/solicitacao-icon.svg"/>
-                          </div>
-                          <div class="text9">
-                            <b class="criao2">Solicitação</b>
-                          </div>
-                        </div>
-                        <div class="text6">
-                          <div class="todos">11:50</div>
-                        </div>
-                      </div>
-                      <div class="paragraph">
-                        <div class="cadastro-criado-no">
-                          Solicitação de alteração de área enviada — revisão de
-                          300ha para 350ha
-                        </div>
-                      </div>
-                      <div class="container19">
-                        <div class="container68">
-                          <div class="container21">
-                            <b class="js">PC</b>
-                          </div>
-                          <div class="container70">
-                            <div class="container23">
-                              <div class="joo-silva">Pedro Costa</div>
-                            </div>
-                            <div class="container24">
-                              <div class="analista-de-campo">
-                                Coordenador Regional
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    <% }); %>
+                  <% } else { %>
+                    <div style="padding: 20px;">Nenhum histórico encontrado para este cadastro.</div>
+                  <% } %>
                 </div>
               </div>
             </div>

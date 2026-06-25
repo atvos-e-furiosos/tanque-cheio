@@ -11,7 +11,8 @@ import { NotificacaoService } from '../services/notificacao.service';
 import { NotificacaoRecord } from '../repositories/notificacao.repository';
 import { DashboardService } from '../services/dashboard.service';
 import { DashboardRepository } from '../repositories/dashboard.repository';
-
+import { InteracaoService } from '../services/alteracao.service';
+import { pool } from '../config/connection';
 type UsuarioSessao = {
   id: number | null;
   nome: string;
@@ -784,6 +785,31 @@ export const WebController = {
         return;
       }
 
+      const interacoes = await InteracaoService.historico(id);
+      
+      const historicoEnriquecido = await Promise.all(interacoes.map(async (i: any) => {
+        let autor_nome = 'Atvos';
+        let autor_perfil = 'Sistema';
+        let autor_iniciais = 'AT';
+
+        if (i.autor_id) {
+          const uRes = await pool.query('SELECT nome, perfil FROM usuario WHERE id = $1', [i.autor_id]);
+          const u = uRes.rows[0];
+          if (u) {
+            autor_nome = u.nome;
+            autor_perfil = u.perfil;
+            autor_iniciais = String(u.nome).split(' ').filter(Boolean).slice(0, 2).map((p: string) => p[0]).join('').toUpperCase() || 'US';
+          }
+        }
+        
+        return {
+          ...i,
+          autor_nome,
+          autor_perfil,
+          autor_iniciais
+        };
+      }));
+
       res.render('historico/index', {
         usuario,
         canAccessSolicitacoes: canAccessSolicitacoes(usuario),
@@ -791,6 +817,7 @@ export const WebController = {
         canAccessPerfil: true,
         entidade,
         tipo,
+        historico: historicoEnriquecido,
         error: null,
       });
     } catch (error) {
