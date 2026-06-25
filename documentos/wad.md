@@ -4705,9 +4705,9 @@ Para a Sprint 4, os principais focos serão: implementar o middleware de autoriz
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
- Na sprint 4, a aplicação evoluiu da primeira versão funcional para uma segunda versão mais integrada do sistema web. O foco desta etapa foi consolidar os fluxos principais de navegação, cadastro, consulta e visualização de dados, aproximando a solução do funcionamento esperado para o MVP. Diferentemente das etapas iniciais, em que os módulos ainda estavam mais isolados, a sprint 4 buscou conectar melhor o front-end, o back-end e a persistência dos dados.
+Na sprint 4, a aplicação evoluiu da primeira versão funcional para uma segunda versão mais integrada do sistema web. O foco desta etapa foi consolidar os fluxos principais de navegação, cadastro, consulta e visualização de dados, aproximando a solução do funcionamento esperado para o MVP. Diferentemente das etapas iniciais, em que os módulos ainda estavam mais isolados, a sprint 4 buscou conectar melhor o front-end, o back-end e a persistência dos dados.
 
- Um dos principais avanços foi a estruturação do fluxo de autenticação e entrada no sistema. A tela de login passou a representar o ponto inicial de acesso à aplicação, permitindo organizar a navegação para as áreas internas e preparar a base para os mecanismos de autorização e controle de perfil que seriam refinados na etapa seguinte.
+Um dos principais avanços foi a estruturação do fluxo de autenticação e entrada no sistema. A tela de login passou a representar o ponto inicial de acesso à aplicação, permitindo organizar a navegação para as áreas internas e preparar a base para os mecanismos de autorização e controle de perfil que seriam refinados na etapa seguinte.
 
 <div align="center">
   <sub>Imagem X - Tela de login da segunda versão da aplicação</sub><br>
@@ -4727,29 +4727,42 @@ Para a Sprint 4, os principais focos serão: implementar o middleware de autoriz
 
 <div align="center">
   <sub>Imagem X - Listagem de parceiros ou fornecedores na sprint 4</sub><br>
-  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <img src="documentos/assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem X - Formulário de cadastro ou edição na sprint 4</sub><br>
-  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <img src="documentos/assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
- Além dos cadastros principais, a segunda versão da aplicação avançou na organização de fluxos complementares, como contratos, interações, notificações, auditoria ou aprovações, conforme os módulos disponíveis nessa etapa do desenvolvimento. Esses fluxos ampliaram a rastreabilidade do sistema e prepararam a aplicação para a consolidação final realizada na sprint 5.
+### a) O que foi implementado
+
+ Durante a sprint 4, foram implementadas e integradas as principais telas da aplicação, incluindo login, dashboard, listagens e formulários de cadastro ou edição. Esses fluxos permitiram estruturar a experiência do usuário em uma interface mais próxima do sistema final, substituindo telas isoladas por uma navegação mais coesa.
+
+ Nos módulos de parceiros e fornecedores, a segunda versão consolidou funcionalidades de consulta, criação e atualização de registros. Com isso, informações cadastrais passaram a ser organizadas diretamente na aplicação web, reduzindo a dependência de planilhas externas e fortalecendo a proposta de centralização dos dados da ATVOS.
+
+ Além dos cadastros principais, a sprint 4 avançou na organização de fluxos complementares, como notificações, contratos, interações, auditoria ou aprovações, conforme os módulos disponíveis nessa etapa do desenvolvimento. Esses elementos ampliaram a rastreabilidade do sistema e prepararam a aplicação para a consolidação final realizada na sprint 5.
 
 <div align="center">
-  <sub>Imagem X - Fluxo complementar desenvolvido na sprint 4</sub><br>
-  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo complementar desenvolvido na sprint 4"><br>
+  <sub>Imagem X - Módulo de notificações desenvolvido na sprint 4</sub><br>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
- Apesar dos avanços, nem todos os fluxos foram concluídos integralmente na sprint 4. Permaneceram como pontos de evolução a padronização completa das permissões por perfil, o refinamento dos fluxos de aprovação, a ampliação das validações, a melhoria da cobertura de testes e a revisão final das rotas documentadas na WebAPI. Essas pendências foram registradas para orientar os ajustes da sprint 5.
+### b) O que não foi concluído
 
- As principais dificuldades técnicas enfrentadas estiveram relacionadas à integração entre as telas do front-end, as rotas do back-end e a estrutura de persistência. Foi necessário alinhar nomes de campos, formatos de resposta da API, validações e regras de negócio entre as camadas Controller, Service e Repository. Esse processo foi importante para reduzir inconsistências e tornar o sistema mais próximo de uma aplicação operacional integrada.
+ Apesar dos avanços, nem todos os fluxos foram concluídos integralmente na sprint 4. Permaneceram como pontos de evolução a padronização completa das permissões por perfil, o refinamento dos fluxos de aprovação, a ampliação das validações, a melhoria da cobertura de testes e a revisão final das rotas documentadas na WebAPI.
 
- Como próximos passos, foram definidos o refinamento da autenticação e autorização, a consolidação dos fluxos de rastreabilidade, a revisão das rotas e endpoints documentados, a ampliação dos testes automatizados e a preparação da versão final do MVP. Dessa forma, a sprint 4 funcionou como uma etapa intermediária de integração e amadurecimento da aplicação, preparando a base para os ajustes finais da sprint 5.
+ Alguns módulos também ainda exigiam maior alinhamento entre front-end, back-end e banco de dados, especialmente em relação a nomes de campos, formatos de resposta da API, tratamento de erros e consistência das regras de negócio. Por esse motivo, a sprint 4 foi tratada como uma etapa intermediária de integração, e não como a versão final do MVP.
+
+### c) Dificuldades técnicas enfrentadas e próximos passos
+
+ As principais dificuldades técnicas enfrentadas estiveram relacionadas à integração entre as telas do front-end, as rotas do back-end e a estrutura de persistência. Foi necessário alinhar validações, nomes de campos, contratos de resposta e regras de negócio entre as camadas Controller, Service e Repository, reduzindo inconsistências entre interface, API e banco de dados.
+
+ Como próximos passos, foram definidos o refinamento da autenticação e autorização, a consolidação dos fluxos de rastreabilidade, a revisão das rotas e endpoints documentados, a ampliação dos testes automatizados e a preparação da versão final do MVP. Dessa forma, a sprint 4 funcionou como uma etapa de amadurecimento da aplicação, preparando a base para os ajustes finais realizados na sprint 5.
+
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -4821,12 +4834,11 @@ Para a Sprint 4, os principais focos serão: implementar o middleware de autoriz
 
 <div align="center">
   <sub>Imagem X - Evidência de validação técnica da versão final</sub><br>
-  <img src="assets/sprint5/validacao-tecnica.png" width="100%" alt="Evidência de validação técnica da versão final"><br>
+  <img src="documentos/assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
- Dessa forma, a sprint 5 representou a etapa de fechamento e consolidação da aplicação web. A versão final do MVP entrega os fluxos centrais de autenticação, cadastro, consulta, atualização, inativação lógica, dashboard, contratos, interações, auditoria, notificações e aprovações, mantendo as funcionalidades mais complexas documentadas como próximos passos. Essa organização contribui para uma entrega mais transparente, rastreável e alinhada ao estado real do sistema.
-
+Dessa forma, a sprint 5 representou a etapa de fechamento e consolidação da aplicação web. A versão final do MVP entrega os fluxos centrais de autenticação, cadastro, consulta, atualização, inativação lógica, dashboard, contratos, interações, auditoria, notificações e aprovações, mantendo as funcionalidades mais complexas documentadas como próximos passos. Essa organização contribui para uma entrega mais transparente, rastreável e alinhada ao estado real do sistema.
 
 # <a name="c5"></a>5. Testes
 
