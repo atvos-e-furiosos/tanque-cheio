@@ -6478,6 +6478,11 @@ Ran all test suites.
 
 &emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
+&emsp;Durante os testes, foi observado que as maiores dificuldades ocorreram na tarefa de cadastro de novos parceiros e fornecedores. Os participantes demonstraram dúvidas principalmente em relação ao preenchimento de alguns campos e à sequência esperada para concluir o cadastro. Por outro lado, as tarefas de consulta e edição de cadastros já existentes apresentaram desempenho satisfatório, com taxa de conclusão com sucesso de 100% e sem necessidade de intervenção.
+
+&emsp;Com base nos resultados, concluiu-se que o fluxo de cadastro deve ser priorizado nas melhorias, especialmente em relação à organização dos campos, feedback visual e orientação do usuário durante o preenchimento. As funcionalidades de consulta e edição foram consideradas mais intuitivas, e por isso não foram priorizadas nas melhorias.
+
+
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
 _Posicione aqui o relatório dos testes SUS realizados._
