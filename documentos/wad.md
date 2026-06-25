@@ -5673,17 +5673,17 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 
 ATVOS. Relatório anual 2024/2025. São Paulo: Atvos, 2025. Disponível em: https://relatorioanual2024-2025.atvos.com/. Acesso em: 24 jun. 2026.
 
-AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (ANPD). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Brasília, DF: Governo Federal, 2021. Disponível em: https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado.pdf. Acesso em: 24 jun. 2026.
+AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (ANPD). Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado. Brasília, DF: Governo Federal, 2021. Disponível em: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado___defeso_eleitoral.pdf. Acesso em: 24 jun. 2026.
 
 GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report. San Francisco, 2025a. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
 
 GRAND VIEW RESEARCH. Farm management software market size, share & trends analysis report. San Francisco, 2025b. Disponível em: https://www.grandviewresearch.com/industry-analysis/farm-management-software-market. Acesso em: 24 jun. 2026.
 
-GOVERNO FEDERAL. Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. Brasília, DF, 2025. Disponível em: https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026. Acesso em: 24 jun. 2026.
+GOVERNO FEDERAL. Plano Safra 2025/2026 destina R$ 516,2 bilhões para a agricultura empresarial. Brasília, DF, 2025. Disponível em: https://www.gov.br/agricultura/pt-br/assuntos/noticias/2025/governo-federal-lanca-plano-safra-2025-2026-com-r-516-2-bilhoes-para-impulsionar-o-agro-brasileiro. Acesso em: 24 jun. 2026.
 
-BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.html. Acesso em: 24 jun. 2026.
+BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 24 jun. 2026.
 
-MICROSOFT. Dynamics 365 products. Redmond, 2026. Disponível em: https://www.microsoft.com/en-us/dynamics-365/products. Acesso em: 24 jun. 2026.
+MICROSOFT. Dynamics 365 products. Redmond, 2026. Disponível em: https://www.microsoft.com/en-us/dynamics-365#productdemos. Acesso em: 24 jun. 2026.
 
 SALESFORCE. Salesforce CRM: try the world's number one agentic CRM. [S. l.], [s. d.]. Disponível em: https://www.salesforce.com/crm/. Acesso em: 12 jun. 2026.
 
@@ -5706,8 +5706,6 @@ G1. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã.
 PORTER, Michael E. The five competitive forces that shape strategy. Harvard Business Review, Boston, v. 86, n. 1, p. 78–93, jan. 2008. Disponível em: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy. Acesso em: 24 jun. 2026.
 
 REUTERS. Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters, 25 jun. 2025. Disponível em: https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/. Acesso em: 24 jun. 2026.
-
-BRASIL. Ministério da Fazenda. Governo Federal lança Plano Safra 2025/2026 com foco em transformação ecológica e justiça social. Brasília, DF, 2 jul. 2025. Disponível em: https://www.gov.br/fazenda/pt-br/assuntos/noticias/2025/julho/governo-federal-lanca-plano-safra-2025-2026-com-foco-em-transformacao-ecologica-e-justica-social. Acesso em: 24 jun. 2026.
 
 GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report, 2030. San Francisco, 2025. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
 
