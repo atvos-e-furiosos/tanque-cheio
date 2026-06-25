@@ -6474,6 +6474,8 @@ Ran all test suites.
 
 &emsp;Foram realizadas duas levas de testes com o objetivo de avaliar as user stories prioritárias e as principais funcionalidades presentes na aplicação. A primeira leva teve foco nos fluxos já disponíveis no sistema naquele momento, enquanto a segunda foi planejada para validar a versão mais completa da aplicação, incluindo novas funcionalidades implementadas após as correções iniciais.
 
+&emsp;**Primeira Rodada de Testes**
+
 &emsp;Na primeira leva realizamos testes de guerrilhas presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos pensando na familiaridade com sistemas web e permitir rápida identificações de problemas. 
 
 &emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
@@ -6486,12 +6488,13 @@ Ran all test suites.
 
 &emsp;Com base nos resultados, concluiu-se que o fluxo de cadastro deve ser priorizado nas melhorias, especialmente em relação à organização dos campos, feedback visual e orientação do usuário durante o preenchimento. As funcionalidades de consulta e edição foram consideradas mais intuitivas, e por isso não foram priorizadas nas melhorias.
 
+&emsp;**Segunda Rodada de Testes**
+
 &emsp;Após a correção dos principais problemas encontrados na primeira leva, foi realizada uma segunda rodada de testes de usabilidade, agora em outro ambiente mas no formato presencial, utilizando um notebook disponibilizado pelo grupo. Essa nova etapa contou com 6 participantes de cursos de tecnologia e negócios, com idade entre 18 e 20 anos, mantendo o perfil exploratório utilizado na primeira rodada.
 
 &emsp;O objetivo da segunda leva foi validar se os erros identificados anteriormente haviam sido corrigidos e testar a versão mais completa da aplicação disponível naquele momento. Foram avaliados os fluxos de cadastro, consulta, edição e a nova funcionalidade de visualização do histórico de alterações.
 
 &emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
-
 
 &emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
@@ -6506,13 +6509,15 @@ Ran all test suites.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição, visualização do histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
+&emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição, visualização do histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
 
-As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
+&emsp;As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
 
-A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da aplicação. Apesar da avaliação positiva, foi identificado um erro relevante: ao cadastrar um fornecedor, o sistema registrava esse cadastro como parceiro. Essa inconsistência impactou a percepção de confiabilidade e consistência da aplicação, especialmente nas questões relacionadas a comportamentos inesperados do sistema.
+&emsp;As perguntas aplicadas e as respostas individuais de cada participante podem ser verificadas no formulário utilizado para a coleta dos dados: [text](https://docs.google.com/forms/d/e/1FAIpQLSeoSOus3OCTaj-oEm96fZB1YUepDqUPtHg4FB4SP4SZvf5dKw/viewform). Esse registro permite a conferência das respostas originais e a reprodução dos cálculos apresentados, garantindo transparência e rastreabilidade ao resultado final.
 
-Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
+&emsp;A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da aplicação. Apesar da avaliação positiva, foi identificado um erro relevante: ao cadastrar um fornecedor, o sistema registrava esse cadastro como parceiro. Essa inconsistência impactou a percepção de confiabilidade e consistência da aplicação, especialmente nas questões relacionadas a comportamentos inesperados do sistema.
+
+&emsp;Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
 
 ### 5.2.3. Avaliação Heurística 
 
