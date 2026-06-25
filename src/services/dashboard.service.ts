@@ -32,7 +32,7 @@ export class DashboardService {
   }
 
   validarPermissao(usuario: DashboardUsuario): void {
-    const perfisAutorizados = ['admin', 'administrador'];
+    const perfisAutorizados = ['admin', 'administrador', 'gerente'];
 
     if (!perfisAutorizados.includes(usuario.perfil.toLowerCase())) {
       throw new PermissionError();

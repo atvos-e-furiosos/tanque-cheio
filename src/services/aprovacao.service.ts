@@ -2,14 +2,7 @@ import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
 import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
-// Perfis permitidos, normalizados em lowercase para evitar discrepancias
-const PERFIS_APROVADORES = new Set([
-  'aprovador',
-  'admin',
-  'administrador',
-  'coordenador',
-  'gerente',
-]);
+const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'ADMINISTRADOR']);
 
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}

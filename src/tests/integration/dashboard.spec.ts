@@ -54,28 +54,30 @@ describe('GET /dashboard/kpis', () => {
   beforeEach(async () => {
     pool.query.mockReset();
     pool.query.mockImplementation(async (sql: string) => {
-      if (sql.includes('SELECT') && sql.includes('tipo_entidade') && sql.includes('WHERE status')) {
+      if (sql.includes('SELECT id, tipo_entidade, nome, categoria, valor_contrato, volume_realizado, area_potencial, ativo, excluido')) {
         return {
           rows: [
             {
               id: 1,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo A',
               tipo_entidade: 'fornecedor',
               categoria: 'insumos',
               valor_contrato: '1000.00',
-              volume_realizado: '900.00',
-              area_potencial: '0.00',
+              volume_realizado: '0',
+              area_potencial: '0',
               ativo: true,
               excluido: false,
             },
             {
               id: 2,
+              tipo_entidade: 'fornecedor',
               nome: 'Fornecedor Ativo B',
               tipo_entidade: 'fornecedor',
               categoria: 'logistica',
               valor_contrato: '500.00',
-              volume_realizado: '450.00',
-              area_potencial: '0.00',
+              volume_realizado: '0',
+              area_potencial: '0',
               ativo: true,
               excluido: false,
             },
@@ -147,9 +149,11 @@ describe('GET /dashboard/kpis', () => {
       });
 
     expect(response.status).toBe(200);
-    expect(response.body).toHaveProperty('totalFornecedores', 2);
-    expect(response.body).toHaveProperty('totalCategorias', 2);
-    expect(response.body).toHaveProperty('valorTotalContratos', 1500);
-    expect(response.body).toHaveProperty('ticketMedioContrato', 750);
+    expect(response.body).toMatchObject({
+      totalFornecedores: 2,
+      totalCategorias: 2,
+      valorTotalContratos: 1500,
+      ticketMedioContrato: 750,
+    });
   });
 });
