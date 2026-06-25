@@ -6510,6 +6510,20 @@ Ran all test suites.
 
 &emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
 
+&emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
+
+<div align="center">
+  <sub>Imagem 41 - Participante realizando teste de usabilidae no sistema.</sub><br>
+  <img src="../documentos/assets/testes 3.jpeg">
+   <sub>Fonte: Elaboração própia (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 42- Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 4.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 &emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
 [text](https://docs.google.com/spreadsheets/d/194lcDcPuR_wR-3GbDd8qnn_vHoaz4Wnrcjgvp3n_vuE/edit?gid=0#gid=0)
