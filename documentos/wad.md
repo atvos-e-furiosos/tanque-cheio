@@ -6472,7 +6472,11 @@ Ran all test suites.
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-_Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização)._
+&emsp;Foram realizadas duas levas de testes com o objetivo de avaliar as user stories prioritárias e as principais funcionalidades presentes na aplicação. A primeira leva teve foco nos fluxos já disponíveis no sistema naquele momento, enquanto a segunda foi planejada para validar a versão mais completa da aplicação, incluindo novas funcionalidades implementadas após as correções iniciais.
+
+&emsp;Na primeira leva realizamos testes de guerrilhas presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos pensando na familiaridade com sistemas web e permitir rápida identificações de problemas. 
+
+&emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
