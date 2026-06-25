@@ -101,9 +101,9 @@
                   <% const local = [entidade.cidade, entidade.estado].filter(Boolean).join(' / ') || '-'; %>
                   <% const statusLabel = entidade.status || 'ativo'; %>
                   <% const initials = String(nome).split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'AT'; %>
-                  <tr class="cs-clickable-row" data-href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
+                  <tr class="cs-clickable-row" data-href="/visualizacao/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
                     <td>
-                      <a class="cs-name-cell cs-name-link" href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
+                      <a class="cs-name-cell cs-name-link" href="/visualizacao/<%= entidade.tipoCadastro %>/<%= entidade.id %>">
                         <strong><%= nome %></strong>
                         <small><%= entidade.email || 'Sem e-mail cadastrado' %></small>
                       </a>
@@ -121,6 +121,7 @@
                     <td><%= formatDate(entidade.atualizado_em) %></td>
                     <td>
                       <div class="cs-actions">
+                        <a href="/visualizacao/<%= entidade.tipoCadastro %>/<%= entidade.id %>">Visualizar</a>
                         <a href="/editar/<%= entidade.tipoCadastro %>/<%= entidade.id %>">Editar</a>
                         <form action="/excluir/<%= entidade.tipoCadastro %>/<%= entidade.id %>" method="post" onsubmit="return confirm('Deseja excluir este cadastro?');">
                           <button type="submit">Excluir</button>

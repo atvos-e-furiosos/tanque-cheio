@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visualizar cadastro | ATVOS</title>
+  <link rel="stylesheet" href="/css/editar/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+</head>
+<body>
+  <% const row = entidade || {}; %>
+  <% const tipoAtual = tipo === 'fornecedores' ? 'fornecedores' : 'parceiro'; %>
+  <% const tipoLabel = tipoAtual === 'fornecedores' ? 'Fornecedor' : 'Parceiro'; %>
+  <% const pageTitle = row.nome_contrato || row.nome || row.nome_empresa || 'Cadastro'; %>
+  <% const dateValue = (() => {
+    if (!row.data_nascimento) return '';
+    const date = row.data_nascimento instanceof Date
+      ? row.data_nascimento
+      : new Date(String(row.data_nascimento));
+    return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+  })(); %>
+  <% const portalValue = row.acesso_portal === true || row.acesso_portal === 'true' || row.acesso_portal === 'sim' ? 'sim' : 'nao'; %>
+  <%
+    const formatCpf = (value) => String(value || '').replace(/\D/g, '').slice(0, 11)
+      .replace(/^(\d{3})(\d)/, '$1.$2')
+      .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+    const formatCnpj = (value) => String(value || '').replace(/\D/g, '').slice(0, 14)
+      .replace(/^(\d{2})(\d)/, '$1.$2')
+      .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
+      .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
+    const formatTelefone = (value) => {
+      const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 10) {
+        return digits
+          .replace(/^(\d{2})(\d)/, '($1) $2')
+          .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
+      }
+      return digits
+        .replace(/^(\d{2})(\d)/, '($1) $2')
+        .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
+    };
+  %>
+
+  <div class="editar-page">
+    <%- include('../partials/sidebar') %>
+    <%- include('../partials/header') %>
+
+    <main class="ed-main">
+      <a class="ed-back" href="/consulta">
+        <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
+        <span>Voltar para Consulta</span>
+      </a>
+
+      <header class="ed-heading">
+        <h1><%= pageTitle %></h1>
+        <div style="margin-left: auto;">
+          <a class="ed-request-edit" href="/editar/<%= tipoAtual %>/<%= row.id %>" style="display: flex; background-color: #FF5D00; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; align-items: center; gap: 8px;">
+            <img src="/assets/icons/alteracoes-solicitadas-icon.svg" alt="" style="width: 20px; filter: brightness(0) invert(1);" />
+            <span style="font-weight: 500;">Solicitar Edição</span>
+          </a>
+        </div>
+      </header>
+
+      <% if (error) { %>
+        <div class="ed-alert"><%= error %></div>
+      <% } %>
+
+      <div class="ed-layout">
+        <section class="ed-card ed-current" style="width: 100%; max-width: none;">
+          <div class="ed-card__header">
+            <img src="/assets/icons/dados-atuais-icon.svg" alt="" />
+            <strong>DADOS ATUAIS DO CADASTRO</strong>
+          </div>
+
+          <div class="ed-current-grid">
+            <div class="ed-data"><span>Tipo</span><strong><%= tipoLabel %></strong></div>
+            <div class="ed-data"><span>Nome contrato</span><strong><%= row.nome_contrato || row.nome || row.nome_empresa || '-' %></strong></div>
+            <div class="ed-data"><span>Nome fantasia</span><strong><%= row.nome || row.nome_empresa || '-' %></strong></div>
+            <div class="ed-data"><span>Telefone</span><strong><%= row.telefone ? formatTelefone(row.telefone) : '-' %></strong></div>
+            <div class="ed-data"><span>E-mail</span><strong><%= row.email || '-' %></strong></div>
+            <div class="ed-data"><span>Cidade</span><strong><%= row.cidade || '-' %></strong></div>
+            <div class="ed-data"><span>Estado</span><strong><%= row.estado || '-' %></strong></div>
+            <div class="ed-data"><span>Data de nascimento</span><strong><%= formatDate(row.data_nascimento) %></strong></div>
+            <div class="ed-data"><span>CPF</span><strong><%= row.cpf ? formatCpf(row.cpf) : '-' %></strong></div>
+            <div class="ed-data"><span>CNPJ</span><strong><%= row.cnpj ? formatCnpj(row.cnpj) : '-' %></strong></div>
+            <div class="ed-data"><span>Area (ha)</span><strong><%= row.area_contratada || row.volume_fornecimento || '-' %></strong></div>
+            <div class="ed-data"><span>Nome parceiro</span><strong><%= row.unidade || '-' %></strong></div>
+            <div class="ed-data"><span>Nome fazenda</span><strong><%= row.fazenda || row.instancia || '-' %></strong></div>
+            <div class="ed-data"><span>Area potencial</span><strong><%= row.area_potencial || row.meta_acordada || '-' %></strong></div>
+            <div class="ed-data ed-data--portal"><span>Possui acesso ao portal?</span><strong><%= portalValue === 'sim' ? 'Sim' : 'Nao' %></strong></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
