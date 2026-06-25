@@ -13,6 +13,7 @@ import notificacaoRoutes from './routes/notificacao.routes';
 import relatorioRoutes from './routes/relatorio.routes';
 import userRoutes from './routes/user.routes';
 import validacaoRoutes from './routes/validacao.routes';
+import historicoRoutes from './routes/historico.routes';
 import { errorHandler } from './helpers/error.handler';
 import { requireAuth } from './middlewares/auth.middleware';
 import { UserController } from './controllers/user.controller';
@@ -59,6 +60,7 @@ app.use(notificacaoRoutes);
 app.use(contratoRoutes);
 app.use(atualizaproducaoRoutes);
 app.use(validacaoRoutes);
+app.use(historicoRoutes);
 app.use(errorHandler);
 
 const port = Number(process.env.PORT ?? 3000);

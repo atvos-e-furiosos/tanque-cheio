@@ -88,3 +88,23 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
     res.status(401).json({ message: 'Autenticacao obrigatoria' });
   });
 }
+
+/**
+ * Middleware para restrição de rotas exclusivas para Administradores.
+ * Ele reaproveita o 'requireAuth' para garantir que o usuário esteja logado
+ * e depois valida se o campo 'perfil' condiz com um Administrador.
+ */
+export function isAdmin(req: Request, res: Response, next: NextFunction): void {
+  requireAuth(req, res, () => {
+    const user = res.locals.user as AuthUser;
+
+    // Ajuste o termo 'ADMIN' caso a string no seu banco de dados use letras minúsculas (ex: 'admin' ou 'administrador')
+    if (user && (user.perfil === 'ADMIN' || user.perfil === 'admin')) {
+      next();
+      return;
+    }
+
+    // Se não for admin, impede o acesso. Para rotas de páginas (Views), você pode alterar para res.render('erros/403') se preferir
+    res.status(403).json({ message: 'Acesso proibido: Apenas administradores têm permissão.' });
+  });
+}
