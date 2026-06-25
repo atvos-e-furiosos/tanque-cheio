@@ -6482,6 +6482,12 @@ Ran all test suites.
 
 &emsp;Com base nos resultados, concluiu-se que o fluxo de cadastro deve ser priorizado nas melhorias, especialmente em relação à organização dos campos, feedback visual e orientação do usuário durante o preenchimento. As funcionalidades de consulta e edição foram consideradas mais intuitivas, e por isso não foram priorizadas nas melhorias.
 
+&emsp;Após a correção dos principais problemas encontrados na primeira leva, foi realizada uma segunda rodada de testes de usabilidade, agora em outro ambiente mas no formato presencial, utilizando um notebook disponibilizado pelo grupo. Essa nova etapa contou com 6 participantes de cursos de tecnologia e negócios, com idade entre 18 e 20 anos, mantendo o perfil exploratório utilizado na primeira rodada.
+
+&emsp;O objetivo da segunda leva foi validar se os erros identificados anteriormente haviam sido corrigidos e testar a versão mais completa da aplicação disponível naquele momento. Foram avaliados os fluxos de cadastro, consulta, edição e a nova funcionalidade de visualização do histórico de alterações.
+
+&emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
+
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
