@@ -59,13 +59,15 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
 async function registrarAuditoria(
   tipo: EntidadeTipo,
   id: number,
-  operacao: 'atualizacao' | 'inativacao',
+  operacao: 'atualizacao' | 'inativacao' | 'cadastro',
   usuarioId: number | null,
   valorNovo?: unknown,
 ) {
-  await pool.query(
+  // 1. Insere na tabela de auditoria (log técnico detalhado)
+  const { rows: auditoriaRows } = await pool.query<{ id: number }>(
     `INSERT INTO auditoria (usuario_id, tabela_afetada, registro_id, campo_alterado, valor_anterior, valor_novo, operacao)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING id`,
     [
       usuarioId,
       allowedTables[tipo],
@@ -76,7 +78,24 @@ async function registrarAuditoria(
       operacao,
     ],
   );
+
+  const auditoriaId = auditoriaRows[0]?.id ?? null;
+
+  // 2. Insere em historico_alteracao (resumo legível exibido na tela de histórico)
+  const descricaoMap: Record<string, string> = {
+    atualizacao: 'Cadastro atualizado.',
+    inativacao: 'Cadastro inativado.',
+    cadastro: 'Cadastro criado.',
+  };
+  const descricao = descricaoMap[operacao] ?? 'Alteração registrada.';
+
+  await pool.query(
+    `INSERT INTO historico_alteracao (auditoria_id, entidade_tipo, entidade_id, descricao_resumida)
+     VALUES ($1, $2, $3, $4)`,
+    [auditoriaId, tipo, id, descricao],
+  );
 }
+
 
 export const EntidadeRepository = {
   async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
@@ -97,8 +116,14 @@ export const EntidadeRepository = {
       values,
     );
 
-    return rows[0];
+    const created = rows[0];
+    if (created?.id) {
+      // Registra a criação no histórico sem bloquear em caso de falha
+      await registrarAuditoria(tipo, Number(created.id), 'cadastro', null, created).catch(() => {});
+    }
+    return created;
   },
+
 
   async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}) {
     const table = allowedTables[tipo];

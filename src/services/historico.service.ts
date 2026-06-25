@@ -1,48 +1,66 @@
 import { HistoricoRepository, FiltrosHistorico } from '../repositories/historico.repository';
 
+function buildIniciais(nome: string | null | undefined): string {
+  if (!nome) return 'AT';
+  return nome
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('') || 'AT';
+}
+
 export const HistoricoService = {
-  async buscarHistoricoCompleto(filtros: FiltrosHistorico) {
-    const tipoFiltro = filtros.tipo || 'Todos';
-    const registrosBrutos = await HistoricoRepository.listarComFiltros({ tipo: tipoFiltro });
+  /**
+   * Busca o histórico de alterações de uma entidade específica (parceiro ou fornecedor).
+   * Usa a tabela historico_alteracao filtrando por entidade_id e entidade_tipo.
+   */
+  async buscarPorEntidade(entidadeId: number, entidadeTipo: string) {
+    const registros = await HistoricoRepository.listarComFiltros({
+      entidadeId,
+      entidadeTipo,
+    });
 
-    return registrosBrutos.map((item: any) => {
-      // 1. Tratamento seguro da data recebida do Supabase
+    return registros.map((item: any) => {
       const dataObjeto = item.criado_em ? new Date(item.criado_em) : new Date();
-      
-      const ano = dataObjeto.getFullYear();
-      const mes = String(dataObjeto.getMonth() + 1).padStart(2, '0');
-      const anoMes = `${ano}/${mes}`; 
-      const dia = String(dataObjeto.getDate()).padStart(2, '0'); 
-      const horaMinuto = dataObjeto.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); 
 
-      // 2. Como não temos o nome do usuário nesta tabela, vamos usar o tipo da entidade (ex: Contrato) 
-      // para gerar as iniciais que aparecem na timeline (ex: "Contrato" vira "CO")
-      const termoIniciais = item.tipo || 'AU'; // AU de Auditoria caso venha vazio
-      const iniciais = termoIniciais.substring(0, 2).toUpperCase();
+      const anoMes = `${dataObjeto.getFullYear()}/${String(dataObjeto.getMonth() + 1).padStart(2, '0')}`;
+      const dia    = String(dataObjeto.getDate()).padStart(2, '0');
+      const horaMinuto = dataObjeto.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-      // 3. Define o ícone correto baseado no tipo da entidade alterada
-      let icone = '/assets/icons/atualiza-escrita-icon.svg'; 
-      const tipoLower = String(item.tipo || '').toLowerCase();
-      
-      if (tipoLower.includes('cadastro') || tipoLower.includes('criação')) {
-        icone = '/assets/icons/aprovado-icon.svg';
-      } else if (tipoLower.includes('solicitação')) {
-        icone = '/assets/icons/solicitacao-icon.svg';
+      const autorNome   = item.autor_nome   ?? 'Atvos';
+      const autorPerfil = item.autor_perfil ?? 'Sistema';
+
+      // Deriva o tipo do filtro a partir da descricao_resumida gerada pelo repository
+      // descricao_resumida exemplos: 'Cadastro criado.', 'Cadastro atualizado.', 'Cadastro inativado.'
+      const descricaoLower = String(item.descricao ?? '').toLowerCase();
+      let tipoNormalizado: string;
+      if (descricaoLower.includes('criado') || descricaoLower.includes('criação')) {
+        tipoNormalizado = 'cadastro';
+      } else if (descricaoLower.includes('inativado')) {
+        tipoNormalizado = 'edicao';
+      } else if (descricaoLower.includes('solicitacao') || descricaoLower.includes('solicitação')) {
+        tipoNormalizado = 'solicitacao';
+      } else if (descricaoLower.includes('analise') || descricaoLower.includes('análise')) {
+        tipoNormalizado = 'analise';
+      } else if (descricaoLower.includes('aprovado') || descricaoLower.includes('aprovação')) {
+        tipoNormalizado = 'aprovacao';
+      } else {
+        tipoNormalizado = 'edicao'; // padrão para atualizações
       }
 
+
       return {
-        id: item.id,
-        tipo: item.tipo || 'Alteração', // Exibe o tipo da entidade na timeline
-        descricao: item.descricao || 'Nenhuma descrição fornecida.', // Exibe a descricao_resumida
-        anoMes,
-        dia,
-        horario: horaMinuto,
-        iniciais,
-        // Mantemos os campos preenchidos com dados alternativos para não quebrar o HTML da sua View
-        usuarioNome: `ID da Entidade: ${item.entidade_id || 'N/A'}`,
-        usuarioCargo: `Ref: Auditoria #${item.auditoria_id || 'N/A'}`,
-        icone
+        id:            item.id,
+        tipo:          tipoNormalizado,
+        observacoes:   item.descricao ?? 'Registro de alteração.',
+        criado_em:     item.criado_em ?? new Date().toISOString(),
+        data_interacao:item.criado_em ?? new Date().toISOString(),
+        autor_nome:    autorNome,
+        autor_perfil:  autorPerfil,
+        autor_iniciais: buildIniciais(autorNome),
       };
     });
-  }
+  },
 };
