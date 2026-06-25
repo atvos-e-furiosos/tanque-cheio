@@ -3,6 +3,9 @@ const sonarjs = require("eslint-plugin-sonarjs");
 
 module.exports = [
   {
+    ignores: ["coverage/**", "dist/**", "node_modules/**"],
+  },
+  {
     files: ["**/*.ts"],
     languageOptions: {
       parser: tseslint.parser,

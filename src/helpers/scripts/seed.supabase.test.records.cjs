@@ -2,8 +2,8 @@ const path = require('path');
 const dotenv = require('dotenv');
 const { Client } = require('pg');
 
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
-dotenv.config({ path: path.resolve(__dirname, '../src/.env'), override: true });
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../../.env'), override: true });
 
 function normalizeDatabaseUrl(databaseUrl) {
   if (!databaseUrl) return databaseUrl;

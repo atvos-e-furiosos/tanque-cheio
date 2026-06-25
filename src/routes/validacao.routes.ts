@@ -17,7 +17,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'POST',
     endpoint: '/auth/login',
     description: 'Autenticacao de usuario com e-mail e senha.',
-    testFile: 'src/tests/integration/controllers/login.integration.spec.ts',
+    testFile: 'tests/integration/controllers/login.integration.spec.ts',
     status: 'Coberto',
   },
   {
@@ -25,7 +25,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'POST',
     endpoint: '/fornecedores',
     description: 'Cadastro de fornecedor de cana.',
-    testFile: 'src/tests/integration/controllers/fornecedor.integration.spec.ts',
+    testFile: 'tests/integration/controllers/fornecedor.integration.spec.ts',
     status: 'Coberto',
   },
   {
@@ -33,7 +33,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'GET',
     endpoint: '/dashboard/kpis',
     description: 'Consulta de indicadores operacionais do dashboard.',
-    testFile: 'src/tests/integration/dashboard.spec.ts',
+    testFile: 'tests/integration/dashboard.spec.ts',
     status: 'Coberto',
   },
   {
@@ -41,7 +41,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'PUT',
     endpoint: '/aprovacoes/:id',
     description: 'Processamento de aprovacao ou rejeicao de solicitacoes.',
-    testFile: 'src/tests/integration/aprovacao.integration.spec.ts',
+    testFile: 'tests/integration/aprovacao.integration.spec.ts',
     status: 'Coberto',
   },
   {
@@ -49,7 +49,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'POST',
     endpoint: '/api/fornecedores/:id/contrato',
     description: 'Cadastro de contrato vinculado a fornecedor.',
-    testFile: 'src/tests/integration/contrato.integration.spec.ts',
+    testFile: 'tests/integration/contrato.integration.spec.ts',
     status: 'Coberto',
   },
   {
@@ -57,7 +57,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'PUT',
     endpoint: '/api/fornecedores/:id/contrato/inativar',
     description: 'Inativacao logica de contrato vinculado a fornecedor.',
-    testFile: 'src/tests/integration/contrato.integration.spec.ts',
+    testFile: 'tests/integration/contrato.integration.spec.ts',
     status: 'Coberto',
   },
   {
@@ -65,7 +65,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'PUT',
     endpoint: '/parceiros/:id, /parceiros/:id/inativar, /fornecedores/:id e /fornecedores/:id/inativar',
     description: 'Atualizacao, inativacao logica e validacoes de entidades.',
-    testFile: 'src/tests/integration/rf008.rf015.endpoints.spec.ts',
+    testFile: 'tests/integration/rf008.rf015.endpoints.spec.ts',
     status: 'Coberto',
   },
   {
@@ -73,7 +73,7 @@ const endpointStatuses: EndpointStatus[] = [
     method: 'GET/POST',
     endpoint: '/contratos',
     description: 'View EJS integrada para consulta, cadastro, edicao e inativacao de contratos.',
-    testFile: 'src/views/contratos/*.ejs',
+    testFile: 'views/contratos/*.ejs',
     status: 'Coberto',
   },
 ];

@@ -18,6 +18,7 @@ import { requireAuth } from './middlewares/auth.middleware';
 import { UserController } from './controllers/user.controller';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 
 const app = express();
 
