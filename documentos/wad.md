@@ -6488,6 +6488,12 @@ Ran all test suites.
 
 &emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
 
+&emsp;Os resultados da segunda rodada indicaram bom desempenho nas tarefas de consulta, edição e visualização do histórico de alterações. Todos os participantes conseguiram localizar cadastros existentes, alterar informações, registrar justificativas e consultar o histórico das modificações realizadas, compreendendo dados como data, autor, informação alterada e justificativa da mudança.
+
+&emsp;Apesar da melhora geral na navegação, foi identificada uma nova ocorrência no fluxo de cadastro: ao cadastrar um fornecedor, o sistema registrava o cadastro como parceiro. Esse problema afetou todos os participantes da segunda rodada e foi considerado grave, pois compromete a classificação correta dos registros e pode gerar inconsistências nos dados utilizados pela aplicação.
+
+&emsp;Com base nessa rodada, concluiu-se que as funcionalidades de consulta, edição e histórico de alterações estavam claras e adequadas para os usuários testados. No entanto, o fluxo de cadastro ainda exigia uma correção prioritária relacionada à diferenciação entre parceiros e fornecedores. Dessa forma, a melhoria mais importante após o segundo teste passou a ser a revisão da lógica de cadastro, garantindo que o tipo selecionado pelo usuário seja salvo corretamente no sistema.
+
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
