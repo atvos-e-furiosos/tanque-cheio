@@ -110,7 +110,7 @@ A gestão de parceiros de terras e fornecedores de cana-de-açúcar da Atvos é 
 Os dados operacionais estão alocados no SharePoint confidencial da área de Estratégia de Terras da Atvos. O volume de informações engloba bases cadastrais de fornecedores de cana, registros de contatos de proprietários de terra, históricos de contratos vigentes e estruturas de permissões do antigo portal de parceiros.
 
 #### c) Solução proposta
-Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional SQLite para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
+Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional PostgreSQL/Supabase para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
 
 #### d) Forma de utilização da solução
 Os times da área de Negócios Agrícolas acessarão a aplicação via navegador web mediante autenticação segura. O uso do sistema será restrito por três níveis de permissão:
@@ -199,7 +199,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 * **Ação de Contingência:** Desenvolver um sistema de alertas visuais para cadastros que não sofrem interação ou atualização técnica há mais de 90 dias.
 
 ##### C. Falhas técnicas de arquitetura e perda de dados
-&emsp;Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (SQLite), paralisando o funcionamento da plataforma.
+&emsp;Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (PostgreSQL/Supabase), paralisando o funcionamento da plataforma.
 * **Impacto:** Alto
 * **Probabilidade:** Média
 * **Ação Preventiva:** Escrever testes de integração para as rotas da API e realizar revisões de código cruzadas em todos os Merge Requests.
@@ -3267,209 +3267,223 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ```mermaid
 erDiagram
-    USUARIOS {
-        int id_usuario PK
-        int id_perfil FK
+    USUARIO {
+        int id PK
         string nome
         string email
-        string senha
+        string senha_hash
+        string perfil
         string status
-        datetime data_criacao
+        datetime criado_em
+        datetime atualizado_em
     }
 
-    PARCEIROS {
-        int id_parceiro PK
-        int id_usuario_responsavel FK
-        string cpf_cnpj
-        string nome_razao_social
-        string contato
-        string endereco
-        string municipio
+    PARCEIRO {
+        int id PK
+        int responsavel_id FK
+        string cpf
+        string cnpj
+        string nome
+        string telefone
+        string email
+        string cidade
         string estado
+        string unidade
+        string fazenda
+        float area_contratada
+        float area_potencial
+        string modalidade_contrato
         string status
         boolean deletado
-        datetime data_cadastro
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    FORNECEDORES {
-        int id_fornecedor PK
-        int id_usuario_responsavel FK
-        string cpf_cnpj
-        string nome_razao_social
-        string contato
-        string municipio
+    FORNECEDOR {
+        int id PK
+        int responsavel_id FK
+        string nome_empresa
+        string sigla_empresa
+        string cpf
+        string cnpj
+        string telefone
+        string email
+        string cidade
         string estado
-        decimal volume_fornecimento
+        string unidade
+        string instancia
+        string codigo_fornecedor
+        string modalidade_contrato
+        float meta_acordada
+        float volume_fornecimento
         string status
         boolean deletado
-        datetime data_cadastro
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    INTERACOES {
-        int id_interacao PK
-        int id_usuario FK
-        int id_parceiro FK
-        int id_fornecedor FK
-        string tipo_interacao
-        datetime data_interacao
-        string descricao
-        string canal
+    FORNECEDOR_PARCEIRO {
+        int id PK
+        int parceiro_id FK
+        int fornecedor_id FK
+        datetime criado_em
     }
 
-    HISTORICO_ALTERACOES {
-        int id_historico PK
-        int id_usuario FK
-        string entidade
-        int entidade_id
-        string operacao
-        string valor_anterior
-        string valor_novo
-        datetime data_alteracao
-    }
-
-    SOLICITACOES {
-        int id_solicitacao PK
-        int id_usuario_solicitante FK
-        string entidade
-        int entidade_id
-        string tipo_solicitacao
-        string status
-        string justificativa
-        datetime data_solicitacao
-        datetime data_decisao
-    }
-
-    APROVACOES {
-        int id_aprovacao PK
-        int id_solicitacao FK
-        int id_usuario_decisor FK
-        string decisao
-        string justificativa
-        datetime data_decisao
-    }
-
-    METAS {
-        int id_meta PK
-        int id_fornecedor FK
-        string descricao_meta
-        date periodo_inicio
-        date periodo_fim
-        decimal meta_acordada
-        decimal volume_entregue
-        decimal percentual_cumprimento
-        string status_meta
-    }
-
-    CONTRATOS {
-        int id_contrato PK
-        int id_fornecedor FK
+    CONTRATO {
+        int id PK
+        int fornecedor_id FK
+        string tipo
+        string modalidade
         date data_inicio
         date data_fim
         string status
-        decimal valor_contrato
-        string observacoes
+        float valor_contrato
+        text observacoes
         boolean deletado
-        datetime data_criacao
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    USUARIOS ||--o{ PARCEIROS : gerencia
-    USUARIOS ||--o{ FORNECEDORES : gerencia
-    USUARIOS ||--o{ INTERACOES : registra
-    USUARIOS ||--o{ HISTORICO_ALTERACOES : registra
-    USUARIOS ||--o{ SOLICITACOES : solicita
-    USUARIOS ||--o{ APROVACOES : decide
+    ALTERACAO {
+        int id PK
+        int solicitante_id FK
+        string entidade_tipo
+        int entidade_id
+        json campos_alterados
+        string status
+        datetime criado_em
+    }
 
-    PARCEIROS ||--o{ INTERACOES : possui
-    FORNECEDORES ||--o{ INTERACOES : possui
-    FORNECEDORES ||--o{ METAS : possui
-    FORNECEDORES ||--o{ CONTRATOS : possui
+    APROVACAO {
+        int id PK
+        int alteracao_id FK
+        int solicitante_id FK
+        int decisor_id FK
+        string decisao
+        text justificativa
+        datetime solicitado_em
+        datetime decidido_em
+    }
 
-    SOLICITACOES ||--o{ APROVACOES : recebe
+    HISTORICO_ALTERACAO {
+        int id PK
+        int alteracao_id FK
+        string entidade_tipo
+        int entidade_id
+        text descricao_resumida
+        datetime criado_em
+    }
+
+    AUDITORIA {
+        int id PK
+        int usuario_id FK
+        string tabela_afetada
+        int registro_id
+        string campo_alterado
+        text valor_anterior
+        text valor_novo
+        string operacao
+        datetime criado_em
+    }
+
+    INTERACAO {
+        int id PK
+        int usuario_id FK
+        string entidade_tipo
+        int entidade_id
+        datetime data_interacao
+        string tipo
+        text observacoes
+        datetime criado_em
+    }
+
+    USUARIO ||--o{ PARCEIRO : gerencia
+    USUARIO ||--o{ FORNECEDOR : gerencia
+    USUARIO ||--o{ ALTERACAO : solicita
+    USUARIO ||--o{ APROVACAO : solicita
+    USUARIO ||--o{ APROVACAO : decide
+    USUARIO ||--o{ AUDITORIA : registra
+    USUARIO ||--o{ INTERACAO : registra
+
+    PARCEIRO ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ CONTRATO : possui
+
+    ALTERACAO ||--o{ APROVACAO : gera
+    ALTERACAO ||--o{ HISTORICO_ALTERACAO : gera
 ```
 
 <div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-&emsp;A imagem apresentada foi atualizada para refletir as entidades consideradas no estado atual do projeto, mantendo alinhamento com o MER, com o modelo relacional e com as migrations DDL. Dessa forma, o DER evita representar componentes apenas planejados e prioriza as tabelas e relações necessárias aos fluxos documentados e implementados na aplicação.
+**Descrição da estrutura**
 
-### Descrição da estrutura
+O Diagrama Entidade-Relacionamento da aplicação ATVOS representa as principais entidades responsáveis pela gestão de parceiros, fornecedores, contratos, alterações, aprovações, auditorias e interações do sistema. A modelagem adota nomes de entidades no singular, mantendo coerência com o modelo relacional apresentado na seção seguinte.
 
-&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
+A entidade `USUARIO` centraliza os dados dos usuários da aplicação e se relaciona com os registros que dependem de responsabilidade, autoria ou decisão, como `PARCEIRO`, `FORNECEDOR`, `ALTERACAO`, `APROVACAO`, `AUDITORIA` e `INTERACAO`.
 
-&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
+As entidades `PARCEIRO` e `FORNECEDOR` representam os principais cadastros operacionais do sistema. Elas armazenam informações cadastrais, dados de contato, localização, status e campos de controle, como `criado_em`, `atualizado_em`, `deletado` e `deletado_em`. A entidade `FORNECEDOR_PARCEIRO` representa a associação entre parceiros e fornecedores, permitindo registrar relações entre esses dois tipos de agentes.
 
-&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
+A entidade `CONTRATO` registra informações contratuais associadas aos fornecedores, como tipo, modalidade, datas de início e fim, status, valor e observações. Essa estrutura permite acompanhar vínculos contratuais e manter histórico dos dados relevantes para a operação.
 
-&emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
+As entidades `ALTERACAO`, `APROVACAO`, `HISTORICO_ALTERACAO` e `AUDITORIA` sustentam a rastreabilidade do sistema. `ALTERACAO` registra solicitações de mudança sobre entidades do domínio; `APROVACAO` armazena decisões sobre essas solicitações; `HISTORICO_ALTERACAO` consolida o histórico das modificações; e `AUDITORIA` registra operações realizadas sobre registros da aplicação.
 
-&emsp;A modelagem dessas entidades considera a necessidade de unicidade cadastral de CPF/CNPJ entre registros ativos, reduzindo duplicidades e inconsistências na base. Além disso, parceiros e fornecedores possuem campos de exclusão lógica, como `deletado` e `data_exclusao`, permitindo que registros sejam desativados sem remoção física imediata do banco de dados. Essa decisão preserva histórico, integridade e rastreabilidade das operações.
-
-&emsp;A entidade **INTERACOES** registra contatos, visitas, reuniões, observações e demais eventos de relacionamento entre usuários internos e parceiros ou fornecedores. Essa entidade permite consolidar o histórico de comunicação e acompanhamento operacional, evitando que informações relevantes fiquem dispersas em planilhas, e-mails ou registros individuais. Cada interação está associada a um usuário responsável e pode estar vinculada a um parceiro ou a um fornecedor, conforme o tipo de relacionamento registrado.
-
-&emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
-
-&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
-
-&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
-
-&emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
-
-&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
+Por fim, a entidade `INTERACAO` permite registrar contatos, observações e eventos associados a diferentes entidades do domínio por meio dos campos `entidade_tipo` e `entidade_id`. Essa abordagem torna possível registrar interações com parceiros, fornecedores, contratos ou outros registros sem duplicar estruturas específicas para cada tipo de entidade.
 
 ### Relacionamentos representados no DER
 
-&emsp;O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
+ O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
 
-| Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
-| :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
-| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
-| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
-| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
-| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
-| **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
-| **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
-| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
-| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
-| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
-| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
-| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
-| **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
+| Entidade de origem | Relacionamento |  Entidade de destino  | Cardinalidade | Interpretação                                                                |
+| :----------------: | :------------: | :-------------------: | :-----------: | :--------------------------------------------------------------------------- |
+|      `USUARIO`     |    gerencia    |       `PARCEIRO`      |      1:N      | Um usuário pode ser responsável por vários parceiros.                        |
+|      `USUARIO`     |    gerencia    |      `FORNECEDOR`     |      1:N      | Um usuário pode ser responsável por vários fornecedores.                     |
+|      `USUARIO`     |    solicita    |      `ALTERACAO`      |      1:N      | Um usuário pode solicitar várias alterações sobre registros do sistema.      |
+|      `USUARIO`     |    solicita    |      `APROVACAO`      |      1:N      | Um usuário pode estar associado como solicitante em várias aprovações.       |
+|      `USUARIO`     |     decide     |      `APROVACAO`      |      1:N      | Um usuário com permissão pode registrar decisões de aprovação ou reprovação. |
+|      `USUARIO`     |    registra    |      `AUDITORIA`      |      1:N      | Um usuário pode gerar vários registros de auditoria.                         |
+|      `USUARIO`     |    registra    |      `INTERACAO`      |      1:N      | Um usuário pode registrar várias interações.                                 |
+|     `PARCEIRO`     |     possui     | `FORNECEDOR_PARCEIRO` |      1:N      | Um parceiro pode estar associado a vários fornecedores.                      |
+|    `FORNECEDOR`    |     possui     | `FORNECEDOR_PARCEIRO` |      1:N      | Um fornecedor pode estar associado a vários parceiros.                       |
+|    `FORNECEDOR`    |     possui     |       `CONTRATO`      |      1:N      | Um fornecedor pode possuir vários contratos.                                 |
+|     `ALTERACAO`    |      gera      |      `APROVACAO`      |      1:N      | Uma alteração pode gerar uma ou mais decisões de aprovação.                  |
+|     `ALTERACAO`    |      gera      | `HISTORICO_ALTERACAO` |      1:N      | Uma alteração pode gerar registros no histórico de alterações.               |
+
+ As entidades `ALTERACAO`, `AUDITORIA` e `INTERACAO` utilizam os campos `entidade_tipo` e `entidade_id` para registrar operações associadas a diferentes entidades do domínio. Essa escolha permite rastrear ações sobre parceiros, fornecedores, contratos e demais registros sem criar uma estrutura específica para cada tipo de entidade, mantendo a modelagem mais flexível e adequada ao contexto de auditoria e histórico da aplicação.
 
 ### Decisões de modelagem refletidas no DER
 
-&emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
+ A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
 
-&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+ A segunda decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um usuário pode estar associado a vários parceiros, fornecedores, alterações, aprovações, auditorias e interações. Da mesma forma, um fornecedor pode possuir múltiplos contratos, e parceiros e fornecedores podem se relacionar por meio da entidade associativa `FORNECEDOR_PARCEIRO`.
 
-&emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
+ A terceira decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
 
-&emsp;A quarta decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
+ A quarta decisão é a manutenção de mecanismos de histórico e auditoria. O DER considera estruturas destinadas a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
 
-&emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
+ A quinta decisão é a representação do fluxo de alteração e aprovação por meio das entidades `ALTERACAO` e `APROVACAO`. Essa escolha permite registrar solicitações de mudança, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável.
 
-&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
-
-&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+ A sexta decisão é a utilização de campos genéricos de referência, como `entidade_tipo` e `entidade_id`, em entidades de rastreabilidade. Essa estrutura permite registrar eventos relacionados a diferentes entidades do domínio sem exigir tabelas separadas para cada tipo de operação, reduzindo redundância e mantendo flexibilidade na modelagem.
 
 ### Confronto entre modelagem e implementação
 
-&emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
+ A modelagem apresentada nesta seção mantém alinhamento com a persistência considerada para a aplicação, baseada em PostgreSQL hospedado no Supabase. Dessa forma, o DER, o modelo relacional e o modelo físico passam a adotar a mesma nomenclatura de entidades e o mesmo padrão de organização dos dados.
 
-&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+ A documentação também mantém a separação entre entidades operacionais, entidades de associação e entidades de rastreabilidade. Assim, `PARCEIRO`, `FORNECEDOR` e `CONTRATO` concentram os dados principais do domínio; `FORNECEDOR_PARCEIRO` representa a associação entre agentes externos; e `ALTERACAO`, `APROVACAO`, `HISTORICO_ALTERACAO`, `AUDITORIA` e `INTERACAO` sustentam o histórico, a validação e o acompanhamento das operações realizadas no sistema.
 
-&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
+ Essa organização permite que a modelagem reflita tanto os fluxos de cadastro e consulta quanto os mecanismos de controle, aprovação e auditoria necessários para manter a rastreabilidade dos dados da aplicação.
 
 ### Conclusão
 
-&emsp;Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no MER aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, solicitações, aprovações, metas e histórico de alterações sejam representados de maneira estruturada.
+ Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no domínio aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, aprovações, auditoria e histórico de alterações sejam representados de maneira estruturada.
 
-&emsp;A revisão desta seção também contribui para corrigir a coerência entre documentação e implementação, deixando claro que a persistência atual utiliza PostgreSQL hospedado no Supabase e que a modelagem deve refletir tanto o planejamento inicial quanto os elementos efetivamente considerados no código e nas migrations. Assim, o DER serve como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
+ A seção consolida a coerência entre documentação e implementação ao adotar PostgreSQL/Supabase como referência de persistência e ao manter a mesma nomenclatura utilizada no modelo relacional e no modelo físico. Assim, o DER funciona como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
 
-&emsp;Com essa atualização, a seção passa a apresentar uma visão mais consistente, rastreável e aderente ao estado atual do MVP, reduzindo contradições entre diagrama, texto, banco de dados e arquitetura da aplicação.
+ Com essa organização, a seção apresenta uma visão consistente, rastreável e aderente ao estado atual do MVP, mantendo alinhamento entre diagrama, texto, banco de dados e arquitetura da aplicação.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
@@ -4691,11 +4705,128 @@ Para a Sprint 4, os principais focos serão: implementar o middleware de autoriz
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+ Na sprint 4, a aplicação evoluiu da primeira versão funcional para uma segunda versão mais integrada do sistema web. O foco desta etapa foi consolidar os fluxos principais de navegação, cadastro, consulta e visualização de dados, aproximando a solução do funcionamento esperado para o MVP. Diferentemente das etapas iniciais, em que os módulos ainda estavam mais isolados, a sprint 4 buscou conectar melhor o front-end, o back-end e a persistência dos dados.
+
+ Um dos principais avanços foi a estruturação do fluxo de autenticação e entrada no sistema. A tela de login passou a representar o ponto inicial de acesso à aplicação, permitindo organizar a navegação para as áreas internas e preparar a base para os mecanismos de autorização e controle de perfil que seriam refinados na etapa seguinte.
+
+<div align="center">
+  <sub>Imagem X - Tela de login da segunda versão da aplicação</sub><br>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A sprint 4 também avançou na organização da tela inicial e dos indicadores operacionais. O dashboard passou a concentrar informações relevantes sobre os registros cadastrados, oferecendo uma visão mais clara da operação e contribuindo para o objetivo central do projeto: reduzir a dependência de planilhas e facilitar a tomada de decisão com base em dados centralizados.
+
+<div align="center">
+  <sub>Imagem X - Dashboard da segunda versão da aplicação</sub><br>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ Nos módulos de parceiros e fornecedores, foram consolidadas telas de listagem, cadastro e edição de registros. Esses fluxos permitiram organizar informações cadastrais em uma interface única, facilitando a consulta, o preenchimento e a manutenção dos dados. A evolução desses módulos foi essencial para validar a proposta de centralização das informações da ATVOS em um ambiente web estruturado.
+
+<div align="center">
+  <sub>Imagem X - Listagem de parceiros ou fornecedores na sprint 4</sub><br>
+  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem X - Formulário de cadastro ou edição na sprint 4</sub><br>
+  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ Além dos cadastros principais, a segunda versão da aplicação avançou na organização de fluxos complementares, como contratos, interações, notificações, auditoria ou aprovações, conforme os módulos disponíveis nessa etapa do desenvolvimento. Esses fluxos ampliaram a rastreabilidade do sistema e prepararam a aplicação para a consolidação final realizada na sprint 5.
+
+<div align="center">
+  <sub>Imagem X - Fluxo complementar desenvolvido na sprint 4</sub><br>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo complementar desenvolvido na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ Apesar dos avanços, nem todos os fluxos foram concluídos integralmente na sprint 4. Permaneceram como pontos de evolução a padronização completa das permissões por perfil, o refinamento dos fluxos de aprovação, a ampliação das validações, a melhoria da cobertura de testes e a revisão final das rotas documentadas na WebAPI. Essas pendências foram registradas para orientar os ajustes da sprint 5.
+
+ As principais dificuldades técnicas enfrentadas estiveram relacionadas à integração entre as telas do front-end, as rotas do back-end e a estrutura de persistência. Foi necessário alinhar nomes de campos, formatos de resposta da API, validações e regras de negócio entre as camadas Controller, Service e Repository. Esse processo foi importante para reduzir inconsistências e tornar o sistema mais próximo de uma aplicação operacional integrada.
+
+ Como próximos passos, foram definidos o refinamento da autenticação e autorização, a consolidação dos fluxos de rastreabilidade, a revisão das rotas e endpoints documentados, a ampliação dos testes automatizados e a preparação da versão final do MVP. Dessa forma, a sprint 4 funcionou como uma etapa intermediária de integração e amadurecimento da aplicação, preparando a base para os ajustes finais da sprint 5.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
+ Na sprint 5, a aplicação foi consolidada como versão final do MVP, com foco em refatorações, correções finais, integração entre camadas e fortalecimento dos fluxos de autenticação, autorização e rastreabilidade. A etapa teve como objetivo transformar a versão integrada da sprint 4 em uma entrega mais estável, coerente com a arquitetura Controller-Service-Repository e alinhada aos requisitos, regras de negócio, rotas da WebAPI, banco de dados e testes documentados no WAD.
+
+ Diferentemente da sprint anterior, voltada principalmente à integração dos módulos, a sprint 5 concentrou-se na estabilização da aplicação. Foram revisados fluxos de navegação, validações, respostas da API, tratamento de erros, persistência em PostgreSQL/Supabase, organização dos dados exibidos no front-end e documentação das funcionalidades efetivamente entregues. Essa revisão permitiu reduzir divergências entre o comportamento do sistema, a modelagem técnica e a documentação final do projeto.
+
+<div align="center">
+  <sub>Imagem X - Tela final de login da aplicação</sub><br>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem X - Dashboard final com indicadores operacionais</sub><br>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem X - Tela final de listagem de parceiros ou fornecedores</sub><br>
+  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem X - Tela final de cadastro ou edição com validações</sub><br>
+  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+### a) O que foi refinado ou adicionado desde a sprint 4
+
+ Um dos principais refinamentos da sprint 5 foi a consolidação do fluxo de autenticação. A tela de login passou a representar a porta de entrada da aplicação, permitindo que usuários cadastrados acessem o sistema a partir de credenciais validadas pelo backend. Esse fluxo é essencial para proteger dados sensíveis de parceiros, fornecedores, contratos, interações e aprovações, além de estabelecer a base para os controles de autorização da aplicação.
+
+ A camada de autorização também foi refinada, especialmente nos módulos que exigem maior controle de acesso. Embora o RBAC completo ainda permaneça como ponto de evolução, a versão final passou a diferenciar fluxos conforme o perfil do usuário em funcionalidades específicas, como dashboard, aprovações e operações internas. Essa abordagem torna a aplicação mais segura e coerente com a necessidade de governança sobre dados operacionais da ATVOS.
+
+ No dashboard, foram refinados os indicadores e a apresentação das informações operacionais. A versão final passou a concentrar dados relevantes sobre parceiros, fornecedores e registros ativos, permitindo uma visão gerencial mais objetiva. Esse refinamento fortalece o objetivo central do projeto: transformar dados fragmentados em uma base única, consultável e útil para tomada de decisão.
+
+ Nos módulos de parceiros e fornecedores, a sprint 5 consolidou os fluxos de cadastro, consulta, atualização e inativação lógica. Foram revisadas validações de campos obrigatórios, tratamento de duplicidade de CPF/CNPJ, limites de preenchimento, mensagens de erro e alinhamento entre os dados exibidos no front-end e os dados retornados pela API. Com isso, os principais fluxos de CRUD ficaram mais consistentes e aderentes às regras de negócio do MVP.
+
+ Também foram refinados fluxos complementares associados à rastreabilidade, como contratos, interações, auditoria, notificações e aprovações. Esses módulos ampliam a capacidade do sistema de registrar ações relevantes, acompanhar mudanças nos dados e apoiar o controle interno sobre registros operacionais. A rastreabilidade foi tratada como um elemento central da solução, pois responde diretamente à dor da ATVOS relacionada à perda de histórico e à fragmentação das informações.
+
+<div align="center">
+  <sub>Imagem X - Fluxo de notificações ou aprovações consolidado na versão final</sub><br>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ No backend, a versão final reforçou a separação entre Controller, Service e Repository. Os controllers ficaram responsáveis por receber requisições e encaminhar fluxos; os services concentraram regras de negócio, validações e tratamento de permissões; e os repositories encapsularam o acesso ao banco de dados. Essa organização favorece manutenção, testabilidade e clareza arquitetural, além de manter coerência com os diagramas e com a documentação técnica apresentada nas seções anteriores.
+
+ A persistência também foi consolidada em PostgreSQL/Supabase, com modelagem organizada a partir de entidades como `USUARIO`, `PARCEIRO`, `FORNECEDOR`, `CONTRATO`, `INTERACAO`, `ALTERACAO`, `APROVACAO`, `AUDITORIA` e `HISTORICO_ALTERACAO`. Essa padronização contribuiu para alinhar DER, modelo relacional, modelo físico e WebAPI, reduzindo inconsistências entre documentação e implementação.
+
+### b) Pendências remanescentes
+
+ Mesmo com a consolidação da versão final, algumas funcionalidades permaneceram registradas como evolução futura, sem serem apresentadas como plenamente concluídas. Entre as principais pendências estão a padronização completa do controle de acesso baseado em papéis em todos os endpoints, a ampliação da cobertura de testes unitários, a consolidação de fluxos avançados de solicitação formal de alteração para dados sensíveis, a exportação física de relatórios em PDF ou Excel e a implementação de paginação e ordenação avançadas em listagens com grande volume de dados.
+
+ Também permanecem como oportunidades de evolução a ampliação dos testes de usabilidade com usuários reais da ATVOS, a melhoria dos mecanismos de monitoramento em produção, o refinamento das políticas de auditoria e a integração futura com sistemas corporativos externos, como SharePoint, ERP ou ferramentas financeiras. Essas pendências não impedem a validação do MVP, mas indicam caminhos para transformar a solução em uma plataforma mais robusta para uso operacional contínuo.
+
+ A documentação final diferencia essas pendências dos fluxos implementados para preservar a coerência entre o que foi entregue e o que ainda deve ser desenvolvido. Essa separação evita apresentar funcionalidades planejadas como concluídas e contribui para uma avaliação mais transparente do estado real da aplicação.
+
+### c) Dificuldades técnicas enfrentadas
+
+ As principais dificuldades técnicas da sprint 5 estiveram relacionadas ao alinhamento entre documentação, código, banco de dados e rotas da WebAPI. Como o projeto evoluiu ao longo de várias sprints, foi necessário revisar nomes de entidades, endpoints, regras de negócio, status de implementação, testes e diagramas para garantir que o WAD refletisse com precisão a versão final do MVP.
+
+ Outro desafio foi manter a integração entre front-end, back-end e persistência. Ajustes em nomes de campos, formatos de resposta, validações e tratamento de erros exigiram atenção para que as telas consumissem corretamente os dados retornados pela API. Esse processo foi especialmente relevante nos fluxos de cadastro, atualização, consulta, dashboard, notificações, aprovações e auditoria.
+
+ A implementação e documentação da autenticação e autorização também exigiram cuidado, pois envolvem segurança, controle de sessão, perfis de usuário e restrição de acesso a funcionalidades internas. A equipe optou por documentar com clareza o que foi consolidado e o que ainda precisa de padronização completa, mantendo a entrega alinhada ao comportamento real da aplicação.
+
+<div align="center">
+  <sub>Imagem X - Evidência de validação técnica da versão final</sub><br>
+  <img src="assets/sprint5/validacao-tecnica.png" width="100%" alt="Evidência de validação técnica da versão final"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ Dessa forma, a sprint 5 representou a etapa de fechamento e consolidação da aplicação web. A versão final do MVP entrega os fluxos centrais de autenticação, cadastro, consulta, atualização, inativação lógica, dashboard, contratos, interações, auditoria, notificações e aprovações, mantendo as funcionalidades mais complexas documentadas como próximos passos. Essa organização contribui para uma entrega mais transparente, rastreável e alinhada ao estado real do sistema.
+
 
 # <a name="c5"></a>5. Testes
 
@@ -6642,10 +6773,10 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 * **Rastreabilidade:** O registro de alterações e interações contribui para preservar o histórico operacional e apoiar a tomada de decisão.
 * **Controle de acesso:** A separação entre Administrador, Editor e Observador permite restringir funcionalidades conforme o papel do usuário no sistema.
 * **Usabilidade:** A interface foi construída com foco no uso interno, oferecendo telas de cadastro, consulta e edição organizadas de forma clara e objetiva.
-* **Base técnica validada para o MVP:** O uso de Node.js e SQLite permitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
+* **Base técnica validada para o MVP:** O uso de Node.js e PostgreSQL/Supabasepermitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
 
 **Pontos a melhorar:**
-* **Escalabilidade do banco de dados:** O SQLite atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
+* **Escalabilidade do banco de dados:** O PostgreSQL/Supabase atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
 * **Validação de dados:** Alguns campos ainda dependem fortemente do preenchimento manual, o que pode gerar inconsistências, duplicidades ou erros de digitação.
 * **Integração com sistemas externos:** A aplicação ainda não está integrada automaticamente aos sistemas corporativos da Atvos, como repositórios documentais ou sistemas de gestão já utilizados pela empresa.
 * **Automação de processos:** Algumas ações operacionais ainda dependem de acompanhamento manual, como notificações, conferência de alterações e atualização de informações sensíveis.
@@ -6660,7 +6791,7 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 | :--- | :--- | :--- |
 | **Lentidão em consultas com maior volume de dados** | Crescimento da base de registros e ausência de estratégias mais robustas de otimização de busca. | Implementar indexação nas colunas mais consultadas, paginação na listagem de registros e carregamento gradual dos dados. |
 | **Risco de inconsistência em dados inseridos manualmente** | Ausência de validações mais rígidas em campos como CPF, CNPJ, telefone, e-mail, contrato e localização. | Adicionar máscaras de entrada, validações no front-end e validações complementares no back-end antes da persistência dos dados. |
-| **Limitação do SQLite para uso em produção** | O banco local é adequado para o MVP, mas pode limitar concorrência, escalabilidade e administração em ambiente corporativo. | Planejar a migração futura para um banco relacional em nuvem, como PostgreSQL, com controle de acesso, backup e maior suporte a acessos simultâneos. |
+| **Limitação do PostgreSQL/Supabase para uso em produção** | O banco local é adequado para o MVP, mas pode limitar concorrência, escalabilidade e administração em ambiente corporativo. | Planejar a migração futura para um banco relacional em nuvem, como PostgreSQL, com controle de acesso, backup e maior suporte a acessos simultâneos. |
 | **Dependência de atualização manual das informações** | A aplicação ainda não possui integração automática com sistemas corporativos ou bases externas. | Desenvolver APIs de integração com sistemas internos da Atvos, reduzindo retrabalho e inconsistências entre fontes de dados. |
 | **Ausência de notificações automáticas** | O sistema ainda depende de acompanhamento manual para identificar alterações ou pendências. | Implementar notificações por e-mail institucional ou Microsoft Teams para informar usuários autorizados sobre alterações relevantes. |
 
@@ -7187,7 +7318,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 | SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
 | SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
 | CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
+| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + PostgreSQL/Supabase) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
 | ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
