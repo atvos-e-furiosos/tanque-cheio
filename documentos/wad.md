@@ -6489,6 +6489,10 @@ Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS 
 
 As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
 
+A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da aplicação. Apesar da avaliação positiva, foi identificado um erro relevante: ao cadastrar um fornecedor, o sistema registrava esse cadastro como parceiro. Essa inconsistência impactou a percepção de confiabilidade e consistência da aplicação, especialmente nas questões relacionadas a comportamentos inesperados do sistema.
+
+Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
+
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
