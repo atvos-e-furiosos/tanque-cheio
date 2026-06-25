@@ -16,11 +16,11 @@
           <div class="main-content">
             <div class="historicocadastro">
               <div class="container">
-                <div class="button" id="buttonContainer">
-                  <img class="icon" alt="" src="/assets/icons/moreL-icon.svg"/>
+                <a class="button" href="/visualizacao/<%= tipo %>/<%= entidade?.id || 1 %>" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                  <img class="icon" alt="" src="/assets/icons/moreL-laranja-icon.svg"/>
 
-                  <div class="voltar-para-detalhes">Voltar para Detalhes</div>
-                </div>
+                  <div class="voltar-para-detalhes" style="color: #F05601; font-weight: 500;">Voltar para Detalhes</div>
+                </a>
                 <div class="container2">
                   <div class="container3">
                     <div class="heading-1">
@@ -273,61 +273,13 @@
               </div>
             </div>
           </div>
-          <div class="header">
-            <div class="container73">
-              <div class="container74">
-                <b class="ol-ana-beatriz">Olá, Ana Beatriz</b>
-              </div>
-              <div class="container75"></div>
-            </div>
-            <div class="container76">
-              <div class="button8">
-                <img class="icon8" alt="" />
-              </div>
-              <div class="text11">
-                <b class="b9">3</b>
-              </div>
-              <div class="button9">
-                <div class="container77">
-                  <b class="ab">AB</b>
-                </div>
-                <div class="container78">
-                  <div class="container79">
-                    <div class="ana-beatriz">Ana Beatriz</div>
-                  </div>
-                  <div class="container80">
-                    <div class="analista-snior">Analista Sênior</div>
-                  </div>
-                </div>
-                <img class="icon2" alt="" />
-              </div>
-            </div>
-          </div>
+            <%- include('../partials/header') %>
         </div>
         <%- include('../partials/sidebar') %>
       </div>
     </div>
 
-    <script>
-      var buttonContainer = document.getElementById("buttonContainer");
-      if (buttonContainer) {
-        buttonContainer.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-      var groupContainer = document.getElementById("groupContainer");
-      if (groupContainer) {
-        groupContainer.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-      var buttonContainer1 = document.getElementById("buttonContainer1");
-      if (buttonContainer1) {
-        buttonContainer1.addEventListener("click", function(e) {
-          // Add your code here
-        });
-      }
-    </script>
+
   </body>
 
 </html>
