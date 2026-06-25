@@ -6493,6 +6493,22 @@ A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da
 
 Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
 
+### 5.2.3. Avaliação Heurística 
+
+Após a primeira leva de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
+
+Antes da segunda rodada de testes, foi realizada uma avaliação heurística para verificar se as correções haviam melhorado a experiência e se as novas funcionalidades estavam claras para o usuário. Foram analisadas três heurísticas principais: prevenção de erros, visibilidade do estado do sistema e controle e liberdade do usuário.
+
+**Prevenção de erros:** Essa heurística foi escolhida porque o primeiro teste de guerrilha havia identificado problemas no fluxo de cadastro, principalmente no preenchimento de campos, na exibição de mensagens de erro e no risco de envio duplicado. Na avaliação, foi verificado se o sistema evitava falhas durante cadastro e edição, considerando validações, clareza dos campos e segurança antes de concluir ações importantes. Como resultado, não foram encontrados novos problemas relevantes, indicando que o fluxo passou a apresentar melhor controle contra erros.
+
+**Visibilidade do estado do sistema:** Essa heurística foi escolhida porque as novas funcionalidades de histórico de alterações e aprovação de solicitações pendentes dependem de o usuário entender claramente o que está acontecendo no sistema. Foi analisado se a interface deixava claro o status dos cadastros e solicitações, como alterações pendentes, informações modificadas e ações disponíveis para aprovação ou reprovação. Como resultado, a navegação foi considerada clara, pois o sistema permitia compreender o andamento das solicitações sem necessidade de explicações externas.
+
+**Controle e liberdade do usuário:** Essa heurística foi escolhida porque os fluxos de edição e aprovação envolvem ações sensíveis, capazes de alterar dados importantes do cadastro. Foi verificado se o usuário conseguia revisar informações, retornar telas, cancelar ações e confirmar decisões antes de concluir alterações ou aprovações. Como resultado, não foram encontrados problemas de usabilidade relevantes, indicando que a interface oferecia caminhos compreensíveis e seguros para a execução dessas ações.
+
+Como resultado, não foram encontrados novos problemas de usabilidade relevantes. A análise indicou que os erros identificados na primeira rodada haviam sido corrigidos e que os fluxos revisados estavam mais claros e seguros. O cadastro passou a apresentar melhor prevenção contra erros, enquanto as funcionalidades de histórico de alterações e aprovação de solicitações pendentes se mostraram compreensíveis dentro da navegação proposta.
+
+Dessa forma, a avaliação heurística serviu como uma etapa intermediária de validação antes da segunda leva de testes. Ela confirmou que a aplicação estava em melhores condições para ser testada novamente, agora com um escopo mais completo, incluindo cadastro, consulta, edição, histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
+
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
