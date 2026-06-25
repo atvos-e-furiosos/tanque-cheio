@@ -37,13 +37,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
+&emsp;A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
 
-Esse cenário cria uma dependência direta do conhecimento individual dos analistas e coordenadores de campo. Na prática, a rotatividade de funcionários faz com que registros de negociações e visitas desapareçam. O profissional substituto é obrigado a reconstruir o relacionamento do zero a cada nova safra, o que eleva o retrabalho operacional e quebra a continuidade das parcerias.
+&emsp;Esse cenário cria uma dependência direta do conhecimento individual dos analistas e coordenadores de campo. Na prática, a rotatividade de funcionários faz com que registros de negociações e visitas desapareçam. O profissional substituto é obrigado a reconstruir o relacionamento do zero a cada nova safra, o que eleva o retrabalho operacional e quebra a continuidade das parcerias.
 
-A falta de uma base única e estruturada limita a tomada de decisões rápidas pela gestão. Para resolver essa fragmentação, propõe-se o desenvolvimento de uma aplicação web de CRM (Customer Relationship Management) baseada em três pilares: cadastro centralizado com informações de perfil e localização; histórico estruturado de interações para garantir a rastreabilidade das informações; e controle de acesso por perfil com níveis de permissão específicos para cada função.
+&emsp;A falta de uma base única e estruturada limita a tomada de decisões rápidas pela gestão. Para resolver essa fragmentação, propõe-se o desenvolvimento de uma aplicação web de CRM (Customer Relationship Management) baseada em três pilares: cadastro centralizado com informações de perfil e localização; histórico estruturado de interações para garantir a rastreabilidade das informações; e controle de acesso por perfil com níveis de permissão específicos para cada função.
 
-A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
+&emsp;A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -51,7 +51,7 @@ A implementação da solução visa consolidar uma visão unificada dos parceiro
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucroenergético e os desafios estruturais enfrentados pela Atvos frente a concorrentes como Raízen e BP Bunge (AGROADVANCE, 2025). A governança de dados e a eficiência operacional promovidas pelo CRM surgem como respostas diretas para mitigar as vulnerabilidades de mercado identificadas.
+&emsp;A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucroenergético e os desafios estruturais enfrentados pela Atvos frente a concorrentes como Raízen e BP Bunge (AGROADVANCE, 2025). A governança de dados e a eficiência operacional promovidas pelo CRM surgem como respostas diretas para mitigar as vulnerabilidades de mercado identificadas.
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
@@ -78,7 +78,7 @@ Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADVANCE, 2025). Embora se destaque na integração vertical e na produção de bioeletricidade e CBIOs, a governança de sua cadeia de suprimentos enfrenta desafios operacionais devido à descentralização de informações. Nesse cenário, o CRM proposto funciona como uma ferramenta estratégica para consolidar sua eficiência interna frente a concorrentes mais capitalizados.
+&emsp;No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADVANCE, 2025). Embora se destaque na integração vertical e na produção de bioeletricidade e CBIOs, a governança de sua cadeia de suprimentos enfrenta desafios operacionais devido à descentralização de informações. Nesse cenário, o CRM proposto funciona como uma ferramenta estratégica para consolidar sua eficiência interna frente a concorrentes mais capitalizados.
 
 | FORÇAS | FRAQUEZAS |
 | :--- | :--- |
@@ -99,7 +99,7 @@ No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADV
 
 <br>
 
-O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
+&emsp;O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
@@ -126,7 +126,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 ### 2.1.4. Value Proposition Canvas (sprint 1)
 
-O Value Proposition Canvas foi estruturado com base nas informações validadas no Kick-off com a Atvos. O segmento-cliente mapeado foca nos coordenadores de campo e gerentes regionais da área de Negócios Agrícolas, profissionais responsáveis por manter o relacionamento com fornecedores de cana-de-açúcar e proprietários de terra ao longo das safras.
+&emsp;O Value Proposition Canvas foi estruturado com base nas informações validadas no Kick-off com a Atvos. O segmento-cliente mapeado foca nos coordenadores de campo e gerentes regionais da área de Negócios Agrícolas, profissionais responsáveis por manter o relacionamento com fornecedores de cana-de-açúcar e proprietários de terra ao longo das safras.
 
 <br>
 <div align="center">
@@ -137,28 +137,28 @@ O Value Proposition Canvas foi estruturado com base nas informações validadas 
 <br>
 
 #### 1. O Perfil do Cliente
-O trabalho diário do segmento-cliente exige garantir a continuidade dos contratos agrícolas e a qualidade das informações em campo. Contudo, o modelo descentralizado atual limita a eficiência dessas operações.
+&emsp;O trabalho diário do segmento-cliente exige garantir a continuidade dos contratos agrícolas e a qualidade das informações em campo. Contudo, o modelo descentralizado atual limita a eficiência dessas operações.
 
 * **Tarefas do Cliente:** Cadastrar e atualizar dados de fornecedores e proprietários de terra; registrar e consultar o histórico de visitas e interações; acessar perfis rapidamente para subsidiar negociações; e segmentar permissões de visualização para a equipe.
 * **Dores:** Fragmentação de dados em planilhas e anotações individuais, gerando perda do histórico comercial quando há rotatividade na equipe. A falta de padronização nos cadastros exige consultas lentas, causa retrabalho operacional e expõe informações sensíveis a acessos não controlados.
 * **Ganhos Esperados:** Centralização em uma visão única e confiável dos parceiros; preservação institucional do histórico de relacionamento; agilidade na consulta de dados para suporte a decisões de safra; e rastreabilidade de alterações.
 
 #### 2. O Mapa de Valor
-O CRM web proposto foi projetado sob medida para responder às necessidades específicas da área de Negócios Agrícolas da Atvos, dividindo-se em três frentes:
+&emsp;O CRM web proposto foi projetado sob medida para responder às necessidades específicas da área de Negócios Agrícolas da Atvos, dividindo-se em três frentes:
 
 * **Produtos e Serviços:** Aplicação web de CRM agrícola com controle de acesso segmentado (administrador, editor e observador), filtros dinâmicos de busca e módulos para exportação de listas de contatos operacionais.
 * **Aliviadores de Dor:** O sistema elimina a dependência do conhecimento individual ao registrar interações de forma permanente e cronológica. A validação de campos obrigatórios extingue a despadronização dos cadastros, enquanto a inativação de usuários sem exclusão de histórico impede a perda de dados em desligamentos.
 * **Criadores de Ganho:** O mecanismo de busca indexado reduz o tempo de localização de parceiros por nome ou região. O registro de auditoria garante rastreabilidade completa das modificações, e o acesso direto via navegador elimina barreiras de instalação, assegurando a continuidade operacional no campo.
 
 #### 3. Conclusão do Alinhamento
-O mapeamento demonstra que o gargalo da Atvos é a perda de inteligência de negócio na transição de equipes. O CRM proposto resolve essa vulnerabilidade ao transformar o histórico de relacionamento em um ativo institucional e auditável. Cada funcionalidade do MVP mitiga diretamente uma dor ou potencializa um ganho mapeado, validando a aderência do escopo do projeto às necessidades reais do cliente.
+&emsp;O mapeamento demonstra que o gargalo da Atvos é a perda de inteligência de negócio na transição de equipes. O CRM proposto resolve essa vulnerabilidade ao transformar o histórico de relacionamento em um ativo institucional e auditável. Cada funcionalidade do MVP mitiga diretamente uma dor ou potencializa um ganho mapeado, validando a aderência do escopo do projeto às necessidades reais do cliente.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-A matriz de riscos mapeia e prioriza os eventos que podem impactar o desenvolvimento da aplicação web, dividindo-se entre ameaças a serem mitigadas e oportunidades a serem alavancadas. Essa análise contínua orienta o planejamento das sprints e garante o cumprimento do escopo do MVP dentro do prazo estipulado.
+&emsp;A matriz de riscos mapeia e prioriza os eventos que podem impactar o desenvolvimento da aplicação web, dividindo-se entre ameaças a serem mitigadas e oportunidades a serem alavancadas. Essa análise contínua orienta o planejamento das sprints e garante o cumprimento do escopo do MVP dentro do prazo estipulado.
 
 #### 2.1.5.1. Classificação de Impacto, Probabilidade e Criticidade
-Os critérios de avaliação utilizam uma escala de cinco níveis (Muito Baixo, Baixo, Médio, Alto e Muito Alto) para medir o impacto sobre o cronograma ou a qualidade do produto, cruzando-os com a probabilidade de ocorrência. A intersecção dessas duas variáveis define o nível de criticidade de cada risco na matriz, priorizando as ações do time de engenharia.
+&emsp;Os critérios de avaliação utilizam uma escala de cinco níveis (Muito Baixo, Baixo, Médio, Alto e Muito Alto) para medir o impacto sobre o cronograma ou a qualidade do produto, cruzando-os com a probabilidade de ocorrência. A intersecção dessas duas variáveis define o nível de criticidade de cada risco na matriz, priorizando as ações do time de engenharia.
 
 <br>
 <div align="center">
@@ -185,35 +185,35 @@ Os critérios de avaliação utilizam uma escala de cinco níveis (Muito Baixo, 
 #### 2.1.5.2. Lista de Riscos (Ameaças)
 
 ##### A. Exposição de dados confidenciais estratégicos
-O vazamento de dados de proprietários de terra ou valores de contratos do SharePoint da Atvos viola a governança corporativa e regras de confidencialidade de mercado.
+&emsp;O vazamento de dados de proprietários de terra ou valores de contratos do SharePoint da Atvos viola a governança corporativa e regras de confidencialidade de mercado.
 * **Impacto:** Muito Alto
 * **Probabilidade:** Baixa
 * **Ação Preventiva:** Utilizar bases de dados estritamente anonimizadas no ambiente de desenvolvimento local.
 * **Ação de Contingência:** Configurar o arquivo `.gitignore` para impedir o envio acidental de arquivos de produção ou chaves de credenciais para o repositório público do GitLab.
 
 ##### B. Inconsistência ou obsolescência dos dados cadastrados
-A base de parceiros se tornar obsoleta ou conter dados duplicados devido a erros de preenchimento, invalidando o CRM como fonte única da verdade.
+&emsp;A base de parceiros se tornar obsoleta ou conter dados duplicados devido a erros de preenchimento, invalidando o CRM como fonte única da verdade.
 * **Impacto:** Alto
 * **Probabilidade:** Média
 * **Ação Preventiva:** Implementar validação de dados rígida no front-end e máscaras de preenchimento obrigatório para campos cruciais (CNPJ/CPF, e-mail e localização).
 * **Ação de Contingência:** Desenvolver um sistema de alertas visuais para cadastros que não sofrem interação ou atualização técnica há mais de 90 dias.
 
 ##### C. Falhas técnicas de arquitetura e perda de dados
-Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (SQLite), paralisando o funcionamento da plataforma.
+&emsp;Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (SQLite), paralisando o funcionamento da plataforma.
 * **Impacto:** Alto
 * **Probabilidade:** Média
 * **Ação Preventiva:** Escrever testes de integração para as rotas da API e realizar revisões de código cruzadas em todos os Merge Requests.
 * **Ação de Contingência:** Utilizar rotinas automatizadas de backup do arquivo `.db` e estruturar scripts de migração (*migrations*) para reconstrução rápida do banco.
 
 ##### D. Interface ineficiente e rejeição do usuário final
-O design dos dashboards ou do mecanismo de busca ser pouco intuitivo para os coordenadores de campo, fazendo-os abandonar o CRM e retornar para as planilhas.
+&emsp;O design dos dashboards ou do mecanismo de busca ser pouco intuitivo para os coordenadores de campo, fazendo-os abandonar o CRM e retornar para as planilhas.
 * **Impacto:** Médio
 * **Probabilidade:** Média
 * **Ação Preventiva:** Basear as interfaces em heurísticas de usabilidade e validar os protótipos de tela com o time de design.
 * **Ação de Contingência:** Executar testes de usabilidade acompanhados com usuários reais da Atvos, medindo o tempo de execução de tarefas essenciais e aplicando correções na sprint seguinte.
 
 ##### E. Atraso nas entregas das sprints (MVP)
-Perda de prazos nas funcionalidades principais (cadastro, histórico e controle de acesso), comprometendo a avaliação do projeto.
+&emsp;Perda de prazos nas funcionalidades principais (cadastro, histórico e controle de acesso), comprometendo a avaliação do projeto.
 * **Impacto:** Alto
 * **Probabilidade:** Baixa
 * **Ação Preventiva:** Planejar o backlog com tarefas realistas de tamanho adequado (estimadas no Kanban) e monitorar gargalos semanalmente.
@@ -222,13 +222,13 @@ Perda de prazos nas funcionalidades principais (cadastro, histórico e controle 
 #### 2.1.5.3. Lista de Riscos (Oportunidades)
 
 ##### F. Eliminação de planilhas e centralização do conhecimento
-A substituição completa do ecossistema fragmentado de arquivos por um ambiente digital único e auditável.
+&emsp;A substituição completa do ecossistema fragmentado de arquivos por um ambiente digital único e auditável.
 * **Impacto:** Alto
 * **Probabilidade:** Muito Alta
 * **Estratégia de Captura:** Validar a eficiência do MVP apresentando métricas comparativas de tempo de busca entre o modelo antigo do SharePoint e o novo CRM indexado.
 
 ##### G. Blindagem institucional do histórico de relacionamento
-O conhecimento sobre as negociações agrícolas deixar de ser dependente do analista de campo e passar a pertencer à Atvos de forma perpétua.
+&emsp;O conhecimento sobre as negociações agrícolas deixar de ser dependente do analista de campo e passar a pertencer à Atvos de forma perpétua.
 * **Impacto:** Alto
 * **Probabilidade:** Alta
 * **Estratégia de Captura:** Priorizar o desenvolvimento cronológico do módulo de histórico de interações já nas primeiras entregas, garantindo que a rotatividade de pessoal não cause impactos nas safras futuras.
@@ -533,11 +533,11 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinado até sprint 5)
 
- Os Requisitos Funcionais (RFs) consolidam os principais fluxos operacionais definidos para o MVP da aplicação web desenvolvida para a Atvos. Esses requisitos foram estruturados a partir das necessidades levantadas junto ao parceiro, contemplando a centralização de dados de parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, dashboard, relatórios e notificações.
+&emsp;Os Requisitos Funcionais (RFs) consolidam os principais fluxos operacionais definidos para o MVP da aplicação web desenvolvida para a Atvos. Esses requisitos foram estruturados a partir das necessidades levantadas junto ao parceiro, contemplando a centralização de dados de parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, dashboard, relatórios e notificações.
 
- Nesta revisão final da sprint 5, a matriz foi atualizada para refletir o estado atual da aplicação, considerando as funcionalidades implementadas, parciais e pendentes. Essa diferenciação foi adotada para manter coerência entre a documentação, as rotas mapeadas na WebAPI, o código-fonte disponível no repositório e os pontos de evolução técnica identificados ao longo do desenvolvimento.
+&emsp;Nesta revisão final da sprint 5, a matriz foi atualizada para refletir o estado atual da aplicação, considerando as funcionalidades implementadas, parciais e pendentes. Essa diferenciação foi adotada para manter coerência entre a documentação, as rotas mapeadas na WebAPI, o código-fonte disponível no repositório e os pontos de evolução técnica identificados ao longo do desenvolvimento.
 
- Funcionalidades que extrapolam o escopo validado do MVP, como exportação física de relatórios em PDF ou Excel, paginação avançada, ordenação parametrizável, filtros analíticos complexos e integração com sistemas corporativos externos, foram mantidas como propostas de trabalhos futuros. Dessa forma, a matriz registra de maneira objetiva até onde o sistema chegou e quais funcionalidades ainda demandam evolução.
+&emsp;Funcionalidades que extrapolam o escopo validado do MVP, como exportação física de relatórios em PDF ou Excel, paginação avançada, ordenação parametrizável, filtros analíticos complexos e integração com sistemas corporativos externos, foram mantidas como propostas de trabalhos futuros. Dessa forma, a matriz registra de maneira objetiva até onde o sistema chegou e quais funcionalidades ainda demandam evolução.
 
 <div align="center">
 
@@ -582,18 +582,18 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 </div>
 
- A matriz apresenta os requisitos funcionais de acordo com o estado atual do MVP. Os itens marcados como **Implementado** correspondem a funcionalidades materializadas em rotas, controllers, services, repositories ou views da aplicação. Os itens classificados como **Parcial** representam fluxos existentes em parte, mas que ainda exigem refinamento técnico, padronização ou integração completa. Já os itens marcados como **Pendente** foram mantidos como evolução futura, por demandarem funcionalidades além do escopo validado na sprint final.
+&emsp;A matriz apresenta os requisitos funcionais de acordo com o estado atual do MVP. Os itens marcados como **Implementado** correspondem a funcionalidades materializadas em rotas, controllers, services, repositories ou views da aplicação. Os itens classificados como **Parcial** representam fluxos existentes em parte, mas que ainda exigem refinamento técnico, padronização ou integração completa. Já os itens marcados como **Pendente** foram mantidos como evolução futura, por demandarem funcionalidades além do escopo validado na sprint final.
 
- Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada, autorização completa por perfil e abertura formal de solicitações sensíveis.
+&emsp;Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada, autorização completa por perfil e abertura formal de solicitações sensíveis.
 
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinado até sprint 5)
 
- As Regras de Negócio (RNs) definem as diretrizes operacionais, restrições e validações lógicas aplicadas aos principais fluxos do sistema. Elas foram organizadas para manter correspondência com os Requisitos Funcionais descritos na seção anterior e com as rotas efetivamente documentadas na WebAPI.
+&emsp;As Regras de Negócio (RNs) definem as diretrizes operacionais, restrições e validações lógicas aplicadas aos principais fluxos do sistema. Elas foram organizadas para manter correspondência com os Requisitos Funcionais descritos na seção anterior e com as rotas efetivamente documentadas na WebAPI.
 
- Nesta revisão final da sprint 5, as regras foram atualizadas para refletir o estado atual do MVP, diferenciando regras implementadas, parciais e pendentes. Essa separação foi adotada para evitar que comportamentos planejados sejam apresentados como concluídos, mantendo coerência entre documentação, código-fonte, endpoints, banco de dados e testes disponíveis.
+&emsp;Nesta revisão final da sprint 5, as regras foram atualizadas para refletir o estado atual do MVP, diferenciando regras implementadas, parciais e pendentes. Essa separação foi adotada para evitar que comportamentos planejados sejam apresentados como concluídos, mantendo coerência entre documentação, código-fonte, endpoints, banco de dados e testes disponíveis.
 
- As regras associadas a funcionalidades ainda não consolidadas, como autenticação completa via API, autorização por perfil em todas as rotas, exportação física de relatórios, paginação avançada e abertura formal de solicitações de alteração para dados sensíveis, foram mantidas como parciais ou pendentes. Dessa forma, a seção registra tanto o comportamento já validável no MVP quanto os pontos que devem orientar a evolução futura da aplicação.
+&emsp;As regras associadas a funcionalidades ainda não consolidadas, como autenticação completa via API, autorização por perfil em todas as rotas, exportação física de relatórios, paginação avançada e abertura formal de solicitações de alteração para dados sensíveis, foram mantidas como parciais ou pendentes. Dessa forma, a seção registra tanto o comportamento já validável no MVP quanto os pontos que devem orientar a evolução futura da aplicação.
 
 <div align="center">
 
@@ -653,11 +653,11 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
- Foram definidos requisitos não funcionais alinhados ao minimundo da Atvos, às prioridades do parceiro e à versão final do MVP entregue. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite da aplicação web desenvolvida.
+&emsp;Foram definidos requisitos não funcionais alinhados ao minimundo da Atvos, às prioridades do parceiro e à versão final do MVP entregue. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite da aplicação web desenvolvida.
 
- Nesta revisão final da sprint 5, os RNFs foram atualizados para refletir o estado real da solução entregue, composta por frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, arquitetura Controller-Service-Repository e banco de dados PostgreSQL hospedado no Supabase. A classificação dos requisitos considera aquilo que foi atendido no escopo do MVP final e aquilo que permanece como evolução futura para uma versão corporativa mais robusta.
+&emsp;Nesta revisão final da sprint 5, os RNFs foram atualizados para refletir o estado real da solução entregue, composta por frontend web/EJS servido pelo backend, API Node.js com Express.js e TypeScript, arquitetura Controller-Service-Repository e banco de dados PostgreSQL hospedado no Supabase. A classificação dos requisitos considera aquilo que foi atendido no escopo do MVP final e aquilo que permanece como evolução futura para uma versão corporativa mais robusta.
 
- Essa organização foi adotada para manter coerência entre requisitos não funcionais, requisitos funcionais, regras de negócio, WebAPI, testes e evidências de implementação. Dessa forma, os RNFs passam a funcionar como critérios verificáveis de qualidade e evolução técnica do sistema.
+&emsp;Essa organização foi adotada para manter coerência entre requisitos não funcionais, requisitos funcionais, regras de negócio, WebAPI, testes e evidências de implementação. Dessa forma, os RNFs passam a funcionar como critérios verificáveis de qualidade e evolução técnica do sistema.
 
 <div align="center">
 
@@ -701,9 +701,9 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
- A matriz RF → RN → Endpoint consolida a relação entre os Requisitos Funcionais, as Regras de Negócio associadas e as rotas documentadas na WebAPI. Seu objetivo é garantir rastreabilidade entre especificação, implementação, documentação técnica e validações do MVP final.
+&emsp;A matriz RF → RN → Endpoint consolida a relação entre os Requisitos Funcionais, as Regras de Negócio associadas e as rotas documentadas na WebAPI. Seu objetivo é garantir rastreabilidade entre especificação, implementação, documentação técnica e validações do MVP final.
 
- Nesta revisão final da sprint 5, a matriz foi atualizada para refletir apenas endpoints e rotas compatíveis com o estado atual da aplicação. Também foram diferenciados fluxos implementados, parciais e pendentes, evitando que funcionalidades planejadas, como exportação física de relatórios, paginação avançada, RBAC completo e abertura formal de solicitações sensíveis, sejam apresentadas como concluídas.
+&emsp;Nesta revisão final da sprint 5, a matriz foi atualizada para refletir apenas endpoints e rotas compatíveis com o estado atual da aplicação. Também foram diferenciados fluxos implementados, parciais e pendentes, evitando que funcionalidades planejadas, como exportação física de relatórios, paginação avançada, RBAC completo e abertura formal de solicitações sensíveis, sejam apresentadas como concluídas.
 
 <div align="center">
 
@@ -748,11 +748,11 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 </div>
 
- A matriz foi organizada para refletir os RFs e RNs definidos nas seções anteriores. Os itens classificados como **Implementado** possuem correspondência com rotas, controllers, services, repositories ou views da aplicação. Os itens classificados como **Parcial** representam funcionalidades existentes em parte, mas que ainda exigem consolidação técnica, padronização ou integração completa. Já os itens classificados como **Pendente** foram mantidos como evolução futura por não possuírem endpoint ou fluxo completo implementado no MVP final.
+&emsp;A matriz foi organizada para refletir os RFs e RNs definidos nas seções anteriores. Os itens classificados como **Implementado** possuem correspondência com rotas, controllers, services, repositories ou views da aplicação. Os itens classificados como **Parcial** representam funcionalidades existentes em parte, mas que ainda exigem consolidação técnica, padronização ou integração completa. Já os itens classificados como **Pendente** foram mantidos como evolução futura por não possuírem endpoint ou fluxo completo implementado no MVP final.
 
- Nesta versão, foram evitadas referências a endpoints que não correspondem ao estado atual da implementação, como rotas específicas de aprovação e reprovação separadas, endpoints genéricos de alterações e exclusões físicas por `DELETE`. A inativação de parceiros, fornecedores e contratos foi documentada como exclusão lógica, conforme o comportamento implementado no backend.
+&emsp;Nesta versão, foram evitadas referências a endpoints que não correspondem ao estado atual da implementação, como rotas específicas de aprovação e reprovação separadas, endpoints genéricos de alterações e exclusões físicas por `DELETE`. A inativação de parceiros, fornecedores e contratos foi documentada como exclusão lógica, conforme o comportamento implementado no backend.
 
- Com essa atualização, a matriz passa a funcionar como instrumento de rastreabilidade técnica entre requisitos, regras de negócio e endpoints reais do sistema, reduzindo inconsistências entre o WAD, a WebAPI e o código-fonte.
+&emsp;Com essa atualização, a matriz passa a funcionar como instrumento de rastreabilidade técnica entre requisitos, regras de negócio e endpoints reais do sistema, reduzindo inconsistências entre o WAD, a WebAPI e o código-fonte.
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -762,71 +762,107 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 <div align="center">
   <sub>Imagem 8 - Diagrama de Arquitetura da Solução - ATVOS</sub>
-  <img src="assets/diagrama de arquitetura de soluçao.png">
-  <br>
+</div>
+
+<div style="display: flex; justify-content: center; width: 100%;">
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryTextColor": "#111111",
+    "lineColor": "#6b6b6b"
+  }
+}}%%
+
+flowchart TD
+    A([login_usuario])
+
+    B["Controller Layer<br/>HTTP, valida entrada,<br/>chama services,<br/>retorna respostas"]
+
+    C["Service Layer<br/>Lógica de negócio,<br/>orquestração,<br/>validações,<br/>transações"]
+
+    D["Repository Layer<br/>Acesso a dados,<br/>queries, CRUD,<br/>abstração de persistência"]
+
+    E[/"Model Layer<br/>Entidades de domínio,<br/>estrutura de dados,<br/>mapeamento ORM"/]
+
+    F([Fim])
+
+    A --> B
+    B -->|chama| C
+    C -->|usa| D
+    D -->|manipula| E
+    E --> F
+
+    classDef startEnd fill:#A8EFC2,stroke:#008F3A,stroke-width:2px,color:#111111;
+    classDef layer fill:#FFF5B8,stroke:#D99A00,stroke-width:2px,color:#111111;
+
+    class A,F startEnd;
+    class B,C,D,E layer;
+```
+
+</div>
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-    <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub><br>
-
-<pre>
-┌─────────────────────────────────────────────┐
-│                 CLIENTE/API                 │
-│  Navegador, Front-end ou Aplicação Externa  │
-└─────────────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│                 CONTROLLER                  │
-│ • Recebe requisições HTTP                   │
-│ • Valida parâmetros básicos                 │
-│ • Encaminha fluxos para os Services         │
-│ • Retorna respostas HTTP padronizadas       │
-└─────────────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│                   SERVICE                   │
-│ • Regras de negócio                         │
-│ • Controle de permissões                    │
-│ • Validações de integridade                 │
-│ • Processamento de KPIs e dashboards        │
-│ • Orquestração dos fluxos do sistema        │
-└─────────────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│                 REPOSITORY                  │
-│ • Abstração de persistência                 │
-│ • Consultas e transações                    │
-│ • Comunicação com banco de dados            │
-│ • Encapsulamento do acesso aos dados        │
-└─────────────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│                BANCO DE DADOS               │
-│ • Persistência das entidades do sistema     │
-│ • Fornecedor                                │
-│ • Contrato                                  │
-│ • Solicitação                               │
-│ • Usuário                                   │
-└─────────────────────────────────────────────┘
-
-                ┌─────────────────┐
-                │ Sistema de Logs │
-                │  Monitoramento  │
-                └─────────────────┘
-                         ▲
-                         │
-              Chamadas assíncronas
-</pre>
-
-<sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub>
 </div>
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryTextColor": "#111111",
+    "lineColor": "#666666"
+  }
+}}%%
+
+flowchart TD
+    A["CLIENTE/API<br/>Navegador, Front-end<br/>ou Aplicação Externa"]
+
+    B["CONTROLLER<br/>• Recebe requisições HTTP<br/>• Valida parâmetros básicos<br/>• Encaminha fluxos para os Services<br/>• Retorna respostas HTTP padronizadas"]
+
+    C["SERVICE<br/>• Regras de negócio<br/>• Controle de permissões<br/>• Validações de integridade<br/>• Processamento de KPIs e dashboards<br/>• Orquestração dos fluxos do sistema"]
+
+    D["REPOSITORY<br/>• Abstração de persistência<br/>• Consultas e transações<br/>• Comunicação com banco de dados<br/>• Encapsulamento do acesso aos dados"]
+
+    E[("BANCO DE DADOS<br/>• Persistência das entidades do sistema<br/>• Fornecedor<br/>• Contrato<br/>• Solicitação<br/>• Usuário")]
+
+    F["Sistema de Logs<br/>Monitoramento"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    B -.->|Chamadas assíncronas| F
+    C -.->|Chamadas assíncronas| F
+    D -.->|Chamadas assíncronas| F
+
+    classDef external fill:#A8EFC2,stroke:#008F3A,stroke-width:2px,color:#111111;
+    classDef layer fill:#FFF5B8,stroke:#D99A00,stroke-width:2px,color:#111111;
+    classDef database fill:#DCEBFF,stroke:#2563EB,stroke-width:2px,color:#111111;
+    classDef support fill:#EFE7FF,stroke:#7C3AED,stroke-width:2px,color:#111111;
+
+    class A external;
+    class B,C,D layer;
+    class E database;
+    class F support;
+```
+
+<div align="center">
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 
 &emsp;A camada **Controller** atua como ponto de entrada da aplicação, sendo responsável por expor os endpoints da API REST e receber as requisições enviadas pelos clientes do sistema. Nessa camada são realizadas validações sintáticas iniciais, como verificação de parâmetros obrigatórios, formatos de entrada e estrutura dos dados recebidos. Além disso, o Controller possui a responsabilidade de intermediar a comunicação entre o cliente e as regras de negócio, encaminhando as operações para os serviços apropriados e convertendo os resultados da aplicação em respostas HTTP padronizadas.
 
@@ -1240,9 +1276,155 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 &emsp;A estrutura foi elaborada considerando requisitos de governança informacional, controle operacional, auditoria de modificações, gerenciamento contratual e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
-  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub><br>
-  <img src="../documentos/assets/diagrama.classes.png">
-  <br>
+  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub>
+</div>
+
+```mermaid
+classDiagram
+    direction TB
+
+    class User {
+        +int id
+        +string name
+        +string email
+        +string senhaHash
+        +string permissoes
+        +datetime createdAt
+        +datetime updatedAt
+        +login() boolean
+        +logout() void
+        +alterarDados() void
+        +aprovarAlteracao(alteracaoId: int) void
+    }
+
+    class Parceiro {
+        +int id
+        +string tipoParceiro
+        +string instancia
+        +string unidade
+        +string fazenda
+        +string nomeContrato
+        +double areaContratada
+        +double areaPotencial
+        +string relevanciaArea
+        +string telefone
+        +string email
+        +string observacoes
+        +string cnpj
+        +string cidade
+        +string estado
+        +string modalidadeContrato
+        +string bp
+        +int responsavelId
+        +date dataNascimento
+        +datetime createdAt
+        +datetime updatedAt
+        +cadastrar() void
+        +atualizar() void
+        +consultar(id: int) Parceiro
+        +vincularContrato(contratoId: int) void
+    }
+
+    class Fornecedor {
+        +int id
+        +string instancia
+        +string embaixadorUnidade
+        +string nomeEmpresa
+        +string siglaEmpresa
+        +string bp
+        +string nomeContrato
+        +string telefone
+        +string email
+        +string codigoFornecedor
+        +string cpf
+        +string cnpj
+        +date dataNascimento
+        +string cidade
+        +string estado
+        +string modalidadeContrato
+        +string unidade
+        +int responsavelId
+        +datetime createdAt
+        +datetime updatedAt
+        +cadastrar() void
+        +atualizar() void
+        +consultar(id: int) Fornecedor
+        +associarContrato(contratoId: int) void
+    }
+
+    class FornecedorParceiro {
+        +int id
+        +string instancia
+        +string embaixadorUnidade
+        +string unidade
+        +string nomeEmpresa
+        +string siglaEmpresa
+        +string bp
+        +string nomeContrato
+        +string telefone
+        +string email
+        +string codigoFornecedor
+        +string cpf
+        +string cnpj
+        +date dataNascimento
+        +string cidade
+        +string estado
+        +string modalidadeContrato
+        +int responsavelId
+        +datetime createdAt
+        +datetime updatedAt
+        +cadastrar() void
+        +atualizar() void
+        +consultar(id: int) FornecedorParceiro
+        +associarContrato(contratoId: int) void
+    }
+
+    class Contrato {
+        +int id
+        +string nome
+        +date dataInicio
+        +date dataExpiracao
+        +string status
+        +datetime createdAt
+        +datetime updatedAt
+        +cadastrar() void
+        +renovar() void
+        +consultar(id: int) Contrato
+    }
+
+    class Alteracao {
+        +int id
+        +string entidadeAfetada
+        +int entidadeId
+        +string campoAlterado
+        +string valorAnterior
+        +string valorNovo
+        +datetime dataAlteracao
+        +int userId
+        +datetime createdAt
+        +registrar() void
+        +consultarPorEntidade(entidade: string, id: int) List~Alteracao~
+        +consultarPorUsuario(userId: int) List~Alteracao~
+    }
+
+    User "1" --> "0..*" Parceiro : gerencia
+    User "1" --> "0..*" Fornecedor : gerencia
+    User "1" --> "0..*" FornecedorParceiro : gerencia
+    User "1" --> "0..*" Alteracao : registra
+
+    Parceiro "1" o-- "0..*" Contrato : possui
+    Fornecedor "1" o-- "0..*" Contrato : possui
+    FornecedorParceiro "1" o-- "0..*" Contrato : possui
+
+    Alteracao ..> Parceiro : audita
+    Alteracao ..> Fornecedor : audita
+    Alteracao ..> FornecedorParceiro : audita
+    Alteracao ..> Contrato : audita
+
+    note for Alteracao "Registra modificações feitas nas entidades do domínio, armazenando usuário responsável, campo alterado, valor anterior e valor novo."
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1347,21 +1529,159 @@ O conhecimento sobre as negociações agrícolas deixar de ser dependente do ana
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural
 
-O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+&emsp;O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
 
-Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
+&emsp;Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
 
 <div align="center">
   <sub>Imagem 15 - Diagrama de Classes Arquitetural</sub>
-  <img src="assets/diagramaClassesArquitetural.png">
-  <br>
-  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
+```mermaid
+flowchart LR
+    %% =========================
+    %% DIAGRAMA DE CLASSES ARQUITETURAL - ATVOS
+    %% =========================
+
+    subgraph FRONT["Front-end / Interface do Usuário"]
+        LoginView["LoginView<br/>Tela de autenticação"]
+        DashboardView["DashboardView<br/>Visualização de indicadores"]
+        ParceiroView["ParceiroView<br/>Cadastro e consulta de parceiros"]
+        FornecedorView["FornecedorView<br/>Cadastro e consulta de fornecedores"]
+        ContratoView["ContratoView<br/>Gestão de contratos"]
+        AlteracaoView["AlteracaoView<br/>Histórico de alterações"]
+    end
+
+    subgraph ROUTES["Camada de Rotas"]
+        AuthRoutes["AuthRoutes<br/>Define endpoints de autenticação"]
+        DashboardRoutes["DashboardRoutes<br/>Define endpoints de dashboards"]
+        ParceiroRoutes["ParceiroRoutes<br/>Define endpoints de parceiros"]
+        FornecedorRoutes["FornecedorRoutes<br/>Define endpoints de fornecedores"]
+        ContratoRoutes["ContratoRoutes<br/>Define endpoints de contratos"]
+        AlteracaoRoutes["AlteracaoRoutes<br/>Define endpoints de auditoria"]
+    end
+
+    subgraph CONTROLLERS["Controller Layer"]
+        AuthController["AuthController<br/>Recebe requisições de login<br/>valida entrada<br/>retorna resposta HTTP"]
+        DashboardController["DashboardController<br/>Recebe filtros<br/>solicita KPIs<br/>retorna indicadores"]
+        ParceiroController["ParceiroController<br/>Recebe dados de parceiros<br/>chama service<br/>retorna resultado"]
+        FornecedorController["FornecedorController<br/>Recebe dados de fornecedores<br/>chama service<br/>retorna resultado"]
+        ContratoController["ContratoController<br/>Recebe dados contratuais<br/>chama service<br/>retorna resultado"]
+        AlteracaoController["AlteracaoController<br/>Consulta histórico<br/>retorna registros de auditoria"]
+    end
+
+    subgraph SERVICES["Service Layer"]
+        AuthService["AuthService<br/>Valida credenciais<br/>controla sessão<br/>aplica regras de acesso"]
+        DashboardService["DashboardService<br/>Processa métricas<br/>calcula KPIs<br/>organiza dados para gráficos"]
+        ParceiroService["ParceiroService<br/>Aplica regras de negócio<br/>valida dados<br/>orquestra cadastro e edição"]
+        FornecedorService["FornecedorService<br/>Aplica regras de negócio<br/>valida dados<br/>orquestra cadastro e edição"]
+        ContratoService["ContratoService<br/>Gerencia regras contratuais<br/>valida vigência<br/>associa entidades"]
+        AlteracaoService["AlteracaoService<br/>Registra modificações<br/>controla auditoria<br/>consulta histórico"]
+    end
+
+    subgraph REPOSITORIES["Repository Layer"]
+        UserRepository["UserRepository<br/>Consulta usuários<br/>persiste dados de autenticação"]
+        DashboardRepository["DashboardRepository<br/>Consulta dados agregados<br/>retorna informações para KPIs"]
+        ParceiroRepository["ParceiroRepository<br/>CRUD de parceiros<br/>abstrai persistência"]
+        FornecedorRepository["FornecedorRepository<br/>CRUD de fornecedores<br/>abstrai persistência"]
+        ContratoRepository["ContratoRepository<br/>CRUD de contratos<br/>abstrai persistência"]
+        AlteracaoRepository["AlteracaoRepository<br/>CRUD de alterações<br/>consulta logs de auditoria"]
+    end
+
+    subgraph MODELS["Model Layer"]
+        UserModel["User<br/>id<br/>name<br/>email<br/>senhaHash<br/>permissoes"]
+        ParceiroModel["Parceiro<br/>id<br/>tipoParceiro<br/>cnpj<br/>cidade<br/>estado<br/>responsavelId"]
+        FornecedorModel["Fornecedor<br/>id<br/>nomeEmpresa<br/>cpf/cnpj<br/>codigoFornecedor<br/>responsavelId"]
+        FornecedorParceiroModel["FornecedorParceiro<br/>id<br/>nomeEmpresa<br/>unidade<br/>cpf/cnpj<br/>responsavelId"]
+        ContratoModel["Contrato<br/>id<br/>nome<br/>dataInicio<br/>dataExpiracao<br/>status"]
+        AlteracaoModel["Alteracao<br/>id<br/>entidadeAfetada<br/>campoAlterado<br/>valorAnterior<br/>valorNovo<br/>userId"]
+    end
+
+    subgraph DATABASE["Banco de Dados"]
+        DB[(PostgreSQL / Supabase<br/>Persistência dos dados<br/>consultas<br/>relacionamentos)]
+    end
+
+    %% Front para rotas
+    LoginView --> AuthRoutes
+    DashboardView --> DashboardRoutes
+    ParceiroView --> ParceiroRoutes
+    FornecedorView --> FornecedorRoutes
+    ContratoView --> ContratoRoutes
+    AlteracaoView --> AlteracaoRoutes
+
+    %% Rotas para controllers
+    AuthRoutes --> AuthController
+    DashboardRoutes --> DashboardController
+    ParceiroRoutes --> ParceiroController
+    FornecedorRoutes --> FornecedorController
+    ContratoRoutes --> ContratoController
+    AlteracaoRoutes --> AlteracaoController
+
+    %% Controllers para services
+    AuthController --> AuthService
+    DashboardController --> DashboardService
+    ParceiroController --> ParceiroService
+    FornecedorController --> FornecedorService
+    ContratoController --> ContratoService
+    AlteracaoController --> AlteracaoService
+
+    %% Services para repositories
+    AuthService --> UserRepository
+    DashboardService --> DashboardRepository
+    ParceiroService --> ParceiroRepository
+    FornecedorService --> FornecedorRepository
+    ContratoService --> ContratoRepository
+    AlteracaoService --> AlteracaoRepository
+
+    %% Services usando auditoria
+    ParceiroService -. registra alteração .-> AlteracaoService
+    FornecedorService -. registra alteração .-> AlteracaoService
+    ContratoService -. registra alteração .-> AlteracaoService
+
+    %% Repositories para models
+    UserRepository --> UserModel
+    ParceiroRepository --> ParceiroModel
+    FornecedorRepository --> FornecedorModel
+    FornecedorRepository --> FornecedorParceiroModel
+    ContratoRepository --> ContratoModel
+    AlteracaoRepository --> AlteracaoModel
+    DashboardRepository --> ParceiroModel
+    DashboardRepository --> FornecedorModel
+    DashboardRepository --> ContratoModel
+
+    %% Models para banco
+    UserModel --> DB
+    ParceiroModel --> DB
+    FornecedorModel --> DB
+    FornecedorParceiroModel --> DB
+    ContratoModel --> DB
+    AlteracaoModel --> DB
+
+    %% Estilos
+    classDef frontend fill:#E3F2FD,stroke:#1E88E5,stroke-width:1.5px,color:#111;
+    classDef routes fill:#FFF8E1,stroke:#F9A825,stroke-width:1.5px,color:#111;
+    classDef controller fill:#E8F5E9,stroke:#43A047,stroke-width:1.5px,color:#111;
+    classDef service fill:#F3E5F5,stroke:#8E24AA,stroke-width:1.5px,color:#111;
+    classDef repository fill:#E0F2F1,stroke:#00897B,stroke-width:1.5px,color:#111;
+    classDef model fill:#FCE4EC,stroke:#D81B60,stroke-width:1.5px,color:#111;
+    classDef database fill:#ECEFF1,stroke:#455A64,stroke-width:2px,color:#111;
+
+    class LoginView,DashboardView,ParceiroView,FornecedorView,ContratoView,AlteracaoView frontend;
+    class AuthRoutes,DashboardRoutes,ParceiroRoutes,FornecedorRoutes,ContratoRoutes,AlteracaoRoutes routes;
+    class AuthController,DashboardController,ParceiroController,FornecedorController,ContratoController,AlteracaoController controller;
+    class AuthService,DashboardService,ParceiroService,FornecedorService,ContratoService,AlteracaoService service;
+    class UserRepository,DashboardRepository,ParceiroRepository,FornecedorRepository,ContratoRepository,AlteracaoRepository repository;
+    class UserModel,ParceiroModel,FornecedorModel,FornecedorParceiroModel,ContratoModel,AlteracaoModel model;
+    class DB database;
+```
+
+<div align="center">
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 **Camada Controller**
 
-A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
+&emsp;A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
 No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
@@ -1390,9 +1710,9 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Camada Service**
 
-A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
+&emsp;A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
 
-Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+&emsp;Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
 
 `AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
 
@@ -1420,9 +1740,9 @@ Existem seis services no projeto, sendo cada um vinculado a um controller espec�
 
 **Repository**
 
-A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
+&emsp;A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
 
-Existem doze repositories no total, cada um possuindo a especificidade de um controller.
+&emsp;Existem doze repositories no total, cada um possuindo a especificidade de um controller.
 
 `AprovacaoRepository` é o responsável pelo acesso aos dados de solicitações de aprovação de alterações em informações específicas. Desfruta de um método para listar as solicitações utilizando uma consulta `SELECT * from aprovacao`, que retorna as colunas correspondentes. Também possui um método `buscarPorId(id)` que realiza uma consulta utilizando o mesmo método `SELECT` para buscar uma solicitação especificada por seu ID. O método `decidir*(id, dados)` é o responsável por confirmar a decisão de fato, injeta os dados especificados (status, justificativa e id do decisor) no banco e retorna o resultado da operação.
 
@@ -1447,7 +1767,7 @@ Existem doze repositories no total, cada um possuindo a especificidade de um con
 
 **Camada Model**
 
-Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
+&emsp;Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
 
 No projeto, existem 21 models de tipos que variam entre `types` e interfaces.
 
@@ -1507,9 +1827,46 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 &emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. Assim, a autorização por perfil é tratada como validação prevista ou parcial quando aplicável, uma vez que o controle completo de RBAC ainda depende de consolidação em todas as rotas protegidas. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
 
 <div align="center">
-  <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub><br>
-  <img src="../documentos/assets/diagrama.umllogin.png">
-  <br>
+  <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco as Banco de Dados
+    participant SistemaLog
+
+    Usuario->>Controller: Envia credenciais (email, senha)
+    Controller->>Service: autenticar(dados)
+
+    alt Dados inválidos
+        Service-->>Controller: 400 Bad Request
+        Controller-->>Usuario: Retorna erro
+    else Dados válidos
+        Service->>Repository: buscarUsuario(email)
+        Repository->>Banco: SELECT usuário
+        Banco-->>Repository: dados do usuário
+        Repository-->>Service: usuário encontrado
+
+        alt Usuário não encontrado ou senha incorreta
+            Service-->>Controller: 401 Unauthorized
+            Controller-->>Usuario: Retorna erro
+        else Credenciais válidas
+            Service->>Service: gerarTokenJWT()
+            Service-->>Controller: token
+            Controller-->>Usuario: 200 OK + token
+
+            par Log assíncrono
+                Service-)SistemaLog: registrarLogin(sucesso/falha)
+            end
+        end
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -1524,12 +1881,43 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
-  <img src="../documentos/assets/diagrama.umlcadastro.png">
-  <br>
-  <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub>
 </div>
 
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    Usuario->>Controller: POST /fornecedores (dados)
+    Controller->>Service: cadastrarFornecedor(dados)
+    Service->>Service: validarDados(dados)
+
+    alt Dados inválidos
+        Service-->>Controller: ValidationError
+        Controller-->>Usuario: 400 Bad Request
+    else Dados válidos
+        Service->>Repository: salvarFornecedor(dados)
+        Repository->>Banco: INSERT INTO fornecedores VALUES (...)
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Fornecedor cadastrado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarCadastro(timestamp, usuario, fornecedor)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 201 Created
+    end
+```
+
+<div align="center">
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 &emsp;O diagrama de cadastro de fornecedor representa o fluxo de criação de um novo registro operacional no sistema. O processo inicia quando o usuário envia os dados do fornecedor ao Controller, que repassa a requisição ao Service responsável pela regra de negócio.
 
 &emsp;O Service realiza validações de campos obrigatórios, consistência dos dados e verificação de duplicidade de CPF/CNPJ, quando aplicável. Caso os dados estejam incompletos ou inválidos, o sistema retorna erro de validação (`400 Bad Request`). Caso exista conflito com um registro ativo já persistido, o fluxo alternativo retorna erro de conflito (`409 Conflict`).
@@ -1541,11 +1929,46 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub><br>
-  <img src="../documentos/assets/diagrama.uml.png">
-  <br>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    Usuario->>Controller: PUT /producao/:id (dados)
+    Controller->>Service: atualizarProducao(id, dados)
+    Service->>Service: verificarAutorizacao(usuario)
+
+    alt Usuário não autorizado
+        Service-->>Controller: AuthorizationError
+        Controller-->>Usuario: 403 Forbidden
+    else Autorizado
+        Service->>Service: validarDados(dados)
+        Service->>Repository: atualizarRegistro(id, dados)
+        Repository->>Banco: UPDATE producao SET ... WHERE id=:id
+        Banco-->>Repository: 1 row updated
+        Repository-->>Service: atualizado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarAtualizacao(timestamp, usuario, id, payload)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de atualização de registro operacional representa o fluxo de alteração de dados de parceiros, fornecedores ou registros relacionados ao domínio da aplicação. O processo inicia quando o usuário envia uma requisição de atualização ao Controller, informando o identificador do registro e os campos que deseja alterar.
 
@@ -1558,11 +1981,51 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagrama.umlconsulta.png">
-  <br>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaMonitoramento
+
+    Usuario->>Controller: GET /fornecedores
+    Controller->>Service: listarFornecedores()
+    Service->>Repository: buscarFornecedores()
+    Repository->>Banco: SELECT * FROM fornecedores
+
+    alt Erro no banco
+        Banco-->>Repository: ConnectionError
+        Repository-->>Service: DatabaseError
+        Service-->>Controller: erro controlado
+        Controller-->>Usuario: 500 Internal Server Error
+    else Lista vazia
+        Banco-->>Repository: 0 registros
+        Repository-->>Service: listaVazia
+        Service-->>Controller: sem conteúdo
+        Controller-->>Usuario: 204 No Content
+    else Sucesso
+        Banco-->>Repository: listaDados
+        Repository-->>Service: List<Fornecedor>
+
+        par Monitoramento assíncrono
+            Service-)SistemaMonitoramento: registrarConsulta(timestamp, total)
+        end
+
+        Service-->>Controller: respostaFormatada
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de consulta de fornecedores representa o fluxo de leitura dos registros cadastrados no sistema. O processo inicia quando o usuário solicita uma listagem ou consulta ao Controller. A requisição pode conter filtros, busca textual ou parâmetros relacionados aos dados operacionais disponíveis.
 
@@ -1575,11 +2038,118 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub><br>
-  <img src="../documentos/assets/diagrama.umlsolicitacao.png">
-  <br>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    %% =========================
+    %% LISTAR SOLICITAÇÕES
+    %% =========================
+
+    Usuario->>Controller: GET /aprovacoes (filtros)
+    Controller->>Service: listarSolicitacoes(filtros)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacoesPendentes(filtros)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE status = 'PENDENTE'
+        Banco-->>Repository: lista de solicitações
+        Repository-->>Service: List
+        Service-->>Controller: List
+        Controller-->>Usuario: 200 OK (body: { data, total, pagina })
+    end
+
+    %% =========================
+    %% OBTER SOLICITAÇÃO
+    %% =========================
+
+    Usuario->>Controller: GET /aprovacoes/:id
+    Controller->>Service: obterSolicitacao(id)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacaoPorId(id)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE id = ?
+        Banco-->>Repository: solicitação
+        Repository-->>Service: Solicitacao
+
+        alt Não encontrada
+            Service-->>Controller: NotFoundError
+            Controller-->>Usuario: 404 Not Found
+        else Encontrada
+            Service-->>Controller: SolicitacaoDetalheDTO
+            Controller-->>Usuario: 200 OK (body: solicitação detalhada)
+        end
+    end
+
+    %% =========================
+    %% PROCESSAR DECISÃO
+    %% =========================
+
+    Usuario->>Controller: PATCH /aprovacoes/:id (decisao, justificativa)
+    Controller->>Service: processarDecisao(id, decisao, justificativa)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de aprovador
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Aprovador autorizado
+        Service->>Repository: buscarSolicitacao(id)
+        Repository->>Banco: SELECT * FROM solicitacoes WHERE id = ?
+        Banco-->>Repository: dados da solicitação
+        Repository-->>Service: Solicitacao
+        Service->>Service: validarStatusSolicitacao(solicitacao)
+
+        alt Solicitação já processada
+            Service-->>Controller: ConflictError
+            Controller-->>Usuario: 409 Conflict
+        else Solicitação pendente
+            alt Decisão = APROVADA
+                Service->>Repository: aplicarAlteracoes(solicitacao)
+                Repository->>Banco: UPDATE fornecedores SET ... WHERE id = ?
+                Banco-->>Repository: Sucesso
+                Repository-->>Service: Alterações aplicadas
+            else Decisão = REJEITADA
+                Service->>Repository: registrarRejeicao(id, justificativa)
+                Repository->>Banco: UPDATE solicitacoes SET status = 'REJEITADA'
+                Banco-->>Repository: Sucesso
+                Repository-->>Service: Rejeição registrada
+            end
+
+            Service->>Repository: atualizarStatusSolicitacao(id, decisao)
+            Repository->>Banco: UPDATE solicitacoes SET status = decisao
+            Banco-->>Repository: Sucesso
+            Repository-->>Service: Status atualizado
+
+            par Log assíncrono
+                Service-)SistemaLog: registrarDecisao(timestamp, usuario, id, decisao)
+            end
+
+            Service-->>Controller: sucesso
+            Controller-->>Usuario: 200 OK
+        end
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de aprovação ou reprovação de solicitações representa o fluxo de decisão sobre alterações críticas realizadas no sistema. Esse fluxo envolve a consulta de solicitações pendentes, a visualização detalhada de uma solicitação e a decisão de aprovação ou reprovação.
 
@@ -1594,11 +2164,51 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub><br>
-  <img src="../documentos/assets/diagramaUMLVizualizacaoDashboard.png">
-  <br>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    Usuario->>Controller: GET /dashboard/kpis
+    Controller->>Service: obterKpisDashboard(filtros)
+    Service->>Service: validarPermissao(usuarioLogado)
+
+    alt Sem permissão de acesso
+        Service-->>Controller: ForbiddenError
+        Controller-->>Usuario: 403 Forbidden
+    else Usuário autorizado
+        Service->>Repository: buscarKpisOperacionais(filtros)
+        Repository->>Banco: SELECT ... FROM fornecedores WHERE ativo = true AND excluido = false
+        Banco-->>Repository: dados brutos dos KPIs
+        Repository-->>Service: KpisRawData
+        Service->>Service: calcularKpis(kpisRawData)
+
+        alt Erro ao processar dados
+            Service-->>Controller: InternalError
+            Controller-->>Usuario: 500 Internal Server Error
+        else Dados processados com sucesso
+            par Log assíncrono
+                Service-)SistemaLog: registrarAcesso(timestamp, usuario, dashboard)
+            end
+
+            Service-->>Controller: DashboardKpisDTO
+            Controller-->>Usuario: 200 OK (body: { kpis, geradoEm })
+        end
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de visualização do dashboard representa o fluxo de recuperação e consolidação de indicadores operacionais do sistema. O processo inicia quando o usuário solicita os KPIs ao Controller, por meio da rota de dashboard correspondente, como `/dashboard/kpis`.
 
@@ -1611,11 +2221,117 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 ---
 
 <div align="center">
-  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub><br>
-  <img src="../documentos/assets/diagramaUMLGerenciamentoContrato.png">
-  <br>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub>
+</div>
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Controller
+    participant Service
+    participant Repository
+    participant Banco
+    participant SistemaLog
+
+    %% =========================
+    %% CONSULTAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: GET /fornecedor/{id}/contrato
+    Controller->>Service: obterContrato(fornecedorId)
+    Service->>Repository: buscarContrato(fornecedorId)
+    Repository->>Banco: SELECT * FROM contratos WHERE fornecedor_id = ? AND excluido = false
+    Banco-->>Repository: contrato
+    Repository-->>Service: Contrato
+
+    alt Não encontrado
+        Service-->>Controller: NotFoundError
+        Controller-->>Usuario: 404 Not Found
+    else Encontrado
+        Service-->>Controller: ContratoDTO
+        Controller-->>Usuario: 200 OK
+    end
+
+    %% =========================
+    %% CADASTRAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: POST /fornecedor/{id}/contrato (dados)
+    Controller->>Service: cadastrarContrato(fornecedorId, dados)
+    Service->>Service: validarDados(dados)
+
+    alt Dados inválidos
+        Service-->>Controller: ValidationError
+        Controller-->>Usuario: 400 Bad Request
+    else Dados válidos
+        Service->>Repository: salvarContrato(fornecedorId, dados)
+        Repository->>Banco: INSERT INTO contratos VALUES (...)
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato cadastrado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarCadastro(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 201 Created
+    end
+
+    %% =========================
+    %% ATUALIZAR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: PATCH /fornecedor/{id}/contrato (dados)
+    Controller->>Service: atualizarContrato(fornecedorId, dados)
+    Service->>Service: validarDados(dados)
+
+    alt Dados inválidos ou contrato não encontrado
+        Service-->>Controller: ValidationError / NotFoundError
+        Controller-->>Usuario: 400 / 404
+    else Dados válidos
+        Service->>Repository: atualizarContrato(fornecedorId, dados)
+        Repository->>Banco: UPDATE contratos SET ... WHERE fornecedor_id = ?
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato atualizado
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarAtualizacao(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+
+    %% =========================
+    %% EXCLUIR CONTRATO
+    %% =========================
+
+    Usuario->>Controller: DELETE /fornecedor/{id}/contrato
+    Controller->>Service: excluirContrato(fornecedorId)
+
+    alt Não encontrado
+        Service-->>Controller: NotFoundError
+        Controller-->>Usuario: 404 Not Found
+    else Encontrado
+        Service->>Repository: excluirContrato(fornecedorId)
+        Repository->>Banco: UPDATE contratos SET excluido = true WHERE fornecedor_id = ?
+        Banco-->>Repository: Sucesso
+        Repository-->>Service: Contrato excluído
+
+        par Log assíncrono
+            Service-)SistemaLog: registrarExclusao(timestamp, usuario, fornecedorId)
+        end
+
+        Service-->>Controller: sucesso
+        Controller-->>Usuario: 200 OK
+    end
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
+
+---
 
 &emsp;O diagrama de gerenciamento de contratos representa os fluxos relacionados à consulta, cadastro, atualização e exclusão lógica de contratos vinculados às entidades operacionais da aplicação. A modelagem evidencia a interação entre Controller, Service, Repository e Banco de Dados, mantendo a separação de responsabilidades adotada na arquitetura do backend.
 
@@ -1642,7 +2358,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 &emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras. O fluxo central da solução ocorre entre o usuário, o frontend, a API backend e o banco de dados, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
+  <sub>Imagem 22 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
   <br>
 
 ```mermaid
@@ -1753,7 +2469,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 ### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 19 - Fluxo de login</sub>
+  <sub>Imagem 23 - Fluxo de login</sub>
   <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1762,14 +2478,14 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 ---
 
-O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
+&emsp;O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa está representada na user story 01, pois permite que o usuário acesse o sistema de forma segura e personalizada utilizando suas credenciais.
 
-. O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
+&emsp;O usuário deve acessar a tela de login, preencher os campos de e-mail e senha e clicar no botão "Entrar". Em seguida, o sistema valida as informações inseridas e, caso estejam corretas, disponibiliza acesso a tela inicial.
 
 ### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 20 - Notificações </sub>
+  <sub>Imagem 24 - Notificações </sub>
   <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1778,14 +2494,14 @@ O primeiro fluxo retrata a tarefa de fazer login na plataforma. Esta tarefa est�
 
 ---
 
-O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
+&emsp;O segundo fluxo retrata a tarefa de acessar as notificações do sistema. Esta tarefa está relacionada principalmente às user stories 02, 03 e 10, pois as notificações aparecem como retorno das ações realizadas na plataforma, como criação de cadastros, envio de solicitações de alteração, aprovações e reprovações.
 
-Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
+&emsp;Inicialmente, o usuário acessa a tela inicial do sistema, onde encontra a barra superior com o ícone de notificações. Ao clicar nesse ícone, o sistema direciona o usuário para a tela de notificações, onde são exibidas as ações recentes realizadas na plataforma.
 
 ### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 21 - Cadastro de fornecedor/parceiro</sub>
+  <sub>Imagem 25 - Cadastro de fornecedor/parceiro</sub>
   <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1801,7 +2517,7 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 ### Fluxo 4: Consulta de Contrato
 
 <div align="center">
-  <sub>Imagem 22 - Consulta de cadastros</sub>
+  <sub>Imagem 26 - Consulta de cadastros</sub>
   <img src="assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1817,7 +2533,7 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 ### Fluxo 5: Editar Cadastro
 
 <div align="center">
-  <sub>Imagem 23 - Fluxo de alteração de cadastro</sub>
+  <sub>Imagem 27 - Fluxo de alteração de cadastro</sub>
   <img src="assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1835,7 +2551,7 @@ Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro
 ### Fluxo 6: Visualizar Histórico
 
 <div align="center">
-  <sub>Imagem 24 - Visualizar Histórico</sub>
+  <sub>Imagem 28 - Visualizar Histórico</sub>
   <img src="assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1851,7 +2567,7 @@ Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pe
 ### Fluxo 7: Aprovar Edições
 
 <div align="center">
-  <sub>Imagem 25 - Aprovar Edições</sub>
+  <sub>Imagem 29 - Aprovar Edições</sub>
   <img src="assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -1890,7 +2606,7 @@ A paleta de cores do sistema foi desenvolvida com base na identidade visual da *
 Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
 
 <div align="center">
-  <sub>Imagem 22 - Cores</sub><br>
+  <sub>Imagem 30 - Cores</sub><br>
   <img src="../documentos/assets/Cores.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2036,7 +2752,7 @@ Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-
 Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
 
 <div align="center">
-  <sub>Imagem 23 - Tipografia</sub><br>
+  <sub>Imagem 31 - Tipografia</sub><br>
   <img src="../documentos/assets/Tipografia.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2111,12 +2827,14 @@ A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, se
 **Cor principal:** Azul Atvos `#3F5B70`
 
 <div align="center">
-  <sub>Imagem 24 - Ícones</sub><br>
+  <sub>Imagem 32 - Ícones</sub><br>
   <img src="../documentos/assets/Icones.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ##### Navegação
+
+<div align="center">
 
 Usados na barra lateral do sistema.
 
@@ -2128,6 +2846,8 @@ Usados na barra lateral do sistema.
 | User          | Perfil         |
 | Settings      | Configurações  |
 | LogOut        | Sair           |
+
+</div>
 
 ##### Header e ações gerais
 
@@ -2206,37 +2926,37 @@ As telas demonstram os principais fluxos de uso do sistema, desde o acesso inici
 Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
 
 <div align="center">
-  <sub>Imagem 25 - Tela de login</sub><br>
+  <sub>Imagem 33 - Tela de login</sub><br>
   <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 26 - Tela inicial do sistema</sub><br>
+  <sub>Imagem 34 - Tela inicial do sistema</sub><br>
   <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 27 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <sub>Imagem 35 - Tela de cadastro de parceiro/fornecedor</sub><br>
   <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 28 - Tela de consulta de cadastros</sub><br>
+  <sub>Imagem 36 - Tela de consulta de cadastros</sub><br>
   <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 29 - Tela de solicitação de alteração cadastral</sub><br>
+  <sub>Imagem 37 - Tela de solicitação de alteração cadastral</sub><br>
   <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 30 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <sub>Imagem 38 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
   <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2256,21 +2976,21 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 ### Introdução
 
- O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a Atvos, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
+&emsp;O Modelo Entidade-Relacionamento (MER) representa, em nível conceitual, as principais entidades do domínio da aplicação web desenvolvida para a Atvos, seus atributos relevantes e os relacionamentos existentes entre elas. Essa modelagem é fundamental para organizar a estrutura de persistência dos dados, garantir coerência entre os requisitos do sistema e apoiar a construção do Diagrama Entidade-Relacionamento (DER), do modelo relacional, do modelo físico e das migrations DDL.
 
- No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, aprovações, relatórios, notificações e indicadores do dashboard, substituindo controles dispersos por uma base única, estruturada e rastreável.
+&emsp;No contexto do projeto, o MER foi elaborado a partir do minimundo do sistema, dos requisitos funcionais, das regras de negócio e dos fluxos implementados ao longo das sprints. O sistema tem como objetivo centralizar informações relacionadas a usuários internos, parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, aprovações, relatórios, notificações e indicadores do dashboard, substituindo controles dispersos por uma base única, estruturada e rastreável.
 
- Nesta revisão final da sprint 5, a modelagem foi ajustada para refletir o estado atual do MVP entregue. Dessa forma, as entidades descritas priorizam os elementos efetivamente considerados na implementação, nas rotas, nos repositories e nos fluxos de persistência da aplicação. Entidades ou estruturas associadas a evoluções futuras, como solicitações formais de alteração, metas operacionais independentes e integrações corporativas externas, são tratadas como extensões planejadas, e não como parte plenamente consolidada do escopo implementado.
+&emsp;Nesta revisão final da sprint 5, a modelagem foi ajustada para refletir o estado atual do MVP entregue. Dessa forma, as entidades descritas priorizam os elementos efetivamente considerados na implementação, nas rotas, nos repositories e nos fluxos de persistência da aplicação. Entidades ou estruturas associadas a evoluções futuras, como solicitações formais de alteração, metas operacionais independentes e integrações corporativas externas, são tratadas como extensões planejadas, e não como parte plenamente consolidada do escopo implementado.
 
- A modelagem conceitual também considera necessidades de governança da informação, como autenticação, identificação de usuários, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, auditoria de alterações, controle de aprovações e notificações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
+&emsp;A modelagem conceitual também considera necessidades de governança da informação, como autenticação, identificação de usuários, unicidade de CPF/CNPJ, exclusão lógica, registro de interações, auditoria de alterações, controle de aprovações e notificações. Dessa forma, o MER não representa apenas os dados cadastrais da aplicação, mas também os mecanismos necessários para segurança, rastreabilidade e controle operacional.
 
 ### Estrutura conceitual das entidades e relacionamentos
 
- A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, dashboard, contratos, interações, relatórios, notificações e aprovações descritos no WAD e documentados na WebAPI.
+&emsp;A modelagem conceitual foi estruturada a partir das entidades centrais necessárias para representar o domínio do MVP. Essas entidades foram definidas com base nos fluxos de autenticação, cadastro, consulta, atualização, inativação lógica, auditoria, dashboard, contratos, interações, relatórios, notificações e aprovações descritos no WAD e documentados na WebAPI.
 
 ### Entidade Usuário
 
- A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
+&emsp;A entidade **Usuário** representa os colaboradores internos que acessam a plataforma e executam operações no sistema. Essa entidade é utilizada para autenticação, identificação do usuário autenticado, associação de responsáveis aos registros e rastreabilidade das ações executadas.
 
 | Atributo      |
 | :------------ |
@@ -2283,11 +3003,11 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 | criado_em     |
 | atualizado_em |
 
- Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
+&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
 
 ### Entidade Parceiro
 
- A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da Atvos. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
+&emsp;A entidade **Parceiro** representa os parceiros agrícolas e proprietários rurais vinculados às operações de relacionamento e gestão de terras da Atvos. Ela concentra informações cadastrais e operacionais utilizadas para consulta, acompanhamento e manutenção do relacionamento com esses agentes externos.
 
 | Atributo       |
 | :------------- |
@@ -2542,9 +3262,135 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 &emsp;Nesta revisão, o DER foi atualizado para refletir o estado atual do MVP e sua implementação com banco de dados PostgreSQL hospedado no Supabase. Dessa forma, a modelagem busca manter coerência entre as entidades descritas no MER, os relacionamentos necessários para os fluxos da aplicação, as migrations DDL e a persistência utilizada pela WebAPI.
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub><br>
-  <img src="assets/diagrama.deratvos.png" width="85%">
-  <br>
+  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub>
+</div>
+
+```mermaid
+erDiagram
+    USUARIOS {
+        int id_usuario PK
+        int id_perfil FK
+        string nome
+        string email
+        string senha
+        string status
+        datetime data_criacao
+    }
+
+    PARCEIROS {
+        int id_parceiro PK
+        int id_usuario_responsavel FK
+        string cpf_cnpj
+        string nome_razao_social
+        string contato
+        string endereco
+        string municipio
+        string estado
+        string status
+        boolean deletado
+        datetime data_cadastro
+        datetime data_exclusao
+    }
+
+    FORNECEDORES {
+        int id_fornecedor PK
+        int id_usuario_responsavel FK
+        string cpf_cnpj
+        string nome_razao_social
+        string contato
+        string municipio
+        string estado
+        decimal volume_fornecimento
+        string status
+        boolean deletado
+        datetime data_cadastro
+        datetime data_exclusao
+    }
+
+    INTERACOES {
+        int id_interacao PK
+        int id_usuario FK
+        int id_parceiro FK
+        int id_fornecedor FK
+        string tipo_interacao
+        datetime data_interacao
+        string descricao
+        string canal
+    }
+
+    HISTORICO_ALTERACOES {
+        int id_historico PK
+        int id_usuario FK
+        string entidade
+        int entidade_id
+        string operacao
+        string valor_anterior
+        string valor_novo
+        datetime data_alteracao
+    }
+
+    SOLICITACOES {
+        int id_solicitacao PK
+        int id_usuario_solicitante FK
+        string entidade
+        int entidade_id
+        string tipo_solicitacao
+        string status
+        string justificativa
+        datetime data_solicitacao
+        datetime data_decisao
+    }
+
+    APROVACOES {
+        int id_aprovacao PK
+        int id_solicitacao FK
+        int id_usuario_decisor FK
+        string decisao
+        string justificativa
+        datetime data_decisao
+    }
+
+    METAS {
+        int id_meta PK
+        int id_fornecedor FK
+        string descricao_meta
+        date periodo_inicio
+        date periodo_fim
+        decimal meta_acordada
+        decimal volume_entregue
+        decimal percentual_cumprimento
+        string status_meta
+    }
+
+    CONTRATOS {
+        int id_contrato PK
+        int id_fornecedor FK
+        date data_inicio
+        date data_fim
+        string status
+        decimal valor_contrato
+        string observacoes
+        boolean deletado
+        datetime data_criacao
+        datetime data_exclusao
+    }
+
+    USUARIOS ||--o{ PARCEIROS : gerencia
+    USUARIOS ||--o{ FORNECEDORES : gerencia
+    USUARIOS ||--o{ INTERACOES : registra
+    USUARIOS ||--o{ HISTORICO_ALTERACOES : registra
+    USUARIOS ||--o{ SOLICITACOES : solicita
+    USUARIOS ||--o{ APROVACOES : decide
+
+    PARCEIROS ||--o{ INTERACOES : possui
+    FORNECEDORES ||--o{ INTERACOES : possui
+    FORNECEDORES ||--o{ METAS : possui
+    FORNECEDORES ||--o{ CONTRATOS : possui
+
+    SOLICITACOES ||--o{ APROVACOES : recebe
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -2640,9 +3486,189 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 &emsp;Portanto, o modelo relacional atua como ponte entre a visão conceitual do domínio e a estrutura efetivamente utilizada pela aplicação. Ele evidencia quais dados são persistidos, como se relacionam e quais regras de integridade sustentam o funcionamento do sistema.
 
 <div align="center">
-  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub><br>
-  <img src="../documentos/assets/modelo.relacional.png" width="90%">
-  <br>
+  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub>
+</div>
+
+```mermaid
+erDiagram
+    USUARIO {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        varchar perfil
+        varchar status
+        int aprovado_por FK
+        datetime aprovado_em
+        datetime criado_em
+        datetime atualizado_em
+    }
+
+    PARCEIRO {
+        int id PK
+        varchar nome
+        varchar cpf
+        varchar cnpj
+        varchar telefone
+        varchar email
+        varchar cidade
+        varchar estado
+        varchar unidade
+        varchar fazenda
+        float area_contratada
+        float area_potencial
+        varchar modalidade_contrato
+        boolean top15
+        float relevancia_area
+        boolean acesso_portal
+        varchar nome_portal
+        date data_nascimento
+        text observacoes
+        varchar status
+        int responsavel_id FK
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+        boolean deletado
+        datetime deletado_em
+        int deletado_por FK
+    }
+
+    FORNECEDOR {
+        int id PK
+        varchar nome_empresa
+        varchar sigla_empresa
+        varchar cpf
+        varchar cnpj
+        varchar telefone
+        varchar email
+        varchar cidade
+        varchar estado
+        varchar unidade
+        varchar instancia
+        varchar embaixador_unidade
+        varchar nome_contrato
+        varchar bp
+        varchar codigo_fornecedor UK
+        date data_nascimento
+        varchar modalidade_contrato
+        float meta_acordada
+        float volume_fornecimento
+        varchar status
+        int responsavel_id FK
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+        boolean deletado
+        datetime deletado_em
+        int deletado_por FK
+    }
+
+    FORNECEDOR_PARCEIRO {
+        int id PK
+        int parceiro_id FK
+        int fornecedor_id FK
+        datetime criado_em
+    }
+
+    CONTRATO {
+        int id PK
+        varchar tipo
+        varchar modalidade
+        varchar entidade_tipo
+        int entidade_id
+        date data_inicio
+        date data_fim
+        varchar status
+        int criado_por FK
+        datetime criado_em
+        datetime atualizado_em
+    }
+
+    ALTERACAO {
+        int id PK
+        varchar entidade_tipo
+        int entidade_id
+        int solicitante_id FK
+        json campos_alterados
+        varchar status
+        datetime criado_em
+    }
+
+    HISTORICO_ALTERACAO {
+        int id PK
+        int alteracao_id FK
+        varchar entidade_tipo
+        int entidade_id
+        text descricao_resumida
+        datetime criado_em
+    }
+
+    APROVACAO {
+        int id PK
+        int alteracao_id FK
+        varchar tipo_solicitacao
+        varchar entidade_tipo
+        int entidade_id
+        int solicitante_id FK
+        int decisor_id FK
+        json dados_anteriores
+        json dados_novos
+        varchar status
+        text justificativa
+        datetime solicitado_em
+        datetime decidido_em
+    }
+
+    AUDITORIA {
+        int id PK
+        int usuario_id FK
+        varchar tabela_afetada
+        int registro_id
+        varchar campo_alterado
+        text valor_anterior
+        text valor_novo
+        varchar operacao
+        datetime criado_em
+    }
+
+    INTERACAO {
+        int id PK
+        varchar entidade_tipo
+        int entidade_id
+        int autor_id FK
+        datetime data_interacao
+        varchar tipo
+        text observacoes
+        datetime criado_em
+    }
+
+    USUARIO ||--o{ PARCEIRO : responsavel_por
+    USUARIO ||--o{ PARCEIRO : cria
+    USUARIO ||--o{ PARCEIRO : deleta
+
+    USUARIO ||--o{ FORNECEDOR : responsavel_por
+    USUARIO ||--o{ FORNECEDOR : cria
+    USUARIO ||--o{ FORNECEDOR : deleta
+
+    USUARIO ||--o{ ALTERACAO : solicita
+    USUARIO ||--o{ APROVACAO : solicita
+    USUARIO ||--o{ APROVACAO : decide
+    USUARIO ||--o{ AUDITORIA : executa
+    USUARIO ||--o{ INTERACAO : registra
+    USUARIO ||--o{ CONTRATO : cria
+
+    PARCEIRO ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ FORNECEDOR_PARCEIRO : possui
+
+    PARCEIRO ||--o{ CONTRATO : possui
+    FORNECEDOR ||--o{ CONTRATO : possui
+
+    ALTERACAO ||--o{ HISTORICO_ALTERACAO : gera
+    ALTERACAO ||--o{ APROVACAO : gera
+```
+
+<div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
