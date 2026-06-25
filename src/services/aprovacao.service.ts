@@ -16,7 +16,8 @@ export class AprovacaoService {
       throw new AppError('Id da solicitacao invalido', 400);
     }
 
-    if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase())) {
+    const perfilNormalized = (input.perfilUsuario ?? '').trim().toLowerCase();
+    if (!perfilNormalized || !PERFIS_APROVADORES.has(perfilNormalized)) {
       throw new AppError('Usuario nao autorizado a processar aprovacoes', 403);
     }
 

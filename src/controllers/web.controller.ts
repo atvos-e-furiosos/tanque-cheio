@@ -4,6 +4,7 @@ import { EntidadeService } from '../services/entidade.service';
 import { LoginService } from '../services/login.service';
 import { EntidadeTipo } from '../repositories/entidade.repository';
 import { AprovacaoService } from '../services/aprovacao.service';
+import { AprovacaoRepository } from '../repositories/aprovacao.repository';
 import { Solicitacao } from '../repositories/models/solicitacao';
 import { verifyJwtToken } from '../helpers/jwt';
 import { NotificacaoService } from '../services/notificacao.service';
@@ -808,6 +809,23 @@ export const WebController = {
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
+      // se o usuario for coordenador, nao aplica a alteracao imediatamente
+      // em vez disso cria uma solicitacao para aprovacao pelo administrador
+      const perfil = normalizePerfil(usuario.perfil);
+      if (perfil === 'coordenador') {
+        const aprovacaoRepo = new AprovacaoRepository();
+        const titulo = `Alteracao ${tipo} #${id}`;
+        const descricao = `Solicitacao de alteracao criada pelo coordenador ${usuario.nome}`;
+        await aprovacaoRepo.criarSolicitacao({
+          titulo,
+          descricao,
+          dados_alteracao: { tipo, id, changes: payload },
+        });
+
+        res.redirect(`/consulta?tipo=${tipo}&success=solicitacao`);
+        return;
+      }
+
       await EntidadeService.atualizar(tipo, id, payload, usuario.id);
       res.redirect(`/consulta?tipo=${tipo}&success=atualizado`);
     } catch (error) {
