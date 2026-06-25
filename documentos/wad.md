@@ -6480,6 +6480,20 @@ Ran all test suites.
 
 &emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
+&emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
+
+<div align="center">
+  <sub>Imagem 39 - Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 1.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 40 - Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 2.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
 &emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
 [text](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
