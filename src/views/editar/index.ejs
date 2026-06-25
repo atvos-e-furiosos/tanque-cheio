@@ -21,22 +21,12 @@
             : new Date(String(row.data_nascimento));
             return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
             })(); %>
-            <% const portalValue=row.acesso_portal===true || row.acesso_portal==='true' || row.acesso_portal==='sim'
-              ? 'sim' : 'nao' ; %>
-              <% const formatCpf=(value)=> String(value || '').replace(/\D/g, '').slice(0, 11)
-                .replace(/^(\d{3})(\d)/, '$1.$2')
-                .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
-                .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
-                const formatCnpj = (value) => String(value || '').replace(/\D/g, '').slice(0, 14)
-                .replace(/^(\d{2})(\d)/, '$1.$2')
-                .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
-                .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
-                .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
-                const formatTelefone = (value) => {
-                const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
-                if (digits.length <= 10) { return digits .replace(/^(\d{2})(\d)/, '($1) $2' ) .replace(/^(\(\d{2}\)
-                  )(\d{4})(\d)/, '$1$2-$3' ); } return digits .replace(/^(\d{2})(\d)/, '($1) $2' ) .replace(/^(\(\d{2}\)
-                  )(\d{5})(\d)/, '$1$2-$3' ); }; %>
+            <% const portalValue = row.acesso_portal === true || row.acesso_portal === 'true' || row.acesso_portal === 'sim' ? 'sim' : 'nao'; %>
+            <%
+              const formatCpf = v => String(v||'').replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4');
+              const formatCnpj = v => String(v||'').replace(/\D/g,'').slice(0,14).replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3/$4').replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/,'$1.$2.$3/$4-$5');
+              const formatTelefone = v => { const d=String(v||'').replace(/\D/g,'').slice(0,11); return d.length<=10 ? d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/^(\(\d{2}\) )(\d{4})(\d)/,'$1$2-$3') : d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/^(\(\d{2}\) )(\d{5})(\d)/,'$1$2-$3'); };
+            %>
 
                   <div class="editar-page">
                     <%- include('../partials/sidebar') %>
