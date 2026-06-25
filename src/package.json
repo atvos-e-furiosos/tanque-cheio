@@ -2,14 +2,16 @@
   "name": "g01-projeto",
   "version": "1.0.0",
   "description": "Backend integrado de contratos, login e fornecedores",
-  "main": "src/server.ts",
+  "main": "server.ts",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "ts-node-dev --respawn --transpile-only server.ts",
     "build": "tsc -p tsconfig.json --noEmit",
-    "start": "tsx src/server.ts",
-    "migrate": "tsx src/migrations/migrate.ts",
+    "start": "tsx server.ts",
+    "migrate": "tsx migrations/migrate.ts",
     "test": "cross-env NODE_ENV=test jest --config jest.config.ts --runInBand",
-    "test:fornecedor": "cross-env NODE_ENV=test jest --config jest.config.ts src/tests/integration/controllers/fornecedor.integration.spec.ts --runInBand"
+    "test:fornecedor": "cross-env NODE_ENV=test jest --config jest.config.ts tests/integration/controllers/fornecedor.integration.spec.ts --runInBand",
+    "lint": "eslint . --config eslint.config.cjs",
+    "test:cov": "cross-env NODE_ENV=test jest --config jest.config.ts --runInBand --coverage --coverageReporters=text"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -20,6 +22,7 @@
     "pg": "^8.21.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/bcrypt": "^5.0.0",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
@@ -29,12 +32,14 @@
     "@types/supertest": "^7.2.0",
     "cross-env": "^7.0.3",
     "eslint": "^10.4.1",
+    "eslint-plugin-sonarjs": "^4.0.3",
     "jest": "^30.4.2",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.10",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "tsx": "^4.21.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.61.0"
   }
 }

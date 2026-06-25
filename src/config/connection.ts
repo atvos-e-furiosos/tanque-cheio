@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { Pool } from 'pg';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '..', '.env') });
 
 export type QueryResult<T> = {
   rows: T[];
