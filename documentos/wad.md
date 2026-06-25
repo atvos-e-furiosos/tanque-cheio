@@ -35,7 +35,7 @@
 
 <br>
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 5)
+# <a name="c1"></a>1. Introdução
 
 &emsp;A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
 
@@ -45,11 +45,11 @@
 
 &emsp;A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
 
-# <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
+# <a name="c2"></a>2. Visão Geral da Aplicação Web
 
-## 2.1. Escopo do Projeto (sprints 1 e 4)
+## 2.1. Escopo do Projeto
 
-### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
+### 2.1.1. Modelo de 5 Forças de Porter
 
 &emsp;A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucroenergético e os desafios estruturais enfrentados pela Atvos frente a concorrentes como Raízen e BP Bunge (AGROADVANCE, 2025). A governança de dados e a eficiência operacional promovidas pelo CRM surgem como respostas diretas para mitigar as vulnerabilidades de mercado identificadas.
 
@@ -76,7 +76,7 @@ Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do 
 **Ameaça de produtos substitutos: Moderada e Crescente**
 Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
 
-### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
+### 2.1.2. Análise SWOT da Instituição Parceira
 
 &emsp;No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADVANCE, 2025). Embora se destaque na integração vertical e na produção de bioeletricidade e CBIOs, a governança de sua cadeia de suprimentos enfrenta desafios operacionais devido à descentralização de informações. Nesse cenário, o CRM proposto funciona como uma ferramenta estratégica para consolidar sua eficiência interna frente a concorrentes mais capitalizados.
 
@@ -101,7 +101,7 @@ Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (
 
 &emsp;O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
 
-### 2.1.3. Solução (sprints 1 a 5)
+### 2.1.3. Solução
 
 #### a) Problema a ser resolvido
 A gestão de parceiros de terras e fornecedores de cana-de-açúcar da Atvos é prejudicada pelo uso de planilhas dispersas e controles manuais. Essa fragmentação elimina o histórico de relacionamento quando há rotatividade na equipe de campo, gera inconsistência nos registros e atrasa a tomada de decisão estratégica da gestão por falta de uma base confiável.
@@ -124,7 +124,7 @@ A solução elimina a dependência de controles individuais ao transformar o his
 #### f) Critério de sucesso e como será avaliado
 O sucesso do projeto será determinado pela entrega do MVP funcional integrando os módulos de cadastro, histórico e níveis de acesso na branch principal (`main`). A avaliação prática ocorrerá por meio de testes de usabilidade com os usuários internos da Atvos, estabelecendo como meta uma taxa de conclusão de tarefas básicas (como buscar e atualizar um parceiro) superior a 80%, além de uma redução mensurável no tempo de consulta comparado ao modelo atual de planilhas.
 
-### 2.1.4. Value Proposition Canvas (sprint 1)
+### 2.1.4. Value Proposition Canvas
 
 &emsp;O Value Proposition Canvas foi estruturado com base nas informações validadas no Kick-off com a Atvos. O segmento-cliente mapeado foca nos coordenadores de campo e gerentes regionais da área de Negócios Agrícolas, profissionais responsáveis por manter o relacionamento com fornecedores de cana-de-açúcar e proprietários de terra ao longo das safras.
 
@@ -153,7 +153,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 #### 3. Conclusão do Alinhamento
 &emsp;O mapeamento demonstra que o gargalo da Atvos é a perda de inteligência de negócio na transição de equipes. O CRM proposto resolve essa vulnerabilidade ao transformar o histórico de relacionamento em um ativo institucional e auditável. Cada funcionalidade do MVP mitiga diretamente uma dor ou potencializa um ganho mapeado, validando a aderência do escopo do projeto às necessidades reais do cliente.
 
-### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
+### 2.1.5. Matriz de Riscos do Projeto
 
 &emsp;A matriz de riscos mapeia e prioriza os eventos que podem impactar o desenvolvimento da aplicação web, dividindo-se entre ameaças a serem mitigadas e oportunidades a serem alavancadas. Essa análise contínua orienta o planejamento das sprints e garante o cumprimento do escopo do MVP dentro do prazo estipulado.
 
@@ -233,7 +233,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 * **Probabilidade:** Alta
 * **Estratégia de Captura:** Priorizar o desenvolvimento cronológico do módulo de histórico de interações já nas primeiras entregas, garantindo que a rotatividade de pessoal não cause impactos nas safras futuras.
 
-## 2.2. Personas (sprint 1)
+## 2.2. Personas
 
 &emsp;As personas são representações fictícias e detalhadas , criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
@@ -271,7 +271,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;Dessa forma, pela utilização dessas três personas, é garantida uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, sendo assegurado que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
 
-## 2.3. User Stories (sprints 1 a 5)
+## 2.3. User Stories
 
 ### User Stories — T28 G01 | ATVOS
 
@@ -491,11 +491,11 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
-# <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
+# <a name="c3"></a>3. Projeto da Aplicação Web
 
-## 3.1. Requisitos do Sistema (sprints 1 a 5)
+## 3.1. Requisitos do Sistema
 
-### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
+### 3.1.0.1 Minimundo do sistema
 
 &emsp;O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
 
@@ -531,7 +531,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinado até sprint 5)
+### 3.1.1. Requisitos Funcionais
 
 &emsp;Os Requisitos Funcionais (RFs) consolidam os principais fluxos operacionais definidos para o MVP da aplicação web desenvolvida para a Atvos. Esses requisitos foram estruturados a partir das necessidades levantadas junto ao parceiro, contemplando a centralização de dados de parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, dashboard, relatórios e notificações.
 
@@ -587,7 +587,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 &emsp;Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada, autorização completa por perfil e abertura formal de solicitações sensíveis.
 
 
-### 3.1.2. Regras de Negócio (sprint 1, refinado até sprint 5)
+### 3.1.2. Regras de Negócio
 
 &emsp;As Regras de Negócio (RNs) definem as diretrizes operacionais, restrições e validações lógicas aplicadas aos principais fluxos do sistema. Elas foram organizadas para manter correspondência com os Requisitos Funcionais descritos na seção anterior e com as rotas efetivamente documentadas na WebAPI.
 
@@ -647,11 +647,11 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
- A matriz de Regras de Negócio foi organizada de acordo com o estado atual do MVP. As regras classificadas como **Implementada** correspondem a comportamentos observáveis no código, nas rotas, nas services, nos repositories ou na modelagem de persistência. As regras classificadas como **Parcial** representam comportamentos existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura. Já as regras classificadas como **Pendente** indicam necessidades previstas para evolução futura.
+&emsp;A matriz de Regras de Negócio foi organizada de acordo com o estado atual do MVP. As regras classificadas como **Implementada** correspondem a comportamentos observáveis no código, nas rotas, nas services, nos repositories ou na modelagem de persistência. As regras classificadas como **Parcial** representam comportamentos existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura. Já as regras classificadas como **Pendente** indicam necessidades previstas para evolução futura.
 
- Essa organização evita que funcionalidades planejadas sejam apresentadas como plenamente concluídas. Também melhora a rastreabilidade entre requisitos, regras de negócio, endpoints e testes, pois diferencia aquilo que já pode ser validado no MVP daquilo que ainda deve ser tratado em ciclos posteriores de desenvolvimento.
+&emsp;Essa organização evita que funcionalidades planejadas sejam apresentadas como plenamente concluídas. Também melhora a rastreabilidade entre requisitos, regras de negócio, endpoints e testes, pois diferencia aquilo que já pode ser validado no MVP daquilo que ainda deve ser tratado em ciclos posteriores de desenvolvimento.
 
-### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010
 
 &emsp;Foram definidos requisitos não funcionais alinhados ao minimundo da Atvos, às prioridades do parceiro e à versão final do MVP entregue. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite da aplicação web desenvolvida.
 
@@ -696,10 +696,10 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
  **RNF-ORG-01 (Organizacional):** Foi derivado de critérios de aceite acadêmico e de critérios operacionais específicos do parceiro Atvos. Esse requisito busca garantir que WAD, requisitos, regras de negócio, endpoints, diagramas, testes e conclusões estejam coerentes entre si. No MVP final, a documentação foi revisada para corrigir inconsistências e alinhar requisitos, regras, endpoints e funcionalidades implementadas. Sua validação ocorre por revisão do WAD, análise dos commits, conferência das rotas, execução de testes e demonstração funcional ao parceiro e à banca acadêmica.
 
- Os RNFs listados foram articulados para prover critérios verificáveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos atendidos no MVP final, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios de arquitetura, implementação, validação e evolução do produto.
+&emsp;Os RNFs listados foram articulados para prover critérios verificáveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos atendidos no MVP final, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios de arquitetura, implementação, validação e evolução do produto.
 
 
-### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
+### 3.1.4. Matriz RF → RN → Endpoint
 
 &emsp;A matriz RF → RN → Endpoint consolida a relação entre os Requisitos Funcionais, as Regras de Negócio associadas e as rotas documentadas na WebAPI. Seu objetivo é garantir rastreabilidade entre especificação, implementação, documentação técnica e validações do MVP final.
 
@@ -754,9 +754,9 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;Com essa atualização, a matriz passa a funcionar como instrumento de rastreabilidade técnica entre requisitos, regras de negócio e endpoints reais do sistema, reduzindo inconsistências entre o WAD, a WebAPI e o código-fonte.
 
-## 3.2. Arquitetura (sprints 1 a 5)
+## 3.2. Arquitetura
 
-### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
+### 3.2.1. Diagrama de Arquitetura
 
 &emsp;O sistema ATVOS foi desenvolvido utilizando o padrão de Arquitetura em Camadas (*Layered Architecture*), adotando especificamente o modelo arquitetural *Controller-Service-Repository*. Essa abordagem organiza a aplicação em fronteiras lógicas com responsabilidades rigidamente definidas, promovendo separação de responsabilidades (*Separation of Concerns*), baixo acoplamento estrutural, alta coesão funcional e maior facilidade de manutenção, evolução e escalabilidade do software.
 
@@ -883,7 +883,7 @@ flowchart TD
 &emsp;Dessa forma, a arquitetura em camadas adotada no sistema ATVOS não apenas organiza estruturalmente a aplicação, mas também estabelece uma base sólida para evolução contínua do software, garantindo modularidade, escalabilidade, confiabilidade e aderência às boas práticas modernas de engenharia de software.
 
 
-### 3.2.2. Diagrama de Casos de Uso (sprint 1)
+### 3.2.2. Diagrama de Casos de Uso
 
 &emsp;Os casos documentam as interações entre usuários (atores) e o sistema, essencial para definir requisitos e na criação do sistema. No caso da Atvos eles nos permitem esquematizar a interação feitas pelos Coordenadores e Gerentes que iram utilizar nossa solução.
 
@@ -1267,7 +1267,7 @@ flowchart TD
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
+### 3.2.3. Diagrama de Classes do Domínio
 
 &emsp;O diagrama de classes do domínio representa a estrutura conceitual da aplicação desenvolvida para apoiar a gestão de parceiros, fornecedores, contratos e alterações cadastrais no contexto operacional da ATVOS. A modelagem foi construída com o objetivo de centralizar e estruturar as informações relacionadas aos agentes externos da empresa, seus vínculos comerciais, contratos associados, responsáveis internos e registros de auditoria.
 
@@ -1681,7 +1681,7 @@ flowchart LR
 
 **Camada Controller**
 
-&emsp;A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
+A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
 No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
@@ -1710,9 +1710,9 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Camada Service**
 
-&emsp;A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
+A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
 
-&emsp;Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
 
 `AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
 
@@ -1740,9 +1740,9 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Repository**
 
-&emsp;A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
+A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
 
-&emsp;Existem doze repositories no total, cada um possuindo a especificidade de um controller.
+Existem doze repositories no total, cada um possuindo a especificidade de um controller.
 
 `AprovacaoRepository` é o responsável pelo acesso aos dados de solicitações de aprovação de alterações em informações específicas. Desfruta de um método para listar as solicitações utilizando uma consulta `SELECT * from aprovacao`, que retorna as colunas correspondentes. Também possui um método `buscarPorId(id)` que realiza uma consulta utilizando o mesmo método `SELECT` para buscar uma solicitação especificada por seu ID. O método `decidir*(id, dados)` é o responsável por confirmar a decisão de fato, injeta os dados especificados (status, justificativa e id do decisor) no banco e retorna o resultado da operação.
 
@@ -1767,7 +1767,7 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Camada Model**
 
-&emsp;Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
+Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
 
 No projeto, existem 21 models de tipos que variam entre `types` e interfaces.
 
@@ -1816,7 +1816,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 `NovoParceiro` é o parceiro no momento que é criado no momento do cadastro. Assim, herda todos os atributos de um parceiro, porém exclui os atributos gerados automaticamente na tabela.
 
 
-### 3.2.4. Diagrama de Sequência UML (sprint 3)
+### 3.2.4. Diagrama de Sequência UML
 
 &emsp;Esta seção apresenta os diagramas de sequência UML utilizados para representar fluxos prioritários do sistema desenvolvido para a ATVOS. Os diagramas evidenciam a interação entre usuário, Controller, Service, Repository e Banco de Dados, refletindo a arquitetura em camadas adotada no backend da aplicação.
 
@@ -2351,7 +2351,7 @@ sequenceDiagram
 
  &emsp;Além disso, os fluxos modelados reforçam aspectos essenciais do MVP, como autenticação, validação de dados, persistência, tratamento de erros, auditoria e rastreabilidade das operações. Dessa forma, os diagramas de sequência contribuem para documentar o comportamento esperado da aplicação e apoiar a evolução incremental dos módulos implementados.
 
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
+### 3.2.6. Diagrama de Implantação
 
 &emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados PostgreSQL hospedada no Supabase.
 
@@ -2405,7 +2405,7 @@ flowchart TD
 &emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
 
 
-### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
+### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados
 
 &emsp;Durante o desenvolvimento do backend do sistema ATVOS, foram adotados padrões arquiteturais e princípios de projeto com o objetivo de organizar o código, separar responsabilidades, reduzir acoplamento entre componentes e facilitar a manutenção da aplicação. A estrutura implementada segue uma arquitetura em camadas, baseada no fluxo Controller-Service-Repository, coerente com a arquitetura descrita nas seções anteriores do WAD.
 
@@ -2460,9 +2460,9 @@ flowchart TD
 
 &emsp;Portanto, os padrões e princípios aplicados no sistema ATVOS não foram utilizados apenas como referência teórica, mas como diretrizes práticas para organizar o backend, sustentar a evolução do MVP e garantir maior coerência entre arquitetura, código e documentação técnica.
 
-## 3.3. Wireframes (sprint 2)
+## 3.3. Wireframes
 
-Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
+&emsp;Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
 
 Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
@@ -2510,9 +2510,9 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 ---
 
-O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
+&emsp;O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
 
-Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
+&emsp;Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
 
 ### Fluxo 4: Consulta de Contrato
 
@@ -2526,9 +2526,9 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ---
 
-O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
+&emsp;O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
 
-Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
+&emsp;Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
 
 ### Fluxo 5: Editar Cadastro
 
@@ -2542,11 +2542,11 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ---
 
-O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+&emsp;O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
 
-Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+&emsp;Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
 
-Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+&emsp;Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
  
 ### Fluxo 6: Visualizar Histórico
 
@@ -2559,9 +2559,9 @@ Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro
 </div>
 
 ---
-O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+&emsp;O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
 
-Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+&emsp;Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
 
 
 ### Fluxo 7: Aprovar Edições
@@ -2576,34 +2576,34 @@ Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pe
 
 ---
 
-O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+&emsp;O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
 
-Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+&emsp;Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
 
-Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
+&emsp;Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
 
 ### Conclusão
 
-Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
+&emsp;Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
-## 3.4. Guia de estilos (sprint 3)
+## 3.4. Guia de estilos
 
 #### Orientações de Uso do Guia de Estilos
 
-Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+&emsp;Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
 
-Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+&emsp;Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
 
-A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+&emsp;A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
 
-O guia completo pode ser acessado pelo link:
+&emsp;O guia completo pode ser acessado pelo link:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+&emsp;A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
 
-Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+&emsp;Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
 
 <div align="center">
   <sub>Imagem 32 - Cores</sub><br>
@@ -2615,11 +2615,11 @@ Para garantir consistência estética e funcionalidade na interface, as cores fo
 
 #### Cores Primárias
 
-As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+&emsp;As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
 
-Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+&emsp;Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
 
-Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+&emsp;Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
 
 **Laranja Principal**
 
@@ -2627,7 +2627,7 @@ Sua aplicação acontece principalmente em componentes estruturais, ações prin
 * **RGB:** `rgb(246, 129, 26)`
 * **RGBA:** `rgba(246, 129, 26, 1)`
 
-Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+&emsp;Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
 
 **Azul Atvos**
 
@@ -2635,15 +2635,15 @@ Cor principal de destaque do sistema, utilizada em botões primários, chamadas 
 * **RGB:** `rgb(63, 91, 112)`
 * **RGBA:** `rgba(63, 91, 112, 1)`
 
-Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+&emsp;Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
 
 ---
 
 #### Cores Secundárias
 
-As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+&emsp;As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
 
-Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+&emsp;Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
 
 **Laranja Médio**
 
@@ -2651,7 +2651,7 @@ Sua utilização acontece em detalhes gráficos, estados intermediários, elemen
 * **RGB:** `rgb(241, 129, 0)`
 * **RGBA:** `rgba(241, 129, 0, 1)`
 
-Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+&emsp;Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
 
 **Laranja Claro**
 
@@ -2659,25 +2659,25 @@ Aplicado como reforço visual da identidade principal, sendo utilizado em gradie
 * **RGB:** `rgb(250, 165, 0)`
 * **RGBA:** `rgba(250, 165, 0, 1)`
 
-Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+&emsp;Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
 
 ---
 
 #### Cores de Feedback
 
-As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+&emsp;As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
 
 **Cor de Sucesso**
 
 * **HEX:** `#96B400`
 
-Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+&emsp;Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
 
 **Cor de Atenção**
 
 * **HEX:** `#FCCD00`
 
-Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+&emsp;Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
 
 **Cor de Erro**
 
@@ -2689,9 +2689,9 @@ Aplicada em mensagens de falha, validações incorretas, campos inválidos e aç
 
 #### Cores Base
 
-As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+A&emsp;s cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
 
-Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+&emsp;Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
 
 **Branco**
 
@@ -2739,7 +2739,7 @@ Utilizada na delimitação visual de inputs, cards, divisores e componentes.
 
 ### Conclusão
 
-Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
+&emsp;Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
@@ -2915,7 +2915,7 @@ Usados em partes específicas do sistema.
 | Landmark   | Fazenda ou instituição              |
 | Maximize2  | Expandir visualização               |
 
-## 3.5 Protótipo de alta fidelidade (sprint 3)
+## 3.5 Protótipo de alta fidelidade
 
 Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
 
@@ -2972,7 +2972,7 @@ O protótipo completo pode ser acessado publicamente pelo link abaixo:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
 
 
-### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprints 2 a 5)
+### 3.6.1. Modelo Entidade-Relacionamento (ER)
 
 ### Introdução
 
@@ -3255,7 +3255,7 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprints 2 a 5)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER)
 
 &emsp;O Diagrama Entidade-Relacionamento (DER) representa graficamente a estrutura lógica dos dados da aplicação web desenvolvida para a ATVOS. Diferentemente do Modelo Entidade-Relacionamento (MER), que apresenta uma visão conceitual do domínio, o DER aproxima essa modelagem da estrutura lógica do banco de dados, evidenciando entidades, atributos, chaves primárias, chaves estrangeiras e relacionamentos entre tabelas.
 
@@ -3485,7 +3485,7 @@ Por fim, a entidade `INTERACAO` permite registrar contatos, observações e even
 
  Com essa organização, a seção apresenta uma visão consistente, rastreável e aderente ao estado atual do MVP, mantendo alinhamento entre diagrama, texto, banco de dados e arquitetura da aplicação.
 
-### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+### 3.6.3. Modelo Relacional e Modelo Físico
 
 ### Modelo Relacional
 
@@ -3816,7 +3816,7 @@ erDiagram
 
 &emsp;Dessa forma, a documentação passa a refletir com maior precisão o estado atual da aplicação, reduzindo divergências entre WAD, banco de dados, migrations e WebAPI.
 
-### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4 Consultas SQL e lógica proposicional
 
 &emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
 
@@ -4001,7 +4001,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 &emsp;As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
 
-## 3.7. WebAPI e endpoints (sprints 3 a 5)
+## 3.7. WebAPI e endpoints
 
  Esta seção apresenta a documentação da WebAPI e das rotas web desenvolvidas para o sistema da Atvos, contemplando os principais domínios funcionais da aplicação e os endpoints utilizados para comunicação entre as telas, o backend e o banco de dados. A aplicação foi implementada com Node.js, Express.js e TypeScript, seguindo organização modular por rotas, controllers, services e repositories.
 
@@ -4103,8 +4103,8 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 |  `GET`  |   `/alteracoes/pendentes`  | Quando aplicável, token ou identificação do usuário |                               Não aplicável.                               |        Lista alterações pendentes de decisão.        |                             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error                            |  `RN18`: solicitações pendentes devem ser exibidas a usuários autenticados e, futuramente, autorizados por perfil.  | Implementado/Parcial |
 |  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
 | `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
-| `PATCH` |  `/aprovacoes/:id/aprovar` |           `Content-Type: application/json`          |                      `justificativa`, quando aplicável                     |             Aprova solicitação pendente.             |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                           `RN17`: alteração crítica só deve ser efetivada após aprovação.                           |     Implementado     |
-| `PATCH` | `/aprovacoes/:id/reprovar` |           `Content-Type: application/json`          |                               `justificativa`                              |             Reprova solicitação pendente.            |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                              `RN20`: reprovação deve possuir justificativa registrada.                              |     Implementado     |
+|  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
+| `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
 
 &emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP.
 
@@ -4264,7 +4264,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  Como melhoria futura, recomenda-se padronizar o prefixo das rotas de notificação, utilizando de forma consistente `/api/notificacoes` para endpoints JSON. Também se recomenda adicionar filtros por tipo, período, status de leitura e vínculo com aprovações, além de integrar as notificações de forma mais ampla aos fluxos de aprovação, auditoria e dashboard.
 
-## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
+## 3.8. Autenticação, Autorização e Resiliência
 
  Esta seção apresenta os mecanismos adotados para proteger o acesso ao sistema, controlar o estado autenticado dos usuários, restringir operações conforme perfil e aumentar a resiliência da aplicação diante de falhas previsíveis. A análise considera o backend desenvolvido em Node.js, Express e TypeScript, a persistência em PostgreSQL/Supabase e os fluxos implementados no MVP final.
 
@@ -4584,7 +4584,7 @@ sequenceDiagram
  Conclui-se que as estratégias de resiliência do MVP foram direcionadas à prevenção de falhas previsíveis, à preservação de dados críticos, ao tratamento coerente de erros e à segurança das operações protegidas. Para evoluções futuras, especialmente em integrações com sistemas corporativos da Atvos, recomenda-se complementar a arquitetura com políticas explícitas de timeout, retry com backoff exponencial, circuit breaker, observabilidade e chaves de idempotência para operações com efeitos externos.
 
 
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
+## 3.9. Matriz de Rastreabilidade (RTM)
 
  A RTM (*Requirements Traceability Matrix*) consolida a relação entre personas, requisitos funcionais, regras de negócio, rotas/endpoints, telas, forma de validação e evidências observadas na versão final do MVP. Sua finalidade é garantir coerência entre o que foi especificado, o que foi implementado e o que foi efetivamente validado na aplicação.
 
@@ -4640,12 +4640,12 @@ sequenceDiagram
 
  A matriz foi organizada para manter correspondência com os requisitos funcionais, regras de negócio e endpoints documentados nas seções anteriores. Os itens classificados como **Implementado** correspondem a fluxos materializados em rotas, views, controllers, services, repositories ou consultas ao banco de dados. Os itens classificados como **Parcial** representam funcionalidades existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura de validação. Os itens classificados como **Pendente** foram mantidos como evolução futura por não possuírem endpoint ou fluxo completo consolidado na versão final do MVP.
 
- A RTM evita referências a endpoints que não correspondem ao estado atual da implementação, como `/auth/me`, `/alteracoes`, `/historico-alteracoes`, `/aprovacoes/:id/aprovar`, `/aprovacoes/:id/reprovar` e exclusões físicas por `DELETE`. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos.
+A RTM foi organizada para manter correspondência com o estado atual da implementação, evitando referências a rotas ou operações que não fazem parte do fluxo consolidado da aplicação. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos. Além disso, o fluxo de aprovações foi centralizado no endpoint `PATCH /aprovacoes/:id`, responsável por processar tanto decisões de aprovação quanto de reprovação.
 
- Com essa atualização, a matriz passa a funcionar como uma referência técnica de rastreabilidade entre requisitos, regras de negócio, endpoints, telas e validações realizadas no MVP final, reduzindo inconsistências entre documentação, implementação e evidências de entrega.
+Com essa atualização, a matriz passa a funcionar como uma referência técnica de rastreabilidade entre requisitos, regras de negócio, endpoints, telas e validações realizadas no MVP final, reduzindo inconsistências entre documentação, implementação e evidências de entrega.
 
 
-## 4.1. Primeira versão da aplicação web (sprint 3)
+## 4.1. Primeira versão da aplicação web
 
 &emsp;Esta seção registra o estado da aplicação ao final da Sprint 3, com foco na entrega da primeira versão funcional do backend e das interfaces iniciais do sistema de gestão de contratos e entidades da ATVOS.
 
@@ -4703,7 +4703,7 @@ A migração do banco de dados local para o Supabase exigiu ajustes nas queries 
 
 Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
-## 4.2. Segunda versão da aplicação web (sprint 4)
+## 4.2. Segunda versão da aplicação web
 
 Na sprint 4, a aplicação evoluiu da primeira versão funcional para uma segunda versão mais integrada do sistema web. O foco desta etapa foi consolidar os fluxos principais de navegação, cadastro, consulta e visualização de dados, aproximando a solução do funcionamento esperado para o MVP. Diferentemente das etapas iniciais, em que os módulos ainda estavam mais isolados, a sprint 4 buscou conectar melhor o front-end, o back-end e a persistência dos dados.
 
@@ -4764,7 +4764,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
  Como próximos passos, foram definidos o refinamento da autenticação e autorização, a consolidação dos fluxos de rastreabilidade, a revisão das rotas e endpoints documentados, a ampliação dos testes automatizados e a preparação da versão final do MVP. Dessa forma, a sprint 4 funcionou como uma etapa de amadurecimento da aplicação, preparando a base para os ajustes finais realizados na sprint 5.
 
 
-## 4.3. Versão final da aplicação web (sprint 5)
+## 4.3. Versão final da aplicação web
 
  Na sprint 5, a aplicação foi consolidada como versão final do MVP, com foco em refatorações, correções finais, integração entre camadas e fortalecimento dos fluxos de autenticação, autorização e rastreabilidade. A etapa teve como objetivo transformar a versão integrada da sprint 4 em uma entrega mais estável, coerente com a arquitetura Controller-Service-Repository e alinhada aos requisitos, regras de negócio, rotas da WebAPI, banco de dados e testes documentados no WAD.
 
@@ -4842,7 +4842,7 @@ Dessa forma, a sprint 5 representou a etapa de fechamento e consolidação da ap
 
 # <a name="c5"></a>5. Testes
 
-## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
+## 5.1. Relatório de testes de integração de endpoints automatizados
 
 ### 5.1.1. Estratégia de Testes
 
@@ -6611,7 +6611,7 @@ Ran all test suites.
 - **Caminho de falha testado:** Ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate` — `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
 
 
-## 5.2. Testes de usabilidade (sprint 5)
+## 5.2. Testes de usabilidade
 
 ### 5.2.1. Relatório de testes de guerrilha
 
@@ -6621,7 +6621,7 @@ _Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de tes
 
 _Posicione aqui o relatório dos testes SUS realizados._
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing
 
 ## 6.1 Resumo Executivo
 
@@ -6772,7 +6772,7 @@ O terceiro eixo é SEO e mídia paga de intenção, com foco em termos específi
 
 Para a Atvos, a promoção inicial mais importante não é publicitária; é institucional. Uma implantação bem-sucedida com patrocinador executivo e usuários-chave engajados é, na prática, a primeira e melhor campanha de aquisição.
 
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c7"></a>7. Conclusões e trabalhos futuros
 
 ### 7.1. Conclusões
 
@@ -6838,7 +6838,7 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
  Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos centrais definidos para a aplicação, ao mesmo tempo em que registra caminhos claros para evolução técnica, operacional e corporativa da solução.
 
 
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
+# <a name="c8"></a>8. Referências
 
 ATVOS. Relatório anual 2024/2025. São Paulo: Atvos, 2025. Disponível em: https://relatorioanual2024-2025.atvos.com/. Acesso em: 24 jun. 2026.
 
