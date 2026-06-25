@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,205 +8,217 @@
   <link rel="stylesheet" href="/css/editar/style.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 </head>
+
 <body>
-  <% const row = entidade || {}; %>
-  <% const tipoAtual = tipo === 'fornecedores' ? 'fornecedores' : 'parceiro'; %>
-  <% const tipoLabel = tipoAtual === 'fornecedores' ? 'Fornecedor' : 'Parceiro'; %>
-  <% const pageTitle = row.nome_contrato || row.nome || row.nome_empresa || 'Cadastro'; %>
-  <% const dateValue = (() => {
-    if (!row.data_nascimento) return '';
-    const date = row.data_nascimento instanceof Date
-      ? row.data_nascimento
-      : new Date(String(row.data_nascimento));
-    return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
-  })(); %>
-  <% const portalValue = row.acesso_portal === true || row.acesso_portal === 'true' || row.acesso_portal === 'sim' ? 'sim' : 'nao'; %>
-  <%
-    const formatCpf = (value) => String(value || '').replace(/\D/g, '').slice(0, 11)
-      .replace(/^(\d{3})(\d)/, '$1.$2')
-      .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
-      .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
-    const formatCnpj = (value) => String(value || '').replace(/\D/g, '').slice(0, 14)
-      .replace(/^(\d{2})(\d)/, '$1.$2')
-      .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
-      .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
-      .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
-    const formatTelefone = (value) => {
-      const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
-      if (digits.length <= 10) {
-        return digits
-          .replace(/^(\d{2})(\d)/, '($1) $2')
-          .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
-      }
-      return digits
-        .replace(/^(\d{2})(\d)/, '($1) $2')
-        .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
-    };
-  %>
+  <% const row=entidade || {}; %>
+    <% const tipoAtual=tipo==='fornecedores' ? 'fornecedores' : 'parceiro' ; %>
+      <% const tipoLabel=tipoAtual==='fornecedores' ? 'Fornecedor' : 'Parceiro' ; %>
+        <% const pageTitle=row.nome_contrato || row.nome || row.nome_empresa || 'Cadastro' ; %>
+          <% const dateValue=(()=> {
+            if (!row.data_nascimento) return '';
+            const date = row.data_nascimento instanceof Date
+            ? row.data_nascimento
+            : new Date(String(row.data_nascimento));
+            return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+            })(); %>
+            <% const portalValue = row.acesso_portal === true || row.acesso_portal === 'true' || row.acesso_portal === 'sim' ? 'sim' : 'nao'; %>
+            <%
+              const formatCpf = v => String(v||'').replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4');
+              const formatCnpj = v => String(v||'').replace(/\D/g,'').slice(0,14).replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3/$4').replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/,'$1.$2.$3/$4-$5');
+              const formatTelefone = v => { const d=String(v||'').replace(/\D/g,'').slice(0,11); return d.length<=10 ? d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/^(\(\d{2}\) )(\d{4})(\d)/,'$1$2-$3') : d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/^(\(\d{2}\) )(\d{5})(\d)/,'$1$2-$3'); };
+            %>
 
-  <div class="editar-page">
-    <%- include('../partials/sidebar') %>
-    <%- include('../partials/header') %>
+                  <div class="editar-page">
+                    <%- include('../partials/sidebar') %>
+                      <%- include('../partials/header') %>
 
-    <main class="ed-main">
-      <a class="ed-back" href="/consulta">
-        <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
-        <span>Voltar para Consulta</span>
-      </a>
+                        <main class="ed-main">
+                          <a class="ed-back" href="/visualizacao/<%= tipoAtual %>/<%= row.id || '' %>">
+                            <img src="/assets/icons/moreL-laranja-icon.svg" alt="" />
+                            <span>Voltar para Detalhes</span>
+                          </a>
 
-      <header class="ed-heading">
-        <h1><%= pageTitle %></h1>
-      </header>
+                          <header class="ed-heading">
+                            <h1>
+                              <%= pageTitle %>
+                            </h1>
+                          </header>
 
-      <% if (error) { %>
-        <div class="ed-alert"><%= error %></div>
-      <% } %>
+                          <% if (error) { %>
+                            <div class="ed-alert">
+                              <%= error %>
+                            </div>
+                            <% } %>
 
-      <div class="ed-layout">
-        <section class="ed-card ed-current">
-          <div class="ed-card__header">
-            <img src="/assets/icons/dados-atuais-icon.svg" alt="" />
-            <strong>DADOS ATUAIS DO CADASTRO</strong>
-          </div>
+                              <div class="ed-layout">
+                                <section class="ed-card ed-change" style="width: 100%; max-width: none;">
+                                  <div class="ed-card__header">
+                                    <img src="/assets/icons/alteracoes-solicitadas-icon.svg" alt="" />
+                                    <strong>SOLICITAR EDICAO</strong>
+                                  </div>
 
-          <div class="ed-current-grid">
-            <div class="ed-data"><span>Tipo</span><strong><%= tipoLabel %></strong></div>
-            <div class="ed-data"><span>Nome contrato</span><strong><%= row.nome_contrato || row.nome || row.nome_empresa || '-' %></strong></div>
-            <div class="ed-data"><span>Nome fantasia</span><strong><%= row.nome || row.nome_empresa || '-' %></strong></div>
-            <div class="ed-data"><span>Telefone</span><strong><%= row.telefone ? formatTelefone(row.telefone) : '-' %></strong></div>
-            <div class="ed-data"><span>E-mail</span><strong><%= row.email || '-' %></strong></div>
-            <div class="ed-data"><span>Cidade</span><strong><%= row.cidade || '-' %></strong></div>
-            <div class="ed-data"><span>Estado</span><strong><%= row.estado || '-' %></strong></div>
-            <div class="ed-data"><span>Data de nascimento</span><strong><%= formatDate(row.data_nascimento) %></strong></div>
-            <div class="ed-data"><span>CPF</span><strong><%= row.cpf ? formatCpf(row.cpf) : '-' %></strong></div>
-            <div class="ed-data"><span>CNPJ</span><strong><%= row.cnpj ? formatCnpj(row.cnpj) : '-' %></strong></div>
-            <div class="ed-data"><span>Area (ha)</span><strong><%= row.area_contratada || row.volume_fornecimento || '-' %></strong></div>
-            <div class="ed-data"><span>Nome parceiro</span><strong><%= row.unidade || '-' %></strong></div>
-            <div class="ed-data"><span>Nome fazenda</span><strong><%= row.fazenda || row.instancia || '-' %></strong></div>
-            <div class="ed-data"><span>Area potencial</span><strong><%= row.area_potencial || row.meta_acordada || '-' %></strong></div>
-            <div class="ed-data ed-data--portal"><span>Possui acesso ao portal?</span><strong><%= portalValue === 'sim' ? 'Sim' : 'Nao' %></strong></div>
-          </div>
-        </section>
+                                  <form class="ed-form" action="/editar/<%= tipoAtual %>/<%= row.id %>" method="post">
+                                    <div class="ed-section">
+                                      <span class="ed-label-title">Tipo de cadastro</span>
+                                      <div class="ed-segments" aria-label="Tipo de cadastro atual">
+                                        <label class="<%= tipoAtual === 'fornecedores' ? 'is-active' : '' %>">
+                                          <input type="radio" name="tipo" value="fornecedores"
+                                            <%=tipoAtual==='fornecedores' ? 'checked' : '' %> />
+                                          Fornecedor
+                                        </label>
+                                        <label class="<%= tipoAtual === 'parceiro' ? 'is-active' : '' %>">
+                                          <input type="radio" name="tipo" value="parceiro" <%=tipoAtual==='parceiro'
+                                            ? 'checked' : '' %> />
+                                          Parceiro
+                                        </label>
+                                      </div>
+                                    </div>
 
-        <section class="ed-card ed-change">
-          <div class="ed-card__header">
-            <img src="/assets/icons/alteracoes-solicitadas-icon.svg" alt="" />
-            <strong>ALTERACOES SOLICITADAS</strong>
-          </div>
+                                    <div class="ed-section">
+                                      <span class="ed-label-title">Portal</span>
+                                      <div class="ed-segments ed-segments--portal">
+                                        <label class="<%= portalValue === 'sim' ? 'is-active' : '' %>">
+                                          <input type="radio" name="acesso_portal" value="sim" <%=portalValue==='sim'
+                                            ? 'checked' : '' %> />
+                                          Sim
+                                        </label>
+                                        <label class="<%= portalValue === 'nao' ? 'is-active' : '' %>">
+                                          <input type="radio" name="acesso_portal" value="nao" <%=portalValue==='nao'
+                                            ? 'checked' : '' %> />
+                                          Nao
+                                        </label>
+                                      </div>
+                                    </div>
 
-          <form class="ed-form" action="/editar/<%= tipoAtual %>/<%= row.id %>" method="post">
-            <div class="ed-section">
-              <span class="ed-label-title">Tipo de cadastro</span>
-              <div class="ed-segments" aria-label="Tipo de cadastro atual">
-                <label class="<%= tipoAtual === 'fornecedores' ? 'is-active' : '' %>">
-                  <input type="radio" name="tipo_visual" value="fornecedores" <%= tipoAtual === 'fornecedores' ? 'checked' : '' %> disabled />
-                  Fornecedor
-                </label>
-                <label class="<%= tipoAtual === 'parceiro' ? 'is-active' : '' %>">
-                  <input type="radio" name="tipo_visual" value="parceiro" <%= tipoAtual === 'parceiro' ? 'checked' : '' %> disabled />
-                  Parceiro
-                </label>
-              </div>
-            </div>
+                                    <div class="ed-fields">
+                                      <% if (tipoAtual === 'parceiro') { %>
+                                      <label>Nome *<input name="nome" maxlength="150"
+                                          value="<%= row.nome || '' %>" required /></label>
+                                      <% } else { %>
+                                      <label>Nome contrato<input name="nome_contrato" maxlength="150"
+                                          value="<%= row.nome_contrato || '' %>" /></label>
+                                      <label>Nome fantasia *<input name="nome" maxlength="150"
+                                          value="<%= row.nome || row.nome_empresa || '' %>" required /></label>
+                                      <% } %>
+                                      <label>Telefone *<input name="telefone" maxlength="15" inputmode="numeric"
+                                          data-format="telefone" data-max-digits="11" value="<%= row.telefone || '' %>"
+                                          placeholder="(11) 99999-0000" /></label>
+                                      <label>E-mail *<input name="email" type="email" maxlength="254"
+                                          value="<%= row.email || '' %>" /></label>
+                                      <label>Cidade *<input name="cidade" maxlength="100"
+                                          value="<%= row.cidade || '' %>" /></label>
+                                      <label>Estado *<input name="estado" maxlength="2"
+                                          value="<%= row.estado || '' %>" /></label>
+                                      <label>Data de nascimento<input name="data_nascimento" type="date"
+                                          value="<%= dateValue %>" /></label>
+                                      <label>CPF *<input name="cpf" maxlength="14" inputmode="numeric" data-format="cpf"
+                                          data-max-digits="11" value="<%= row.cpf || '' %>"
+                                          placeholder="000.000.000-00" /></label>
+                                      <label>CNPJ *<input name="cnpj" maxlength="18" inputmode="numeric"
+                                          data-format="cnpj" data-max-digits="14" value="<%= row.cnpj || '' %>"
+                                          placeholder="00.000.000/0001-00" /></label>
+                                      <label>Area (ha) *<input name="area_contratada" type="text" inputmode="decimal"
+                                          maxlength="11" data-format="decimal"
+                                          value="<%= row.area_contratada || row.volume_fornecimento || '' %>"
+                                          placeholder="250,00" /></label>
+                                      <label>Nome parceiro *<input name="unidade" maxlength="100"
+                                          value="<%= row.unidade || '' %>" /></label>
+                                      <label>Nome fazenda *<input name="fazenda" maxlength="100"
+                                          value="<%= row.fazenda || row.instancia || '' %>" /></label>
+                                      <label>Area potencial *<input name="area_potencial" type="text"
+                                          inputmode="decimal" maxlength="11" data-format="decimal"
+                                          value="<%= row.area_potencial || row.meta_acordada || '' %>"
+                                          placeholder="500,00" /></label>
+                                      <label>Status
+                                        <select name="status"
+                                          style="width: 100%; border: 1px solid #d8dfe3; border-radius: 6px; background: #ffffff; color: #26343d; font-size: 13px; outline: 0; padding: 9px 10px; font-family: inherit;">
+                                          <option value="ativo" <%=(!row.status || row.status==='ativo' ) ? 'selected'
+                                            : '' %>>Ativo</option>
+                                          <option value="inativo" <%=row.status==='inativo' ? 'selected' : '' %>>Inativo
+                                          </option>
+                                        </select>
+                                      </label>
+                                    </div>
 
-            <div class="ed-section">
-              <span class="ed-label-title">Portal</span>
-              <div class="ed-segments ed-segments--portal">
-                <label class="<%= portalValue === 'sim' ? 'is-active' : '' %>">
-                  <input type="radio" name="acesso_portal" value="sim" <%= portalValue === 'sim' ? 'checked' : '' %> />
-                  Sim
-                </label>
-                <label class="<%= portalValue === 'nao' ? 'is-active' : '' %>">
-                  <input type="radio" name="acesso_portal" value="nao" <%= portalValue === 'nao' ? 'checked' : '' %> />
-                  Nao
-                </label>
-              </div>
-            </div>
+                                    <label class="ed-textarea-label">
+                                      Descricao da alteracao
+                                      <textarea name="observacoes" maxlength="500"
+                                        rows="4"><%= row.observacoes || '' %></textarea>
+                                      <small>Maximo de 500 caracteres</small>
+                                    </label>
 
-            <div class="ed-fields">
-              <label>Nome contrato *<input name="nome_contrato" maxlength="150" value="<%= row.nome_contrato || row.nome_empresa || row.nome || '' %>" /></label>
-              <label>Nome fantasia *<input name="nome" maxlength="150" value="<%= row.nome || '' %>" required /></label>
-              <label>Telefone *<input name="telefone" maxlength="15" inputmode="numeric" data-format="telefone" data-max-digits="11" value="<%= row.telefone || '' %>" placeholder="(11) 99999-0000" /></label>
-              <label>E-mail *<input name="email" type="email" maxlength="254" value="<%= row.email || '' %>" /></label>
-              <label>Cidade *<input name="cidade" maxlength="100" value="<%= row.cidade || '' %>" /></label>
-              <label>Estado *<input name="estado" maxlength="2" value="<%= row.estado || '' %>" /></label>
-              <label>Data de nascimento<input name="data_nascimento" type="date" value="<%= dateValue %>" /></label>
-              <label>CPF *<input name="cpf" maxlength="14" inputmode="numeric" data-format="cpf" data-max-digits="11" value="<%= row.cpf || '' %>" placeholder="000.000.000-00" /></label>
-              <label>CNPJ *<input name="cnpj" maxlength="18" inputmode="numeric" data-format="cnpj" data-max-digits="14" value="<%= row.cnpj || '' %>" placeholder="00.000.000/0001-00" /></label>
-              <label>Area (ha) *<input name="area_contratada" type="text" inputmode="decimal" maxlength="11" data-format="decimal" value="<%= row.area_contratada || row.volume_fornecimento || '' %>" placeholder="250,00" /></label>
-              <label>Nome parceiro *<input name="unidade" maxlength="100" value="<%= row.unidade || '' %>" /></label>
-              <label>Nome fazenda *<input name="fazenda" maxlength="100" value="<%= row.fazenda || row.instancia || '' %>" /></label>
-              <label>Area potencial *<input name="area_potencial" type="text" inputmode="decimal" maxlength="11" data-format="decimal" value="<%= row.area_potencial || row.meta_acordada || '' %>" placeholder="500,00" /></label>
-              <label>Status<input name="status" value="<%= row.status || 'ativo' %>" /></label>
-            </div>
+                                    <div class="ed-actions">
+                                      <a href="/visualizacao/<%= tipoAtual %>/<%= row.id || '' %>">Cancelar</a>
+                                      <button type="submit">Salvar alteracao</button>
+                                    </div>
+                                  </form>
+                                </section>
+                              </div>
+                        </main>
+                  </div>
+                  <script>
+                    document.querySelectorAll('.ed-segments input[type="radio"]').forEach(radio => {
+                      radio.addEventListener('change', (e) => {
+                        const name = e.target.name;
+                        document.querySelectorAll(`.ed-segments input[name="${name}"]`).forEach(r => {
+                          r.parentElement.classList.remove('is-active');
+                        });
+                        e.target.parentElement.classList.add('is-active');
+                      });
+                    });
 
-            <label class="ed-textarea-label">
-              Descricao da alteracao
-              <textarea name="observacoes" maxlength="500" rows="4"><%= row.observacoes || '' %></textarea>
-              <small>Maximo de 500 caracteres</small>
-            </label>
+                    const onlyDigits = (value, limit) => value.replace(/\D/g, '').slice(0, limit);
 
-            <div class="ed-actions">
-              <a href="/consulta">Cancelar</a>
-              <button type="submit">Salvar alteracao</button>
-            </div>
-          </form>
-        </section>
-      </div>
-    </main>
-  </div>
-  <script>
-    const onlyDigits = (value, limit) => value.replace(/\D/g, '').slice(0, limit);
+                    const masks = {
+                      cpf(value) {
+                        const digits = onlyDigits(value, 11);
+                        return digits
+                          .replace(/^(\d{3})(\d)/, '$1.$2')
+                          .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+                          .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+                      },
+                      cnpj(value) {
+                        const digits = onlyDigits(value, 14);
+                        return digits
+                          .replace(/^(\d{2})(\d)/, '$1.$2')
+                          .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                          .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
+                          .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
+                      },
+                      telefone(value) {
+                        const digits = onlyDigits(value, 11);
+                        if (digits.length <= 10) {
+                          return digits
+                            .replace(/^(\d{2})(\d)/, '($1) $2')
+                            .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
+                        }
 
-    const masks = {
-      cpf(value) {
-        const digits = onlyDigits(value, 11);
-        return digits
-          .replace(/^(\d{3})(\d)/, '$1.$2')
-          .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
-          .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
-      },
-      cnpj(value) {
-        const digits = onlyDigits(value, 14);
-        return digits
-          .replace(/^(\d{2})(\d)/, '$1.$2')
-          .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
-          .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
-          .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
-      },
-      telefone(value) {
-        const digits = onlyDigits(value, 11);
-        if (digits.length <= 10) {
-          return digits
-            .replace(/^(\d{2})(\d)/, '($1) $2')
-            .replace(/^(\(\d{2}\) )(\d{4})(\d)/, '$1$2-$3');
-        }
+                        return digits
+                          .replace(/^(\d{2})(\d)/, '($1) $2')
+                          .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
+                      },
+                      cep(value) {
+                        return onlyDigits(value, 8).replace(/^(\d{5})(\d)/, '$1-$2');
+                      },
+                      decimal(value) {
+                        const normalized = value.replace(/[^\d,.]/g, '').replace(/\./g, ',');
+                        const [integerPart = '', decimalPart = ''] = normalized.split(',');
+                        const integer = integerPart.slice(0, 8);
+                        const decimal = decimalPart.slice(0, 2);
+                        return normalized.includes(',') ? `${integer},${decimal}` : integer;
+                      },
+                    };
 
-        return digits
-          .replace(/^(\d{2})(\d)/, '($1) $2')
-          .replace(/^(\(\d{2}\) )(\d{5})(\d)/, '$1$2-$3');
-      },
-      cep(value) {
-        return onlyDigits(value, 8).replace(/^(\d{5})(\d)/, '$1-$2');
-      },
-      decimal(value) {
-        const normalized = value.replace(/[^\d,.]/g, '').replace(/\./g, ',');
-        const [integerPart = '', decimalPart = ''] = normalized.split(',');
-        const integer = integerPart.slice(0, 8);
-        const decimal = decimalPart.slice(0, 2);
-        return normalized.includes(',') ? `${integer},${decimal}` : integer;
-      },
-    };
+                    document.querySelectorAll('[data-format]').forEach((input) => {
+                      const applyMask = () => {
+                        const formatter = masks[input.dataset.format];
+                        input.value = formatter ? formatter(input.value) : onlyDigits(input.value, Number(input.dataset.maxDigits || input.maxLength));
+                      };
 
-    document.querySelectorAll('[data-format]').forEach((input) => {
-      const applyMask = () => {
-        const formatter = masks[input.dataset.format];
-        input.value = formatter ? formatter(input.value) : onlyDigits(input.value, Number(input.dataset.maxDigits || input.maxLength));
-      };
-
-      input.addEventListener('input', applyMask);
-      applyMask();
-    });
-  </script>
+                      input.addEventListener('input', applyMask);
+                      applyMask();
+                    });
+                  </script>
 </body>
+
 </html>

@@ -2,30 +2,50 @@ import { pool } from '../config/connection';
 
 export interface FiltrosHistorico {
   tipo?: string;
+  entidadeTipo?: string;
+  entidadeId?: number;
 }
 
 export const HistoricoRepository = {
+  /**
+   * Lista registros de historico_alteracao com filtros opcionais.
+   * Faz JOIN com auditoria e usuario para obter dados do autor.
+   */
   async listarComFiltros(filtros: FiltrosHistorico) {
-    // Query ajustada com as colunas reais da sua tabela no Supabase
-    let queryText = `
-      SELECT 
-        id, 
-        auditoria_id,
-        entidade_tipo AS tipo, -- Mapeia entidade_tipo para a propriedade 'tipo' que o Service espera
-        entidade_id,
-        descricao_resumida AS descricao, -- Mapeia descricao_resumida para 'descricao'
-        criado_em
-      FROM "historico_alteracao"
-    `;
     const queryParams: any[] = [];
+    const conditions: string[] = [];
 
-    // Se houver filtro por tipo selecionado na tela
-    if (filtros.tipo && filtros.tipo !== 'Todos') {
-      queryParams.push(filtros.tipo);
-      queryText += ` WHERE entidade_tipo = $1`;
+    if (filtros.entidadeTipo) {
+      queryParams.push(filtros.entidadeTipo);
+      conditions.push(`ha.entidade_tipo = $${queryParams.length}`);
     }
 
-    queryText += ` ORDER BY criado_em DESC`;
+    if (filtros.entidadeId && filtros.entidadeId > 0) {
+      queryParams.push(filtros.entidadeId);
+      conditions.push(`ha.entidade_id = $${queryParams.length}`);
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+
+    const queryText = `
+      SELECT
+        ha.id,
+        ha.auditoria_id,
+        ha.entidade_tipo  AS tipo,
+        ha.entidade_id,
+        ha.descricao_resumida AS descricao,
+        ha.criado_em,
+        a.valor_anterior,
+        a.valor_novo,
+        a.operacao        AS operacao_auditoria,
+        u.nome            AS autor_nome,
+        u.perfil          AS autor_perfil
+      FROM historico_alteracao ha
+      LEFT JOIN auditoria        a ON a.id = ha.auditoria_id
+      LEFT JOIN usuario          u ON u.id = a.usuario_id
+      ${whereClause}
+      ORDER BY ha.criado_em DESC
+    `;
 
     const { rows } = await pool.query(queryText, queryParams);
     return rows;

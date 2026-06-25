@@ -56,33 +56,128 @@ const allowedFields: Record<EntidadeTipo, string[]> = {
   ],
 };
 
+const FIELD_LABELS: Record<string, string> = {
+  nome:               'Nome',
+  cpf:                'CPF',
+  cnpj:               'CNPJ',
+  telefone:           'Telefone',
+  email:              'E-mail',
+  cidade:             'Cidade',
+  estado:             'Estado',
+  unidade:            'Unidade',
+  fazenda:            'Fazenda',
+  area_contratada:    'Área contratada',
+  area_potencial:     'Área potencial',
+  modalidade_contrato:'Modalidade do contrato',
+  top15:              'Top 15',
+  relevancia_area:    'Relevância da área',
+  acesso_portal:      'Acesso ao portal',
+  nome_portal:        'Nome no portal',
+  data_nascimento:    'Data de nascimento',
+  observacoes:        'Observações',
+  status:             'Status',
+  responsavel_id:     'Responsável',
+  nome_empresa:       'Nome da empresa',
+  sigla_empresa:      'Sigla da empresa',
+  instancia:          'Instância',
+  embaixador_unidade: 'Embaixador da unidade',
+  nome_contrato:      'Nome do contrato',
+  bp:                 'BP',
+  codigo_fornecedor:  'Código do fornecedor',
+  meta_acordada:      'Meta acordada',
+  volume_fornecimento:'Volume de fornecimento',
+};
+
+const CAMPOS_SISTEMA = new Set([
+  'id', 'criado_em', 'atualizado_em', 'deletado', 'deletado_em', 'deletado_por',
+]);
+
+function buildDiffDescription(
+  antigo: Record<string, unknown>,
+  novo: Record<string, unknown>,
+): string {
+  const linhas: string[] = [];
+
+  for (const campo of Object.keys(novo)) {
+    if (CAMPOS_SISTEMA.has(campo)) continue;
+    if (!(campo in FIELD_LABELS)) continue; // ignora campos sem label legível
+
+    const vAnteriorRaw = antigo[campo];
+    const vNovoRaw     = novo[campo];
+
+    if (String(vAnteriorRaw ?? '') === String(vNovoRaw ?? '')) continue;
+
+    const vAnterior = vAnteriorRaw !== null && vAnteriorRaw !== undefined && vAnteriorRaw !== ''
+      ? String(vAnteriorRaw) : null;
+    const vNovo = vNovoRaw !== null && vNovoRaw !== undefined && vNovoRaw !== ''
+      ? String(vNovoRaw) : null;
+
+    const label = FIELD_LABELS[campo];
+
+    if (vAnterior && vNovo) {
+      linhas.push(`${label} alterado de "${vAnterior}" para "${vNovo}".`);
+    } else if (!vAnterior && vNovo) {
+      linhas.push(`${label} definido como "${vNovo}".`);
+    } else if (vAnterior && !vNovo) {
+      linhas.push(`${label} removido (era "${vAnterior}").`);
+    }
+  }
+
+  return linhas.length > 0 ? linhas.join('\n') : 'Cadastro atualizado.';
+}
+
 async function registrarAuditoria(
   tipo: EntidadeTipo,
   id: number,
-  operacao: 'atualizacao' | 'inativacao',
+  operacao: 'atualizacao' | 'inativacao' | 'cadastro',
   usuarioId: number | null,
+  valorAnterior?: unknown,
   valorNovo?: unknown,
 ) {
-  await pool.query(
+  // 1. Insere na tabela de auditoria (log técnico detalhado)
+  const { rows: auditoriaRows } = await pool.query<{ id: number }>(
     `INSERT INTO auditoria (usuario_id, tabela_afetada, registro_id, campo_alterado, valor_anterior, valor_novo, operacao)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING id`,
     [
       usuarioId,
       allowedTables[tipo],
       id,
       null,
-      null,
+      valorAnterior === undefined ? null : JSON.stringify(valorAnterior),
       valorNovo === undefined ? null : JSON.stringify(valorNovo),
       operacao,
     ],
   );
+
+  const auditoriaId = auditoriaRows[0]?.id ?? null;
+
+  // 2. Insere em historico_alteracao (resumo legível exibido na tela de histórico)
+  let descricao: string;
+  if (operacao === 'atualizacao' && valorAnterior && valorNovo) {
+    descricao = buildDiffDescription(
+      valorAnterior as Record<string, unknown>,
+      valorNovo as Record<string, unknown>,
+    );
+  } else if (operacao === 'inativacao') {
+    descricao = 'Cadastro inativado.';
+  } else {
+    descricao = 'Cadastro criado.';
+  }
+
+  await pool.query(
+    `INSERT INTO historico_alteracao (auditoria_id, entidade_tipo, entidade_id, descricao_resumida)
+     VALUES ($1, $2, $3, $4)`,
+    [auditoriaId, tipo, id, descricao],
+  );
 }
 
+
 export const EntidadeRepository = {
-  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>, usuarioId: number | null = null) {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
-    
+
     if (fields.length === 0) {
       throw new Error('Nenhum dado válido fornecido para cadastro');
     }
@@ -97,8 +192,14 @@ export const EntidadeRepository = {
       values,
     );
 
-    return rows[0];
+    const created = rows[0];
+    if (created?.id) {
+      // Registra a criação no histórico sem bloquear em caso de falha
+      await registrarAuditoria(tipo, Number(created.id), 'cadastro', usuarioId, undefined, created).catch(() => {});
+    }
+    return created;
   },
+
 
   async listar(tipo: EntidadeTipo, filtros: Record<string, unknown> = {}) {
     const table = allowedTables[tipo];
@@ -120,13 +221,16 @@ export const EntidadeRepository = {
     const table = allowedTables[tipo];
     const fields = allowedFields[tipo].filter((field) => dados[field] !== undefined);
 
+    // Busca o registro atual ANTES da atualização para gerar o diff
+    const { rows: oldRows } = await pool.query<Record<string, unknown>>(
+      `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
+      [id],
+    );
+    if (!oldRows[0]) throw new NotFoundError('Registro nao encontrado');
+    const dadosAntigos = oldRows[0];
+
     if (fields.length === 0) {
-      const { rows } = await pool.query<Record<string, unknown>>(
-        `SELECT * FROM ${table} WHERE id = $1 AND deletado = false`,
-        [id],
-      );
-      if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
-      return rows[0];
+      return dadosAntigos;
     }
 
     const assignments = fields.map((field, index) => `${field} = $${index + 1}`);
@@ -143,7 +247,7 @@ export const EntidadeRepository = {
 
     if (!rows[0]) throw new NotFoundError('Registro nao encontrado');
     const data = rows[0];
-    await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, data);
+    await registrarAuditoria(tipo, id, 'atualizacao', usuarioId, dadosAntigos, data);
 
     return data;
   },

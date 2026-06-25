@@ -461,6 +461,7 @@
   	position: relative;
   	line-height: 16.5px;
   	font-weight: 600;
+  	color: #3f5b70;
 }
 .container24 {
   	align-self: stretch;
@@ -548,7 +549,6 @@
 }
 .container36 {
   	height: 31.5px;
-  	width: 134.4px;
   	display: flex;
   	align-items: center;
   	gap: 8px;

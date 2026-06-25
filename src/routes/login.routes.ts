@@ -19,6 +19,8 @@ router.post('/notificacoes/lidas', WebController.marcarTodasNotificacoesLidas);
 router.get('/novo-cadastro', WebController.novoCadastro);
 router.post('/novo-cadastro', WebController.cadastrar);
 router.get('/consulta', WebController.consulta);
+router.get('/visualizacao/:tipo/:id', WebController.visualizacao);
+
 router.get('/editar/:tipo/:id', WebController.editar);
 router.post('/editar/:tipo/:id', WebController.atualizar);
 router.post('/excluir/:tipo/:id', WebController.excluir);

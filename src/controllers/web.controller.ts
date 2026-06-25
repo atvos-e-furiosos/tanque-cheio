@@ -11,7 +11,7 @@ import { NotificacaoService } from '../services/notificacao.service';
 import { NotificacaoRecord } from '../repositories/notificacao.repository';
 import { DashboardService } from '../services/dashboard.service';
 import { DashboardRepository } from '../repositories/dashboard.repository';
-
+import { HistoricoService } from '../services/historico.service';
 type UsuarioSessao = {
   id: number | null;
   nome: string;
@@ -753,7 +753,8 @@ export const WebController = {
 
     try {
       const tipos: EntidadeTipo[] = tipo === 'ambos' ? ['parceiro', 'fornecedores'] : [tipo];
-      await Promise.all(tipos.map((tipoCadastro) => EntidadeService.cadastrar(tipoCadastro, payload)));
+      const webUsuarioId = typeof usuario.id === 'number' ? usuario.id : null;
+      await Promise.all(tipos.map((tipoCadastro) => EntidadeService.cadastrar(tipoCadastro, payload, webUsuarioId)));
       res.redirect(`/consulta?tipo=${tipo === 'ambos' ? 'todos' : tipo}&success=cadastrado`);
     } catch (error) {
       res.status(400).render('novo-cadastro/index', {
@@ -766,6 +767,69 @@ export const WebController = {
         error: getErrorMessage(error),
         formatDate,
       });
+    }
+  },
+  async historico(req: Request, res: Response): Promise<void> {
+    const usuario = requireFullProfile(req, res);
+    if (!usuario) return;
+
+    const tipo = asTipo(req.params.tipo);
+    const id = Number(req.params.id);
+
+    try {
+      const rows = await EntidadeService.listar(tipo, { id });
+      const entidade = rows[0] ?? null;
+
+      if (!entidade) {
+        res.redirect('/consulta?error=nao-encontrado');
+        return;
+      }
+
+      const historico = await HistoricoService.buscarPorEntidade(id, tipo);
+
+      res.render('historico/index', {
+        usuario,
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        entidade,
+        tipo,
+        historico,
+        error: null,
+      });
+    } catch (error) {
+      res.redirect(`/consulta?error=${encodeURIComponent(getErrorMessage(error))}`);
+    }
+  },
+
+  async visualizacao(req: Request, res: Response): Promise<void> {
+    const usuario = requireFullProfile(req, res);
+    if (!usuario) return;
+
+    const tipo = asTipo(req.params.tipo);
+    const id = Number(req.params.id);
+
+    try {
+      const rows = await EntidadeService.listar(tipo, { id });
+      const entidade = rows[0] ?? null;
+
+      if (!entidade) {
+        res.redirect('/consulta?error=nao-encontrado');
+        return;
+      }
+
+      res.render('visualizacao/index', {
+        usuario,
+        canAccessSolicitacoes: canAccessSolicitacoes(usuario),
+        canAccessNotificacoes: true,
+        canAccessPerfil: true,
+        entidade,
+        tipo,
+        error: null,
+        formatDate,
+      });
+    } catch (error) {
+      res.redirect(`/consulta?error=${encodeURIComponent(getErrorMessage(error))}`);
     }
   },
 
