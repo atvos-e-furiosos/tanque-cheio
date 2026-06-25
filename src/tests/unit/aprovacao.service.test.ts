@@ -29,14 +29,14 @@ describe('AprovacaoService', () => {
     expect(repository.withTransaction).not.toHaveBeenCalled();
   });
 
-  it('retorna 403 quando o usuario nao e administrador', async () => {
+  it('retorna 403 quando o usuario nao tem perfil permitido', async () => {
     const service = new AprovacaoService(repository);
 
     await expect(
       service.processar(1, {
         decisao: 'APROVAR',
         aprovadorId: 10,
-        perfilUsuario: 'COORDENADOR',
+        perfilUsuario: 'OPERADOR',
       }),
     ).rejects.toMatchObject<AppError>({
       statusCode: 403,
