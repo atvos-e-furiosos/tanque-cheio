@@ -35,7 +35,7 @@
 
 <br>
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 5)
+# <a name="c1"></a>1. Introdução
 
 &emsp;A Atvos, terceira maior empresa de moagem de cana-de-açúcar do Brasil, gerencia o relacionamento com parceiros de terras e fornecedores de matéria-prima de forma descentralizada. O uso frequente de planilhas isoladas, controles manuais e anotações individuais gera inconsistências cadastrais, duplicidade de registros e perda do histórico de interações ao longo das safras.
 
@@ -45,11 +45,11 @@
 
 &emsp;A implementação da solução visa consolidar uma visão unificada dos parceiros estratégicos da Atvos. Espera-se reduzir o tempo de consolidação de dados e garantir decisões comerciais mais rápidas, seguras e baseadas em dados históricos preservados.
 
-# <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
+# <a name="c2"></a>2. Visão Geral da Aplicação Web
 
-## 2.1. Escopo do Projeto (sprints 1 e 4)
+## 2.1. Escopo do Projeto
 
-### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
+### 2.1.1. Modelo de 5 Forças de Porter
 
 &emsp;A análise das 5 Forças de Porter detalha a dinâmica competitiva do setor sucroenergético e os desafios estruturais enfrentados pela Atvos frente a concorrentes como Raízen e BP Bunge (AGROADVANCE, 2025). A governança de dados e a eficiência operacional promovidas pelo CRM surgem como respostas diretas para mitigar as vulnerabilidades de mercado identificadas.
 
@@ -76,7 +76,7 @@ Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do 
 **Ameaça de produtos substitutos: Moderada e Crescente**
 Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
 
-### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
+### 2.1.2. Análise SWOT da Instituição Parceira
 
 &emsp;No mercado nacional, a Atvos compete diretamente com Raízen e BP Bunge (AGROADVANCE, 2025). Embora se destaque na integração vertical e na produção de bioeletricidade e CBIOs, a governança de sua cadeia de suprimentos enfrenta desafios operacionais devido à descentralização de informações. Nesse cenário, o CRM proposto funciona como uma ferramenta estratégica para consolidar sua eficiência interna frente a concorrentes mais capitalizados.
 
@@ -101,7 +101,7 @@ Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (
 
 &emsp;O CRM mitiga as fraquezas e ameaças identificadas ao converter a gestão de dados de campo em um ativo institucional rastreável. Ao centralizar as interações com fornecedores e proprietários de terra, a Atvos blinda o conhecimento contra a rotatividade de colaboradores e garante a eficiência operacional necessária para competir com grupos globais de maior capacidade de capital.
 
-### 2.1.3. Solução (sprints 1 a 5)
+### 2.1.3. Solução
 
 #### a) Problema a ser resolvido
 A gestão de parceiros de terras e fornecedores de cana-de-açúcar da Atvos é prejudicada pelo uso de planilhas dispersas e controles manuais. Essa fragmentação elimina o histórico de relacionamento quando há rotatividade na equipe de campo, gera inconsistência nos registros e atrasa a tomada de decisão estratégica da gestão por falta de uma base confiável.
@@ -110,7 +110,7 @@ A gestão de parceiros de terras e fornecedores de cana-de-açúcar da Atvos é 
 Os dados operacionais estão alocados no SharePoint confidencial da área de Estratégia de Terras da Atvos. O volume de informações engloba bases cadastrais de fornecedores de cana, registros de contatos de proprietários de terra, históricos de contratos vigentes e estruturas de permissões do antigo portal de parceiros.
 
 #### c) Solução proposta
-Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional SQLite para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
+Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional PostgreSQL/Supabase para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
 
 #### d) Forma de utilização da solução
 Os times da área de Negócios Agrícolas acessarão a aplicação via navegador web mediante autenticação segura. O uso do sistema será restrito por três níveis de permissão:
@@ -124,13 +124,13 @@ A solução elimina a dependência de controles individuais ao transformar o his
 #### f) Critério de sucesso e como será avaliado
 O sucesso do projeto será determinado pela entrega do MVP funcional integrando os módulos de cadastro, histórico e níveis de acesso na branch principal (`main`). A avaliação prática ocorrerá por meio de testes de usabilidade com os usuários internos da Atvos, estabelecendo como meta uma taxa de conclusão de tarefas básicas (como buscar e atualizar um parceiro) superior a 80%, além de uma redução mensurável no tempo de consulta comparado ao modelo atual de planilhas.
 
-### 2.1.4. Value Proposition Canvas (sprint 1)
+### 2.1.4. Value Proposition Canvas
 
 &emsp;O Value Proposition Canvas foi estruturado com base nas informações validadas no Kick-off com a Atvos. O segmento-cliente mapeado foca nos coordenadores de campo e gerentes regionais da área de Negócios Agrícolas, profissionais responsáveis por manter o relacionamento com fornecedores de cana-de-açúcar e proprietários de terra ao longo das safras.
 
 <br>
 <div align="center">
-  <sub>Figura 2.1.4 - Value Proposition Canvas</sub><br>
+  <sub>Figura 3 - Value Proposition Canvas</sub><br>
   <img src="assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
@@ -153,7 +153,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 #### 3. Conclusão do Alinhamento
 &emsp;O mapeamento demonstra que o gargalo da Atvos é a perda de inteligência de negócio na transição de equipes. O CRM proposto resolve essa vulnerabilidade ao transformar o histórico de relacionamento em um ativo institucional e auditável. Cada funcionalidade do MVP mitiga diretamente uma dor ou potencializa um ganho mapeado, validando a aderência do escopo do projeto às necessidades reais do cliente.
 
-### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
+### 2.1.5. Matriz de Riscos do Projeto
 
 &emsp;A matriz de riscos mapeia e prioriza os eventos que podem impactar o desenvolvimento da aplicação web, dividindo-se entre ameaças a serem mitigadas e oportunidades a serem alavancadas. Essa análise contínua orienta o planejamento das sprints e garante o cumprimento do escopo do MVP dentro do prazo estipulado.
 
@@ -162,21 +162,21 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <br>
 <div align="center">
-  <sub>Figura 2.1.5.1 - Classificação de Impacto</sub><br>
+  <sub>Figura 4 - Classificação de Impacto</sub><br>
   <img src="./assets/matriz_de_risco/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
 
 <div align="center">
-  <sub>Figura 2.1.5.2 - Classificação de Probabilidade</sub><br>
+  <sub>Figura 5 - Classificação de Probabilidade</sub><br>
   <img src="./assets/matriz_de_risco/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
 
 <div align="center">
-  <sub>Figura 2.1.5.3 - Matriz de Risco</sub><br>
+  <sub>Figura 6 - Matriz de Risco</sub><br>
   <img src="./assets/matriz_de_risco/matriz_de_risco.png" width="100%" alt="Matriz de Risco"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
@@ -199,7 +199,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 * **Ação de Contingência:** Desenvolver um sistema de alertas visuais para cadastros que não sofrem interação ou atualização técnica há mais de 90 dias.
 
 ##### C. Falhas técnicas de arquitetura e perda de dados
-&emsp;Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (SQLite), paralisando o funcionamento da plataforma.
+&emsp;Bugs graves no back-end (Node.js) ou corrupção do arquivo do banco de dados relacional (PostgreSQL/Supabase), paralisando o funcionamento da plataforma.
 * **Impacto:** Alto
 * **Probabilidade:** Média
 * **Ação Preventiva:** Escrever testes de integração para as rotas da API e realizar revisões de código cruzadas em todos os Merge Requests.
@@ -233,12 +233,12 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 * **Probabilidade:** Alta
 * **Estratégia de Captura:** Priorizar o desenvolvimento cronológico do módulo de histórico de interações já nas primeiras entregas, garantindo que a rotatividade de pessoal não cause impactos nas safras futuras.
 
-## 2.2. Personas (sprint 1)
+## 2.2. Personas
 
 &emsp;As personas são representações fictícias e detalhadas , criados para identificar necessidades, dores e objetivos dos usuários. Sua aplicação neste projeto foi utilizada para orientar o desenvolvimento da plataforma, garantindo uma solução alinhada às rotinas operacionais e gerenciais da empresa.
 
 <div align="center">
-  <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
+  <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
   <img src="assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -248,7 +248,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 ---
 
 <div align="center">
-  <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
+  <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
   <img src="assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -258,7 +258,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 ---
 
 <div align="center">
-  <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
+  <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
   <img src="assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -271,7 +271,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;Dessa forma, pela utilização dessas três personas, é garantida uma visão completa dos diferentes níveis operacionais e gerenciais da empresa, sendo assegurado que a solução seja funcional, eficiente e alinhada às necessidades reais dos usuários.
 
-## 2.3. User Stories (sprints 1 a 5)
+## 2.3. User Stories
 
 ### User Stories — T28 G01 | ATVOS
 
@@ -491,11 +491,11 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
-# <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
+# <a name="c3"></a>3. Projeto da Aplicação Web
 
-## 3.1. Requisitos do Sistema (sprints 1 a 5)
+## 3.1. Requisitos do Sistema
 
-### 3.1.0.1 Minimundo do sistema (sprints 1 a 5)
+### 3.1.0.1 Minimundo do sistema
 
 &emsp;O sistema proposto é uma aplicação web interna voltada ao apoio da gestão de relacionamento agrícola da ATVOS, com foco em parceiros estratégicos, fornecedores de cana-de-açúcar e proprietários de terra. Atualmente, parte significativa dessas informações encontra-se dispersa em planilhas, e-mails e controles individuais, o que dificulta a padronização dos cadastros, a preservação do histórico de relacionamento, a rastreabilidade das alterações realizadas e a consulta rápida de dados relevantes para a tomada de decisão.
 
@@ -531,7 +531,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinado até sprint 5)
+### 3.1.1. Requisitos Funcionais
 
 &emsp;Os Requisitos Funcionais (RFs) consolidam os principais fluxos operacionais definidos para o MVP da aplicação web desenvolvida para a Atvos. Esses requisitos foram estruturados a partir das necessidades levantadas junto ao parceiro, contemplando a centralização de dados de parceiros agrícolas, fornecedores de cana-de-açúcar, contratos, interações, auditoria, dashboard, relatórios e notificações.
 
@@ -541,7 +541,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
 
-<sub>Tabela 1 - Matriz de Requisitos Funcionais do MVP</sub>
+<sub>Tabela 13 - Matriz de Requisitos Funcionais do MVP</sub>
 
 | ID    | Descrição                                                                                                                  | Prioridade | Status       |
 | ----- | -------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------ |
@@ -587,7 +587,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 &emsp;Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada, autorização completa por perfil e abertura formal de solicitações sensíveis.
 
 
-### 3.1.2. Regras de Negócio (sprint 1, refinado até sprint 5)
+### 3.1.2. Regras de Negócio
 
 &emsp;As Regras de Negócio (RNs) definem as diretrizes operacionais, restrições e validações lógicas aplicadas aos principais fluxos do sistema. Elas foram organizadas para manter correspondência com os Requisitos Funcionais descritos na seção anterior e com as rotas efetivamente documentadas na WebAPI.
 
@@ -597,7 +597,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
 
-<sub>Tabela 2 - Regras de Negócio do MVP</sub>
+<sub>Tabela 14 - Regras de Negócio do MVP</sub>
 
 | ID   | Descrição                                                                                                                                           | RF associado        | Situação no MVP                                                                                                                                  |
 | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -647,11 +647,11 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 </div>
 
- A matriz de Regras de Negócio foi organizada de acordo com o estado atual do MVP. As regras classificadas como **Implementada** correspondem a comportamentos observáveis no código, nas rotas, nas services, nos repositories ou na modelagem de persistência. As regras classificadas como **Parcial** representam comportamentos existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura. Já as regras classificadas como **Pendente** indicam necessidades previstas para evolução futura.
+&emsp;A matriz de Regras de Negócio foi organizada de acordo com o estado atual do MVP. As regras classificadas como **Implementada** correspondem a comportamentos observáveis no código, nas rotas, nas services, nos repositories ou na modelagem de persistência. As regras classificadas como **Parcial** representam comportamentos existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura. Já as regras classificadas como **Pendente** indicam necessidades previstas para evolução futura.
 
- Essa organização evita que funcionalidades planejadas sejam apresentadas como plenamente concluídas. Também melhora a rastreabilidade entre requisitos, regras de negócio, endpoints e testes, pois diferencia aquilo que já pode ser validado no MVP daquilo que ainda deve ser tratado em ciclos posteriores de desenvolvimento.
+&emsp;Essa organização evita que funcionalidades planejadas sejam apresentadas como plenamente concluídas. Também melhora a rastreabilidade entre requisitos, regras de negócio, endpoints e testes, pois diferencia aquilo que já pode ser validado no MVP daquilo que ainda deve ser tratado em ciclos posteriores de desenvolvimento.
 
-### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010
 
 &emsp;Foram definidos requisitos não funcionais alinhados ao minimundo da Atvos, às prioridades do parceiro e à versão final do MVP entregue. Esses requisitos foram agrupados segundo os oito eixos da ISO/IEC 25010, permitindo relacionar qualidade de software, decisões arquiteturais, persistência de dados, validação técnica e critérios de aceite da aplicação web desenvolvida.
 
@@ -661,7 +661,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
 
-<sub>Tabela 3 - Requisitos Não Funcionais do MVP segundo os eixos da ISO/IEC 25010</sub>
+<sub>Tabela 15 - Requisitos Não Funcionais do MVP segundo os eixos da ISO/IEC 25010</sub>
 
 | Eixo                        | ID RNF      | Requisito                                                                                                                                                                   | Métrica / Critério verificável                                                                                                                                                          | Evidência / forma de atendimento no MVP final                                                                                                                                                                                 | Status                             |
 | :-------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------- |
@@ -696,10 +696,10 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
  **RNF-ORG-01 (Organizacional):** Foi derivado de critérios de aceite acadêmico e de critérios operacionais específicos do parceiro Atvos. Esse requisito busca garantir que WAD, requisitos, regras de negócio, endpoints, diagramas, testes e conclusões estejam coerentes entre si. No MVP final, a documentação foi revisada para corrigir inconsistências e alinhar requisitos, regras, endpoints e funcionalidades implementadas. Sua validação ocorre por revisão do WAD, análise dos commits, conferência das rotas, execução de testes e demonstração funcional ao parceiro e à banca acadêmica.
 
- Os RNFs listados foram articulados para prover critérios verificáveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos atendidos no MVP final, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios de arquitetura, implementação, validação e evolução do produto.
+&emsp;Os RNFs listados foram articulados para prover critérios verificáveis de qualidade e orientar decisões técnicas do sistema. A revisão desta seção reforça a necessidade de manter a documentação aderente ao estado atual do código, diferenciando requisitos atendidos no MVP final, requisitos parcialmente atendidos e pontos de evolução. Dessa forma, os RNFs deixam de ser apenas diretrizes conceituais e passam a funcionar como critérios de arquitetura, implementação, validação e evolução do produto.
 
 
-### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
+### 3.1.4. Matriz RF → RN → Endpoint
 
 &emsp;A matriz RF → RN → Endpoint consolida a relação entre os Requisitos Funcionais, as Regras de Negócio associadas e as rotas documentadas na WebAPI. Seu objetivo é garantir rastreabilidade entre especificação, implementação, documentação técnica e validações do MVP final.
 
@@ -707,7 +707,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
 
-<sub>Tabela 4 - Matriz de Rastreabilidade RF → RN → Endpoint</sub>
+<sub>Tabela 16 - Matriz de Rastreabilidade RF → RN → Endpoint</sub>
 
 | RF    | RN associadas                | Endpoint / rota relacionada                                                                              | Método        | Status       | Observação                                                                                                                            |
 | ----- | ---------------------------- | -------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -754,14 +754,14 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;Com essa atualização, a matriz passa a funcionar como instrumento de rastreabilidade técnica entre requisitos, regras de negócio e endpoints reais do sistema, reduzindo inconsistências entre o WAD, a WebAPI e o código-fonte.
 
-## 3.2. Arquitetura (sprints 1 a 5)
+## 3.2. Arquitetura
 
-### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
+### 3.2.1. Diagrama de Arquitetura
 
 &emsp;O sistema ATVOS foi desenvolvido utilizando o padrão de Arquitetura em Camadas (*Layered Architecture*), adotando especificamente o modelo arquitetural *Controller-Service-Repository*. Essa abordagem organiza a aplicação em fronteiras lógicas com responsabilidades rigidamente definidas, promovendo separação de responsabilidades (*Separation of Concerns*), baixo acoplamento estrutural, alta coesão funcional e maior facilidade de manutenção, evolução e escalabilidade do software.
 
 <div align="center">
-  <sub>Imagem 8 - Diagrama de Arquitetura da Solução - ATVOS</sub>
+  <sub>Imagem 6 - Diagrama de Arquitetura da Solução - ATVOS</sub>
 </div>
 
 <div style="display: flex; justify-content: center; width: 100%;">
@@ -812,7 +812,7 @@ flowchart TD
 &emsp;A arquitetura foi projetada para centralizar as regras de negócio da aplicação, padronizar o fluxo de processamento das requisições e isolar os mecanismos de persistência de dados das demais responsabilidades do sistema. Dessa forma, cada camada executa funções específicas dentro do fluxo operacional da aplicação, reduzindo dependências diretas entre componentes e mitigando impactos estruturais durante futuras alterações ou expansões do projeto.
 
 <div align="center">
-  <sub>Imagem 8 – Arquitetura em Camadas do Sistema ATVOS</sub>
+  <sub>Imagem 7 – Arquitetura em Camadas do Sistema ATVOS</sub>
 </div>
 
 ```mermaid
@@ -883,7 +883,7 @@ flowchart TD
 &emsp;Dessa forma, a arquitetura em camadas adotada no sistema ATVOS não apenas organiza estruturalmente a aplicação, mas também estabelece uma base sólida para evolução contínua do software, garantindo modularidade, escalabilidade, confiabilidade e aderência às boas práticas modernas de engenharia de software.
 
 
-### 3.2.2. Diagrama de Casos de Uso (sprint 1)
+### 3.2.2. Diagrama de Casos de Uso
 
 &emsp;Os casos documentam as interações entre usuários (atores) e o sistema, essencial para definir requisitos e na criação do sistema. No caso da Atvos eles nos permitem esquematizar a interação feitas pelos Coordenadores e Gerentes que iram utilizar nossa solução.
 
@@ -994,7 +994,7 @@ flowchart TD
 #### UC-03: Cadastro de parceiros e fornecedores
 
 <div align="center">
-<sub>Tabela 16 - User Case: UC-03</sub>
+<sub>Tabela 17 - User Case: UC-03</sub>
 
 | Campo                     | Descrição                                                                                                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1028,7 +1028,7 @@ flowchart TD
 9. Sistema exibe mensagem de sucesso
 
 <div align="center">
-<sub>Tabela 17 - Critério de aceite UC-03</sub>
+<sub>Tabela 18 - Critério de aceite UC-03</sub>
 
 | Critério                                                                                         |
 | ------------------------------------------------------------------------------------------------ |
@@ -1052,7 +1052,7 @@ flowchart TD
 #### UC-04: Registrar alterações e realizar busca
 
 <div align="center">
-<sub>Tabela 18 - User Case: UC-04</sub>
+<sub>Tabela 19 - User Case: UC-04</sub>
 
 | Campo                     | Descrição                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1086,7 +1086,7 @@ flowchart TD
 7. Sistema exibe resultados filtrados
 
 <div align="center">
-<sub>Tabela 19 - Critério de aceite 4</sub>
+<sub>Tabela 20 - Critério de aceite 4</sub>
 
 | Critério                                                                                             |
 | ---------------------------------------------------------------------------------------------------- |
@@ -1141,7 +1141,7 @@ flowchart TD
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 20 - Critério de aceite 5</sub>
+<sub>Tabela 21 - Critério de aceite 5</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1189,7 +1189,7 @@ flowchart TD
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 21 - Critério de aceite 6</sub>
+<sub>Tabela 22 - Critério de aceite 6</sub>
 
 | Critério                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -1209,7 +1209,7 @@ flowchart TD
 #### UC-07: Consultar histórico
 
 <div align="center">
-<sub>Tabela 22 - User Case</sub>
+<sub>Tabela 23 - User Case</sub>
 
 | Campo                     | Descrição                                                                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1245,7 +1245,7 @@ flowchart TD
 ##### Critérios de aceite
 
 <div align="center">
-<sub>Tabela 23 - Critério de aceite 7</sub>
+<sub>Tabela 24 - Critério de aceite 7</sub>
 
 | Critério                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -1267,7 +1267,7 @@ flowchart TD
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
+### 3.2.3. Diagrama de Classes do Domínio
 
 &emsp;O diagrama de classes do domínio representa a estrutura conceitual da aplicação desenvolvida para apoiar a gestão de parceiros, fornecedores, contratos e alterações cadastrais no contexto operacional da ATVOS. A modelagem foi construída com o objetivo de centralizar e estruturar as informações relacionadas aos agentes externos da empresa, seus vínculos comerciais, contratos associados, responsáveis internos e registros de auditoria.
 
@@ -1276,7 +1276,7 @@ flowchart TD
 &emsp;A estrutura foi elaborada considerando requisitos de governança informacional, controle operacional, auditoria de modificações, gerenciamento contratual e acompanhamento dos relacionamentos comerciais existentes entre usuários internos, parceiros e fornecedores.
 
 <div align="center">
-  <sub>Imagem 14 - Diagrama de Classes do Domínio - ATVOS</sub>
+  <sub>Imagem 15 - Diagrama de Classes do Domínio - ATVOS</sub>
 </div>
 
 ```mermaid
@@ -1464,7 +1464,7 @@ classDiagram
 
 ---
 
-<sub>Tabela 24 - Tabela de classes do domínio</sub>
+<sub>Tabela 25 - Tabela de classes do domínio</sub>
 
 | Classe | Tipo | Papel no domínio |
 |---|---|---|
@@ -1480,7 +1480,7 @@ classDiagram
 
 ---
 
-<sub>Tabela 25 - Tabela de relacionamentos principais</sub>
+<sub>Tabela 26 - Tabela de relacionamentos principais</sub>
 
 | Relacionamento | Tipo UML | Multiplicidade | Interpretação |
 |---|---|---|---|
@@ -1534,7 +1534,7 @@ classDiagram
 &emsp;Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
 
 <div align="center">
-  <sub>Imagem 15 - Diagrama de Classes Arquitetural</sub>
+  <sub>Imagem 16 - Diagrama de Classes Arquitetural</sub>
 </div>
 
 ```mermaid
@@ -1681,7 +1681,7 @@ flowchart LR
 
 **Camada Controller**
 
-&emsp;A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
+A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
 No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
@@ -1710,9 +1710,9 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Camada Service**
 
-&emsp;A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
+A camada Service é a responsável por lidar com as regras de negócio especificadas no sistema, realiza validações mais precisas e orquestra de fato o sistema, garantindo que opere precisamente como foi proposto. 
 
-&emsp;Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
+Existem seis services no projeto, sendo cada um vinculado a um controller específico, realizando assim as ações pretendidas. Todos os services possuem como atributo um repository específico, com exceção de `ContratoService`, que assim como seu repository é um objeto, não sendo possível haver atributos pois não pode ser instanciado.
 
 `AprovacaoService` possui a responsabilidade de processar aprovações sobre mudanças de informações cadastrais de fornecedores da plataforma, mas antes disso possui o papel de validar as permissões do usuário, agindo como um guarda para garantir a segurança do sistema. Seu único método, `processar(id, input)`, verifica se o usuário possui autorização para assim prosseguir com a operação. Validando o id da solicitação, buscando-a, verificando sua pendência e processando sua decisão em uma transação. Assim realizando o processo de aprovar/rejeitar uma solicitação. 
 
@@ -1740,9 +1740,9 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Repository**
 
-&emsp;A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
+A camada Repository atua como um intermediário entre as especificações de negócio e o banco de dados. É responsável por fazer consultas SQL ocultas e logo retorná-las ao Service.
 
-&emsp;Existem doze repositories no total, cada um possuindo a especificidade de um controller.
+Existem doze repositories no total, cada um possuindo a especificidade de um controller.
 
 `AprovacaoRepository` é o responsável pelo acesso aos dados de solicitações de aprovação de alterações em informações específicas. Desfruta de um método para listar as solicitações utilizando uma consulta `SELECT * from aprovacao`, que retorna as colunas correspondentes. Também possui um método `buscarPorId(id)` que realiza uma consulta utilizando o mesmo método `SELECT` para buscar uma solicitação especificada por seu ID. O método `decidir*(id, dados)` é o responsável por confirmar a decisão de fato, injeta os dados especificados (status, justificativa e id do decisor) no banco e retorna o resultado da operação.
 
@@ -1767,7 +1767,7 @@ No nosso projeto, existem seis controllers. De modo geral, cada controller possu
 
 **Camada Model**
 
-&emsp;Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
+Os Models, seguindo sua tradução literal, apenas definem os contratos de dados utilizados pelas outras camadas. Isto significa que não possuem nenhum método, apenas atributos designados, mas são altamente instanciados pelo projeto. Esta é a camada que mais se assemelha às classes definidas no diagrama de classes do domínio, que possuem um enfoque maior nas regras de negócio.
 
 No projeto, existem 21 models de tipos que variam entre `types` e interfaces.
 
@@ -1816,7 +1816,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 `NovoParceiro` é o parceiro no momento que é criado no momento do cadastro. Assim, herda todos os atributos de um parceiro, porém exclui os atributos gerados automaticamente na tabela.
 
 
-### 3.2.4. Diagrama de Sequência UML (sprint 3)
+### 3.2.4. Diagrama de Sequência UML
 
 &emsp;Esta seção apresenta os diagramas de sequência UML utilizados para representar fluxos prioritários do sistema desenvolvido para a ATVOS. Os diagramas evidenciam a interação entre usuário, Controller, Service, Repository e Banco de Dados, refletindo a arquitetura em camadas adotada no backend da aplicação.
 
@@ -1827,7 +1827,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 &emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. Assim, a autorização por perfil é tratada como validação prevista ou parcial quando aplicável, uma vez que o controle completo de RBAC ainda depende de consolidação em todas as rotas protegidas. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
 
 <div align="center">
-  <sub>Imagem 15 - Diagrama de Sequência UML — Login de Usuário</sub>
+  <sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub>
 </div>
 
 ```mermaid
@@ -1881,7 +1881,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub>
+  <sub>Imagem 18 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub>
 </div>
 
 ```mermaid
@@ -1929,7 +1929,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub>
+  <sub>Imagem 19 - Diagrama de Sequência UML — Atualizar Registro Operacional</sub>
 </div>
 
 ```mermaid
@@ -1981,7 +1981,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 18 - Diagrama de Sequência UML — Consultar Fornecedores</sub>
+  <sub>Imagem 20 - Diagrama de Sequência UML — Consultar Fornecedores</sub>
 </div>
 
 ```mermaid
@@ -2038,7 +2038,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 19 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub>
+  <sub>Imagem 21 - Diagrama de Sequência UML — Aprovar ou Reprovar Solicitações</sub>
 </div>
 
 ```mermaid
@@ -2164,7 +2164,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub>
+  <sub>Imagem 22 - Diagrama de Sequência UML — Visualizar Dashboard e KPIs</sub>
 </div>
 
 ```mermaid
@@ -2221,7 +2221,7 @@ sequenceDiagram
 ---
 
 <div align="center">
-  <sub>Imagem 21 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub>
+  <sub>Imagem 23 - Diagrama de Sequência UML — Gerenciamento de Contratos</sub>
 </div>
 
 ```mermaid
@@ -2351,14 +2351,14 @@ sequenceDiagram
 
  &emsp;Além disso, os fluxos modelados reforçam aspectos essenciais do MVP, como autenticação, validação de dados, persistência, tratamento de erros, auditoria e rastreabilidade das operações. Dessa forma, os diagramas de sequência contribuem para documentar o comportamento esperado da aplicação e apoiar a evolução incremental dos módulos implementados.
 
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
+### 3.2.6. Diagrama de Implantação
 
 &emsp;O diagrama de implantação apresenta a distribuição física e lógica dos principais componentes da aplicação web desenvolvida para a ATVOS, evidenciando como os artefatos do sistema são organizados no ambiente de execução. A modelagem considera o estado atual do MVP, composto por uma interface web acessada pelo navegador, uma API backend desenvolvida em Node.js com Express.js e uma base de dados PostgreSQL hospedada no Supabase.
 
 &emsp;Nesta versão do projeto, a aplicação não depende de integrações obrigatórias com sistemas corporativos externos, como SharePoint, ERP ou APIs financeiras. O fluxo central da solução ocorre entre o usuário, o frontend, a API backend e o banco de dados, garantindo maior controle sobre a implementação acadêmica do MVP e aderência às restrições tecnológicas definidas para o projeto.
 
 <div align="center">
-  <sub>Imagem 22 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
+  <sub>Imagem 24 - Diagrama de Implantação da Aplicação Web ATVOS</sub>
   <br>
 
 ```mermaid
@@ -2405,7 +2405,7 @@ flowchart TD
 &emsp;Assim, o diagrama de implantação evidencia que a aplicação está organizada em uma estrutura modular e coerente com o MVP desenvolvido. A separação entre navegador, frontend, API backend e banco de dados contribui para melhor manutenção, rastreabilidade, segurança e evolução incremental do sistema ao longo das sprints.
 
 
-### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados (sprints 3 a 5)
+### 3.2.7. Padrões Arquiteturais e Princípios de Projeto Aplicados
 
 &emsp;Durante o desenvolvimento do backend do sistema ATVOS, foram adotados padrões arquiteturais e princípios de projeto com o objetivo de organizar o código, separar responsabilidades, reduzir acoplamento entre componentes e facilitar a manutenção da aplicação. A estrutura implementada segue uma arquitetura em camadas, baseada no fluxo Controller-Service-Repository, coerente com a arquitetura descrita nas seções anteriores do WAD.
 
@@ -2413,7 +2413,7 @@ flowchart TD
 
 <div align="center">
 
-<sub>Tabela 26 – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
+<sub>Tabela 27 – Padrões Arquiteturais e Princípios de Projeto Aplicados</sub>
 
 | Padrão / princípio                           | Aplicação concreta no projeto                                                                                                                                                 | Justificativa arquitetural                                                                                                                         |
 | :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2460,16 +2460,16 @@ flowchart TD
 
 &emsp;Portanto, os padrões e princípios aplicados no sistema ATVOS não foram utilizados apenas como referência teórica, mas como diretrizes práticas para organizar o backend, sustentar a evolução do MVP e garantir maior coerência entre arquitetura, código e documentação técnica.
 
-## 3.3. Wireframes (sprint 2)
+## 3.3. Wireframes
 
-Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
+&emsp;Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
 
 Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
 ### Fluxo 1: Login
 
 <div align="center">
-  <sub>Imagem 23 - Fluxo de login</sub>
+  <sub>Imagem 25 - Fluxo de login</sub>
   <img src="assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2485,7 +2485,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 ### Fluxo 2: Acesar Notificações
 
 <div align="center">
-  <sub>Imagem 24 - Notificações </sub>
+  <sub>Imagem 26 - Notificações </sub>
   <img src="assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2501,7 +2501,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 ### Fluxo 3: Cadastro de Parceiro/Fornecedor
 
 <div align="center">
-  <sub>Imagem 25 - Cadastro de fornecedor/parceiro</sub>
+  <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
   <img src="assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2510,14 +2510,14 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 ---
 
-O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
+&emsp;O terceiro fluxo retrata a tarefa de cadastrar um novo parceiro ou fornecedor na plataforma. Esta tarefa está representada nas user stories 02 e 03, pois ambas tratam do cadastro de agentes importantes para o sistema, diferenciando apenas o tipo de registro realizado. Enquanto a US02 está relacionada ao cadastro de parceiros arrendatários, a US03 está ligada ao cadastro de fornecedores de cana-de-açúcar.
 
-Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
+&emsp;Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Cadastrar”. Em seguida, o sistema direciona o usuário para a tela de formulário, onde ele poderá escolher o tipo de cadastro e preencher as informações necessárias. Nessa etapa, são inseridos os dados principais do parceiro ou fornecedor, como nome, CPF/CNPJ, contato, documentação, área e demais informações exigidas pelo sistema. Após o preenchimento, o usuário deve clicar no botão “Cadastrar” para concluir a ação.
 
 ### Fluxo 4: Consulta de Contrato
 
 <div align="center">
-  <sub>Imagem 26 - Consulta de cadastros</sub>
+  <sub>Imagem 28 - Consulta de cadastros</sub>
   <img src="assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2526,14 +2526,14 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ---
 
-O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
+&emsp;O quarto fluxo retrata a tarefa de consultar um cadastro já existente na plataforma. Esta tarefa está relacionada às user stories 04 e 05, pois ambas tratam da visualização de informações de parceiros e fornecedores já cadastrados no sistema. Enquanto a US04 está voltada para a visualização 360° de parceiros, a US05 contempla a visualização completa de fornecedores.
 
-Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
+&emsp;Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no campo “Consultar”. Em seguida, o sistema direciona o usuário para a tela de busca, onde ele poderá pesquisar o cadastro desejado por nome, CPF ou CNPJ. Após localizar o parceiro ou fornecedor procurado, o usuário deve clicar sobre a linha correspondente para acessar a tela com os dados detalhados do cadastro.
 
 ### Fluxo 5: Editar Cadastro
 
 <div align="center">
-  <sub>Imagem 27 - Fluxo de alteração de cadastro</sub>
+  <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
   <img src="assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2542,16 +2542,16 @@ Inicialmente, o usuário deve acessar a tela inicial do sistema e clicar no camp
 
 ---
 
-O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
+&emsp;O quinto fluxo retrata a tarefa de editar um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 10, pois representa o processo de solicitação de alteração de um cadastro, que posteriormente será analisado por um responsável. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário primeiro precisa localizar e visualizar o cadastro antes de solicitar a alteração.
 
-Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
+&emsp;Inicialmente, o usuário deve acessar a área de consulta e localizar o cadastro que deseja alterar. Para isso, ele realiza a busca do parceiro ou fornecedor e, em seguida, seleciona o registro encontrado. Ao abrir os detalhes do cadastro, o usuário visualiza as informações atuais e pode clicar no botão “Editar” para iniciar a solicitação de alteração.
 
-Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
+&emsp;Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro e o formulário de alterações solicitadas. Nessa etapa, o usuário pode modificar as informações necessárias, como dados de contato, dados cadastrais, área ou acesso ao portal. Além disso, ele deve preencher a descrição da alteração, explicando o motivo da solicitação. Depois disso, basta clicar no botão “Solicitar alteração” para concluir o processo.
  
 ### Fluxo 6: Visualizar Histórico
 
 <div align="center">
-  <sub>Imagem 28 - Visualizar Histórico</sub>
+  <sub>Imagem 30 - Visualizar Histórico</sub>
   <img src="assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2559,15 +2559,15 @@ Na tela de edição, o sistema apresenta lado a lado os dados atuais do cadastro
 </div>
 
 ---
-O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
+&emsp;O sexto fluxo retrata a tarefa de visualizar o histórico de um cadastro já existente na plataforma. Esta tarefa está relacionada principalmente à user story 09, pois permite consultar o histórico completo de alterações de cada registro, mostrando quem alterou, o que foi alterado e quando a alteração aconteceu. Além disso, o fluxo também se conecta às user stories 04 e 05, já que o usuário precisa primeiro localizar e acessar o cadastro de um parceiro ou fornecedor antes de visualizar seu histórico.
 
-Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
+&emsp;Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pelo parceiro ou fornecedor desejado. Após localizar o cadastro, ele deve selecionar o registro para abrir a tela de detalhes. Nessa tela, além de visualizar os dados cadastrais, o usuário encontra o botão “Histórico”, que direciona para a timeline de eventos do cadastro.
 
 
 ### Fluxo 7: Aprovar Edições
 
 <div align="center">
-  <sub>Imagem 29 - Aprovar Edições</sub>
+  <sub>Imagem 31 - Aprovar Edições</sub>
   <img src="assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -2576,37 +2576,37 @@ Inicialmente, o usuário deve acessar a área de consulta do sistema e buscar pe
 
 ---
 
-O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
+&emsp;O sétimo fluxo retrata a tarefa de aprovar ou reprovar uma solicitação de alteração cadastral. Esta tarefa está relacionada diretamente à user story 10, pois representa o processo em que um responsável analisa alterações enviadas por usuários antes que elas sejam aplicadas definitivamente no sistema.
 
-Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
+&emsp;Inicialmente, o usuário acessa a tela inicial do sistema e clica no campo “Solicitações”. Em seguida, o sistema direciona para a tela com a lista de solicitações pendentes, onde é possível visualizar informações como solicitante, tipo de solicitação, contrato, data, status, responsável e ação disponível. O usuário deve selecionar uma solicitação clicando no botão “Analisar”.
 
-Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
+&emsp;Depois de revisar as informações, o usuário deve preencher o campo “Parecer do analista”, registrando o motivo da decisão. Por fim, ele pode clicar em “Aprovar solicitação” ou “Reprovar solicitação”, de acordo com a análise realizada.
 
 ### Conclusão
 
-Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
+&emsp;Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
 
-## 3.4. Guia de estilos (sprint 3)
+## 3.4. Guia de estilos
 
 #### Orientações de Uso do Guia de Estilos
 
-Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
+&emsp;Este guia de estilos deve ser utilizado como referência para manter a padronização visual e funcional do sistema Atvos. Ele reúne as principais definições de cores, tipografia, ícones, grid e componentes utilizados na interface.
 
-Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
+&emsp;Ao criar ou alterar uma tela do sistema, é importante seguir os padrões definidos neste guia para garantir que todas as páginas mantenham a mesma identidade visual. As cores devem ser aplicadas de acordo com sua função, como destaque, fundo, texto, feedback de sucesso, atenção ou erro.
 
-A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
+&emsp;A tipografia deve respeitar os tamanhos e pesos definidos, mantendo os títulos, textos, labels e informações secundárias com a mesma hierarquia visual. Os ícones devem seguir o padrão da biblioteca lucide-react, com estilo simples, traço fino e uso consistente dentro da interface.
 
-O guia completo pode ser acessado pelo link:
+&emsp;O guia completo pode ser acessado pelo link:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=71-2523&t=HRxnQ08nfzxaZJHX-1
 
 ### 3.4.1 Cores
 
-A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
+&emsp;A paleta de cores do sistema foi desenvolvida com base na identidade visual da **Atvos**, buscando transmitir inovação, confiança, organização e clareza visual.
 
-Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
+&emsp;Para garantir consistência estética e funcionalidade na interface, as cores foram organizadas em categorias com papéis específicos dentro da experiência do usuário.
 
 <div align="center">
-  <sub>Imagem 30 - Cores</sub><br>
+  <sub>Imagem 32 - Cores</sub><br>
   <img src="../documentos/assets/Cores.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2615,11 +2615,11 @@ Para garantir consistência estética e funcionalidade na interface, as cores fo
 
 #### Cores Primárias
 
-As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
+&emsp;As cores primárias representam a identidade visual central da Atvos e possuem maior relevância dentro da interface do sistema.
 
-Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
+&emsp;Elas são responsáveis por reforçar a presença da marca, orientar a navegação e destacar elementos de alta prioridade visual.
 
-Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
+&emsp;Sua aplicação acontece principalmente em componentes estruturais, ações principais, menus de navegação e elementos institucionais, garantindo reconhecimento visual e consistência estética ao longo da plataforma.
 
 **Laranja Principal**
 
@@ -2627,7 +2627,7 @@ Sua aplicação acontece principalmente em componentes estruturais, ações prin
 * **RGB:** `rgb(246, 129, 26)`
 * **RGBA:** `rgba(246, 129, 26, 1)`
 
-Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
+&emsp;Cor principal de destaque do sistema, utilizada em botões primários, chamadas de ação, estados ativos e componentes prioritários da interface.
 
 **Azul Atvos**
 
@@ -2635,15 +2635,15 @@ Cor principal de destaque do sistema, utilizada em botões primários, chamadas 
 * **RGB:** `rgb(63, 91, 112)`
 * **RGBA:** `rgba(63, 91, 112, 1)`
 
-Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
+&emsp;Utilizado em elementos estruturais como menu lateral, cabeçalhos, ícones e áreas de navegação, oferecendo equilíbrio visual e reforçando a identidade institucional da plataforma.
 
 ---
 
 #### Cores Secundárias
 
-As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
+&emsp;As cores secundárias atuam como suporte visual das cores principais, auxiliando na criação de hierarquia, diferenciação de elementos e reforço contextual da interface.
 
-Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
+&emsp;Sua utilização acontece em detalhes gráficos, estados intermediários, elementos de apoio e conteúdos complementares, sem competir visualmente com as cores centrais da identidade.
 
 **Laranja Médio**
 
@@ -2651,7 +2651,7 @@ Sua utilização acontece em detalhes gráficos, estados intermediários, elemen
 * **RGB:** `rgb(241, 129, 0)`
 * **RGBA:** `rgba(241, 129, 0, 1)`
 
-Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
+&emsp;Aplicado como reforço visual da identidade principal, sendo utilizado em gradientes, bordas ativas, estados intermediários e variações de destaque relacionadas às ações principais.
 
 **Laranja Claro**
 
@@ -2659,25 +2659,25 @@ Aplicado como reforço visual da identidade principal, sendo utilizado em gradie
 * **RGB:** `rgb(250, 165, 0)`
 * **RGBA:** `rgba(250, 165, 0, 1)`
 
-Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
+&emsp;Empregado em detalhes gráficos, marcadores visuais, indicadores discretos e elementos complementares da interface.
 
 ---
 
 #### Cores de Feedback
 
-As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
+&emsp;As cores de feedback possuem a função de comunicar respostas do sistema ao usuário, permitindo rápida identificação de sucessos, alertas e falhas durante a utilização da plataforma.
 
 **Cor de Sucesso**
 
 * **HEX:** `#96B400`
 
-Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
+&emsp;Representa ações concluídas corretamente, cadastros realizados, confirmações e estados positivos do sistema.
 
 **Cor de Atenção**
 
 * **HEX:** `#FCCD00`
 
-Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
+&emsp;Utilizada em pendências, badges “Em análise”, alertas leves e informações que exigem observação do usuário.
 
 **Cor de Erro**
 
@@ -2689,9 +2689,9 @@ Aplicada em mensagens de falha, validações incorretas, campos inválidos e aç
 
 #### Cores Base
 
-As cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
+A&emsp;s cores base são responsáveis pela estrutura visual do sistema, garantindo organização, legibilidade e hierarquia da informação.
 
-Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
+&emsp;Sua aplicação acontece em fundos, superfícies, bordas, áreas de conteúdo e elementos textuais.
 
 **Branco**
 
@@ -2739,7 +2739,7 @@ Utilizada na delimitação visual de inputs, cards, divisores e componentes.
 
 ### Conclusão
 
-Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
+&emsp;Dessa forma, a organização cromática do sistema permite construir uma interface visual consistente, funcional e alinhada à identidade da Atvos, reforçando a hierarquia dos elementos e tornando a navegação mais intuitiva para o usuário.
 
 ### 3.4.2 Tipografia
 
@@ -2752,7 +2752,7 @@ Embora a Atvos utilize a fonte **Campton** como tipografia institucional, optou-
 Essa escolha preserva características como modernidade, clareza visual e boa leitura em ambientes digitais.
 
 <div align="center">
-  <sub>Imagem 31 - Tipografia</sub><br>
+  <sub>Imagem 33 - Tipografia</sub><br>
   <img src="../documentos/assets/Tipografia.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2827,7 +2827,7 @@ A biblioteca utilizada foi a **lucide-react**, com ícones em estilo simples, se
 **Cor principal:** Azul Atvos `#3F5B70`
 
 <div align="center">
-  <sub>Imagem 32 - Ícones</sub><br>
+  <sub>Imagem 34 - Ícones</sub><br>
   <img src="../documentos/assets/Icones.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2915,7 +2915,7 @@ Usados em partes específicas do sistema.
 | Landmark   | Fazenda ou instituição              |
 | Maximize2  | Expandir visualização               |
 
-## 3.5 Protótipo de alta fidelidade (sprint 3)
+## 3.5 Protótipo de alta fidelidade
 
 Nesta seção são apresentadas algumas telas do protótipo de alta fidelidade desenvolvido para a solução da Atvos. O protótipo representa a interface final do sistema, considerando a identidade visual definida no guia de estilos, a paleta de cores, a tipografia e os principais componentes da plataforma.
 
@@ -2926,37 +2926,37 @@ As telas demonstram os principais fluxos de uso do sistema, desde o acesso inici
 Foram selecionadas 6 telas principais para representar o protótipo nesta documentação, entretanto o protótipo não se limita a isso e pode ser visualizado de forma completa pelo link no final dessa seção:
 
 <div align="center">
-  <sub>Imagem 33 - Tela de login</sub><br>
+  <sub>Imagem 35 - Tela de login</sub><br>
   <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 34 - Tela inicial do sistema</sub><br>
+  <sub>Imagem 36 - Tela inicial do sistema</sub><br>
   <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 35 - Tela de cadastro de parceiro/fornecedor</sub><br>
+  <sub>Imagem 37 - Tela de cadastro de parceiro/fornecedor</sub><br>
   <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 36 - Tela de consulta de cadastros</sub><br>
+  <sub>Imagem 38 - Tela de consulta de cadastros</sub><br>
   <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 37 - Tela de solicitação de alteração cadastral</sub><br>
+  <sub>Imagem 39 - Tela de solicitação de alteração cadastral</sub><br>
   <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
-  <sub>Imagem 38 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
+  <sub>Imagem 40 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub><br>
   <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
    <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -2972,7 +2972,7 @@ O protótipo completo pode ser acessado publicamente pelo link abaixo:
 https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=111-164&t=HRxnQ08nfzxaZJHX-1
 
 
-### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprints 2 a 5)
+### 3.6.1. Modelo Entidade-Relacionamento (ER)
 
 ### Introdução
 
@@ -3255,223 +3255,237 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprints 2 a 5)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER)
 
 &emsp;O Diagrama Entidade-Relacionamento (DER) representa graficamente a estrutura lógica dos dados da aplicação web desenvolvida para a ATVOS. Diferentemente do Modelo Entidade-Relacionamento (MER), que apresenta uma visão conceitual do domínio, o DER aproxima essa modelagem da estrutura lógica do banco de dados, evidenciando entidades, atributos, chaves primárias, chaves estrangeiras e relacionamentos entre tabelas.
 
 &emsp;Nesta revisão, o DER foi atualizado para refletir o estado atual do MVP e sua implementação com banco de dados PostgreSQL hospedado no Supabase. Dessa forma, a modelagem busca manter coerência entre as entidades descritas no MER, os relacionamentos necessários para os fluxos da aplicação, as migrations DDL e a persistência utilizada pela WebAPI.
 
 <div align="center">
-  <sub>Imagem 20 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub>
+  <sub>Imagem 41 - Diagrama Entidade-Relacionamento (DER) - ATVOS</sub>
 </div>
 
 ```mermaid
 erDiagram
-    USUARIOS {
-        int id_usuario PK
-        int id_perfil FK
+    USUARIO {
+        int id PK
         string nome
         string email
-        string senha
+        string senha_hash
+        string perfil
         string status
-        datetime data_criacao
+        datetime criado_em
+        datetime atualizado_em
     }
 
-    PARCEIROS {
-        int id_parceiro PK
-        int id_usuario_responsavel FK
-        string cpf_cnpj
-        string nome_razao_social
-        string contato
-        string endereco
-        string municipio
+    PARCEIRO {
+        int id PK
+        int responsavel_id FK
+        string cpf
+        string cnpj
+        string nome
+        string telefone
+        string email
+        string cidade
         string estado
+        string unidade
+        string fazenda
+        float area_contratada
+        float area_potencial
+        string modalidade_contrato
         string status
         boolean deletado
-        datetime data_cadastro
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    FORNECEDORES {
-        int id_fornecedor PK
-        int id_usuario_responsavel FK
-        string cpf_cnpj
-        string nome_razao_social
-        string contato
-        string municipio
+    FORNECEDOR {
+        int id PK
+        int responsavel_id FK
+        string nome_empresa
+        string sigla_empresa
+        string cpf
+        string cnpj
+        string telefone
+        string email
+        string cidade
         string estado
-        decimal volume_fornecimento
+        string unidade
+        string instancia
+        string codigo_fornecedor
+        string modalidade_contrato
+        float meta_acordada
+        float volume_fornecimento
         string status
         boolean deletado
-        datetime data_cadastro
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    INTERACOES {
-        int id_interacao PK
-        int id_usuario FK
-        int id_parceiro FK
-        int id_fornecedor FK
-        string tipo_interacao
-        datetime data_interacao
-        string descricao
-        string canal
+    FORNECEDOR_PARCEIRO {
+        int id PK
+        int parceiro_id FK
+        int fornecedor_id FK
+        datetime criado_em
     }
 
-    HISTORICO_ALTERACOES {
-        int id_historico PK
-        int id_usuario FK
-        string entidade
-        int entidade_id
-        string operacao
-        string valor_anterior
-        string valor_novo
-        datetime data_alteracao
-    }
-
-    SOLICITACOES {
-        int id_solicitacao PK
-        int id_usuario_solicitante FK
-        string entidade
-        int entidade_id
-        string tipo_solicitacao
-        string status
-        string justificativa
-        datetime data_solicitacao
-        datetime data_decisao
-    }
-
-    APROVACOES {
-        int id_aprovacao PK
-        int id_solicitacao FK
-        int id_usuario_decisor FK
-        string decisao
-        string justificativa
-        datetime data_decisao
-    }
-
-    METAS {
-        int id_meta PK
-        int id_fornecedor FK
-        string descricao_meta
-        date periodo_inicio
-        date periodo_fim
-        decimal meta_acordada
-        decimal volume_entregue
-        decimal percentual_cumprimento
-        string status_meta
-    }
-
-    CONTRATOS {
-        int id_contrato PK
-        int id_fornecedor FK
+    CONTRATO {
+        int id PK
+        int fornecedor_id FK
+        string tipo
+        string modalidade
         date data_inicio
         date data_fim
         string status
-        decimal valor_contrato
-        string observacoes
+        float valor_contrato
+        text observacoes
         boolean deletado
-        datetime data_criacao
-        datetime data_exclusao
+        datetime criado_em
+        datetime atualizado_em
+        datetime deletado_em
     }
 
-    USUARIOS ||--o{ PARCEIROS : gerencia
-    USUARIOS ||--o{ FORNECEDORES : gerencia
-    USUARIOS ||--o{ INTERACOES : registra
-    USUARIOS ||--o{ HISTORICO_ALTERACOES : registra
-    USUARIOS ||--o{ SOLICITACOES : solicita
-    USUARIOS ||--o{ APROVACOES : decide
+    ALTERACAO {
+        int id PK
+        int solicitante_id FK
+        string entidade_tipo
+        int entidade_id
+        json campos_alterados
+        string status
+        datetime criado_em
+    }
 
-    PARCEIROS ||--o{ INTERACOES : possui
-    FORNECEDORES ||--o{ INTERACOES : possui
-    FORNECEDORES ||--o{ METAS : possui
-    FORNECEDORES ||--o{ CONTRATOS : possui
+    APROVACAO {
+        int id PK
+        int alteracao_id FK
+        int solicitante_id FK
+        int decisor_id FK
+        string decisao
+        text justificativa
+        datetime solicitado_em
+        datetime decidido_em
+    }
 
-    SOLICITACOES ||--o{ APROVACOES : recebe
+    HISTORICO_ALTERACAO {
+        int id PK
+        int alteracao_id FK
+        string entidade_tipo
+        int entidade_id
+        text descricao_resumida
+        datetime criado_em
+    }
+
+    AUDITORIA {
+        int id PK
+        int usuario_id FK
+        string tabela_afetada
+        int registro_id
+        string campo_alterado
+        text valor_anterior
+        text valor_novo
+        string operacao
+        datetime criado_em
+    }
+
+    INTERACAO {
+        int id PK
+        int usuario_id FK
+        string entidade_tipo
+        int entidade_id
+        datetime data_interacao
+        string tipo
+        text observacoes
+        datetime criado_em
+    }
+
+    USUARIO ||--o{ PARCEIRO : gerencia
+    USUARIO ||--o{ FORNECEDOR : gerencia
+    USUARIO ||--o{ ALTERACAO : solicita
+    USUARIO ||--o{ APROVACAO : solicita
+    USUARIO ||--o{ APROVACAO : decide
+    USUARIO ||--o{ AUDITORIA : registra
+    USUARIO ||--o{ INTERACAO : registra
+
+    PARCEIRO ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ FORNECEDOR_PARCEIRO : possui
+    FORNECEDOR ||--o{ CONTRATO : possui
+
+    ALTERACAO ||--o{ APROVACAO : gera
+    ALTERACAO ||--o{ HISTORICO_ALTERACAO : gera
 ```
 
 <div align="center">
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
-&emsp;A imagem apresentada foi atualizada para refletir as entidades consideradas no estado atual do projeto, mantendo alinhamento com o MER, com o modelo relacional e com as migrations DDL. Dessa forma, o DER evita representar componentes apenas planejados e prioriza as tabelas e relações necessárias aos fluxos documentados e implementados na aplicação.
+**Descrição da estrutura**
 
-### Descrição da estrutura
+O Diagrama Entidade-Relacionamento da aplicação ATVOS representa as principais entidades responsáveis pela gestão de parceiros, fornecedores, contratos, alterações, aprovações, auditorias e interações do sistema. A modelagem adota nomes de entidades no singular, mantendo coerência com o modelo relacional apresentado na seção seguinte.
 
-&emsp;A estrutura do DER é composta pelas entidades centrais necessárias para sustentar os fluxos principais da aplicação: **PARCEIROS**, **USUARIOS**, **PERFIS_DE_ACESSO**, **FORNECEDORES**, **INTERACOES**, **HISTORICO_ALTERACOES**, **SOLICITACOES**, **APROVACOES**, **METAS** e **CONTRATOS**. Essas entidades representam tanto os agentes internos do sistema quanto os agentes externos acompanhados pela ATVOS, além dos mecanismos de relacionamento, governança, rastreabilidade, solicitações, aprovações, contratos e acompanhamento operacional.
+A entidade `USUARIO` centraliza os dados dos usuários da aplicação e se relaciona com os registros que dependem de responsabilidade, autoria ou decisão, como `PARCEIRO`, `FORNECEDOR`, `ALTERACAO`, `APROVACAO`, `AUDITORIA` e `INTERACAO`.
 
-&emsp;A entidade **USUARIOS** representa os colaboradores internos que acessam a plataforma. Ela é utilizada nos fluxos de autenticação, identificação do usuário autenticado, registro de responsáveis e rastreabilidade das ações executadas. Seus principais atributos incluem `id_usuario`, `id_perfil`, `nome`, `email`, `senha`, `status` e `data_criacao`. O atributo `id_perfil` estabelece vínculo com a entidade **PERFIS_DE_ACESSO**, permitindo representar papéis internos do sistema, como administrador, editor ou aprovador.
+As entidades `PARCEIRO` e `FORNECEDOR` representam os principais cadastros operacionais do sistema. Elas armazenam informações cadastrais, dados de contato, localização, status e campos de controle, como `criado_em`, `atualizado_em`, `deletado` e `deletado_em`. A entidade `FORNECEDOR_PARCEIRO` representa a associação entre parceiros e fornecedores, permitindo registrar relações entre esses dois tipos de agentes.
 
-&emsp;A entidade **PERFIS_DE_ACESSO** representa os tipos de perfil associados aos usuários internos. Ela contém atributos como `id_perfil`, `nome_perfil` e `descricao`. No DER, cada usuário pertence a um perfil, enquanto um perfil pode estar associado a vários usuários. Essa estrutura sustenta a organização dos papéis do sistema. Entretanto, a documentação deve diferenciar a modelagem planejada do estado implementado, pois a aplicação ainda possui pendências relacionadas à aplicação completa do controle de autorização por perfil em todas as rotas.
+A entidade `CONTRATO` registra informações contratuais associadas aos fornecedores, como tipo, modalidade, datas de início e fim, status, valor e observações. Essa estrutura permite acompanhar vínculos contratuais e manter histórico dos dados relevantes para a operação.
 
-&emsp;As entidades **PARCEIROS** e **FORNECEDORES** representam os agentes externos acompanhados pela aplicação. Parceiros estão associados principalmente ao relacionamento agrícola e à gestão de terras, enquanto fornecedores estão relacionados ao fornecimento de cana-de-açúcar, contratos e metas operacionais. Ambas as entidades concentram informações cadastrais, como CPF/CNPJ, nome ou razão social, contato, localização, status, data de cadastro e usuário responsável.
+As entidades `ALTERACAO`, `APROVACAO`, `HISTORICO_ALTERACAO` e `AUDITORIA` sustentam a rastreabilidade do sistema. `ALTERACAO` registra solicitações de mudança sobre entidades do domínio; `APROVACAO` armazena decisões sobre essas solicitações; `HISTORICO_ALTERACAO` consolida o histórico das modificações; e `AUDITORIA` registra operações realizadas sobre registros da aplicação.
 
-&emsp;A modelagem dessas entidades considera a necessidade de unicidade cadastral de CPF/CNPJ entre registros ativos, reduzindo duplicidades e inconsistências na base. Além disso, parceiros e fornecedores possuem campos de exclusão lógica, como `deletado` e `data_exclusao`, permitindo que registros sejam desativados sem remoção física imediata do banco de dados. Essa decisão preserva histórico, integridade e rastreabilidade das operações.
-
-&emsp;A entidade **INTERACOES** registra contatos, visitas, reuniões, observações e demais eventos de relacionamento entre usuários internos e parceiros ou fornecedores. Essa entidade permite consolidar o histórico de comunicação e acompanhamento operacional, evitando que informações relevantes fiquem dispersas em planilhas, e-mails ou registros individuais. Cada interação está associada a um usuário responsável e pode estar vinculada a um parceiro ou a um fornecedor, conforme o tipo de relacionamento registrado.
-
-&emsp;A entidade **HISTORICO_ALTERACOES** representa a trilha de rastreabilidade das alterações realizadas no sistema. Ela registra informações como entidade afetada, identificador do registro, tipo de operação, valor anterior, valor novo, data da alteração e usuário responsável. Essa estrutura funciona como mecanismo de auditoria operacional, permitindo reconstruir alterações relevantes e apoiar requisitos de governança da informação.
-
-&emsp;A entidade **SOLICITACOES** representa pedidos de alteração ou operações críticas submetidas para acompanhamento e decisão dentro do sistema. Ela registra informações como usuário solicitante, entidade afetada, tipo de solicitação, status, justificativa, data da solicitação e data da decisão. Essa estrutura permite acompanhar o ciclo de vida de uma solicitação e manter histórico sobre alterações sensíveis ou processos que exigem validação.
-
-&emsp;A entidade **APROVACOES** complementa o fluxo de solicitações ao registrar decisões gerenciais, como aprovação ou reprovação, além de justificativas e identificação do usuário responsável pela decisão. Cada aprovação está vinculada a uma solicitação por meio de chave estrangeira, permitindo rastrear formalmente as decisões tomadas e preservar transparência sobre fluxos críticos da aplicação.
-
-&emsp;A entidade **CONTRATOS** representa os vínculos contratuais associados aos fornecedores cadastrados. Ela armazena informações como fornecedor vinculado, data de início, data de fim, status, valor do contrato, observações, data de criação e campos de exclusão lógica. O relacionamento entre fornecedores e contratos é do tipo um-para-muitos, pois um fornecedor pode possuir vários contratos ao longo do tempo, enquanto cada contrato pertence a um único fornecedor.
-
-&emsp;A entidade **METAS** representa indicadores de desempenho associados aos fornecedores. Ela registra informações como descrição da meta, período de referência, meta acordada, volume entregue, percentual de cumprimento e status da meta. Seu relacionamento com fornecedores permite que a aplicação acompanhe resultados operacionais e forneça dados para dashboards e consultas gerenciais.
+Por fim, a entidade `INTERACAO` permite registrar contatos, observações e eventos associados a diferentes entidades do domínio por meio dos campos `entidade_tipo` e `entidade_id`. Essa abordagem torna possível registrar interações com parceiros, fornecedores, contratos ou outros registros sem duplicar estruturas específicas para cada tipo de entidade.
 
 ### Relacionamentos representados no DER
 
-&emsp;O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
+ O DER utiliza chaves primárias para identificar unicamente cada registro e chaves estrangeiras para representar os vínculos entre entidades. Esses relacionamentos são essenciais para garantir integridade referencial e coerência entre os dados persistidos no PostgreSQL/Supabase.
 
-| Relacionamento                      | Cardinalidade | Interpretação                                                                                                 |
-| :---------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------ |
-| **USUARIOS — PERFIS_DE_ACESSO**     | N:1           | Vários usuários podem pertencer a um mesmo perfil de acesso; cada usuário possui um perfil associado.         |
-| **USUARIOS — PARCEIROS**            | 1:N           | Um usuário responsável pode gerenciar vários parceiros; cada parceiro possui um usuário responsável.          |
-| **USUARIOS — FORNECEDORES**         | 1:N           | Um usuário responsável pode gerenciar vários fornecedores; cada fornecedor possui um usuário responsável.     |
-| **USUARIOS — INTERACOES**           | 1:N           | Um usuário pode registrar várias interações; cada interação possui um usuário responsável.                    |
-| **PARCEIROS — INTERACOES**          | 1:N           | Um parceiro pode possuir várias interações registradas em seu histórico.                                      |
-| **FORNECEDORES — INTERACOES**       | 1:N           | Um fornecedor pode possuir várias interações registradas em seu histórico.                                    |
-| **USUARIOS — HISTORICO_ALTERACOES** | 1:N           | Um usuário pode registrar várias alterações no histórico; cada alteração possui um usuário responsável.       |
-| **USUARIOS — SOLICITACOES**         | 1:N           | Um usuário pode abrir várias solicitações; cada solicitação possui um solicitante.                            |
-| **SOLICITACOES — APROVACOES**       | 1:N           | Uma solicitação pode receber uma ou mais decisões registradas, preservando o histórico do fluxo de validação. |
-| **USUARIOS — APROVACOES**           | 1:N           | Um usuário decisor pode registrar várias aprovações ou reprovações.                                           |
-| **FORNECEDORES — METAS**            | 1:N           | Um fornecedor pode possuir várias metas registradas ao longo do tempo; cada meta pertence a um fornecedor.    |
-| **FORNECEDORES — CONTRATOS**        | 1:N           | Um fornecedor pode possuir vários contratos; cada contrato pertence a um fornecedor.                          |
+| Entidade de origem | Relacionamento |  Entidade de destino  | Cardinalidade | Interpretação                                                                |
+| :----------------: | :------------: | :-------------------: | :-----------: | :--------------------------------------------------------------------------- |
+|      `USUARIO`     |    gerencia    |       `PARCEIRO`      |      1:N      | Um usuário pode ser responsável por vários parceiros.                        |
+|      `USUARIO`     |    gerencia    |      `FORNECEDOR`     |      1:N      | Um usuário pode ser responsável por vários fornecedores.                     |
+|      `USUARIO`     |    solicita    |      `ALTERACAO`      |      1:N      | Um usuário pode solicitar várias alterações sobre registros do sistema.      |
+|      `USUARIO`     |    solicita    |      `APROVACAO`      |      1:N      | Um usuário pode estar associado como solicitante em várias aprovações.       |
+|      `USUARIO`     |     decide     |      `APROVACAO`      |      1:N      | Um usuário com permissão pode registrar decisões de aprovação ou reprovação. |
+|      `USUARIO`     |    registra    |      `AUDITORIA`      |      1:N      | Um usuário pode gerar vários registros de auditoria.                         |
+|      `USUARIO`     |    registra    |      `INTERACAO`      |      1:N      | Um usuário pode registrar várias interações.                                 |
+|     `PARCEIRO`     |     possui     | `FORNECEDOR_PARCEIRO` |      1:N      | Um parceiro pode estar associado a vários fornecedores.                      |
+|    `FORNECEDOR`    |     possui     | `FORNECEDOR_PARCEIRO` |      1:N      | Um fornecedor pode estar associado a vários parceiros.                       |
+|    `FORNECEDOR`    |     possui     |       `CONTRATO`      |      1:N      | Um fornecedor pode possuir vários contratos.                                 |
+|     `ALTERACAO`    |      gera      |      `APROVACAO`      |      1:N      | Uma alteração pode gerar uma ou mais decisões de aprovação.                  |
+|     `ALTERACAO`    |      gera      | `HISTORICO_ALTERACAO` |      1:N      | Uma alteração pode gerar registros no histórico de alterações.               |
+
+ As entidades `ALTERACAO`, `AUDITORIA` e `INTERACAO` utilizam os campos `entidade_tipo` e `entidade_id` para registrar operações associadas a diferentes entidades do domínio. Essa escolha permite rastrear ações sobre parceiros, fornecedores, contratos e demais registros sem criar uma estrutura específica para cada tipo de entidade, mantendo a modelagem mais flexível e adequada ao contexto de auditoria e histórico da aplicação.
 
 ### Decisões de modelagem refletidas no DER
 
-&emsp;A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
+ A primeira decisão estrutural do DER é a separação entre usuários internos e entidades externas de negócio. Usuários representam colaboradores que acessam e operam o sistema, enquanto parceiros e fornecedores representam agentes externos cadastrados e acompanhados pela ATVOS. Essa separação permite associar responsáveis internos aos registros e preservar a rastreabilidade das ações realizadas.
 
-&emsp;A segunda decisão é a representação dos perfis de acesso em uma entidade própria. Essa estrutura reduz redundância, pois os perfis deixam de ser repetidos diretamente em cada usuário e passam a ser organizados em uma tabela específica. Com isso, o banco consegue representar de forma mais consistente os papéis do sistema, mesmo que o enforcement completo de autorização por perfil ainda esteja previsto como evolução técnica da aplicação.
+ A segunda decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um usuário pode estar associado a vários parceiros, fornecedores, alterações, aprovações, auditorias e interações. Da mesma forma, um fornecedor pode possuir múltiplos contratos, e parceiros e fornecedores podem se relacionar por meio da entidade associativa `FORNECEDOR_PARCEIRO`.
 
-&emsp;A terceira decisão é a utilização de relacionamentos um-para-muitos para representar vínculos operacionais recorrentes. Um fornecedor pode possuir múltiplos contratos e metas; um parceiro ou fornecedor pode possuir várias interações; e um usuário pode estar associado a vários registros, solicitações, aprovações e alterações históricas. Essa estrutura reflete o comportamento esperado da aplicação e reduz redundâncias no banco.
+ A terceira decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
 
-&emsp;A quarta decisão é a adoção de exclusão lógica em entidades operacionais relevantes. Ao invés de remover fisicamente registros importantes, o sistema pode marcá-los como deletados, preservando histórico, integridade e auditabilidade. Essa abordagem é coerente com a necessidade de governança de dados em um sistema voltado à gestão de relacionamentos agrícolas e operações comerciais.
+ A quarta decisão é a manutenção de mecanismos de histórico e auditoria. O DER considera estruturas destinadas a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
 
-&emsp;A quinta decisão é a manutenção de mecanismos de histórico de alterações. O DER considera uma estrutura destinada a registrar modificações relevantes nos dados, permitindo identificar o usuário responsável, a entidade afetada, a operação executada e os valores envolvidos. Esse mecanismo apoia os requisitos de rastreabilidade e confiabilidade do sistema.
+ A quinta decisão é a representação do fluxo de alteração e aprovação por meio das entidades `ALTERACAO` e `APROVACAO`. Essa escolha permite registrar solicitações de mudança, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável.
 
-&emsp;A sexta decisão é a representação dos fluxos de solicitação e aprovação como entidades próprias. Essa escolha permite registrar pedidos de alteração, status, justificativas, decisões e responsáveis, tornando o processo mais transparente e auditável. A separação entre **SOLICITACOES** e **APROVACOES** também permite preservar o histórico das decisões vinculadas a uma solicitação.
-
-&emsp;A sétima decisão é a separação entre contratos e metas vinculados a fornecedores. Contratos representam vínculos formais e informações de vigência, enquanto metas representam indicadores operacionais de desempenho. Essa separação melhora a organização do banco e permite consultas mais específicas para acompanhamento contratual e análise gerencial.
+ A sexta decisão é a utilização de campos genéricos de referência, como `entidade_tipo` e `entidade_id`, em entidades de rastreabilidade. Essa estrutura permite registrar eventos relacionados a diferentes entidades do domínio sem exigir tabelas separadas para cada tipo de operação, reduzindo redundância e mantendo flexibilidade na modelagem.
 
 ### Confronto entre modelagem e implementação
 
-&emsp;A revisão do DER busca corrigir a diferença entre a modelagem inicialmente planejada e o estado atual do projeto. Na versão atual, a persistência da aplicação considera PostgreSQL hospedado no Supabase, e não SQLite. Por isso, o diagrama e a descrição da seção foram atualizados para manter coerência com a stack real utilizada no backend.
+ A modelagem apresentada nesta seção mantém alinhamento com a persistência considerada para a aplicação, baseada em PostgreSQL hospedado no Supabase. Dessa forma, o DER, o modelo relacional e o modelo físico passam a adotar a mesma nomenclatura de entidades e o mesmo padrão de organização dos dados.
 
-&emsp;Também foi evitada a inclusão de entidades que não estejam representadas no diagrama ou que não façam parte da estrutura documentada para esta revisão. Assim, mecanismos de auditoria são representados por **HISTORICO_ALTERACOES**, enquanto o fluxo de validação é representado por **SOLICITACOES** e **APROVACOES**. Essa decisão evita duplicidade conceitual e reduz o risco de divergência entre documentação, banco e código.
+ A documentação também mantém a separação entre entidades operacionais, entidades de associação e entidades de rastreabilidade. Assim, `PARCEIRO`, `FORNECEDOR` e `CONTRATO` concentram os dados principais do domínio; `FORNECEDOR_PARCEIRO` representa a associação entre agentes externos; e `ALTERACAO`, `APROVACAO`, `HISTORICO_ALTERACAO`, `AUDITORIA` e `INTERACAO` sustentam o histórico, a validação e o acompanhamento das operações realizadas no sistema.
 
-&emsp;Por fim, a modelagem mantém a separação entre o que já é necessário para sustentar os fluxos implementados e o que ainda deve ser consolidado como evolução técnica. O controle por perfil aparece na estrutura de dados por meio de **PERFIS_DE_ACESSO**, mas a documentação não afirma que o RBAC esteja plenamente aplicado em todos os endpoints, preservando coerência com o estado atual da WebAPI.
+ Essa organização permite que a modelagem reflita tanto os fluxos de cadastro e consulta quanto os mecanismos de controle, aprovação e auditoria necessários para manter a rastreabilidade dos dados da aplicação.
 
 ### Conclusão
 
-&emsp;Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no MER aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, solicitações, aprovações, metas e histórico de alterações sejam representados de maneira estruturada.
+ Dessa forma, o Diagrama Entidade-Relacionamento estabelece a base lógica para a organização dos dados da aplicação ATVOS. Ele conecta as entidades conceituais definidas no domínio aos relacionamentos necessários para a implementação do banco, permitindo que os fluxos de autenticação, cadastro, consulta, contratos, interações, aprovações, auditoria e histórico de alterações sejam representados de maneira estruturada.
 
-&emsp;A revisão desta seção também contribui para corrigir a coerência entre documentação e implementação, deixando claro que a persistência atual utiliza PostgreSQL hospedado no Supabase e que a modelagem deve refletir tanto o planejamento inicial quanto os elementos efetivamente considerados no código e nas migrations. Assim, o DER serve como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
+ A seção consolida a coerência entre documentação e implementação ao adotar PostgreSQL/Supabase como referência de persistência e ao manter a mesma nomenclatura utilizada no modelo relacional e no modelo físico. Assim, o DER funciona como ponte entre a modelagem conceitual, o modelo relacional, o modelo físico e a documentação da WebAPI.
 
-&emsp;Com essa atualização, a seção passa a apresentar uma visão mais consistente, rastreável e aderente ao estado atual do MVP, reduzindo contradições entre diagrama, texto, banco de dados e arquitetura da aplicação.
+ Com essa organização, a seção apresenta uma visão consistente, rastreável e aderente ao estado atual do MVP, mantendo alinhamento entre diagrama, texto, banco de dados e arquitetura da aplicação.
 
-### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+### 3.6.3. Modelo Relacional e Modelo Físico
 
 ### Modelo Relacional
 
@@ -3486,7 +3500,7 @@ erDiagram
 &emsp;Portanto, o modelo relacional atua como ponte entre a visão conceitual do domínio e a estrutura efetivamente utilizada pela aplicação. Ele evidencia quais dados são persistidos, como se relacionam e quais regras de integridade sustentam o funcionamento do sistema.
 
 <div align="center">
-  <sub>Imagem 21 - Modelo Relacional da Aplicação ATVOS</sub>
+  <sub>Imagem 42 - Modelo Relacional da Aplicação ATVOS</sub>
 </div>
 
 ```mermaid
@@ -3683,7 +3697,7 @@ erDiagram
 &emsp;A seguir, são descritas as principais tabelas do modelo físico implementado.
 
 <div align="center">
-  <sub>Imagem 22 - Modelo Físico Usuário</sub><br>
+  <sub>Imagem 43 - Modelo Físico Usuário</sub><br>
   <img src="../documentos/assets/modelo.fisico.usuario.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3692,7 +3706,7 @@ erDiagram
 &emsp;A tabela **USUARIO** representa os operadores internos da aplicação. Ela armazena informações como nome, e-mail, senha em formato de hash, perfil, status da conta, usuário aprovador, data de aprovação, data de criação e data de atualização. Essa estrutura sustenta o fluxo de autenticação e permite registrar o estado da conta do usuário, incluindo situações em que o cadastro ainda depende de aprovação administrativa.
 
 <div align="center">
-  <sub>Imagem 23 - Modelo Físico Parceiro</sub><br>
+  <sub>Imagem 44 - Modelo Físico Parceiro</sub><br>
   <img src="../documentos/assets/modelo.fisico.parceiro.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3701,7 +3715,7 @@ erDiagram
 &emsp;A tabela **PARCEIRO** armazena os dados cadastrais e operacionais dos parceiros agrícolas acompanhados pela ATVOS. Entre seus atributos estão nome, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, fazenda, área contratada, área potencial, modalidade de contrato, acesso ao portal, observações, status, responsável e dados de controle temporal. A tabela também possui campos de exclusão lógica, como `deletado`, `deletado_em` e `deletado_por`, permitindo que registros sejam desativados sem perda do histórico.
 
 <div align="center">
-  <sub>Imagem 24 - Modelo Físico Fornecedor</sub><br>
+  <sub>Imagem 45 - Modelo Físico Fornecedor</sub><br>
   <img src="../documentos/assets/modelo.fisico.fornecedor.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3710,7 +3724,7 @@ erDiagram
 &emsp;A tabela **FORNECEDOR** registra empresas e agentes vinculados ao fornecimento de cana-de-açúcar. Ela contém informações como nome da empresa, sigla, CPF, CNPJ, telefone, e-mail, cidade, estado, unidade, instância, embarcador, contrato, código do fornecedor, data de nascimento, modalidade contratual, meta acordada, volume de fornecimento, status, responsável e campos de controle. No modelo físico atual, dados de desempenho operacional do fornecedor, como `meta_acordada` e `volume_fornecimento`, estão materializados diretamente nessa tabela, diferentemente da separação conceitual apresentada no DER.
 
 <div align="center">
-  <sub>Imagem 25 - Modelo Físico Auditoria</sub><br>
+  <sub>Imagem 46 - Modelo Físico Auditoria</sub><br>
   <img src="../documentos/assets/modelo.fisico.auditoria.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3719,7 +3733,7 @@ erDiagram
 &emsp;A tabela **AUDITORIA** funciona como registro técnico das modificações realizadas nos dados do sistema. Ela armazena o usuário responsável, a tabela afetada, o identificador do registro, o campo alterado, o valor anterior, o novo valor, a operação realizada e a data de criação do evento. Essa tabela permite rastrear alterações granulares e contribui para a confiabilidade e transparência das operações executadas na plataforma.
 
 <div align="center">
-  <sub>Imagem 26 - Modelo Físico Histórico Alteração</sub><br>
+  <sub>Imagem 47 - Modelo Físico Histórico Alteração</sub><br>
   <img src="../documentos/assets/modelo.fisico.historico.alteracao.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3728,7 +3742,7 @@ erDiagram
 &emsp;A tabela **HISTORICO_ALTERACAO** atua como camada de histórico resumido das alterações relevantes. Enquanto **AUDITORIA** registra dados técnicos e granulares, **HISTORICO_ALTERACAO** organiza informações de forma mais sintética, associando uma alteração a uma entidade, ao identificador do registro e a uma descrição resumida. Essa estrutura facilita a consulta de alterações relevantes para acompanhamento operacional.
 
 <div align="center">
-  <sub>Imagem 27 - Modelo Físico Contrato</sub><br>
+  <sub>Imagem 48 - Modelo Físico Contrato</sub><br>
   <img src="../documentos/assets/modelo.fisico.contrato.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3737,7 +3751,7 @@ erDiagram
 &emsp;A tabela **CONTRATO** centraliza informações contratuais relacionadas aos registros operacionais da aplicação. Ela contém atributos como tipo, modalidade, tipo da entidade associada, identificador da entidade, datas de início e fim, status, usuário responsável pela criação e campos de controle temporal. A presença dos campos `entidade_tipo` e `entidade_id` permite representar vínculos contratuais de forma flexível, associando contratos a diferentes entidades do domínio conforme a necessidade da aplicação.
 
 <div align="center">
-  <sub>Imagem 28 - Modelo Físico Alteração</sub><br>
+  <sub>Imagem 49 - Modelo Físico Alteração</sub><br>
   <img src="../documentos/assets/modelo.fisico.alteracao.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3746,7 +3760,7 @@ erDiagram
 &emsp;A tabela **ALTERACAO** representa solicitações ou propostas de mudança em registros do sistema. Ela armazena o tipo da entidade afetada, o identificador da entidade, o usuário solicitante, os campos alterados em formato JSON, o status da alteração e a data de criação. Essa estrutura funciona como uma área de controle para alterações sensíveis, permitindo que mudanças sejam acompanhadas antes de sua consolidação definitiva.
 
 <div align="center">
-  <sub>Imagem 29 - Modelo Físico Aprovação</sub><br>
+  <sub>Imagem 50 - Modelo Físico Aprovação</sub><br>
   <img src="../documentos/assets/modelo.fisico.aprovacao.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3755,7 +3769,7 @@ erDiagram
 &emsp;A tabela **APROVACAO** registra o fluxo de decisão sobre alterações submetidas. Ela contém atributos como identificador da alteração, tipo de solicitação, entidade afetada, dados anteriores, dados novos, status, justificativa, usuário solicitante, usuário decisor, data de solicitação e data de decisão. Essa estrutura permite rastrear aprovações e reprovações, mantendo histórico das decisões e dos dados envolvidos no processo.
 
 <div align="center">
-  <sub>Imagem 30 - Modelo Físico Interação</sub><br>
+  <sub>Imagem 51 - Modelo Físico Interação</sub><br>
   <img src="../documentos/assets/modelo.fisico.interacao.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3764,7 +3778,7 @@ erDiagram
 &emsp;A tabela **INTERACAO** registra contatos, reuniões, visitas, observações e demais eventos de relacionamento associados a parceiros ou fornecedores. Ela armazena o tipo da entidade, o identificador da entidade, o autor da interação, a data, o tipo de interação, observações e data de criação. Essa estrutura preserva o histórico de relacionamento e apoia a continuidade operacional da equipe.
 
 <div align="center">
-  <sub>Imagem 31 - Modelo Físico Fornecedor-Parceiro</sub><br>
+  <sub>Imagem 52 - Modelo Físico Fornecedor-Parceiro</sub><br>
   <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png" width="70%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -3802,7 +3816,7 @@ erDiagram
 
 &emsp;Dessa forma, a documentação passa a refletir com maior precisão o estado atual da aplicação, reduzindo divergências entre WAD, banco de dados, migrations e WebAPI.
 
-### 3.6.4 Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4 Consultas SQL e lógica proposicional
 
 &emsp;Esta seção apresenta cinco consultas SQL utilizadas no back-end da aplicação, analisadas sob a perspectiva da lógica proposicional. Para cada consulta são identificadas as proposições atômicas presentes na cláusula `WHERE`, construída a expressão lógica correspondente com os conectivos formais (¬, ∧, ∨) e elaborada a tabela verdade completa. As consultas foram selecionadas de modo a cobrir diversidade de comandos (`SELECT`, `UPDATE`, `DELETE`), diversidade de conectivos lógicos e operadores especiais (`AND`, `OR`, `NOT`, `IN`, `LIKE`, `IS NULL`), incluindo casos com redundância semântica intencional, negação lógica formal e o padrão de soft delete.
 
@@ -3987,7 +4001,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 &emsp;As cinco consultas demonstram como a lógica proposicional formal se aplica diretamente na análise e construção de instruções SQL. A correspondência entre os conectivos (¬, ∧, ∨) e os operadores relacionais (`NOT`, `AND`, `OR`, `IN`, `LIKE`, `NOT IN`) evidencia que as regras de negócio implementadas no back-end possuem fundamento matemático preciso. A análise das tabelas verdade permite antecipar o comportamento do sistema para todas as combinações possíveis de condições, contribuindo para maior confiabilidade e rastreabilidade. O conjunto cobre três comandos distintos, cinco estruturas lógicas diferentes e todos os conectivos exigidos, garantindo diversidade analítica completa.
 
-## 3.7. WebAPI e endpoints (sprints 3 a 5)
+## 3.7. WebAPI e endpoints
 
  Esta seção apresenta a documentação da WebAPI e das rotas web desenvolvidas para o sistema da Atvos, contemplando os principais domínios funcionais da aplicação e os endpoints utilizados para comunicação entre as telas, o backend e o banco de dados. A aplicação foi implementada com Node.js, Express.js e TypeScript, seguindo organização modular por rotas, controllers, services e repositories.
 
@@ -4089,8 +4103,8 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 |  `GET`  |   `/alteracoes/pendentes`  | Quando aplicável, token ou identificação do usuário |                               Não aplicável.                               |        Lista alterações pendentes de decisão.        |                             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error                            |  `RN18`: solicitações pendentes devem ser exibidas a usuários autenticados e, futuramente, autorizados por perfil.  | Implementado/Parcial |
 |  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
 | `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
-| `PATCH` |  `/aprovacoes/:id/aprovar` |           `Content-Type: application/json`          |                      `justificativa`, quando aplicável                     |             Aprova solicitação pendente.             |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                           `RN17`: alteração crítica só deve ser efetivada após aprovação.                           |     Implementado     |
-| `PATCH` | `/aprovacoes/:id/reprovar` |           `Content-Type: application/json`          |                               `justificativa`                              |             Reprova solicitação pendente.            |           `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error          |                              `RN20`: reprovação deve possuir justificativa registrada.                              |     Implementado     |
+|  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
+| `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
 
 &emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP.
 
@@ -4250,7 +4264,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  Como melhoria futura, recomenda-se padronizar o prefixo das rotas de notificação, utilizando de forma consistente `/api/notificacoes` para endpoints JSON. Também se recomenda adicionar filtros por tipo, período, status de leitura e vínculo com aprovações, além de integrar as notificações de forma mais ampla aos fluxos de aprovação, auditoria e dashboard.
 
-## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
+## 3.8. Autenticação, Autorização e Resiliência
 
  Esta seção apresenta os mecanismos adotados para proteger o acesso ao sistema, controlar o estado autenticado dos usuários, restringir operações conforme perfil e aumentar a resiliência da aplicação diante de falhas previsíveis. A análise considera o backend desenvolvido em Node.js, Express e TypeScript, a persistência em PostgreSQL/Supabase e os fluxos implementados no MVP final.
 
@@ -4570,7 +4584,7 @@ sequenceDiagram
  Conclui-se que as estratégias de resiliência do MVP foram direcionadas à prevenção de falhas previsíveis, à preservação de dados críticos, ao tratamento coerente de erros e à segurança das operações protegidas. Para evoluções futuras, especialmente em integrações com sistemas corporativos da Atvos, recomenda-se complementar a arquitetura com políticas explícitas de timeout, retry com backoff exponencial, circuit breaker, observabilidade e chaves de idempotência para operações com efeitos externos.
 
 
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
+## 3.9. Matriz de Rastreabilidade (RTM)
 
  A RTM (*Requirements Traceability Matrix*) consolida a relação entre personas, requisitos funcionais, regras de negócio, rotas/endpoints, telas, forma de validação e evidências observadas na versão final do MVP. Sua finalidade é garantir coerência entre o que foi especificado, o que foi implementado e o que foi efetivamente validado na aplicação.
 
@@ -4580,7 +4594,7 @@ sequenceDiagram
 
 <div align="center">
 
-<sub>Tabela 13 - Matriz de Rastreabilidade Final do MVP</sub>
+<sub>Tabela 28 - Matriz de Rastreabilidade Final do MVP</sub>
 
 | Persona                                 | RF    | RN                           | Endpoint / rota                                                                                                            | Tela / módulo                  | Forma de validação                                  | Status       | Evidência de validação                                                                                                               |
 | --------------------------------------- | ----- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -4626,12 +4640,12 @@ sequenceDiagram
 
  A matriz foi organizada para manter correspondência com os requisitos funcionais, regras de negócio e endpoints documentados nas seções anteriores. Os itens classificados como **Implementado** correspondem a fluxos materializados em rotas, views, controllers, services, repositories ou consultas ao banco de dados. Os itens classificados como **Parcial** representam funcionalidades existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura de validação. Os itens classificados como **Pendente** foram mantidos como evolução futura por não possuírem endpoint ou fluxo completo consolidado na versão final do MVP.
 
- A RTM evita referências a endpoints que não correspondem ao estado atual da implementação, como `/auth/me`, `/alteracoes`, `/historico-alteracoes`, `/aprovacoes/:id/aprovar`, `/aprovacoes/:id/reprovar` e exclusões físicas por `DELETE`. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos.
+A RTM foi organizada para manter correspondência com o estado atual da implementação, evitando referências a rotas ou operações que não fazem parte do fluxo consolidado da aplicação. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos. Além disso, o fluxo de aprovações foi centralizado no endpoint `PATCH /aprovacoes/:id`, responsável por processar tanto decisões de aprovação quanto de reprovação.
 
- Com essa atualização, a matriz passa a funcionar como uma referência técnica de rastreabilidade entre requisitos, regras de negócio, endpoints, telas e validações realizadas no MVP final, reduzindo inconsistências entre documentação, implementação e evidências de entrega.
+Com essa atualização, a matriz passa a funcionar como uma referência técnica de rastreabilidade entre requisitos, regras de negócio, endpoints, telas e validações realizadas no MVP final, reduzindo inconsistências entre documentação, implementação e evidências de entrega.
 
 
-## 4.1. Primeira versão da aplicação web (sprint 3)
+## 4.1. Primeira versão da aplicação web
 
 &emsp;Esta seção registra o estado da aplicação ao final da Sprint 3, com foco na entrega da primeira versão funcional do backend e das interfaces iniciais do sistema de gestão de contratos e entidades da ATVOS.
 
@@ -4689,17 +4703,146 @@ A migração do banco de dados local para o Supabase exigiu ajustes nas queries 
 
 Para a Sprint 4, os principais focos serão: implementar o middleware de autorização por perfil (RBAC) nas rotas protegidas; adicionar o endpoint de logout com invalidação de sessão; evoluir as listagens com suporte a busca textual, filtros, paginação e ordenação; e desenvolver a interface das telas de aprovação, dashboard e auditoria. A geração de relatórios exportáveis em PDF e Excel também está prevista como entrega prioritária da próxima sprint.
 
-## 4.2. Segunda versão da aplicação web (sprint 4)
+## 4.2. Segunda versão da aplicação web
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+Na sprint 4, a aplicação evoluiu da primeira versão funcional para uma segunda versão mais integrada do sistema web. O foco desta etapa foi consolidar os fluxos principais de navegação, cadastro, consulta e visualização de dados, aproximando a solução do funcionamento esperado para o MVP. Diferentemente das etapas iniciais, em que os módulos ainda estavam mais isolados, a sprint 4 buscou conectar melhor o front-end, o back-end e a persistência dos dados.
 
-## 4.3. Versão final da aplicação web (sprint 5)
+Um dos principais avanços foi a estruturação do fluxo de autenticação e entrada no sistema. A tela de login passou a representar o ponto inicial de acesso à aplicação, permitindo organizar a navegação para as áreas internas e preparar a base para os mecanismos de autorização e controle de perfil que seriam refinados na etapa seguinte.
 
-_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
+<div align="center">
+  <sub>Imagem 53 - Tela de login da segunda versão da aplicação</sub><br>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ A sprint 4 também avançou na organização da tela inicial e dos indicadores operacionais. O dashboard passou a concentrar informações relevantes sobre os registros cadastrados, oferecendo uma visão mais clara da operação e contribuindo para o objetivo central do projeto: reduzir a dependência de planilhas e facilitar a tomada de decisão com base em dados centralizados.
+
+<div align="center">
+  <sub>Imagem 54 - Dashboard da segunda versão da aplicação</sub><br>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ Nos módulos de parceiros e fornecedores, foram consolidadas telas de listagem, cadastro e edição de registros. Esses fluxos permitiram organizar informações cadastrais em uma interface única, facilitando a consulta, o preenchimento e a manutenção dos dados. A evolução desses módulos foi essencial para validar a proposta de centralização das informações da ATVOS em um ambiente web estruturado.
+
+<div align="center">
+  <sub>Imagem 55 - Listagem de parceiros ou fornecedores na sprint 4</sub><br>
+  <img src="documentos/assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 56 - Formulário de cadastro ou edição na sprint 4</sub><br>
+  <img src="documentos/assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+### a) O que foi implementado
+
+ Durante a sprint 4, foram implementadas e integradas as principais telas da aplicação, incluindo login, dashboard, listagens e formulários de cadastro ou edição. Esses fluxos permitiram estruturar a experiência do usuário em uma interface mais próxima do sistema final, substituindo telas isoladas por uma navegação mais coesa.
+
+ Nos módulos de parceiros e fornecedores, a segunda versão consolidou funcionalidades de consulta, criação e atualização de registros. Com isso, informações cadastrais passaram a ser organizadas diretamente na aplicação web, reduzindo a dependência de planilhas externas e fortalecendo a proposta de centralização dos dados da ATVOS.
+
+ Além dos cadastros principais, a sprint 4 avançou na organização de fluxos complementares, como notificações, contratos, interações, auditoria ou aprovações, conforme os módulos disponíveis nessa etapa do desenvolvimento. Esses elementos ampliaram a rastreabilidade do sistema e prepararam a aplicação para a consolidação final realizada na sprint 5.
+
+<div align="center">
+  <sub>Imagem 57 - Módulo de notificações desenvolvido na sprint 4</sub><br>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+### b) O que não foi concluído
+
+ Apesar dos avanços, nem todos os fluxos foram concluídos integralmente na sprint 4. Permaneceram como pontos de evolução a padronização completa das permissões por perfil, o refinamento dos fluxos de aprovação, a ampliação das validações, a melhoria da cobertura de testes e a revisão final das rotas documentadas na WebAPI.
+
+ Alguns módulos também ainda exigiam maior alinhamento entre front-end, back-end e banco de dados, especialmente em relação a nomes de campos, formatos de resposta da API, tratamento de erros e consistência das regras de negócio. Por esse motivo, a sprint 4 foi tratada como uma etapa intermediária de integração, e não como a versão final do MVP.
+
+### c) Dificuldades técnicas enfrentadas e próximos passos
+
+ As principais dificuldades técnicas enfrentadas estiveram relacionadas à integração entre as telas do front-end, as rotas do back-end e a estrutura de persistência. Foi necessário alinhar validações, nomes de campos, contratos de resposta e regras de negócio entre as camadas Controller, Service e Repository, reduzindo inconsistências entre interface, API e banco de dados.
+
+ Como próximos passos, foram definidos o refinamento da autenticação e autorização, a consolidação dos fluxos de rastreabilidade, a revisão das rotas e endpoints documentados, a ampliação dos testes automatizados e a preparação da versão final do MVP. Dessa forma, a sprint 4 funcionou como uma etapa de amadurecimento da aplicação, preparando a base para os ajustes finais realizados na sprint 5.
+
+
+## 4.3. Versão final da aplicação web
+
+ Na sprint 5, a aplicação foi consolidada como versão final do MVP, com foco em refatorações, correções finais, integração entre camadas e fortalecimento dos fluxos de autenticação, autorização e rastreabilidade. A etapa teve como objetivo transformar a versão integrada da sprint 4 em uma entrega mais estável, coerente com a arquitetura Controller-Service-Repository e alinhada aos requisitos, regras de negócio, rotas da WebAPI, banco de dados e testes documentados no WAD.
+
+ Diferentemente da sprint anterior, voltada principalmente à integração dos módulos, a sprint 5 concentrou-se na estabilização da aplicação. Foram revisados fluxos de navegação, validações, respostas da API, tratamento de erros, persistência em PostgreSQL/Supabase, organização dos dados exibidos no front-end e documentação das funcionalidades efetivamente entregues. Essa revisão permitiu reduzir divergências entre o comportamento do sistema, a modelagem técnica e a documentação final do projeto.
+
+<div align="center">
+  <sub>Imagem 58 - Tela final de login da aplicação</sub><br>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 59 - Dashboard final com indicadores operacionais</sub><br>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 60 - Tela final de listagem de parceiros ou fornecedores</sub><br>
+  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 61 - Tela final de cadastro ou edição com validações</sub><br>
+  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+### a) O que foi refinado ou adicionado desde a sprint 4
+
+ Um dos principais refinamentos da sprint 5 foi a consolidação do fluxo de autenticação. A tela de login passou a representar a porta de entrada da aplicação, permitindo que usuários cadastrados acessem o sistema a partir de credenciais validadas pelo backend. Esse fluxo é essencial para proteger dados sensíveis de parceiros, fornecedores, contratos, interações e aprovações, além de estabelecer a base para os controles de autorização da aplicação.
+
+ A camada de autorização também foi refinada, especialmente nos módulos que exigem maior controle de acesso. Embora o RBAC completo ainda permaneça como ponto de evolução, a versão final passou a diferenciar fluxos conforme o perfil do usuário em funcionalidades específicas, como dashboard, aprovações e operações internas. Essa abordagem torna a aplicação mais segura e coerente com a necessidade de governança sobre dados operacionais da ATVOS.
+
+ No dashboard, foram refinados os indicadores e a apresentação das informações operacionais. A versão final passou a concentrar dados relevantes sobre parceiros, fornecedores e registros ativos, permitindo uma visão gerencial mais objetiva. Esse refinamento fortalece o objetivo central do projeto: transformar dados fragmentados em uma base única, consultável e útil para tomada de decisão.
+
+ Nos módulos de parceiros e fornecedores, a sprint 5 consolidou os fluxos de cadastro, consulta, atualização e inativação lógica. Foram revisadas validações de campos obrigatórios, tratamento de duplicidade de CPF/CNPJ, limites de preenchimento, mensagens de erro e alinhamento entre os dados exibidos no front-end e os dados retornados pela API. Com isso, os principais fluxos de CRUD ficaram mais consistentes e aderentes às regras de negócio do MVP.
+
+ Também foram refinados fluxos complementares associados à rastreabilidade, como contratos, interações, auditoria, notificações e aprovações. Esses módulos ampliam a capacidade do sistema de registrar ações relevantes, acompanhar mudanças nos dados e apoiar o controle interno sobre registros operacionais. A rastreabilidade foi tratada como um elemento central da solução, pois responde diretamente à dor da ATVOS relacionada à perda de histórico e à fragmentação das informações.
+
+<div align="center">
+  <sub>Imagem 62 - Fluxo de notificações ou aprovações consolidado na versão final</sub><br>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+ No backend, a versão final reforçou a separação entre Controller, Service e Repository. Os controllers ficaram responsáveis por receber requisições e encaminhar fluxos; os services concentraram regras de negócio, validações e tratamento de permissões; e os repositories encapsularam o acesso ao banco de dados. Essa organização favorece manutenção, testabilidade e clareza arquitetural, além de manter coerência com os diagramas e com a documentação técnica apresentada nas seções anteriores.
+
+ A persistência também foi consolidada em PostgreSQL/Supabase, com modelagem organizada a partir de entidades como `USUARIO`, `PARCEIRO`, `FORNECEDOR`, `CONTRATO`, `INTERACAO`, `ALTERACAO`, `APROVACAO`, `AUDITORIA` e `HISTORICO_ALTERACAO`. Essa padronização contribuiu para alinhar DER, modelo relacional, modelo físico e WebAPI, reduzindo inconsistências entre documentação e implementação.
+
+### b) Pendências remanescentes
+
+ Mesmo com a consolidação da versão final, algumas funcionalidades permaneceram registradas como evolução futura, sem serem apresentadas como plenamente concluídas. Entre as principais pendências estão a padronização completa do controle de acesso baseado em papéis em todos os endpoints, a ampliação da cobertura de testes unitários, a consolidação de fluxos avançados de solicitação formal de alteração para dados sensíveis, a exportação física de relatórios em PDF ou Excel e a implementação de paginação e ordenação avançadas em listagens com grande volume de dados.
+
+ Também permanecem como oportunidades de evolução a ampliação dos testes de usabilidade com usuários reais da ATVOS, a melhoria dos mecanismos de monitoramento em produção, o refinamento das políticas de auditoria e a integração futura com sistemas corporativos externos, como SharePoint, ERP ou ferramentas financeiras. Essas pendências não impedem a validação do MVP, mas indicam caminhos para transformar a solução em uma plataforma mais robusta para uso operacional contínuo.
+
+ A documentação final diferencia essas pendências dos fluxos implementados para preservar a coerência entre o que foi entregue e o que ainda deve ser desenvolvido. Essa separação evita apresentar funcionalidades planejadas como concluídas e contribui para uma avaliação mais transparente do estado real da aplicação.
+
+### c) Dificuldades técnicas enfrentadas
+
+ As principais dificuldades técnicas da sprint 5 estiveram relacionadas ao alinhamento entre documentação, código, banco de dados e rotas da WebAPI. Como o projeto evoluiu ao longo de várias sprints, foi necessário revisar nomes de entidades, endpoints, regras de negócio, status de implementação, testes e diagramas para garantir que o WAD refletisse com precisão a versão final do MVP.
+
+ Outro desafio foi manter a integração entre front-end, back-end e persistência. Ajustes em nomes de campos, formatos de resposta, validações e tratamento de erros exigiram atenção para que as telas consumissem corretamente os dados retornados pela API. Esse processo foi especialmente relevante nos fluxos de cadastro, atualização, consulta, dashboard, notificações, aprovações e auditoria.
+
+ A implementação e documentação da autenticação e autorização também exigiram cuidado, pois envolvem segurança, controle de sessão, perfis de usuário e restrição de acesso a funcionalidades internas. A equipe optou por documentar com clareza o que foi consolidado e o que ainda precisa de padronização completa, mantendo a entrega alinhada ao comportamento real da aplicação.
+
+<div align="center">
+  <sub>Imagem 63 - Evidência de validação técnica da versão final</sub><br>
+  <img src="documentos/assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+Dessa forma, a sprint 5 representou a etapa de fechamento e consolidação da aplicação web. A versão final do MVP entrega os fluxos centrais de autenticação, cadastro, consulta, atualização, inativação lógica, dashboard, contratos, interações, auditoria, notificações e aprovações, mantendo as funcionalidades mais complexas documentadas como próximos passos. Essa organização contribui para uma entrega mais transparente, rastreável e alinhada ao estado real do sistema.
 
 # <a name="c5"></a>5. Testes
 
-## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
+## 5.1. Relatório de testes de integração de endpoints automatizados
 
 ### 5.1.1. Estratégia de Testes
 
@@ -6468,7 +6611,7 @@ Ran all test suites.
 - **Caminho de falha testado:** Ramo `if (user.status.toLowerCase() !== 'ativo')` em `LoginService.authenticate` — `'inativo'` satisfaz a condição e encerra o fluxo antes da comparação de senha.
 
 
-## 5.2. Testes de usabilidade (sprint 5)
+## 5.2. Testes de usabilidade
 
 ### 5.2.1. Relatório de testes de guerrilha
 
@@ -6478,7 +6621,7 @@ _Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de tes
 
 _Posicione aqui o relatório dos testes SUS realizados._
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing
 
 ## 6.1 Resumo Executivo
 
@@ -6588,7 +6731,7 @@ Na prática, a lógica do posicionamento é clara: menos generalismo, mais ader�
 O Business Model Canvas foi utilizado para organizar, de forma visual e integrada, os elementos necessários para o desenvolvimento, a implantação e a continuidade da aplicação. O modelo evidencia como os recursos, atividades e parcerias do projeto se conectam à proposta de valor e aos públicos atendidos.
 
 <div align="center">
-  <sub>Imagem 31 - Canvas - ATVOS</sub>
+  <sub>Imagem 64 - Canvas - ATVOS</sub>
   <img src="assets/canvas.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -6629,7 +6772,7 @@ O terceiro eixo é SEO e mídia paga de intenção, com foco em termos específi
 
 Para a Atvos, a promoção inicial mais importante não é publicitária; é institucional. Uma implantação bem-sucedida com patrocinador executivo e usuários-chave engajados é, na prática, a primeira e melhor campanha de aquisição.
 
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c7"></a>7. Conclusões e trabalhos futuros
 
 ### 7.1. Conclusões
 
@@ -6642,10 +6785,10 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 * **Rastreabilidade:** O registro de alterações e interações contribui para preservar o histórico operacional e apoiar a tomada de decisão.
 * **Controle de acesso:** A separação entre Administrador, Editor e Observador permite restringir funcionalidades conforme o papel do usuário no sistema.
 * **Usabilidade:** A interface foi construída com foco no uso interno, oferecendo telas de cadastro, consulta e edição organizadas de forma clara e objetiva.
-* **Base técnica validada para o MVP:** O uso de Node.js e SQLite permitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
+* **Base técnica validada para o MVP:** O uso de Node.js e PostgreSQL/Supabasepermitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
 
 **Pontos a melhorar:**
-* **Escalabilidade do banco de dados:** O SQLite atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
+* **Escalabilidade do banco de dados:** O PostgreSQL/Supabase atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
 * **Validação de dados:** Alguns campos ainda dependem fortemente do preenchimento manual, o que pode gerar inconsistências, duplicidades ou erros de digitação.
 * **Integração com sistemas externos:** A aplicação ainda não está integrada automaticamente aos sistemas corporativos da Atvos, como repositórios documentais ou sistemas de gestão já utilizados pela empresa.
 * **Automação de processos:** Algumas ações operacionais ainda dependem de acompanhamento manual, como notificações, conferência de alterações e atualização de informações sensíveis.
@@ -6660,7 +6803,7 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 | :--- | :--- | :--- |
 | **Lentidão em consultas com maior volume de dados** | Crescimento da base de registros e ausência de estratégias mais robustas de otimização de busca. | Implementar indexação nas colunas mais consultadas, paginação na listagem de registros e carregamento gradual dos dados. |
 | **Risco de inconsistência em dados inseridos manualmente** | Ausência de validações mais rígidas em campos como CPF, CNPJ, telefone, e-mail, contrato e localização. | Adicionar máscaras de entrada, validações no front-end e validações complementares no back-end antes da persistência dos dados. |
-| **Limitação do SQLite para uso em produção** | O banco local é adequado para o MVP, mas pode limitar concorrência, escalabilidade e administração em ambiente corporativo. | Planejar a migração futura para um banco relacional em nuvem, como PostgreSQL, com controle de acesso, backup e maior suporte a acessos simultâneos. |
+| **Limitação do PostgreSQL/Supabase para uso em produção** | O banco local é adequado para o MVP, mas pode limitar concorrência, escalabilidade e administração em ambiente corporativo. | Planejar a migração futura para um banco relacional em nuvem, como PostgreSQL, com controle de acesso, backup e maior suporte a acessos simultâneos. |
 | **Dependência de atualização manual das informações** | A aplicação ainda não possui integração automática com sistemas corporativos ou bases externas. | Desenvolver APIs de integração com sistemas internos da Atvos, reduzindo retrabalho e inconsistências entre fontes de dados. |
 | **Ausência de notificações automáticas** | O sistema ainda depende de acompanhamento manual para identificar alterações ou pendências. | Implementar notificações por e-mail institucional ou Microsoft Teams para informar usuários autorizados sobre alterações relevantes. |
 
@@ -6695,7 +6838,7 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
  Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos centrais definidos para a aplicação, ao mesmo tempo em que registra caminhos claros para evolução técnica, operacional e corporativa da solução.
 
 
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
+# <a name="c8"></a>8. Referências
 
 ATVOS. Relatório anual 2024/2025. São Paulo: Atvos, 2025. Disponível em: https://relatorioanual2024-2025.atvos.com/. Acesso em: 24 jun. 2026.
 
@@ -6744,10 +6887,9 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="assets/infogr�fico.5.for�as.de.porters.png">
+  <img src="documentos/assets/infografico.5.forcas.de.porter.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
@@ -6757,53 +6899,66 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
   <img src="assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 3 - Canvas da proposta de valor - ATVOS</sub>
-  <img src="assets/value.proposition.canvas.png">
+  <sub>Figura 3 - Value Proposition Canvas</sub>
+  <img src="assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 4 - Matriz de Riscos - ATVOS</sub>
-  <img src="assets/matriz.de.risco.png">
+  <sub>Figura 4 - Classificação de Impacto</sub>
+  <img src="./assets/matriz_de_risco/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 5 - Persona Coordenador de Fornecedores - ATVOS</sub>
+  <sub>Figura 5 - Classificação de Probabilidade</sub>
+  <img src="./assets/matriz_de_risco/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Figura 6 - Matriz de Risco</sub>
+  <img src="./assets/matriz_de_risco/matriz_de_risco.png" width="100%" alt="Matriz de Risco"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
   <img src="assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 6 - Persona Coordenador de Parceiros - ATVOS</sub>
+  <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
   <img src="assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
-
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 7 - Persona Gerente de Operações - ATVOS</sub>
+  <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
   <img src="assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
@@ -6812,642 +6967,404 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 ---
 
 <div align="center">
-  <sub>Imagem 8 - UC-01 - ATVOS</sub><br>
+  <sub>Imagem 8 - UC-01 - ATVOS</sub>
   <img src="../documentos/outros/UC-01.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 9 - UC-02 - ATVOS</sub><br>
+  <sub>Imagem 9 - UC-02 - ATVOS</sub>
   <img src="../documentos/outros/UC-02.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 10 - UC-03 - ATVOS</sub><br>
+  <sub>Imagem 10 - UC-03 - ATVOS</sub>
   <img src="../documentos/outros/UC-03.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 11 - UC-04 - ATVOS</sub><br>
+  <sub>Imagem 11 - UC-04 - ATVOS</sub>
   <img src="../documentos/outros/UC-04.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 12 - UC-05 - ATVOS</sub><br>
+  <sub>Imagem 12 - UC-05 - ATVOS</sub>
   <img src="../documentos/outros/UC-05.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 13 - UC-06 - ATVOS</sub><br>
+  <sub>Imagem 13 - UC-06 - ATVOS</sub>
   <img src="../documentos/outros/UC-06.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 14 - UC-07 - ATVOS</sub><br>
+  <sub>Imagem 14 - UC-07 - ATVOS</sub>
   <img src="../documentos/outros/UC-07.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 15 - Diagrama de Sequência UML — Cadastrar Fornecedor</sub><br>
-  <img src="../documentos/assets/diagrama.umlcadastro.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 25 - Fluxo de login</sub>
+  <img src="assets/wireframes/Login.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 16 - Diagrama de Sequência UML — Atualizar Produção</sub><br>
-  <img src="../documentos/assets/diagrama.uml.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
+  <sub>Imagem 26 - Notificações</sub>
+  <img src="assets/wireframes/Notificações.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Imagem 17 - Diagrama de Sequência UML — Consultar Fornecedores</sub><br>
-  <img src="../documentos/assets/diagrama.umlconsulta.png">
-   <sub>Fonte: Elaboração própria (2026).</sub>
-</div>
-
-## Tabelas
-
-<sub>Tabela 1 - User Storie 1 </sub>
-
-| Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| User Storie          | Como Coordenador de Parceiros, posso fazer login com minhas credenciais, para acessar o sistema de forma segura e personalizada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 1 | CR1: Tela de login com campos de e-mail e senha.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 2 | CR2: Credenciais corretas redirecionam para a tela inicial.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Critério de aceite 3 | CR3: Credenciais incorretas exibem mensagem de erro sem indicar qual campo está errado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Critérios INVEST     | **Independente:** pode ser desenvolvida isoladamente, pois autenticação não consome dados nem depende de nenhuma outra história do sistema. **Negociável:** layout e regras de segurança podem ser ajustados, pois a identidade visual e as políticas de acesso podem mudar antes da entrega. **Valorosa:** garante que apenas usuários autorizados acessem o sistema, pois sem autenticação qualquer pessoa poderia visualizar ou alterar dados sensíveis dos parceiros. **Estimável:** autenticação com e-mail e senha é um padrão técnico amplamente conhecido, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de login, pois controle de perfis, permissões e recuperação de senha são funcionalidades tratadas em histórias separadas. **Testável:** autenticação com credenciais corretas, mensagem de erro sem especificar o campo e redirecionamento têm comportamento esperado claro e verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
+  <img src="assets/wireframes/Cadastro.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 2 - User Storie 2</sub>
-
-| Identificação        | US02                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| User Storie          | Como Coordenador de Parceiros, posso cadastrar novos parceiros arrendatários em um formulário centralizado, para que todas as informações fiquem salvas em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Critério de aceite 1 | CR1: Formulário com campos obrigatórios: nome completo, CPF/CNPJ, contato, localização da terra e área arrendada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Critério de aceite 3 | CR3: Confirmar cadastro salvo com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Critério de aceite 4 | CR4: Validar campos obrigatórios antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critérios INVEST     | **Independente:** não depende de outras histórias para ser desenvolvida ou entregue, pois o formulário de cadastro é uma funcionalidade isolada que não consome dados de nenhum outro fluxo. **Negociável:** os campos do formulário podem mudar conforme a ATVOS refinar o que é essencial, pois as informações exigidas de um parceiro arrendatário podem evoluir com o uso real do sistema. **Valorosa:** centraliza dados que hoje ficam espalhados em planilhas e e-mails, eliminando diretamente o risco de duplicidade e perda de informação. **Estimável:** formulário com validação de campos e bloqueio de duplicidade é um padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas o ato de cadastrar, pois edição, visualização e relatórios são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, podendo ser verificados objetivamente por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 28 - Consulta de cadastros</sub>
+  <img src="assets/wireframes/Consultar.png" width="75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 3 - User Storie 3 </sub>
-
-| Identificação        | US03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| User Storie          | Como Coordenadora de Fornecedores, posso cadastrar novos fornecedores de cana-de-açúcar em um formulário centralizado, para que todas as informações fiquem em um só lugar, sem risco de perda ou duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Critério de aceite 1 | CR1: Campos obrigatórios: nome completo, CPF/CNPJ, contato, localização e volume de fornecimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Critério de aceite 2 | CR2: Bloquear cadastro com CPF/CNPJ já existente, com alerta de duplicidade.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Critério de aceite 3 | CR3: Confirmar cadastro com mensagem de sucesso e registrar data e hora automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Critério de aceite 4 | CR4: Validar campos antes do envio, com mensagem de erro por campo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Critérios INVEST     | **Independente:** não depende de nenhuma outra história, pois o formulário de cadastro de fornecedores é uma funcionalidade isolada que não consome dados de outros fluxos. **Negociável:** os campos podem ser revisados com a ATVOS, pois as exigências contratuais dos fornecedores de cana podem evoluir conforme a operação. **Valorosa:** substitui o controle em arquivos dispersos por um cadastro único e sem duplicatas, resolvendo diretamente a dor de dados fragmentados no dia a dia da coordenadora. **Estimável:** formulário com validação e bloqueio de duplicidade é escopo previsível, pois segue o mesmo padrão técnico do cadastro de parceiros. **Pequena:** cobre apenas o cadastro, pois visualização do perfil e acompanhamento de metas são necessidades distintas tratadas em histórias separadas. **Testável:** validação de campos obrigatórios e bloqueio por CPF/CNPJ têm comportamento esperado claro, verificável objetivamente por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
+  <img src="assets/wireframes/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 4 - User Storie 4 </sub>
-
-| Identificação        | US04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| User Storie          | Como Coordenador de Parceiros, posso visualizar uma visão 360° de cada parceiro cadastrado, contendo dados cadastrais, histórico de encontros e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Critério de aceite 1 | CR1: Exibir no perfil do parceiro: dados cadastrais, data de cadastro, área arrendada e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados já existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos no perfil podem ser revisados, pois o coordenador pode identificar informações mais relevantes conforme usa o sistema na rotina. **Valorosa:** elimina a necessidade de abrir várias planilhas para reunir informações de um parceiro, pois tudo fica acessível em uma única tela. **Estimável:** tela de leitura com busca é tecnicamente conhecida e não apresenta incertezas que comprometam a estimativa. **Pequena:** cobre apenas a visualização do perfil, pois edição de dados e registro de encontros são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 30 - Visualizar Histórico</sub>
+  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 5 - User Storie 5 </sub>
-
-| Identificação        | US05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| User Storie          | Como Coordenadora de Fornecedores, posso visualizar uma visão completa de cada fornecedor, contendo dados cadastrais, histórico de interações e informações operacionais, para tomar decisões com rapidez sem depender de planilhas externas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 1 | CR1: Exibir no perfil: dados cadastrais, data de cadastro, volume de fornecimento, histórico de entregas e contatos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Critério de aceite 2 | CR2: Tela somente leitura, sem edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Critério de aceite 3 | CR3: Busca por nome ou CPF/CNPJ.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Critério de aceite 4 | CR4: Exibir "Nenhum resultado encontrado" quando a busca não retornar resultados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Critérios INVEST     | **Independente:** a lógica de visualização não depende de como o cadastro foi implementado, pois apenas consome os dados existentes sem interferir em nenhum outro fluxo. **Negociável:** os campos exibidos podem ser revisados, pois a equipe pode identificar informações mais úteis conforme usa o perfil do fornecedor na rotina. **Valorosa:** reúne em uma tela o que hoje exige abrir e-mail, arquivo e planilha ao mesmo tempo, eliminando o tempo perdido para tomar uma decisão simples. **Estimável:** tela de leitura com busca segue o mesmo padrão técnico da visão de parceiros, sem incertezas que comprometam a estimativa. **Pequena:** cobre apenas visualização, pois edição de dados e acompanhamento de metas são funcionalidades tratadas em histórias separadas. **Testável:** busca por nome e CPF/CNPJ, exibição correta dos campos e bloqueio de edição têm critérios objetivos verificáveis por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 31 - Aprovar Edições</sub>
+  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 6 - User Storie 6 </sub>
-
-| Identificação        | US06                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Ricardo Mendes — Coordenador de Parceiros                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| User Storie          | Como Coordenador de Parceiros, posso registrar novos encontros e interações com parceiros, para manter o histórico atualizado e facilitar o acompanhamento do relacionamento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Critério de aceite 1 | CR1: Registrar data, tipo do encontro e observações relevantes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Critério de aceite 2 | CR2: Registrar o responsável pelo encontro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Critério de aceite 3 | CR3: Vincular obrigatoriamente o encontro a um parceiro cadastrado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critério de aceite 4 | CR4: O registro aparece automaticamente no histórico do parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Critério de aceite 5 | CR5: Filtrar encontros por período e por parceiro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Critério de aceite 6 | CR6: Confirmar salvamento com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Critérios INVEST     | **Independente:** depende apenas de que exista um parceiro cadastrado, pois a lógica de registro de encontros não interfere nem consome nenhum outro fluxo do sistema. **Negociável:** os campos do registro podem ser ajustados, pois a operação pode identificar informações mais relevantes sobre os encontros conforme o uso real. **Valorosa:** garante que nenhuma interação com parceiro se perca entre visitas, pois o histórico fica centralizado e acessível a qualquer momento. **Estimável:** formulário de registro com vínculo obrigatório e filtro é um escopo previsível, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas o registro do encontro, pois a visualização consolidada do histórico é tratada em outra história. **Testável:** salvamento, vínculo obrigatório com parceiro e exibição automática no histórico são comportamentos com resultado esperado claro, verificáveis por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 32 - Cores</sub>
+  <img src="../documentos/assets/Cores.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 7 - User Storie 7 </sub>
-
-| Identificação        | US07                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Juliana Santos — Coordenadora de Fornecedores                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| User Storie          | Como Coordenadora de Fornecedores, posso visualizar o status de metas de cada fornecedor, para acompanhar se os volumes e entregas acordados estão sendo cumpridos e tomar decisões baseadas em dados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Critério de aceite 1 | CR1: Exibir por fornecedor: meta acordada, volume entregue e percentual de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Critério de aceite 2 | CR2: Sinalizar visualmente fornecedores abaixo de 70% de cumprimento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Critério de aceite 3 | CR3: Painel somente leitura.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Critério de aceite 4 | CR4: Filtrar fornecedores por status de meta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Critério de aceite 5 | CR5: Acessar o perfil completo do fornecedor direto pelo painel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critérios INVEST     | **Independente:** consome apenas dados já cadastrados, pois a lógica de exibição de metas não interfere nem depende de histórias ainda em desenvolvimento. **Negociável:** o percentual de alerta e os critérios de sinalização podem mudar, pois as metas operacionais da ATVOS podem ser revisadas a cada safra. **Valorosa:** a coordenadora identifica de imediato quem está abaixo da meta, pois o painel concentra a informação que hoje exige cruzar diversas planilhas manualmente. **Estimável:** cálculo de percentual e sinalização condicional são lógicas bem definidas, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas a visualização de metas, pois edição e cadastro de metas são funcionalidades tratadas em histórias separadas. **Testável:** regras de sinalização abaixo de 70%, filtros por status e cálculo de percentual têm resultado esperado verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 33 - Tipografia</sub>
+  <img src="../documentos/assets/Tipografia.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 8 - User Storie 8 </sub>
-
-| Identificação        | US08                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| User Storie          | Como Gerente de Operações, posso acessar um dashboard executivo com os principais KPIs da operação em tempo real, para responder às demandas da diretoria sem precisar consolidar dados manualmente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Critério de aceite 1 | CR1: Dashboard exibido como tela inicial após o login.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 2 | CR2: KPIs atualizados automaticamente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 3 | CR3: Filtros por região, gerente, período e tipo de parceiro ou fornecedor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Critério de aceite 4 | CR4: Variações críticas destacadas visualmente com alerta de cor ou ícone.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Critério de aceite 5 | CR5: Somente leitura, sem edição direta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Critérios INVEST     | **Independente:** exibe dados já existentes no sistema, pois não depende das histórias de aprovação ou edição para ser desenvolvida e entregue. **Negociável:** os KPIs exibidos e os filtros disponíveis podem mudar, pois as prioridades estratégicas da ATVOS podem ser redefinidas antes da entrega. **Valorosa:** o gerente para de montar relatórios na mão antes de cada reunião com a diretoria, pois os indicadores ficam disponíveis em tempo real logo ao abrir o sistema. **Estimável:** tela de leitura com filtros e atualização automática é um escopo bem definido, sem incertezas técnicas que dificultem a estimativa. **Pequena:** cobre apenas o dashboard, pois aprovações de cadastros e geração de relatórios são funcionalidades tratadas em histórias separadas. **Testável:** filtros por região e período, atualização automática dos KPIs e ausência de edição têm comportamento esperado verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 34 - Ícones</sub>
+  <img src="../documentos/assets/Icones.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 9 - User Storie 9 </sub>
-
-| Identificação        | US09                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| User Storie          | Como Gerente de Operações, posso visualizar o histórico completo de alterações de cada registro, com quem alterou, o que mudou e quando, para ter rastreabilidade total e identificar responsáveis por inconsistências.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Critério de aceite 1 | CR1: Log de auditoria gerado automaticamente a cada alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Critério de aceite 2 | CR2: Exibir: usuário, data, hora, campo alterado, valor anterior e novo valor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Critério de aceite 3 | CR3: Filtrar por usuário, período e tipo de alteração.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Critério de aceite 4 | CR4: Somente leitura; registros de auditoria não podem ser excluídos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Critério de aceite 5 | CR5: Restaurar versão anterior de um registro direto pelo histórico.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Critérios INVEST     | **Independente:** funciona como módulo transversal ao sistema, pois registra alterações de qualquer parte sem depender de uma história específica para operar. **Negociável:** os campos rastreados e o período de retenção podem ser ajustados, pois a política de compliance da ATVOS pode definir regras diferentes conforme o tipo de dado. **Valorosa:** o gerente sabe exatamente quem mexeu em quê, pois o log elimina a necessidade de rastrear alterações por e-mail ou perguntar manualmente para a equipe. **Estimável:** log automático com filtros é padrão técnico conhecido, sem incertezas que dificultem a estimativa. **Pequena:** cobre apenas auditoria e rastreabilidade, pois edição de registros e fluxo de aprovação são funcionalidades tratadas em histórias separadas. **Testável:** geração automática do log a cada alteração, filtros por usuário e período, e bloqueio de exclusão têm comportamento esperado verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 35 - Tela de login</sub>
+  <img src="../documentos/assets/Protótipo/Login.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 10 - User Storie 10 </sub>
-
-| Identificação        | US10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| User Storie          | Como Gerente de Operações, posso revisar e aprovar ou rejeitar cadastros e alterações contratuais submetidos pelos gerentes, para que nada entre em vigor sem minha validação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critério de aceite 1 | CR1: Fila de itens pendentes com nome do solicitante, data e tipo de solicitação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Critério de aceite 2 | CR2: Comparativo entre versão anterior e nova antes da decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critério de aceite 3 | CR3: Aprovar ou rejeitar com justificativa opcional.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Critério de aceite 4 | CR4: Notificar o gerente responsável após a decisão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Critério de aceite 5 | CR5: Bloquear alteração de status sem aprovação do gerente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Critério de aceite 6 | CR6: Confirmar decisão com mensagem de sucesso.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Critérios INVEST     | **Independente:** consome solicitações já geradas por outras histórias, pois a lógica de aprovação é um fluxo à parte que não interfere no cadastro ou na edição direta. **Negociável:** os tipos de solicitação sujeitos a aprovação e as regras de notificação podem ser ajustados, pois o fluxo de validação pode mudar conforme a operação real da ATVOS. **Valorosa:** nenhuma alteração crítica entra no sistema sem passar pelo gerente, pois o bloqueio garante controle e compliance sobre todos os dados operacionais. **Estimável:** fluxo de fila com comparativo, decisão e notificação é bem delimitado, sem ambiguidades que comprometam a estimativa. **Pequena:** cobre apenas o fluxo de aprovação, pois edição direta de registros e auditoria são funcionalidades tratadas em histórias separadas. **Testável:** bloqueio sem aprovação, notificação ao solicitante e exibição do comparativo de versões têm comportamento verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 36 - Tela inicial do sistema</sub>
+  <img src="../documentos/assets/Protótipo/Inicial.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-  <sub>Tabela 11 - User Storie 11 </sub>
-
-| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persona              | Marcelo Oliveira — Gerente de Operações                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| User Storie          | Como Gerente de Operações, posso gerar relatórios executivos com os dados da operação e exportá-los em PDF ou Excel, para entregar informações confiáveis à diretoria sem consolidação manual.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Critério de aceite 1 | CR1: Templates pré-configurados por tipo: operacional, contratual e performance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Critério de aceite 2 | CR2: Filtros de período, região e gerente antes de gerar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Critério de aceite 3 | CR3: Exportar em PDF e Excel com um clique.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critério de aceite 4 | CR4: Dados sempre sincronizados com a base em tempo real.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Critério de aceite 5 | CR5: Registrar automaticamente data de geração e usuário responsável.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Critérios INVEST     | **Independente:** consome dados já existentes no sistema, pois não cria dependência com histórias em andamento para ser desenvolvida e entregue. **Negociável:** templates, filtros e formatos de exportação podem ser revisados, pois as exigências reais da diretoria sobre o conteúdo dos relatórios podem mudar antes da entrega. **Valorosa:** o gerente para de passar horas montando planilha antes de cada reunião executiva, pois o relatório é gerado com um clique a partir de dados sempre atualizados. **Estimável:** geração de relatório com filtros e exportação é escopo conhecido tecnicamente, sem ambiguidades que dificultem a estimativa. **Pequena:** cobre apenas geração e exportação de relatórios, pois dashboard e fluxo de aprovações são funcionalidades tratadas em histórias separadas. **Testável:** filtros aplicados corretamente, sincronização dos dados com a base, exportação em PDF e Excel e registro do usuário têm comportamento verificável por QA. |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 37 - Tela de cadastro de parceiro/fornecedor</sub>
+  <img src="../documentos/assets/Protótipo/Cadastro.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 12 - Requisitos Funcionais do Projeto</sub>
-
-| ID    | Descrição | Prioridade | Status |
-| ----- | ---------- | ---------- | ------- |
-| RF001 | O sistema deve autenticar usuários por e-mail e senha. | Alta | Planejado |
-| RF002 | O sistema deve autorizar funcionalidades conforme o perfil de acesso do usuário (RBAC). | Alta | Planejado |
-| RF003 | O sistema deve permitir cadastro de novos usuários internos. | Alta | Planejado |
-| RF004 | O sistema deve permitir aprovação ou reprovação de usuários pendentes. | Alta | Planejado |
-| RF005 | O sistema deve permitir consulta dos dados do usuário autenticado. | Média | Planejado |
-| RF006 | O sistema deve permitir encerramento de sessão (logout). | Média | Planejado |
-| RF007 | O sistema deve permitir cadastro de parceiros agrícolas. | Alta | Planejado |
-| RF008 | O sistema deve permitir cadastro de fornecedores de cana. | Alta | Planejado |
-| RF009 | O sistema deve permitir consulta e listagem com busca textual e filtros avançados. | Alta | Planejado |
-| RF010 | O sistema deve permitir paginação e ordenação nas listagens de registros. | Média | Planejado |
-| RF011 | O sistema deve permitir visualização detalhada de parceiros agrícolas. | Alta | Planejado |
-| RF012 | O sistema deve permitir visualização detalhada de fornecedores. | Alta | Planejado |
-| RF013 | O sistema deve permitir edição de parceiros e fornecedores conforme permissões do usuário. | Alta | Planejado |
-| RF014 | O sistema deve permitir exclusão lógica de registros conforme perfil autorizado. | Média | Planejado |
-| RF015 | O sistema deve impedir duplicidade de CPF/CNPJ em registros ativos. | Alta | Planejado |
-| RF016 | O sistema deve validar campos obrigatórios antes da persistência dos dados. | Alta | Planejado |
-| RF017 | O sistema deve registrar interações vinculadas a parceiros e fornecedores. | Alta | Planejado |
-| RF018 | O sistema deve exibir histórico de interações por entidade cadastrada. | Média | Planejado |
-| RF019 | O sistema deve exibir histórico e auditoria de alterações realizadas nos registros. | Alta | Planejado |
-| RF020 | O sistema deve registrar eventos relevantes de autenticação e operações críticas realizadas pelos usuários. | Média | Planejado |
-| RF021 | O sistema deve apresentar dashboard executivo com indicadores operacionais consolidados. | Média | Planejado |
-| RF022 | O sistema deve suportar fluxo de aprovação para alterações críticas realizadas em registros operacionais. | Alta | Planejado |
-| RF023 | O sistema deve permitir visualização e gerenciamento de solicitações pendentes de aprovação. | Alta | Planejado |
-| RF024 | O sistema deve gerar relatórios filtráveis e exportáveis para apoio à tomada de decisão operacional. | Média | Planejado |
-| RF025 | O sistema deve registrar o resultado das solicitações de aprovação e disponibilizar sua consulta aos usuários envolvidos. | Média | Planejado |
-| RF026 | O sistema deve permitir cadastro e gerenciamento de contratos vinculados a fornecedores. | Média | Planejado |
-| RF027 | O sistema deve permitir consulta de contratos por fornecedor, período e status contratual. | Média | Planejado |
-| RF028 | O sistema deve permitir cadastro e acompanhamento de metas operacionais associadas aos fornecedores. | Média | Planejado |
-| RF029 | O sistema deve permitir abertura de solicitações de alteração para registros críticos da aplicação. | Alta | Planejado |
-| RF030 | O sistema deve permitir aprovação ou reprovação de solicitações pendentes por usuários autorizados. | Alta | Planejado |
-| RF031 | O sistema deve registrar justificativas associadas às decisões de aprovação ou reprovação. | Média | Planejado |
-| RF032 | O sistema deve permitir consulta do histórico de solicitações e aprovações realizadas no sistema. | Média | Planejado |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 38 - Tela de consulta de cadastros</sub>
+  <img src="../documentos/assets/Protótipo/Consulta.png" width= "75">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 13 - Regras de Negócios do Projeto</sub>
-
-| ID   | Descrição                                                                          | RF associado        |
-| ---- | ---------------------------------------------------------------------------------- | ------------------- |
-| RN01 | Apenas usuários ativos e aprovados podem autenticar no sistema.                    | RF001, RF004        |
-| RN02 | Senha informada no login deve corresponder ao hash persistido do usuário.          | RF001               |
-| RN03 | Cada ação protegida deve validar perfil antes da execução (RBAC obrigatório).      | RF002               |
-| RN04 | Novo usuário deve iniciar com status "pendente" até decisão de aprovação.          | RF003, RF004        |
-| RN05 | Apenas perfil de gerente pode aprovar/reprovar usuário pendente.                   | RF004               |
-| RN06 | Cadastro de parceiro/fornecedor deve conter CPF/CNPJ único no tipo de entidade.    | RF005, RF006        |
-| RN07 | Todo parceiro/fornecedor deve possuir responsável ativo associado no cadastro.     | RF005, RF006, RF008 |
-| RN08 | Exclusão de parceiro/fornecedor é permitida somente aos perfis autorizados.        | RF009               |
-| RN09 | Toda interação deve ser vinculada a entidade válida e ao usuário autor.            | RF010               |
-| RN10 | Toda alteração de cadastro deve gerar trilha de auditoria imutável.                | RF011               |
-| RN11 | Alterações críticas só podem ser efetivadas após aprovação gerencial.              | RF013               |
-| RN12 | Decisão de aprovação/reprovação deve registrar decisor, data/hora e justificativa. | RF004, RF013        |
-| RN13 | Dashboard e relatórios devem considerar somente dados válidos e não excluídos.     | RF012, RF014        |
-| RN14 | Notificação ao solicitante deve ser enviada após decisão no fluxo de aprovação.    | RF015               |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 39 - Tela de solicitação de alteração cadastral</sub>
+  <img src="../documentos/assets/Protótipo/Editar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 14 - Requisitos não Funcionais do Projeto</sub>
-
-| Eixo                     | ID RNF      | Requisito                                                                                                        | Métrica / Critério verificável                                                                                                          | Evidência esperada                       |
-| ------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| USAB — Usabilidade       | RNF-USAB-01 | Fluxo principal (login → busca → visualização de registro) deve ser executável sem apoio externo.                | Pelo menos 90% dos usuários de teste devem concluir 3 tarefas-chave em até 3 minutos; SUS global >= 75.                                 | Relatório de teste de usabilidade e SUS  |
-| CONF — Confiabilidade    | RNF-CONF-01 | Operações críticas devem manter consistência após falha de aplicação.                                            | 0 perda de dados em teste de reinício inesperado; 100% das transações de cadastro/interação confirmadas com commit atômico.             | Testes de integração e logs de transação |
-| DES — Desempenho         | RNF-DES-01  | Endpoints de leitura centrais devem responder com baixa latência.                                                | p95 < 300 ms para listagem com até 100 registros e p95 < 600 ms para dashboard com base de homologação.                                 | Relatório de benchmark local             |
-| SUP — Suportabilidade    | RNF-SUP-01  | O código deve permitir evolução incremental por sprint com baixo acoplamento.                                    | Alteração de uma regra de negócio prioritária realizada em <= 4 horas, com cobertura de teste atualizada e sem regressão crítica.       | Histórico de PR e execução de testes     |
-| SEG — Segurança          | RNF-SEG-01  | Acesso deve ser protegido por autenticação, autorização e armazenamento seguro de credenciais.                   | 100% das rotas protegidas retornando 401/403 sem credencial/perfil válido; 0 senha em texto plano no banco.                             | Testes automatizados de autorização      |
-| CAP — Capacidade         | RNF-CAP-01  | O sistema deve manter estabilidade com crescimento da base de dados do minimundo do parceiro.                    | Operação estável com 5.000 parceiros/fornecedores e 50.000 interações, mantendo taxa de erro < 1% em consultas críticas.                | Teste de carga controlado                |
-| REST — Restrições Design | RNF-REST-01 | A solução deve respeitar as restrições tecnológicas definidas para o projeto acadêmico e para o MVP do parceiro. | 100% aderência à stack definida (frontend web + API Node/Express + SQLite) e 0 dependência obrigatória de API externa no fluxo central. | Revisão técnica da arquitetura           |
-| ORG — Organizacionais    | RNF-ORG-01  | A entrega deve atender critérios acadêmicos e de aceite interno do parceiro.                                     | 100% dos artefatos obrigatórios entregues por sprint (WAD, backlog, protótipo, MVP, testes e apresentação) com checklist do grupo.      | Checklist de entrega do sprint           |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 40 - Tela de análise de solicitação, com opção de aprovar ou reprovar</sub>
+  <img src="../documentos/assets/Protótipo/Avaliar.png" width= "75%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 15 - Matriz de Rastreabilidade</sub>
-
-| RF    | RN associadas    | Endpoint                                            | Método     |
-| ----- | ---------------- | --------------------------------------------------- | ---------- |
-| RF001 | RN01, RN02       | `/auth/login`                                       | POST       |
-| RF002 | RN03             | `/auth/validate`                                    | GET        |
-| RF003 | RN04             | `/usuarios`                                         | POST       |
-| RF004 | RN01, RN05, RN12 | `/usuarios/{id}/aprovacao`                          | PATCH      |
-| RF005 | RN06, RN07       | `/parceiros`                                        | POST       |
-| RF006 | RN06, RN07       | `/fornecedores`                                     | POST       |
-| RF007 | RN03, RN13       | `/parceiros` ; `/fornecedores`                      | GET        |
-| RF008 | RN07, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | PUT        |
-| RF009 | RN08, RN10       | `/parceiros/{id}` ; `/fornecedores/{id}`            | DELETE     |
-| RF010 | RN09             | `/interacoes`                                       | POST       |
-| RF011 | RN10             | `/auditoria` ; `/interacoes/{entidadeId}/historico` | GET        |
-| RF012 | RN13             | `/dashboard/kpis`                                   | GET        |
-| RF013 | RN11, RN12       | `/aprovacoes` ; `/aprovacoes/{id}`                  | GET; PATCH |
-| RF014 | RN13             | `/relatorios` ; `/relatorios/export`                | GET; POST  |
-| RF015 | RN14             | `/notificacoes`                                     | POST       |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 43 - Modelo Físico Usuário</sub>
+  <img src="../documentos/assets/modelo.fisico.usuario.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>tabela 16 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                               |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ator principal**        | Gerente                                                                                                                                 |
-| **Ator secundário**       | Sistema                                                                                                                                 |
-| **Requisitos associados** | RN02                                                                                                                                    |
-| **Rastreabilidade**       | Atende: RF002 · Obedece: RN02 · Mede-se por: RFN SEG e RNF USAB                                                                         |
-| **Pré-condição**          | O gerente deve estar autenticado no sistema                                                                                             |
-| **Pós-condição**          | O status do novo usuário é alterado para ativo no banco de dados e a permissão para execução do UC-01 é concedida ao usuário cadastrado |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 44 - Modelo Físico Parceiro</sub>
+  <img src="../documentos/assets/modelo.fisico.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>tabela 17 - Critério de aceite 1</sub>
-
-| Critério                                                                                        |
-| ----------------------------------------------------------------------------------------------- |
-| O cadastro de novos usuários deve ser realizado exclusivamente por gerentes                     |
-| O status do usuário deve ser alterado para ativo no banco de dados após a aprovação do cadastro |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
----
-
-<div align="center">
-<sub>tabela 18 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                                                  |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ator principal**        | Gerente / Coordenador                                                                                                                                      |
-| **Ator secundário**       | Sistema                                                                                                                                                    |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                             |
-| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                          |
-| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo utilizado deve dispor de navegador compatível |
-| **Pós-condição**          | A sessão é iniciada, o acesso é autorizado e o redirecionamento de página é realizado                                                                      |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 45 - Modelo Físico Fornecedor</sub>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 19 - Critério de aceite <sub>
-
-| Critério                                                                                              |
-| ----------------------------------------------------------------------------------------------------- |
-| O login deve ser realizado com sucesso quando as credenciais forem válidas                            |
-| O usuário deve estar previamente cadastrado no sistema                                                |
-| Uma mensagem de erro deve ser retornada quando a tentativa de login for realizada com senha incorreta |
-| A senha deve estar armazenada de forma criptografada no banco de dados                                |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 46 - Modelo Físico Auditoria</sub>
+  <img src="../documentos/assets/modelo.fisico.auditoria.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 20 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ator principal**        | Gerente / Coordenador                                                                                                                                                 |
-| **Ator secundário**       | Sistema                                                                                                                                                               |
-| **Requisitos associados** | RF008, RF009                                                                                                                                                          |
-| **Rastreabilidade**       | Atende: RF003, RF008 · Obedece: RN04, RN08, RN09 · Mede-se por: RFN CONF e RNF DES                                                                                    |
-| **Pré-condição**          | O usuário deve estar autenticado com perfil que permita a realização de alterações e um responsável ativo deve estar identificado para associação ao cadastro (RF009) |
-| **Pós-condição**          | O novo registro é inserido na base de dados, o log de criação é registrado no histórico (RF008) e o registro é disponibilizado para busca imediata                    |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 47 - Modelo Físico Histórico Alteração</sub>
+  <img src="../documentos/assets/modelo.fisico.historico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 21 - Critério de aceite 3</sub>
-
-| Critério                                                                                         |
-| ------------------------------------------------------------------------------------------------ |
-| O cadastro deve ser realizado por usuário autenticado com perfil que possua permissão de escrita |
-| Um responsável ativo deve ser identificado e associado ao cadastro (RN09)                        |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 48 - Modelo Físico Contrato</sub>
+  <img src="../documentos/assets/modelo.fisico.contrato.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 22 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
-| **Ator secundário**       | Sistema                                                                                                                                          |
-| **Requisitos associados** | RF001, RF002, RN01, RN02, RN05                                                                                                                   |
-| **Rastreabilidade**       | Atende: RF001, RF002 · Obedece: RN01, RN02, RN05 · Mede-se por: RFN SEG e RNF DES                                                                |
-| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 49 - Modelo Físico Alteração</sub>
+  <img src="../documentos/assets/modelo.fisico.alteracao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 23 - Critério de aceite 4</sub>
-
-| Critério                                                                                             |
-| ---------------------------------------------------------------------------------------------------- |
-| O acesso deve ser realizado por usuário autenticado como Coordenador ou Gerente (RF006)              |
-| O parceiro deve estar previamente cadastrado e selecionado antes que as alterações sejam registradas |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 50 - Modelo Físico Aprovação</sub>
+  <img src="../documentos/assets/modelo.fisico.aprovacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 24 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                          |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **Ator principal**        | Gerente / Coordenador                                                                                                              |
-| **Ator secundário**       | Sistema                                                                                                                            |
-| **Requisitos associados** | RF008                                                                                                                              |
-| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
-| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 51 - Modelo Físico Interação</sub>
+  <img src="../documentos/assets/modelo.fisico.interacao.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 25 - Critério de aceite 5</sub>
-
-| Critério                                                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------- |
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
-| Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 52 - Modelo Físico Fornecedor-Parceiro</sub>
+  <img src="../documentos/assets/modelo.fisico.fornecedor.parceiro.png" width="70%">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 27 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Ator principal**        | Gerente / Coordenador                                                                                                                            |
-| **Ator secundário**       | Sistema                                                                                                                                          |
-| **Requisitos associados** | RF007, RF009                                                                                                                                     |
-| **Rastreabilidade**       | Atende: RF004, RF007, RF010 · Obedece: RN03, RN07 · Mede-se por: RFN SEG e RNF DES                                                               |
-| **Pré-condição**          | O usuário deve estar cadastrado no sistema, a conexão com o servidor deve estar estabelecida e o dispositivo deve dispor de navegador compatível |
-| **Pós-condição**          | A sessão é mantida ativa, o acesso é autorizado e o redirecionamento é realizado                                                                 |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 53 - Tela de login da segunda versão da aplicação</sub>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 28 - Critério de aceite 6</sub>
-
-| Critério                                                                                                                         |
-| -------------------------------------------------------------------------------------------------------------------------------- |
-| A renderização dos gráficos deve ser realizada somente quando a autenticação do usuário estiver confirmada pelo sistema          |
-| Os dados exibidos devem ser filtrados de acordo com o período selecionado pelo usuário                                           |
-| A atualização dos gráficos deve ser realizada pelo sistema quando um filtro por parceiro ou fornecedor for aplicado pelo usuário |
-| O carregamento dos gráficos deve ser concluído em tempo compatível com o estabelecido pelo RNF DES                               |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
----
-
-</div>
-
-<div align="center">
-<sub>Tabela 28 - User Case</sub>
-
-| Campo                     | Descrição                                                                                                                          |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **Ator principal**        | Gerente / Coordenador                                                                                                              |
-| **Ator secundário**       | Sistema                                                                                                                            |
-| **Requisitos associados** | RF008                                                                                                                              |
-| **Rastreabilidade**       | Atende: RF009 · Obedece: RN07 · Mede-se por: RFN CAP e RNF DES                                                                     |
-| **Pré-condição**          | As informações do parceiro ou fornecedor devem estar cadastradas no banco de dados e o usuário deve estar autenticado como gerente |
-| **Pós-condição**          | A interação é vinculada ao ID do parceiro e ao ID do usuário responsável e a linha temporal das alterações é exibida               |
-
-<sub>Fonte: Elaboração própria (2026).</sub>
-
+  <sub>Imagem 54 - Dashboard da segunda versão da aplicação</sub>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 ---
 
 <div align="center">
-<sub>Tabela 29- Critério de aceite 7</sub>
+  <sub>Imagem 55 - Listagem de parceiros ou fornecedores na sprint 4</sub>
+  <img src="documentos/assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
-| Critério                                                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------- |
-| A exibição do histórico deve ser permitida somente quando a autenticação do usuário estiver confirmada pelo sistema                |
-| Todas as alterações vinculadas ao parceiro ou fornecedor selecionado devem ser recuperadas e exibidas pelo sistema                 |
-| Cada interação exibida deve estar associada ao ID do parceiro e ao ID do usuário responsável pelo registro                         |
-| As entradas da linha temporal devem ser ordenadas cronologicamente pelo sistema                                                    |
-| Uma mensagem informativa deve ser exibida pelo sistema quando nenhum histórico for encontrado para o parceiro buscado pelo usuário |
+---
 
-<sub>Fonte: Elaboração própria (2026).</sub>
+<div align="center">
+  <sub>Imagem 56 - Formulário de cadastro ou edição na sprint 4</sub>
+  <img src="documentos/assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
 
+---
+
+<div align="center">
+  <sub>Imagem 57 - Módulo de notificações desenvolvido na sprint 4</sub>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 58 - Tela final de login da aplicação</sub>
+  <img src="documentos/assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 59 - Dashboard final com indicadores operacionais</sub>
+  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 60 - Tela final de listagem de parceiros ou fornecedores</sub>
+  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 61 - Tela final de cadastro ou edição com validações</sub>
+  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 62 - Fluxo de notificações ou aprovações consolidado na versão final</sub>
+  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 63 - Evidência de validação técnica da versão final</sub>
+  <img src="documentos/assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+---
+
+<div align="center">
+  <sub>Imagem 64 - Canvas - ATVOS</sub>
+  <img src="assets/canvas.png">
+  <br>
+  <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
