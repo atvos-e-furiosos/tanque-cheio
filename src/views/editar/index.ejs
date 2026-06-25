@@ -91,10 +91,15 @@
                                     </div>
 
                                     <div class="ed-fields">
-                                      <label>Nome contrato *<input name="nome_contrato" maxlength="150"
-                                          value="<%= row.nome_contrato || row.nome_empresa || row.nome || '' %>" /></label>
-                                      <label>Nome fantasia *<input name="nome" maxlength="150"
+                                      <% if (tipoAtual === 'parceiro') { %>
+                                      <label>Nome *<input name="nome" maxlength="150"
                                           value="<%= row.nome || '' %>" required /></label>
+                                      <% } else { %>
+                                      <label>Nome contrato<input name="nome_contrato" maxlength="150"
+                                          value="<%= row.nome_contrato || '' %>" /></label>
+                                      <label>Nome fantasia *<input name="nome" maxlength="150"
+                                          value="<%= row.nome || row.nome_empresa || '' %>" required /></label>
+                                      <% } %>
                                       <label>Telefone *<input name="telefone" maxlength="15" inputmode="numeric"
                                           data-format="telefone" data-max-digits="11" value="<%= row.telefone || '' %>"
                                           placeholder="(11) 99999-0000" /></label>

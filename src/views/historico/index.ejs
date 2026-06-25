@@ -56,10 +56,9 @@
                 <div class="container8">
                   <% if (historico && historico.length > 0) { %>
                     <% historico.forEach((item, index) => {
-                         const data = new Date(item.data_interacao || item.criado_em);
-                         const anoMes = data.getFullYear() + '/' + String(data.getMonth() + 1).padStart(2, '0');
-                         const dia = String(data.getDate()).padStart(2, '0');
-                         const horaMinuto = String(data.getHours()).padStart(2, '0') + ':' + String(data.getMinutes()).padStart(2, '0');
+                         const anoMes    = item.data_ano_mes   || '';
+                         const dia       = item.data_dia       || '';
+                         const horaMinuto = item.hora_formatada || '';
                          const mapLabels = { aprovacao: 'Aprovação', cadastro: 'Criação', edicao: 'Atualização', solicitacao: 'Solicitação', analise: 'Análise' };
                          const label = mapLabels[item.tipo] || item.tipo || 'Atualização';
                          const mapIcons = { aprovacao: 'aprovado-icon', cadastro: 'cadastro-criado-icon', edicao: 'atualiza-escrita-icon', solicitacao: 'solicitacao-icon', analise: 'atualiza-escrita-icon' };
@@ -95,7 +94,7 @@
                           </div>
                           <div class="paragraph">
                             <div class="cadastro-criado-no">
-                              <%= item.observacoes || 'Atualização de registro.' %>
+                              <%- (item.observacoes || 'Atualização de registro.').replace(/\n/g, '<br>') %>
                             </div>
                           </div>
                           <div class="container19">
@@ -103,16 +102,7 @@
                               <div class="container21">
                                 <b class="js"><%= item.autor_iniciais %></b>
                               </div>
-                              <div class="container38">
-                                <div class="container23">
-                                  <div class="joo-silva"><%= item.autor_nome %></div>
-                                </div>
-                                <div class="container24">
-                                  <div class="analista-de-campo">
-                                    <%= item.autor_perfil %>
-                                  </div>
-                                </div>
-                              </div>
+                              <div class="joo-silva"><%= item.autor_nome %></div>
                             </div>
                           </div>
                         </div>

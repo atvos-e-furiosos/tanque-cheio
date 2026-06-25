@@ -1,6 +1,10 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
-import { Pool } from 'pg';
+import { Pool, types } from 'pg';
+
+// pg interpreta TIMESTAMP (sem timezone) como hora local por padrão.
+// Forçar leitura como UTC para que toLocaleTimeString(..., {timeZone}) funcione corretamente.
+types.setTypeParser(1114, (val: string) => new Date(val + 'Z'));
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 

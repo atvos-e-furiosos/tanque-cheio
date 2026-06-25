@@ -130,7 +130,7 @@ function normalizarEValidarDados(dados: Record<string, unknown>): Record<string,
 }
 
 export const EntidadeService = {
-  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>) {
+  async cadastrar(tipo: EntidadeTipo, dados: Record<string, unknown>, usuarioId: number | null = null) {
     const dadosValidados = normalizarEValidarDados(dados);
 
     if (typeof dadosValidados.nome !== 'string' || dadosValidados.nome.trim().length === 0) {
@@ -143,7 +143,7 @@ export const EntidadeService = {
     ]);
 
     try {
-      return await EntidadeRepository.cadastrar(tipo, dadosValidados);
+      return await EntidadeRepository.cadastrar(tipo, dadosValidados, usuarioId);
     } catch (error) {
       if (error instanceof Error && /duplicate key value/i.test(error.message)) {
         throw new ConflictError(`${tipo} já cadastrado com os dados informados`);

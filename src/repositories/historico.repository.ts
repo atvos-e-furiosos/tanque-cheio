@@ -35,6 +35,9 @@ export const HistoricoRepository = {
         ha.entidade_id,
         ha.descricao_resumida AS descricao,
         ha.criado_em,
+        a.valor_anterior,
+        a.valor_novo,
+        a.operacao        AS operacao_auditoria,
         u.nome            AS autor_nome,
         u.perfil          AS autor_perfil
       FROM historico_alteracao ha
