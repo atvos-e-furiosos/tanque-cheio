@@ -5,11 +5,12 @@
 #### Nomes dos integrantes do grupo
 
 - <a href="https://www.linkedin.com/in/ana-alicia-medina/">Ana Alícia Medina Santos da Rocha Nunes</a>
-- <a href="https://www.linkedin.com/in/bruno-calenda-45607b3aa/">Bruno Calenda Abreu</a>
 - <a href="https://www.linkedin.com/in/felipe-limonge/">Felipe Limonge Macedo</a>
 - <a href="https://www.linkedin.com/in/gabriel-thomas-correia-scatolin/">Gabriel Thomas Correia Scatolin</a>
 - <a href="https://www.linkedin.com/in/guilherme-ludovico-fraga-0625b425a/">Guilherme Ludovico Fraga</a>
 - <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a>
+- <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
+- <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
 
@@ -550,7 +551,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 | RF001 | O sistema deve permitir autenticação de usuários por e-mail e senha no fluxo web da aplicação.                             | Alta       | Implementado |
 | RF002 | O sistema deve prever autenticação via API com retorno de token e dados básicos do usuário autenticado.                    | Alta       | Parcial      |
 | RF003 | O sistema deve permitir a validação dos dados do usuário autenticado e a verificação de sessão ou token ativo.             | Média      | Implementado |
-| RF004 | O sistema deve restringir funcionalidades internas conforme identificação e perfil do usuário.                             | Alta       | Parcial      |
+| RF004 | O sistema deve restringir funcionalidades internas conforme identificação e perfil do usuário.                             | Alta       | Implementado |
 | RF005 | O sistema deve permitir o cadastro centralizado de parceiros agrícolas.                                                    | Alta       | Implementado |
 | RF006 | O sistema deve permitir o cadastro centralizado de fornecedores de cana-de-açúcar.                                         | Alta       | Implementado |
 | RF007 | O sistema deve impedir a duplicidade de CPF ou CNPJ em cadastros de parceiros e fornecedores ativos.                       | Alta       | Implementado |
@@ -586,7 +587,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;A matriz apresenta os requisitos funcionais de acordo com o estado atual do MVP. Os itens marcados como **Implementado** correspondem a funcionalidades materializadas em rotas, controllers, services, repositories ou views da aplicação. Os itens classificados como **Parcial** representam fluxos existentes em parte, mas que ainda exigem refinamento técnico, padronização ou integração completa. Já os itens marcados como **Pendente** foram mantidos como evolução futura, por demandarem funcionalidades além do escopo validado na sprint final.
 
-&emsp;Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada, autorização completa por perfil e abertura formal de solicitações sensíveis.
+&emsp;Essa organização permite que a documentação reflita de forma mais precisa a aplicação entregue, evitando apresentar como concluídos fluxos que ainda dependem de complementação, como exportação física de relatórios, paginação avançada e abertura formal de solicitações sensíveis. A autorização por perfil foi implementada no MVP final e está refletida nas colunas de status desta seção.
 
 
 ### 3.1.2. Regras de Negócio
@@ -595,7 +596,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;Nesta revisão final da sprint 5, as regras foram atualizadas para refletir o estado atual do MVP, diferenciando regras implementadas, parciais e pendentes. Essa separação foi adotada para evitar que comportamentos planejados sejam apresentados como concluídos, mantendo coerência entre documentação, código-fonte, endpoints, banco de dados e testes disponíveis.
 
-&emsp;As regras associadas a funcionalidades ainda não consolidadas, como autenticação completa via API, autorização por perfil em todas as rotas, exportação física de relatórios, paginação avançada e abertura formal de solicitações de alteração para dados sensíveis, foram mantidas como parciais ou pendentes. Dessa forma, a seção registra tanto o comportamento já validável no MVP quanto os pontos que devem orientar a evolução futura da aplicação.
+&emsp;As regras associadas a funcionalidades ainda não consolidadas, como autenticação completa via API, exportação física de relatórios, paginação avançada e abertura formal de solicitações de alteração para dados sensíveis, foram mantidas como parciais ou pendentes. A autorização por perfil foi implementada no MVP final via middleware `requireAuth` e validações de perfil nos controllers. Dessa forma, a seção registra tanto o comportamento já validável no MVP quanto os pontos que devem orientar a evolução futura da aplicação.
 
 <div align="center">
 
@@ -606,8 +607,8 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 | RN01 | O login web deve permitir autenticação por e-mail e senha previamente cadastrados.                                                                  | RF001               | **Implementada** no fluxo web de autenticação.                                                                                                   |
 | RN02 | A senha informada no login deve ser comparada com o hash persistido, não sendo armazenada em texto plano.                                           | RF001               | **Implementada** no fluxo de validação de credenciais.                                                                                           |
 | RN03 | A autenticação via API deve retornar token e dados básicos do usuário autenticado quando o contrato JSON estiver consolidado.                       | RF002               | **Parcial**, pois o fluxo web foi priorizado e o contrato de API ainda requer separação completa.                                                |
-| RN04 | A validação de autenticação deve rejeitar sessão ausente, token inválido ou usuário não identificado.                                               | RF003, RF004        | **Implementada/parcial**, pois há validação de usuário/token em rotas específicas, mas a proteção integral ainda deve ser consolidada.           |
-| RN05 | O acesso a funcionalidades internas deve respeitar o perfil do usuário autenticado.                                                                 | RF004               | **Parcial**, pois existem validações de perfil em módulos específicos, mas o RBAC completo ainda não está padronizado em todas as rotas.         |
+| RN04 | A validação de autenticação deve rejeitar sessão ausente, token inválido ou usuário não identificado.                                               | RF003, RF004        | **Implementada**, pois o middleware `requireAuth` aplicado globalmente em `server.ts` rejeita qualquer requisição sem token válido antes de chegar às rotas protegidas.           |
+| RN05 | O acesso a funcionalidades internas deve respeitar o perfil do usuário autenticado.                                                                 | RF004               | **Implementada**, pois os controllers aplicam `requireUsuario` e `requireFullProfile` para restringir funcionalidades de acordo com o perfil (admin, coordenador, usuário), impedindo acessos não autorizados.         |
 | RN06 | O cadastro de parceiros e fornecedores deve exigir o campo `nome`.                                                                                  | RF005, RF006        | **Implementada** na camada de service de entidades.                                                                                              |
 | RN07 | O cadastro de parceiros e fornecedores deve rejeitar CPF ou CNPJ duplicados em registros ativos.                                                    | RF005, RF006, RF007 | **Implementada** por validação de unicidade antes da persistência.                                                                               |
 | RN08 | Apenas campos permitidos para cada tipo de entidade devem ser persistidos no cadastro ou na atualização.                                            | RF005, RF006, RF010 | **Implementada** por listas de campos permitidos no repository de entidades.                                                                     |
@@ -624,7 +625,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 | RN19 | O dashboard deve considerar apenas parceiros e fornecedores ativos e não deletados logicamente.                                                     | RF016, RF017, RF018 | **Implementada** nas consultas consolidadas do dashboard.                                                                                        |
 | RN20 | O dashboard deve permitir filtros por tipo de entidade, estado, fazenda e intervalo de datas.                                                       | RF018               | **Implementada** por query params processados no repository do dashboard.                                                                        |
 | RN21 | Os KPIs do dashboard devem ser calculados a partir dos registros persistidos no banco de dados.                                                     | RF016, RF017        | **Implementada** por consulta e cálculo na camada de service.                                                                                    |
-| RN22 | O acesso ao dashboard deve ser permitido apenas para perfis autorizados no módulo.                                                                  | RF004, RF016        | **Implementada/parcial**, pois o módulo valida perfis específicos, mas a política geral de perfis ainda deve ser padronizada no WAD e no código. |
+| RN22 | O acesso ao dashboard deve ser permitido apenas para perfis autorizados no módulo.                                                                  | RF004, RF016        | **Implementada**, pois o controller de dashboard aplica validação de perfil, restringindo o acesso conforme o papel do usuário autenticado. |
 | RN23 | O acesso aos KPIs do dashboard deve ser registrado para fins de rastreabilidade.                                                                    | RF017               | **Implementada** por chamada ao serviço de log de acesso.                                                                                        |
 | RN24 | Contratos devem estar vinculados a um fornecedor por meio do identificador do fornecedor.                                                           | RF019, RF020        | **Implementada** por uso de `fornecedor_id` na tabela de contratos.                                                                              |
 | RN25 | O cadastro de contrato deve exigir descrição, valor, data inicial e data final.                                                                     | RF020, RF021        | **Implementada** na camada de service de contratos.                                                                                              |
@@ -671,7 +672,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 | CONF — Confiabilidade       | RNF-CONF-01 | Operações críticas devem preservar consistência, rastreabilidade e integridade dos dados após cadastros, atualizações e inativações.                                        | Cadastros, atualizações e inativações devem manter os registros persistidos e, quando aplicável, registrar auditoria ou histórico.                                                      | Foram implementadas operações de persistência em PostgreSQL/Supabase, inativação lógica para entidades e contratos, além de registros de auditoria em atualizações e inativações.                                             | Atendido no MVP final              |
 | DES — Desempenho            | RNF-DES-01  | Endpoints e telas de leitura devem responder de forma adequada em ambiente de desenvolvimento e homologação.                                                                | Consultas principais devem responder sem erro com a base de teste; medições com maior volume de dados devem ser registradas em evolução futura.                                         | O MVP final possui consultas funcionais para parceiros, fornecedores, dashboard, auditoria, relatórios, notificações, interações e contratos. Benchmarks formais e testes de carga ampliados permanecem como evolução futura. | Parcialmente atendido no MVP final |
 | SUP — Suportabilidade       | RNF-SUP-01  | O código deve permitir evolução incremental por sprint, com separação clara entre rotas, controllers, services, repositories e models.                                      | Novas funcionalidades devem seguir a arquitetura Controller-Service-Repository, reduzindo acoplamento entre interface, regra de negócio e persistência.                                 | A aplicação foi organizada em camadas, com módulos como entidades, dashboard, contratos, interações, auditoria, relatórios e notificações seguindo separação técnica semelhante.                                              | Atendido no MVP final              |
-| SEG — Segurança             | RNF-SEG-01  | Credenciais e dados internos devem ser protegidos por autenticação e evolução progressiva de autorização por perfil.                                                        | Senhas não devem ser armazenadas em texto plano; rotas sensíveis devem exigir usuário identificado; RBAC deve ser padronizado em evolução futura.                                       | O fluxo de login utiliza validação de credenciais e senha com hash. Algumas rotas utilizam usuário identificado por sessão, token ou headers, mas a autorização por perfil ainda não está padronizada em toda a aplicação.    | Parcialmente atendido no MVP final |
+| SEG — Segurança             | RNF-SEG-01  | Credenciais e dados internos devem ser protegidos por autenticação e autorização por perfil.                                                                                       | Senhas não devem ser armazenadas em texto plano; rotas sensíveis devem exigir usuário identificado; perfis de acesso devem ser validados nos fluxos internos da aplicação.              | O fluxo de login utiliza validação de credenciais com senha em hash (bcrypt, custo 10). O middleware `requireAuth` protege globalmente as rotas internas, e os controllers aplicam `requireUsuario` e `requireFullProfile` para restringir funcionalidades por perfil (admin, coordenador, usuário).    | Atendido no MVP final              |
 | CAP — Capacidade            | RNF-CAP-01  | A aplicação deve permitir crescimento gradual da base de dados do minimundo do parceiro.                                                                                    | Consultas críticas devem permanecer estáveis com aumento de registros; paginação, indexação e testes de carga devem ser previstos para evolução.                                        | O uso de PostgreSQL/Supabase favorece maior capacidade em relação a uma base local simples. Entretanto, paginação, indexação planejada e testes de carga com massa ampliada ainda devem ser evoluídos.                        | Parcialmente atendido no MVP final |
 | REST — Restrições de Design | RNF-REST-01 | A solução deve respeitar a stack técnica definida e evitar dependência obrigatória de integrações corporativas externas no fluxo central do MVP.                            | O fluxo principal deve funcionar com frontend web/EJS, backend Node.js/Express/TypeScript e PostgreSQL/Supabase, sem depender de SharePoint, ERP ou APIs externas para operação básica. | A aplicação opera com views EJS, rotas Express, services, repositories e banco PostgreSQL/Supabase. Integrações com SharePoint, ERP e outras bases corporativas foram mantidas como trabalhos futuros.                        | Atendido no MVP final              |
 | ORG — Organizacional        | RNF-ORG-01  | A entrega deve manter documentação, implementação, testes e evidências coerentes com os critérios acadêmicos e com o escopo pactuado.                                       | O WAD deve refletir o estado real do código; endpoints, requisitos, regras, RTM, testes e conclusões devem estar alinhados.                                                             | O WAD foi revisado para diferenciar funcionalidades implementadas, parciais e pendentes, corrigindo rotas, requisitos e descrições que poderiam gerar inconsistência documental.                                              | Atendido no MVP final              |
@@ -690,7 +691,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
  **RNF-SUP-01 (Suportabilidade):** Foi derivado da necessidade de manter o projeto evoluindo ao longo das sprints sem gerar alto acoplamento entre módulos. A arquitetura Controller-Service-Repository contribui diretamente para esse requisito, pois separa entrada HTTP, regras de negócio e persistência. No MVP final, módulos como entidades, dashboard, contratos, interações, auditoria, relatórios e notificações foram organizados em camadas, o que favorece manutenção e evolução incremental. Como melhoria contínua, recomenda-se manter padronização de nomenclatura, estrutura de arquivos e tratamento de erros entre os módulos.
 
- **RNF-SEG-01 (Segurança):** Foi derivado da criticidade dos dados comerciais e operacionais tratados pela aplicação. A versão final do MVP contempla autenticação com e-mail e senha, armazenamento de senha em hash e validação de usuário em determinados fluxos. Entretanto, a autorização por perfil em todas as rotas ainda deve ser tratada como evolução técnica, pois o controle completo de RBAC não pode ser documentado como plenamente concluído enquanto não estiver aplicado e testado em todos os endpoints protegidos. O requisito, portanto, foi classificado como parcialmente atendido, com necessidade de padronização de sessão, token, headers de usuário e perfis autorizados.
+ **RNF-SEG-01 (Segurança):** Foi derivado da criticidade dos dados comerciais e operacionais tratados pela aplicação. A versão final do MVP contempla autenticação com e-mail e senha, armazenamento de senha em hash (bcrypt, custo 10) e proteção global das rotas internas via middleware `requireAuth` registrado em `server.ts`. O controle de autorização por perfil é aplicado nos controllers por meio de `requireUsuario` e `requireFullProfile`, restringindo funcionalidades conforme o papel do usuário (admin, coordenador, usuário). O requisito foi classificado como atendido no MVP final, uma vez que autenticação, proteção de rotas e autorização por perfil estão implementadas e validadas nos fluxos centrais da aplicação.
 
  **RNF-CAP-01 (Capacidade):** Foi derivado do crescimento esperado da base de dados do minimundo da Atvos, considerando parceiros, fornecedores, contratos, interações, aprovações, notificações e registros históricos. A utilização de PostgreSQL/Supabase favorece maior capacidade de evolução em comparação com uma estrutura local simplificada. Ainda assim, a capacidade foi classificada como parcialmente atendida, pois a aplicação ainda demanda testes de carga controlados, simulações com maior volume de dados, paginação em listagens, indexação das colunas mais consultadas e monitoramento de desempenho das consultas críticas.
 
@@ -705,7 +706,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 &emsp;A matriz RF → RN → Endpoint consolida a relação entre os Requisitos Funcionais, as Regras de Negócio associadas e as rotas documentadas na WebAPI. Seu objetivo é garantir rastreabilidade entre especificação, implementação, documentação técnica e validações do MVP final.
 
-&emsp;Nesta revisão final da sprint 5, a matriz foi atualizada para refletir apenas endpoints e rotas compatíveis com o estado atual da aplicação. Também foram diferenciados fluxos implementados, parciais e pendentes, evitando que funcionalidades planejadas, como exportação física de relatórios, paginação avançada, RBAC completo e abertura formal de solicitações sensíveis, sejam apresentadas como concluídas.
+&emsp;Nesta revisão final da sprint 5, a matriz foi atualizada para refletir apenas endpoints e rotas compatíveis com o estado atual da aplicação. Também foram diferenciados fluxos implementados, parciais e pendentes, evitando que funcionalidades planejadas, como exportação física de relatórios, paginação avançada e abertura formal de solicitações sensíveis, sejam apresentadas como concluídas.
 
 <div align="center">
 
@@ -716,7 +717,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 | RF001 | RN01, RN02                   | `/login`                                                                                                 | POST          | Implementado | Autenticação por e-mail e senha no fluxo web da aplicação.                                                                            |
 | RF002 | RN03                         | `/auth/login`                                                                                            | POST          | Parcial      | Contrato de autenticação via API previsto, mas ainda dependente de consolidação completa em relação ao fluxo web.                     |
 | RF003 | RN04                         | `/auth/validate`                                                                                         | GET           | Implementado | Validação de usuário autenticado, sessão ou token ativo.                                                                              |
-| RF004 | RN04, RN05, RN22             | Rotas protegidas da aplicação                                                                            | —             | Parcial      | Existem validações de autenticação e perfil em módulos específicos, mas o RBAC completo ainda não está padronizado em todas as rotas. |
+| RF004 | RN04, RN05, RN22             | Rotas protegidas da aplicação                                                                            | —             | Implementado | Autenticação garantida globalmente por middleware em `server.ts`; controle de perfil aplicado nos controllers via `requireUsuario` e `requireFullProfile`. |
 | RF005 | RN06, RN08                   | `/parceiros`                                                                                             | POST          | Implementado | Cadastro centralizado de parceiros agrícolas.                                                                                         |
 | RF006 | RN06, RN08                   | `/fornecedores`                                                                                          | POST          | Implementado | Cadastro centralizado de fornecedores de cana-de-açúcar.                                                                              |
 | RF007 | RN07                         | `/parceiros`; `/fornecedores`                                                                            | POST          | Implementado | Validação de duplicidade de CPF/CNPJ em registros ativos antes da persistência.                                                       |
@@ -1826,7 +1827,7 @@ O modelo `NovoContrato` não deve ser confundido com o modelo `Contrato` pois se
 
 &emsp;Os diagramas utilizam linhas de vida verticais para representar os participantes do processo, mensagens síncronas para chamadas entre camadas, retornos para indicar respostas e blocos alternativos para representar cenários de erro, como falhas de validação, ausência de registro, conflito de estado e falhas internas. Quando aplicável, também são representadas chamadas assíncronas para auditoria ou registro de operações, sem bloqueio da resposta principal ao usuário.
 
-&emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. Assim, a autorização por perfil é tratada como validação prevista ou parcial quando aplicável, uma vez que o controle completo de RBAC ainda depende de consolidação em todas as rotas protegidas. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
+&emsp;Nesta revisão, os diagramas foram descritos de acordo com o estado atual da implementação. A autorização por perfil é representada como plenamente implementada no MVP final: o middleware `requireAuth` protege globalmente as rotas internas e os controllers aplicam `requireUsuario` e `requireFullProfile` para restringir acesso por perfil. A autenticação, validação de dados, persistência, auditoria e tratamento de erros são representados conforme o padrão Controller-Service-Repository utilizado no backend.
 
 <div align="center">
   <sub>Imagem 17 - Diagrama de Sequência UML — Login de Usuário</sub>
@@ -2161,7 +2162,7 @@ sequenceDiagram
 
 &emsp;Na terceira etapa, o usuário envia sua decisão de aprovação ou reprovação, acompanhada de justificativa quando exigida pela regra de negócio. O Service verifica se a solicitação ainda está pendente. Caso ela já tenha sido resolvida anteriormente, o sistema retorna erro de conflito (`409 Conflict`). Caso ainda esteja pendente, o Service coordena a atualização do status da solicitação e, quando aprovada, aplica as alterações ao registro correspondente.
 
-&emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é uma regra prevista para esse fluxo, mas deve ser tratada como ponto de consolidação técnica enquanto o RBAC não estiver plenamente aplicado em todas as rotas.
+&emsp;Após a decisão, o Repository persiste o resultado no banco de dados, registrando decisor, data, status e justificativa. O sistema retorna sucesso (`200 OK`) e pode registrar auditoria ou histórico de forma complementar. A autorização por perfil é aplicada nesse fluxo pelo middleware `requireAuth` e pelas validações de perfil nos controllers responsáveis.
 
 ---
 
@@ -3005,7 +3006,7 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 | criado_em     |
 | atualizado_em |
 
-&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha. Entretanto, o controle completo de autorização por perfil em todas as rotas deve ser tratado como ponto de evolução, pois a aplicação ainda possui necessidade de padronização do RBAC em parte dos fluxos protegidos.
+&emsp;Cada usuário possui dados de autenticação e informações de perfil utilizadas para distinguir sua atuação dentro da aplicação. O sistema contempla autenticação por e-mail e senha, com comparação segura de senha, além de controle de acesso por perfil implementado nos controllers da aplicação via `requireUsuario` e `requireFullProfile`.
 
 ### Entidade Parceiro
 
@@ -3225,7 +3226,7 @@ https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id
 
 #### Controle de acesso por perfil
 
- O perfil de acesso é tratado como atributo ou referência associada ao usuário, permitindo distinguir papéis de acesso dentro da aplicação. Essa decisão sustenta a proposta de controle de acesso baseado em papéis. No entanto, a documentação diferencia a modelagem planejada do estado implementado, pois o enforcement completo de RBAC em todas as rotas ainda deve ser consolidado como evolução do projeto.
+ O perfil de acesso é tratado como atributo ou referência associada ao usuário, permitindo distinguir papéis de acesso dentro da aplicação. Essa decisão sustenta o controle de acesso baseado em papéis implementado no MVP final: o middleware `requireAuth` protege globalmente as rotas internas, e os controllers aplicam `requireUsuario` e `requireFullProfile` para restringir funcionalidades conforme o perfil (admin, coordenador, usuário).
 
 #### Unicidade e integridade cadastral
 
@@ -4042,7 +4043,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 |  `POST` |        `/usuarios`        | `Content-Type: application/json` | `nome`<br>`email`<br>`password` ou `senha`<br>`perfil` | Cria usuário interno e retorna dados principais do cadastro. | `201` Created<br>`400` Bad Request<br>`409` Conflict<br>`500` Internal Server Error | `RN04`: novo usuário inicia com status pendente.<br>`RN02`: senha deve ser protegida por hash antes da persistência. |     Implementado     |
 | `PATCH` | `/usuarios/:id/aprovacao` | `Content-Type: application/json` |      `status`<br>`justificativa`, quando aplicável     |          Atualiza o estado de aprovação do usuário.          |   `200` OK<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error   |        `RN05`: aprovação depende de perfil autorizado.<br>`RN19`: decisão deve registrar responsável e status.       | Implementado/Parcial |
 
-&emsp;Os endpoints de usuários sustentam o cadastro de novos usuários internos e o fluxo de aprovação de contas pendentes. A regra de perfil autorizado é mantida como requisito de negócio do fluxo, mas a consolidação completa de RBAC em todas as rotas permanece como evolução da camada de autorização.
+&emsp;Os endpoints de usuários sustentam o cadastro de novos usuários internos e o fluxo de aprovação de contas pendentes. A regra de perfil autorizado é mantida como requisito de negócio do fluxo e está aplicada nos controllers que processam essas operações.
 
 ### 3.7.3. Parceiros
 
@@ -4107,7 +4108,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 |  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
 | `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
 
-&emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é parte prevista desse fluxo, especialmente para decisões gerenciais, mas a aplicação integral desse controle em todas as rotas permanece como evolução técnica do MVP.
+&emsp;O processo de aprovações organiza solicitações de alteração, análise de pendências e decisões de aprovação ou reprovação. A autorização por perfil é aplicada nesse fluxo, especialmente para decisões gerenciais, com verificação de perfil nos controllers responsáveis pelo processamento das aprovações.
 
 ### 3.7.7. Relatórios e Notificações
 
@@ -4294,7 +4295,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O fluxo de login inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pela camada de rotas do Express, encaminhada ao controller responsável e processada pela camada de serviço. O serviço consulta a base de dados para localizar o usuário associado ao e-mail informado e, em seguida, compara a senha recebida com o hash armazenado no banco.
 
- A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado deve permanecer explícito no código ou em variável de ambiente, como `BCRYPT_SALT_ROUNDS`. Caso esteja configurado como 12 rounds no repositório, esse valor oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
+ A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado deve permanecer explícito no código ou em variável de ambiente, como `BCRYPT_SALT_ROUNDS`. O parâmetro está configurado como 10 rounds no repositório, valor que oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
 
  Durante a autenticação, a senha digitada pelo usuário é utilizada apenas para comparação com o hash persistido. Ela não é retornada em respostas HTTP, não é registrada em logs, não é gravada em auditoria e não é armazenada novamente em texto plano. Dessa forma, mesmo em caso de acesso indevido à base de dados, a senha original não fica diretamente exposta.
 
@@ -4514,6 +4515,8 @@ sequenceDiagram
 | Retry com backoff exponencial          | Falhas transitórias em serviços externos                                       | Reexecutar chamadas temporariamente indisponíveis sem sobrecarga                     | Diretriz técnica                                  |
 | Circuit breaker                        | Integrações corporativas ou serviços externos críticos                         | Interromper chamadas repetidamente falhas e permitir degradação controlada           | Diretriz técnica                                  |
 | Chave de idempotência                  | Operações externas com risco de duplicidade                                    | Evitar repetição indevida em operações não naturalmente idempotentes                 | Diretriz técnica                                  |
+| Headers de segurança (Helmet)          | Todas as respostas HTTP da aplicação                                           | Proteger contra ataques comuns de browser (XSS, clickjacking, sniffing, etc.)       | Aplicada — `helmet()` registrado em `server.ts`   |
+| Rate limiting na rota de login         | `POST /login` e rotas de autenticação                                          | Limitar a 10 requisições por minuto por IP, impedindo força bruta                   | Aplicada — `express-rate-limit` com janela de 60s |
 
 <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -4528,6 +4531,8 @@ sequenceDiagram
  Nas operações de remoção, foi adotada a inativação lógica em vez da exclusão física. Embora o enunciado cite `DELETE` como exemplo de operação crítica, no MVP da aplicação foram priorizadas rotas de inativação, como `PUT /parceiros/:id/inativar`, `PUT /fornecedores/:id/inativar` e `PUT /api/fornecedores/:id/contrato/inativar`, quando aplicável. Essa abordagem preserva o histórico, evita perda irreversível de dados e reduz riscos de quebra de integridade referencial. Caso a requisição de inativação seja repetida, o estado final esperado permanece o mesmo: o registro continua inativo.
 
  Em fluxos autenticados, a resiliência também foi reforçada pela verificação do estado de autenticação e autorização antes da execução da regra de negócio. Assim, requisições sem credencial válida são bloqueadas antes de atingir operações sensíveis. Da mesma forma, usuários autenticados sem permissão adequada devem receber resposta de autorização negada, impedindo alterações indevidas em dados operacionais.
+
+ No MVP final, foram aplicadas duas estratégias adicionais de proteção em nível de HTTP. O middleware `helmet` foi registrado globalmente em `server.ts`, configurando automaticamente cabeçalhos de segurança que protegem contra ataques comuns de browser, como Cross-Site Scripting (XSS), clickjacking, MIME sniffing e vazamento de informações nos headers de resposta. O rate limiting foi aplicado às rotas de autenticação com o pacote `express-rate-limit`, limitando a 10 requisições por minuto por endereço IP. Esse limite impede ataques de força bruta e tentativas automatizadas de descoberta de credenciais, retornando status `429 Too Many Requests` quando o limite é excedido.
 
  Para falhas de rede, foram definidas diretrizes técnicas específicas para integrações externas e funcionalidades que dependam de serviços fora do núcleo da aplicação, como envio de e-mail, consumo de APIs corporativas ou integração com sistemas internos da Atvos. Nessas situações, devem ser aplicados mecanismos de `timeout`, `retry` com backoff exponencial e circuit breaker.
 
@@ -4602,7 +4607,7 @@ sequenceDiagram
 | Gerente de Operações                    | RF001 | RN01, RN02                   | `POST /login`                                                                                                              | Login                          | Validação funcional do fluxo web                    | Implementado | Autenticação por e-mail e senha no fluxo web, com redirecionamento após credenciais válidas.                                         |
 | Gerente de Operações                    | RF002 | RN03                         | `POST /auth/login`                                                                                                         | API de autenticação            | Revisão de contrato de API                          | Parcial      | Contrato de autenticação via API previsto, ainda dependente de consolidação completa em relação ao fluxo web.                        |
 | Gerente de Operações                    | RF003 | RN04                         | `GET /auth/validate`                                                                                                       | Validação de autenticação      | Validação funcional e revisão de rota               | Implementado | Verificação de usuário autenticado, sessão ou token ativo.                                                                           |
-| Gerente de Operações                    | RF004 | RN04, RN05, RN22             | Rotas protegidas da aplicação                                                                                              | Módulos internos               | Revisão de controle de acesso                       | Parcial      | Existem validações de autenticação e perfil em módulos específicos, mas o RBAC completo ainda requer padronização em todas as rotas. |
+| Gerente de Operações                    | RF004 | RN04, RN05, RN22             | Rotas protegidas da aplicação                                                                                              | Módulos internos               | Revisão de controle de acesso                       | Implementado | Autenticação global via middleware `requireAuth`; controle de perfil aplicado nos controllers com `requireUsuario` e `requireFullProfile`. |
 | Coordenador de Parceiros                | RF005 | RN06, RN08                   | `POST /parceiros`                                                                                                          | Cadastro de parceiro           | Validação funcional e revisão de service/repository | Implementado | Cadastro de parceiro agrícola com validação de campos permitidos e persistência no PostgreSQL/Supabase.                              |
 | Coordenador de Fornecedores             | RF006 | RN06, RN08                   | `POST /fornecedores`                                                                                                       | Cadastro de fornecedor         | Validação funcional e revisão de service/repository | Implementado | Cadastro de fornecedor de cana-de-açúcar com validação de campos permitidos e persistência no PostgreSQL/Supabase.                   |
 | Coordenador de Parceiros / Fornecedores | RF007 | RN07                         | `POST /parceiros`; `POST /fornecedores`                                                                                    | Cadastro de entidades          | Validação funcional e revisão de regra de unicidade | Implementado | Bloqueio de CPF/CNPJ duplicado em registros ativos antes da persistência.                                                            |
@@ -4799,7 +4804,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
  Um dos principais refinamentos da sprint 5 foi a consolidação do fluxo de autenticação. A tela de login passou a representar a porta de entrada da aplicação, permitindo que usuários cadastrados acessem o sistema a partir de credenciais validadas pelo backend. Esse fluxo é essencial para proteger dados sensíveis de parceiros, fornecedores, contratos, interações e aprovações, além de estabelecer a base para os controles de autorização da aplicação.
 
- A camada de autorização também foi refinada, especialmente nos módulos que exigem maior controle de acesso. Embora o RBAC completo ainda permaneça como ponto de evolução, a versão final passou a diferenciar fluxos conforme o perfil do usuário em funcionalidades específicas, como dashboard, aprovações e operações internas. Essa abordagem torna a aplicação mais segura e coerente com a necessidade de governança sobre dados operacionais da ATVOS.
+ A camada de autorização também foi consolidada na versão final do MVP. O middleware `requireAuth` protege globalmente as rotas internas, e os controllers aplicam validações de perfil via `requireUsuario` e `requireFullProfile`, diferenciando os fluxos conforme o papel do usuário em funcionalidades como dashboard, aprovações e operações internas. Essa abordagem torna a aplicação mais segura e coerente com a necessidade de governança sobre dados operacionais da ATVOS.
 
  No dashboard, foram refinados os indicadores e a apresentação das informações operacionais. A versão final passou a concentrar dados relevantes sobre parceiros, fornecedores e registros ativos, permitindo uma visão gerencial mais objetiva. Esse refinamento fortalece o objetivo central do projeto: transformar dados fragmentados em uma base única, consultável e útil para tomada de decisão.
 
@@ -6639,7 +6644,7 @@ Tests:       108 passed, 108 total
 
 [Planilha de Relatório — Primeira Rodada de Testes de Usabilidade](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
 
-&emsp;Durante os testes, foi observado que as maiores dificuldades ocorreram na tarefa de cadastro de novos parceiros e fornecedores. Os participantes demonstraram dúvidas principalmente em relação ao preenchimento de alguns campos e à sequência esperada para concluir o cadastro. Por outro lado, as tarefas de consulta e edição de cadastros já existentes apresentaram desempenho satisfatório, com taxa de conclusão com sucesso de 100% e sem necessidade de intervenção.
+&emsp;Durante os testes, foi observado que as maiores dificuldades ocorreram na tarefa de cadastro de novos parceiros e fornecedores. Os participantes demonstraram dúvidas principalmente em relação ao preenchimento de alguns campos e à sequência esperada para concluir o cadastro — ocorrências classificadas como Graves (3) na escala de severidade de Nielsen, por impactarem diretamente a conclusão do fluxo principal. Por outro lado, as tarefas de consulta e edição de cadastros já existentes apresentaram desempenho satisfatório, com taxa de conclusão com sucesso de 100% e sem necessidade de intervenção.
 
 &emsp;Com base nos resultados, concluiu-se que o fluxo de cadastro deve ser priorizado nas melhorias, especialmente em relação à organização dos campos, feedback visual e orientação do usuário durante o preenchimento. As funcionalidades de consulta e edição foram consideradas mais intuitivas, e por isso não foram priorizadas nas melhorias.
 
@@ -6651,7 +6656,7 @@ Tests:       108 passed, 108 total
 
 &emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
 
-&emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
+&emsp;Abaixo encontram-se imagens da realização da segunda leva de testes de guerrilha:
 
 <div align="center">
   <sub>Imagem 41 - Participante realizando teste de usabilidade no sistema.</sub><br>
@@ -6671,30 +6676,9 @@ Tests:       108 passed, 108 total
 
 &emsp;Os resultados da segunda rodada indicaram bom desempenho nas tarefas de consulta, edição e visualização do histórico de alterações. Todos os participantes conseguiram localizar cadastros existentes, alterar informações, registrar justificativas e consultar o histórico das modificações realizadas, compreendendo dados como data, autor, informação alterada e justificativa da mudança.
 
-&emsp;Apesar da melhora geral na navegação, foi identificada uma nova ocorrência no fluxo de cadastro: ao cadastrar um fornecedor, o sistema registrava o cadastro como parceiro. Esse problema afetou todos os participantes da segunda rodada e foi considerado grave, pois compromete a classificação correta dos registros e pode gerar inconsistências nos dados utilizados pela aplicação.
+&emsp;Apesar da melhora geral na navegação, foi identificada uma nova ocorrência no fluxo de cadastro: ao cadastrar um fornecedor, o sistema registrava o cadastro como parceiro. Esse problema afetou todos os participantes da segunda rodada e foi classificado como Catastrófico (4) na escala de severidade de Nielsen, pois compromete a classificação correta dos registros e pode gerar inconsistências nos dados utilizados pela aplicação, sendo prioritário para correção antes da entrega final.
 
 &emsp;Com base nessa rodada, concluiu-se que as funcionalidades de consulta, edição e histórico de alterações estavam claras e adequadas para os usuários testados. No entanto, o fluxo de cadastro ainda exigia uma correção prioritária relacionada à diferenciação entre parceiros e fornecedores. Dessa forma, a melhoria mais importante após o segundo teste passou a ser a revisão da lógica de cadastro, garantindo que o tipo selecionado pelo usuário seja salvo corretamente no sistema.
-
-&emsp;**Priorização de melhorias identificadas nos testes de guerrilha**
-
-&emsp;A seguir, apresenta-se a listagem priorizada das ocorrências identificadas ao longo das duas rodadas de testes, classificadas conforme a escala de criticidade de Nielsen:
-
-| Grau | Significado |
-| :--- | :--- |
-| 0 | Sem importância — não afeta a operação; não é considerado um problema de usabilidade |
-| 1 | Cosmético — não há necessidade imediata de correção, a menos que haja tempo disponível |
-| 2 | Simples — problema de baixa prioridade, mas deve ser reparado |
-| 3 | Grave — problema de alta prioridade, deve ser reparado |
-| 4 | Catastrófico — crítico, deve ser reparado antes da disponibilização do produto |
-
-| # | Ocorrência identificada | Rodada | Grau | Justificativa | Status |
-| :- | :--- | :---: | :---: | :--- | :---: |
-| 1 | Dificuldade no preenchimento dos campos do formulário de cadastro | 1ª | 3 | Afeta diretamente a conclusão do fluxo principal da aplicação, impedindo cadastros corretos | Corrigido |
-| 2 | Ausência de feedback visual claro em campos obrigatórios não preenchidos | 1ª | 3 | Impede que o usuário identifique o erro sem tentativa e erro, gerando frustração e retrabalho | Corrigido |
-| 3 | Risco de envio duplicado de cadastros por duplo clique no botão de salvar | 1ª | 3 | Pode gerar registros duplicados no banco, comprometendo a integridade dos dados | Corrigido |
-| 4 | Cadastro de fornecedor sendo salvo como parceiro pelo sistema | 2ª | 4 | Compromete a classificação dos registros e a confiabilidade dos dados em toda a aplicação | Corrigido |
-| 5 | Ausência de mensagem de confirmação após operações de edição | 2ª | 2 | Deixa o usuário sem certeza sobre o resultado da ação realizada | Corrigido |
-| 6 | Nomenclatura de alguns botões e rótulos pouco clara para usuários sem contexto prévio | 1ª | 1 | Gera leve confusão, mas não impede a conclusão das tarefas | Corrigido |
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
@@ -6916,27 +6900,27 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 
  Como evolução da solução, recomenda-se expandir o MVP final para uma plataforma mais robusta, integrada e aderente ao ambiente corporativo da Atvos. As melhorias futuras propostas buscam ampliar a confiabilidade, a escalabilidade, a segurança e o valor operacional do sistema, considerando pontos que extrapolam o escopo validado nesta entrega.
 
-* **Aprimoramento da infraestrutura de banco de dados:** Evoluir a configuração atual em PostgreSQL/Supabase com políticas de backup, monitoramento, indexação planejada, controle de permissões e estratégias de recuperação, fortalecendo a segurança e a disponibilidade da base em um contexto corporativo.
+* **Aprimoramento da infraestrutura de banco de dados:** Recomenda-se evoluir a configuração atual em PostgreSQL/Supabase com políticas de backup, monitoramento, indexação planejada, controle de permissões e estratégias de recuperação, fortalecendo a segurança e a disponibilidade da base em um contexto corporativo.
 
-* **Padronização completa de autenticação e autorização por perfil:** Consolidar o controle de acesso baseado em perfis em todas as rotas sensíveis da aplicação, padronizando sessão, token, headers de usuário e permissões entre rotas web e endpoints de API.
+* **Padronização completa de autenticação e autorização por perfil:** Propõe-se consolidar o controle de acesso baseado em perfis em todas as rotas sensíveis da aplicação, padronizando sessão, token, headers de usuário e permissões entre rotas web e endpoints de API.
 
-* **Paginação, ordenação e filtros avançados:** Implementar paginação parametrizável, ordenação dinâmica e filtros mais completos nas listagens de parceiros, fornecedores, contratos, auditoria, notificações e relatórios, garantindo melhor desempenho em bases com maior volume de dados.
+* **Paginação, ordenação e filtros avançados:** Recomenda-se implementar paginação parametrizável, ordenação dinâmica e filtros mais completos nas listagens de parceiros, fornecedores, contratos, auditoria, notificações e relatórios, garantindo melhor desempenho em bases com maior volume de dados.
 
-* **Exportação física de relatórios:** Evoluir o módulo de relatórios para permitir geração e download de arquivos em formatos como PDF, CSV ou Excel, além do retorno estruturado em JSON já previsto no MVP.
+* **Exportação física de relatórios:** Propõe-se evoluir o módulo de relatórios para permitir geração e download de arquivos em formatos como PDF, CSV ou Excel, além do retorno estruturado em JSON já previsto no MVP.
 
-* **Integração com sistemas corporativos da Atvos:** Desenvolver integrações com sistemas internos, repositórios documentais e bases oficiais da companhia, reduzindo retrabalho manual e aumentando a confiabilidade das informações utilizadas pela aplicação.
+* **Integração com sistemas corporativos da Atvos:** Recomenda-se desenvolver integrações com sistemas internos, repositórios documentais e bases oficiais da companhia, reduzindo retrabalho manual e aumentando a confiabilidade das informações utilizadas pela aplicação.
 
-* **Módulo de geolocalização:** Integrar mapas e recursos geoespaciais para visualizar fazendas, terras, regiões de atuação, áreas potenciais e localização de parceiros e fornecedores, apoiando análises logísticas, territoriais e estratégicas.
+* **Módulo de geolocalização:** Propõe-se integrar mapas e recursos geoespaciais para visualizar fazendas, terras, regiões de atuação, áreas potenciais e localização de parceiros e fornecedores, apoiando análises logísticas, territoriais e estratégicas.
 
-* **Evolução do dashboard executivo:** Ampliar os indicadores do dashboard com métricas relacionadas a contratos, aprovações, interações, notificações, produtividade, distribuição regional e histórico de relacionamento com parceiros e fornecedores.
+* **Evolução do dashboard executivo:** Recomenda-se ampliar os indicadores do dashboard com métricas relacionadas a contratos, aprovações, interações, notificações, produtividade, distribuição regional e histórico de relacionamento com parceiros e fornecedores.
 
-* **Automação de notificações e alertas:** Expandir o módulo de notificações para gerar alertas automáticos relacionados a alterações críticas, vencimento de contratos, aprovações pendentes, registros sem atualização e eventos relevantes para a gestão operacional.
+* **Automação de notificações e alertas:** Propõe-se expandir o módulo de notificações para gerar alertas automáticos relacionados a alterações críticas, vencimento de contratos, aprovações pendentes, registros sem atualização e eventos relevantes para a gestão operacional.
 
-* **Aprimoramento das validações de dados:** Adicionar validações mais completas para documentos, contatos, contratos, datas, valores, vínculos entre entidades e campos obrigatórios, reduzindo inconsistências cadastrais e aumentando a qualidade da base.
+* **Aprimoramento das validações de dados:** Recomenda-se adicionar validações mais completas para documentos, contatos, contratos, datas, valores, vínculos entre entidades e campos obrigatórios, reduzindo inconsistências cadastrais e aumentando a qualidade da base.
 
-* **Ampliação da cobertura de testes:** Expandir a suíte de testes automatizados para cobrir mais cenários de erro, autorização por perfil, paginação, exportação de arquivos, rotas web renderizadas e fluxos completos de ponta a ponta.
+* **Ampliação da cobertura de testes:** Propõe-se expandir a suíte de testes automatizados para cobrir mais cenários de erro, autorização por perfil, paginação, exportação de arquivos, rotas web renderizadas e fluxos completos de ponta a ponta.
 
-* **Melhoria contínua da usabilidade:** Realizar novas rodadas de teste com usuários internos ou representativos para identificar pontos de atrito, melhorar mensagens de erro, reduzir etapas desnecessárias e aperfeiçoar os fluxos de cadastro, consulta, edição, dashboard e contratos.
+* **Melhoria contínua da usabilidade:** Recomenda-se realizar novas rodadas de teste com usuários internos ou representativos para identificar pontos de atrito, melhorar mensagens de erro, reduzir etapas desnecessárias e aperfeiçoar os fluxos de cadastro, consulta, edição, dashboard e contratos.
 
  Dessa forma, o projeto encerra a sprint 5 com um MVP funcional e alinhado aos objetivos centrais definidos para a aplicação, ao mesmo tempo em que registra caminhos claros para evolução técnica, operacional e corporativa da solução.
 
