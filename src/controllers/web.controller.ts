@@ -589,9 +589,10 @@ export const WebController = {
     try {
       const repo = new DashboardRepository();
       const dashService = new DashboardService(repo);
-      const [kpis, opcoesFiltro] = await Promise.all([
+      const [kpis, opcoesFiltro, movimentacoesRecentes] = await Promise.all([
         dashService.visualizarKpis(usuario as any, {}),
-        dashService.obterOpcoesFiltro(usuario as any)
+        dashService.obterOpcoesFiltro(usuario as any),
+        HistoricoService.buscarRecentes(8),
       ]);
 
       res.render('inicio/index', {
@@ -600,7 +601,8 @@ export const WebController = {
         canAccessNotificacoes: true,
         canAccessPerfil: true,
         kpis,
-        opcoesFiltro
+        opcoesFiltro,
+        movimentacoesRecentes,
       });
     } catch(e) {
       res.render('inicio/index', {
@@ -609,7 +611,8 @@ export const WebController = {
         canAccessNotificacoes: true,
         canAccessPerfil: true,
         kpis: {},
-        opcoesFiltro: { estados: [], fazendas: [] }
+        opcoesFiltro: { estados: [], fazendas: [] },
+        movimentacoesRecentes: [],
       });
     }
   },
@@ -869,13 +872,34 @@ export const WebController = {
     if (!usuario) return;
 
     const tipo = asTipo(req.params.tipo);
+    const novoTipo = asTipo(req.body.tipo);
     const id = Number(req.params.id);
     const payload = stripUndefined(montarPayload(req, usuario));
 
     try {
-      // se o usuario for coordenador, nao aplica a alteracao imediatamente
-      // em vez disso cria uma solicitacao para aprovacao pelo administrador
       const perfil = normalizePerfil(usuario.perfil);
+
+      if (tipo !== novoTipo) {
+        // Mudança de tipo: migra da tabela antiga para a nova
+        if (perfil === 'coordenador') {
+          const aprovacaoRepo = new AprovacaoRepository();
+          const titulo = `Migracao ${tipo} → ${novoTipo} #${id}`;
+          const descricao = `Solicitacao de mudanca de tipo criada pelo coordenador ${usuario.nome}`;
+          await aprovacaoRepo.criarSolicitacao({
+            titulo,
+            descricao,
+            dados_alteracao: { tipoAntigo: tipo, tipoNovo: novoTipo, id, changes: payload },
+          });
+          res.redirect(`/consulta?tipo=${tipo}&success=solicitacao`);
+          return;
+        }
+
+        const result = await EntidadeService.migrar(tipo, novoTipo, id, payload, usuario.id);
+        res.redirect(`/visualizacao/${novoTipo}/${result.novoId}?success=atualizado`);
+        return;
+      }
+
+      // Tipo não mudou: atualização normal
       if (perfil === 'coordenador') {
         const aprovacaoRepo = new AprovacaoRepository();
         const titulo = `Alteracao ${tipo} #${id}`;
@@ -885,7 +909,6 @@ export const WebController = {
           descricao,
           dados_alteracao: { tipo, id, changes: payload },
         });
-
         res.redirect(`/consulta?tipo=${tipo}&success=solicitacao`);
         return;
       }

@@ -96,7 +96,38 @@ function buildIniciais(nome: string | null | undefined): string {
     .join('') || 'AT';
 }
 
+const LABEL_OPERACAO: Record<string, string> = {
+  cadastro:    'Criação',
+  atualizacao: 'Atualização',
+  inativacao:  'Inativação',
+};
+
+const LABEL_TIPO: Record<string, string> = {
+  parceiro:     'Parceiro',
+  fornecedores: 'Fornecedor',
+};
+
 export const HistoricoService = {
+  async buscarRecentes(limite: number = 10) {
+    const registros = await HistoricoRepository.buscarRecentes(limite);
+    const TZ = 'America/Sao_Paulo';
+
+    return registros.map((item: any) => {
+      const dataObj = item.criado_em ? new Date(item.criado_em) : new Date();
+      return {
+        id:             item.id,
+        entidade_nome:  item.entidade_nome ?? 'Sem nome',
+        entidade_tipo:  LABEL_TIPO[item.entidade_tipo] ?? item.entidade_tipo,
+        entidade_tipo_raw: item.entidade_tipo,
+        entidade_id:    item.entidade_id,
+        operacao:       LABEL_OPERACAO[item.operacao_auditoria] ?? 'Atualização',
+        autor_nome:     item.autor_nome ?? 'Sistema',
+        autor_iniciais: buildIniciais(item.autor_nome),
+        data_formatada: dataObj.toLocaleDateString('pt-BR', { timeZone: TZ }),
+      };
+    });
+  },
+
   /**
    * Busca o histórico de alterações de uma entidade específica (parceiro ou fornecedor).
    * Usa a tabela historico_alteracao filtrando por entidade_id e entidade_tipo.
