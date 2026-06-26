@@ -11,8 +11,6 @@
 - <a href="https://www.linkedin.com/in/j%C3%BAlia-silva-sales/">Júlia Silva Sales</a>
 - <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
 - <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
-- <a href="https://www.linkedin.com/in/leonardo-galdino-carioca-braz-15256133a/">Leonardo Galdino Carioca Braz</a>
-- <a href="https://www.linkedin.com/in/pedro-leal-5b8788341/">Pedro Estellita Leal</a>
 
 ## Sumário
 
@@ -93,7 +91,7 @@ Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="assets/swot.png">
+  <img src="documentos/assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -134,7 +132,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 <br>
 <div align="center">
   <sub>Figura 3 - Value Proposition Canvas</sub><br>
-  <img src="assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
+  <img src="documentos/assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
@@ -242,7 +240,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
-  <img src="assets/persona.coordenador.fornecedores.png">
+  <img src="documentos/assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -252,7 +250,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
-  <img src="assets/persona.coordenador.parceiros.png">
+  <img src="documentos/assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -262,7 +260,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
-  <img src="assets/persona.gerente.png">
+  <img src="documentos/assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2473,7 +2471,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 25 - Fluxo de login</sub>
-  <img src="assets/wireframes/Login.png" width="75%">
+  <img src="documentos/assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2489,7 +2487,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 26 - Notificações </sub>
-  <img src="assets/wireframes/Notificações.png" width="75%">
+  <img src="documentos/assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2505,7 +2503,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
-  <img src="assets/wireframes/Cadastro.png" width="75%">
+  <img src="documentos/assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2521,7 +2519,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 28 - Consulta de cadastros</sub>
-  <img src="assets/wireframes/Consultar.png" width="75%">
+  <img src="documentos/assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2537,7 +2535,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/Editar.png" width= "75%">
+  <img src="documentos/assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2555,7 +2553,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 30 - Visualizar Histórico</sub>
-  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <img src="documentos/assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2571,7 +2569,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 31 - Aprovar Edições</sub>
-  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <img src="documentos/assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -6692,7 +6690,28 @@ Tests:       108 passed, 108 total
 
 &emsp;Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
 
-### 5.2.3. Avaliação Heurística 
+### 5.2.4. Priorização de melhorias identificadas nos testes
+
+&emsp;A seguir, apresenta-se a listagem priorizada das ocorrências identificadas ao longo das duas rodadas de testes, classificadas conforme a escala de criticidade de Nielsen:
+
+| Grau | Significado |
+| :--- | :--- |
+| 0 | Sem importância — não afeta a operação; não é considerado um problema de usabilidade |
+| 1 | Cosmético — não há necessidade imediata de correção, a menos que haja tempo disponível |
+| 2 | Simples — problema de baixa prioridade, mas deve ser reparado |
+| 3 | Grave — problema de alta prioridade, deve ser reparado |
+| 4 | Catastrófico — crítico, deve ser reparado antes da disponibilização do produto |
+
+| # | Ocorrência identificada | Rodada | Grau | Justificativa | Status |
+| :- | :--- | :---: | :---: | :--- | :---: |
+| 1 | Dificuldade no preenchimento dos campos do formulário de cadastro | 1ª | 3 | Afeta diretamente a conclusão do fluxo principal da aplicação, impedindo cadastros corretos | Corrigido |
+| 2 | Ausência de feedback visual claro em campos obrigatórios não preenchidos | 1ª | 3 | Impede que o usuário identifique o erro sem tentativa e erro, gerando frustração e retrabalho | Corrigido |
+| 3 | Risco de envio duplicado de cadastros por duplo clique no botão de salvar | 1ª | 3 | Pode gerar registros duplicados no banco, comprometendo a integridade dos dados | Corrigido |
+| 4 | Cadastro de fornecedor sendo salvo como parceiro pelo sistema | 2ª | 4 | Compromete a classificação dos registros e a confiabilidade dos dados em toda a aplicação | Corrigido |
+| 5 | Ausência de mensagem de confirmação após operações de edição | 2ª | 2 | Deixa o usuário sem certeza sobre o resultado da ação realizada | Corrigido |
+| 6 | Nomenclatura de alguns botões e rótulos pouco clara para usuários sem contexto prévio | 1ª | 1 | Gera leve confusão, mas não impede a conclusão das tarefas | Corrigido |
+
+### 5.2.5. Avaliação Heurística 
 
 &emsp;Após a primeira rodada de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
 
@@ -6819,7 +6838,7 @@ O Business Model Canvas foi utilizado para organizar, de forma visual e integrad
 
 <div align="center">
   <sub>Imagem 64 - Canvas - ATVOS</sub>
-  <img src="assets/canvas.png">
+  <img src="documentos/assets/canvas.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -6983,7 +7002,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="assets/swot.png">
+  <img src="documentos/assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -6992,7 +7011,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Figura 3 - Value Proposition Canvas</sub>
-  <img src="assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
+  <img src="documentos/assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7028,7 +7047,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
-  <img src="assets/persona.coordenador.fornecedores.png">
+  <img src="documentos/assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7037,7 +7056,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
-  <img src="assets/persona.coordenador.parceiros.png">
+  <img src="documentos/assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7046,7 +7065,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
-  <img src="assets/persona.gerente.png">
+  <img src="documentos/assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7118,7 +7137,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 25 - Fluxo de login</sub>
-  <img src="assets/wireframes/Login.png" width="75%">
+  <img src="documentos/assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7127,7 +7146,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 26 - Notificações</sub>
-  <img src="assets/wireframes/Notificações.png" width="75%">
+  <img src="documentos/assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7136,7 +7155,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
-  <img src="assets/wireframes/Cadastro.png" width="75%">
+  <img src="documentos/assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7145,7 +7164,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 28 - Consulta de cadastros</sub>
-  <img src="assets/wireframes/Consultar.png" width="75%">
+  <img src="documentos/assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7154,7 +7173,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
-  <img src="assets/wireframes/Editar.png" width= "75%">
+  <img src="documentos/assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7163,7 +7182,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 30 - Visualizar Histórico</sub>
-  <img src="assets/wireframes/Histórico.png" width= "75%">
+  <img src="documentos/assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7172,7 +7191,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 31 - Aprovar Edições</sub>
-  <img src="assets/wireframes/Aprovar.png" width= "75%">
+  <img src="documentos/assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7451,7 +7470,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 64 - Canvas - ATVOS</sub>
-  <img src="assets/canvas.png">
+  <img src="documentos/assets/canvas.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
