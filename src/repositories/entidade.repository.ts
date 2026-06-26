@@ -252,6 +252,49 @@ export const EntidadeRepository = {
     return data;
   },
 
+  async migrar(
+    tipoAntigo: EntidadeTipo,
+    tipoNovo: EntidadeTipo,
+    id: number,
+    dados: Record<string, unknown>,
+    usuarioId: number | null = null,
+  ) {
+    const tableAntiga = allowedTables[tipoAntigo];
+    const tableNova = allowedTables[tipoNovo];
+
+    const { rows: oldRows } = await pool.query<Record<string, unknown>>(
+      `SELECT * FROM ${tableAntiga} WHERE id = $1 AND deletado = false`,
+      [id],
+    );
+    if (!oldRows[0]) throw new NotFoundError('Registro nao encontrado');
+    const dadosAntigos = oldRows[0];
+
+    // Mescla dados antigos + payload novo, filtrando só campos válidos na tabela destino
+    const merged = { ...dadosAntigos, ...dados };
+    const fields = allowedFields[tipoNovo].filter((f) => merged[f] !== undefined);
+    const placeholders = fields.map((_, i) => `$${i + 1}`);
+    const values = fields.map((f) => merged[f]);
+
+    const { rows: newRows } = await pool.query<Record<string, unknown>>(
+      `INSERT INTO ${tableNova} (${fields.join(', ')}) VALUES (${placeholders.join(', ')}) RETURNING *`,
+      values,
+    );
+    const novoRegistro = newRows[0];
+
+    // Soft-delete da tabela antiga
+    await pool.query(
+      `UPDATE ${tableAntiga} SET deletado = true, deletado_em = NOW(), deletado_por = $1, atualizado_em = NOW() WHERE id = $2`,
+      [usuarioId, id],
+    );
+
+    await registrarAuditoria(tipoAntigo, id, 'inativacao', usuarioId, dadosAntigos).catch(() => {});
+    if (novoRegistro?.id) {
+      await registrarAuditoria(tipoNovo, Number(novoRegistro.id), 'cadastro', usuarioId, undefined, novoRegistro).catch(() => {});
+    }
+
+    return { tipoNovo, novoId: Number(novoRegistro?.id), data: novoRegistro };
+  },
+
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {
     const table = allowedTables[tipo];
     const { rows } = await pool.query<Record<string, unknown>>(

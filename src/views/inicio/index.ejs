@@ -63,6 +63,10 @@
       height: 22px;
     }
 
+    .home-action__icon img {
+      filter: brightness(0) invert(1);
+    }
+
     .home-action h2 {
       margin: 0 0 4px;
       font-size: 16px;
@@ -460,40 +464,40 @@
           <img src="/assets/icons/recentes-icon.svg" alt="" />
           Movimentacoes Recentes
         </div>
-        <a href="/consulta" style="color:#f6811a;text-decoration:none;font-weight:600;font-size:12px;">Ver todos</a>
       </div>
       <table>
         <thead>
           <tr>
             <th>Parceiro / Fornecedor</th>
             <th>Tipo</th>
-            <th>Status</th>
+            <th>Acao</th>
             <th>Responsavel</th>
-            <th>Ultima alteracao</th>
+            <th>Data</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Fazenda Santa Clara Ltda</strong></td>
-            <td><span class="pill">Parceiro</span></td>
-            <td><span class="pill">Concluido</span></td>
-            <td><span class="avatar">JS</span>Joao Silva</td>
-            <td>28/05/2026</td>
-          </tr>
-          <tr>
-            <td><strong>Agro Fornecimentos do Cerrado</strong></td>
-            <td><span class="pill">Fornecedor</span></td>
-            <td><span class="pill">Pendente</span></td>
-            <td><span class="avatar">MS</span>Maria Santos</td>
-            <td>27/05/2026</td>
-          </tr>
-          <tr>
-            <td><strong>Cooperativa Vale Verde</strong></td>
-            <td><span class="pill">Ambos</span></td>
-            <td><span class="pill">Concluido</span></td>
-            <td><span class="avatar">PC</span>Pedro Costa</td>
-            <td>26/05/2026</td>
-          </tr>
+          <% if (typeof movimentacoesRecentes !== 'undefined' && movimentacoesRecentes.length > 0) { %>
+            <% movimentacoesRecentes.forEach(function(mov) { %>
+              <tr>
+                <td>
+                  <a href="/visualizacao/<%= mov.entidade_tipo_raw %>/<%= mov.entidade_id %>"
+                     style="color:#26343d;text-decoration:none;font-weight:600;">
+                    <%= mov.entidade_nome %>
+                  </a>
+                </td>
+                <td><span class="pill"><%= mov.entidade_tipo %></span></td>
+                <td><span class="pill"><%= mov.operacao %></span></td>
+                <td><span class="avatar"><%= mov.autor_iniciais %></span><%= mov.autor_nome %></td>
+                <td><%= mov.data_formatada %></td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" style="text-align:center;color:#8fa0ad;padding:32px;">
+                Nenhuma movimentacao encontrada.
+              </td>
+            </tr>
+          <% } %>
         </tbody>
       </table>
     </section>
