@@ -2,7 +2,7 @@ import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
 import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
-const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'ADMINISTRADOR']);
+const PERFIS_APROVADORES = new Set(['aprovador', 'admin', 'administrador', 'gerente']);
 
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}

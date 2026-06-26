@@ -1,6 +1,10 @@
-import { atualizaproducaoRepository } from '../repositories/atualizaproducao.repository';
-import { atualizaproducao, NovaAtualizadados, AtualizadadosAtualizar } from '../repositories/models/atualizaproducao.model';
-import { registrarAtualizacao } from './sistema.log.service';
+import { atualizaproducaoRepository } from "../repositories/atualizaproducao.repository";
+import {
+  atualizaproducao,
+  NovaAtualizadados,
+  AtualizadadosAtualizar,
+} from "../repositories/models/atualizaproducao.model";
+import { registrarAtualizacao } from "./sistema.log.service";
 
 export class AuthorizationError extends Error {
   message: string;
@@ -8,7 +12,7 @@ export class AuthorizationError extends Error {
   constructor(msg: string) {
     super(msg);
     this.message = msg;
-    this.name = 'AuthorizationError';
+    this.name = "AuthorizationError";
     Object.setPrototypeOf(this, AuthorizationError.prototype);
   }
 }
@@ -19,7 +23,7 @@ export class ValidationError extends Error {
   constructor(msg: string) {
     super(msg);
     this.message = msg;
-    this.name = 'ValidationError';
+    this.name = "ValidationError";
     Object.setPrototypeOf(this, ValidationError.prototype);
   }
 }
@@ -27,7 +31,7 @@ export class ValidationError extends Error {
 export interface Usuario {
   id: string;
   nome: string;
-  perfil: 'administrador' | 'coordenador' | 'operador';
+  perfil: "administrador" | "coordenador" | "operador";
 }
 
 export class AtualizaproducaoService {
@@ -39,11 +43,13 @@ export class AtualizaproducaoService {
 
   async cadastrar(data: NovaAtualizadados): Promise<atualizaproducao> {
     if (!data.quantidade || data.quantidade <= 0) {
-      throw new Error('Quantidade deve ser maior que zero');
+      throw new Error("Quantidade deve ser maior que zero");
     }
+
     if (!data.status || !data.status.trim()) {
-      throw new Error('Status e obrigatorio');
+      throw new Error("Status e obrigatorio");
     }
+
     return this.repo.create(data);
   }
 
@@ -53,15 +59,17 @@ export class AtualizaproducaoService {
     dados: AtualizadadosAtualizar,
   ): Promise<atualizaproducao> {
     if (!usuario) {
-      throw new AuthorizationError('Usuario nao autenticado');
+      throw new AuthorizationError("Usuario nao autenticado");
     }
 
-    const perfisPermitidos = new Set(['administrador', 'coordenador', 'operador']);
-    if (!perfisPermitidos.has(usuario.perfil)) {
-      throw new AuthorizationError('Usuario nao autorizado');
+    const perfil = String(usuario.perfil).toLowerCase();
+    const perfisPermitidos = new Set(["administrador", "coordenador"]);
+
+    if (!perfisPermitidos.has(perfil)) {
+      throw new AuthorizationError("Usuario nao autorizado");
     }
 
-    const camposProibidos = ['id', 'created_at'];
+    const camposProibidos = ["id", "created_at"];
     for (const campo of camposProibidos) {
       if (campo in dados) {
         throw new ValidationError(`Campo "${campo}" nao pode ser atualizado.`);
@@ -69,7 +77,9 @@ export class AtualizaproducaoService {
     }
 
     if (Object.keys(dados).length === 0) {
-      throw new ValidationError('Payload invalido: nenhum campo para atualizar.');
+      throw new ValidationError(
+        "Payload invalido: nenhum campo para atualizar.",
+      );
     }
 
     const result = await this.repo.update(id, dados);

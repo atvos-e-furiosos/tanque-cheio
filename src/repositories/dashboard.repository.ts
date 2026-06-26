@@ -1,8 +1,14 @@
-import { pool } from '../config/connection';
-import { DashboardFilters, FornecedorDashboardRaw } from './models/dashboard.model';
+import { pool } from "../config/connection";
+import {
+  DashboardFilters,
+  FornecedorDashboardRaw,
+} from "./models/dashboard.model";
 
 export class DashboardRepository {
-  async buscarOpcoesFiltro(): Promise<{ estados: string[]; fazendas: string[] }> {
+  async buscarOpcoesFiltro(): Promise<{
+    estados: string[];
+    fazendas: string[];
+  }> {
     const estadosResult = await pool.query<{ estado: string }>(`
       SELECT DISTINCT estado FROM fornecedores WHERE estado IS NOT NULL AND estado <> '' AND status <> 'inativo' AND deletado = false
       UNION
@@ -16,17 +22,19 @@ export class DashboardRepository {
     `);
 
     return {
-      estados: estadosResult.rows.map(r => r.estado),
-      fazendas: fazendasResult.rows.map(r => r.fazenda)
+      estados: estadosResult.rows.map((r) => r.estado),
+      fazendas: fazendasResult.rows.map((r) => r.fazenda),
     };
   }
 
-  async buscarFornecedoresAtivos(filtros?: DashboardFilters): Promise<FornecedorDashboardRaw[]> {
+  async buscarFornecedoresAtivos(
+    filtros?: DashboardFilters,
+  ): Promise<FornecedorDashboardRaw[]> {
     const values: any[] = [];
     let paramsIdx = 1;
 
     const filtersSql = [];
-    if (filtros?.tipo && filtros.tipo !== 'ambos') {
+    if (filtros?.tipo && filtros.tipo !== "ambos") {
       filtersSql.push(`e.tipo_entidade = $${paramsIdx++}`);
       values.push(filtros.tipo);
     }
@@ -44,10 +52,11 @@ export class DashboardRepository {
     }
     if (filtros?.dataFim) {
       filtersSql.push(`e.criado_em <= $${paramsIdx++}`);
-      values.push(filtros.dataFim + ' 23:59:59');
+      values.push(filtros.dataFim + " 23:59:59");
     }
 
-    const whereClause = filtersSql.length > 0 ? `WHERE ` + filtersSql.join(' AND ') : '';
+    const whereClause =
+      filtersSql.length > 0 ? `WHERE ` + filtersSql.join(" AND ") : "";
 
     const query = `
       WITH entidades AS (
@@ -83,16 +92,7 @@ export class DashboardRepository {
         FROM parceiro
         WHERE status <> 'inativo' AND deletado = false
       )
-      SELECT
-        id,
-        tipo_entidade,
-        nome,
-        categoria,
-        valor_contrato,
-        volume_realizado,
-        area_potencial,
-        ativo,
-        excluido
+           SELECT id, tipo_entidade, nome, categoria, valor_contrato, volume_realizado, area_potencial, ativo, excluido
       FROM entidades e
       ${whereClause};
     `;
