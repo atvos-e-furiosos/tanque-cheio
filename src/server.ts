@@ -59,7 +59,9 @@ app.get('/', (_req, res) => {
   res.redirect('/inicio');
 });
 
-app.use(loginLimiter, loginRoutes);
+app.post('/login', loginLimiter);
+app.post('/auth/login', loginLimiter);
+app.use(loginRoutes);
 app.post('/usuarios', UserController.cadastrar);
 app.use(requireAuth);
 app.use(userRoutes);
