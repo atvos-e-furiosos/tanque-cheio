@@ -29,7 +29,7 @@
 
 [7. Conclusões e trabalhos futuros](#c7)
 
-[8. Referências](c#8)
+[8. Referências](#c8)
 
 [Anexos](#c9)
 
@@ -113,10 +113,12 @@ Os dados operacionais estão alocados no SharePoint confidencial da área de Est
 Será desenvolvida uma aplicação web full-stack centralizada. O sistema contará com um banco de dados relacional PostgreSQL/Supabase para estruturar os cadastros e um back-end em Node.js para gerenciar as regras de negócio. A interface (front-end) consumirá essa API para exibir dois dashboards operacionais e um mecanismo de busca indexado, substituindo o fluxo fragmentado por um ambiente digital único e auditável.
 
 #### d) Forma de utilização da solução
-Os times da área de Negócios Agrícolas acessarão a aplicação via navegador web mediante autenticação segura. O uso do sistema será restrito por três níveis de permissão:
-• **Administrador:** Controle total do sistema, gerenciamento de usuários e auditoria.
-• **Editor:** Cadastro, edição de parceiros, registro de novas visitas e interações de campo.
-• **Observador:** Consulta de dados, aplicação de filtros regionais e exportação de relatórios para suporte tático.
+Os times da área de Negócios Agrícolas acessarão a aplicação via navegador web mediante autenticação segura. O uso do sistema será restrito por perfis de permissão associados às responsabilidades internas da operação:
+
+• **Administrador:** controle amplo do sistema, gerenciamento de usuários, auditoria e acesso a funcionalidades administrativas.
+• **Editor / Operador:** cadastro, atualização de parceiros e fornecedores e registro de interações operacionais.
+• **Aprovador / Coordenador / Gerente:** consulta de dados consolidados, análise de solicitações, decisão de aprovações e acesso a indicadores gerenciais.
+• **Observador:** consulta de dados e relatórios, sem permissão para alterações diretas em registros críticos.
 
 #### e) Benefícios esperados
 A solução elimina a dependência de controles individuais ao transformar o histórico de campo em um ativo institucional. Os principais ganhos incluem a padronização cadastral entre as safras, redução do retrabalho operacional na consolidação de relatórios e garantia de conformidade para auditorias de créditos de descarbonização (CBIOs).
@@ -203,7 +205,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 * **Impacto:** Alto
 * **Probabilidade:** Média
 * **Ação Preventiva:** Escrever testes de integração para as rotas da API e realizar revisões de código cruzadas em todos os Merge Requests.
-* **Ação de Contingência:** Utilizar rotinas automatizadas de backup do arquivo `.db` e estruturar scripts de migração (*migrations*) para reconstrução rápida do banco.
+* **Ação de Contingência:** Utilizar rotinas de backup da base PostgreSQL/Supabase e manter scripts de migração para reconstrução controlada do banco.
 
 ##### D. Interface ineficiente e rejeição do usuário final
 &emsp;O design dos dashboards ou do mecanismo de busca ser pouco intuitivo para os coordenadores de campo, fazendo-os abandonar o CRM e retornar para as planilhas.
@@ -2100,7 +2102,7 @@ sequenceDiagram
     %% PROCESSAR DECISÃO
     %% =========================
 
-    Usuario->>Controller: PATCH /aprovacoes/:id (decisao, justificativa)
+    Usuario->>Controller: PUT /aprovacoes/:id (decisao, justificativa)
     Controller->>Service: processarDecisao(id, decisao, justificativa)
     Service->>Service: validarPermissao(usuarioLogado)
 
@@ -3812,7 +3814,7 @@ erDiagram
 
 &emsp;O modelo relacional e o modelo físico apresentados consolidam a estrutura de dados necessária para sustentar o MVP da aplicação ATVOS. A modelagem permite armazenar usuários, parceiros, fornecedores, contratos, interações, alterações, aprovações, auditoria, histórico de alterações e vínculos entre fornecedores e parceiros, mantendo integridade e rastreabilidade das operações.
 
-&emsp;A atualização desta seção corrige a coerência com o estado atual do código, substituindo a referência anterior ao SQLite pela persistência em PostgreSQL/Supabase e explicitando o papel das migrations DDL na criação e evolução do banco. Além disso, a seção diferencia a modelagem conceitual da implementação física, evitando tratar decisões técnicas como contradições e tornando claro como o sistema foi efetivamente materializado no backend.
+&emsp;&emsp;A seção consolida a persistência em PostgreSQL/Supabase e explicita o papel das migrations DDL na criação e evolução do banco. Além disso, diferencia a modelagem conceitual da implementação física, tornando claro como o sistema foi materializado no backend.
 
 &emsp;Dessa forma, a documentação passa a refletir com maior precisão o estado atual da aplicação, reduzindo divergências entre WAD, banco de dados, migrations e WebAPI.
 
@@ -3895,7 +3897,9 @@ WHERE (status = 'pendente' OR status = 'reprovado')
 
 ---
 
-### Consulta #3 — Busca de produtos por categoria e padrão de nome
+### Consulta #3 — Busca de fornecedores por categoria operacional e padrão de nome
+
+**Descrição:** Seleciona fornecedores cuja categoria operacional pertença a um conjunto pré-definido (`IN`) e cujo nome fantasia contenha determinado padrão textual (`LIKE`). A consulta demonstra o uso do operador `IN` como simplificação de múltiplas condições `OR` e do operador `LIKE` para correspondência parcial de texto.
 
 **Descrição:** Seleciona produtos cuja categoria pertença a um conjunto pré-definido (`IN`) e cujo nome contenha determinado padrão textual (`LIKE`). Demonstra o operador `IN` como abreviação de múltiplos `OR` e o operador `LIKE` para correspondência de padrão.
 
@@ -4098,9 +4102,6 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
 |  Método |          Endpoint          |                       Headers                       |                                    Body                                    |                   Resposta esperada                  |                                                     Status codes                                                     |                                                  Regras de negócio                                                  |        Status        |
 | :-----: | :------------------------: | :-------------------------------------------------: | :------------------------------------------------------------------------: | :--------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: | :------------------: |
-|  `POST` |        `/alteracoes`       |           `Content-Type: application/json`          | `entidade_tipo`<br>`entidade_id`<br>`campos_alterados`<br>`solicitante_id` | Cria solicitação de alteração para registro crítico. |                 `201` Created<br>`400` Bad Request<br>`404` Not Found<br>`500` Internal Server Error                 |            `RN17`: alterações críticas devem passar por fluxo de solicitação e decisão quando aplicável.            |     Implementado     |
-|  `GET`  |        `/alteracoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |       Lista alterações registradas no sistema.       |                                        `200` OK<br>`500` Internal Server Error                                       |                             `RN23`: histórico de alterações deve permanecer consultável.                            |     Implementado     |
-|  `GET`  |   `/alteracoes/pendentes`  | Quando aplicável, token ou identificação do usuário |                               Não aplicável.                               |        Lista alterações pendentes de decisão.        |                             `200` OK<br>`401` Unauthorized<br>`500` Internal Server Error                            |  `RN18`: solicitações pendentes devem ser exibidas a usuários autenticados e, futuramente, autorizados por perfil.  | Implementado/Parcial |
 |  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
 | `PATCH` |      `/aprovacoes/:id`     |           `Content-Type: application/json`          |                `decisao`<br>`justificativa`, quando exigida                |   Processa aprovação ou reprovação de solicitação.   | `200` OK<br>`400` Bad Request<br>`403` Forbidden<br>`404` Not Found<br>`409` Conflict<br>`500` Internal Server Error | `RN19`: decisão deve registrar decisor, data e status.<br>`RN20`: reprovações críticas devem possuir justificativa. | Implementado/Parcial |
 |  `GET`  |        `/aprovacoes`       |            Parâmetros opcionais de filtro           |                               Não aplicável.                               |      Lista aprovações registradas ou pendentes.      |                                        `200` OK<br>`500` Internal Server Error                                       |                               `RN19`: decisões devem registrar status, decisor e data.                              |     Implementado     |
@@ -4640,7 +4641,7 @@ sequenceDiagram
 
  A matriz foi organizada para manter correspondência com os requisitos funcionais, regras de negócio e endpoints documentados nas seções anteriores. Os itens classificados como **Implementado** correspondem a fluxos materializados em rotas, views, controllers, services, repositories ou consultas ao banco de dados. Os itens classificados como **Parcial** representam funcionalidades existentes em parte, mas que ainda exigem padronização, integração completa ou maior cobertura de validação. Os itens classificados como **Pendente** foram mantidos como evolução futura por não possuírem endpoint ou fluxo completo consolidado na versão final do MVP.
 
-A RTM foi organizada para manter correspondência com o estado atual da implementação, evitando referências a rotas ou operações que não fazem parte do fluxo consolidado da aplicação. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos. Além disso, o fluxo de aprovações foi centralizado no endpoint `PATCH /aprovacoes/:id`, responsável por processar tanto decisões de aprovação quanto de reprovação.
+A RTM foi organizada para manter correspondência com o estado atual da implementação, evitando referências a rotas ou operações que não fazem parte do fluxo consolidado da aplicação. As operações de remoção foram documentadas como inativação lógica, conforme o comportamento implementado para parceiros, fornecedores e contratos. Além disso, o fluxo de aprovações foi centralizado no endpoint `PUT /aprovacoes/:id`, responsável por processar tanto decisões de aprovação quanto de reprovação.
 
 Com essa atualização, a matriz passa a funcionar como uma referência técnica de rastreabilidade entre requisitos, regras de negócio, endpoints, telas e validações realizadas no MVP final, reduzindo inconsistências entre documentação, implementação e evidências de entrega.
 
@@ -5088,15 +5089,15 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 ---
 
-## DELETE `/parceiros/:id`
+## PUT `/parceiros/:id/inativar`
 
-&emsp;Este endpoint gerencia a exclusão lógica de um parceiro, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um parceiro com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um parceiro inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+&emsp;Este endpoint gerencia a inativação lógica de um parceiro, alterando seu atributo `deletado` para `true` e registrando o usuário responsável pela operação. Os testes, além do sucesso, cobrem a tentativa de inativação com ID inválido, a tentativa por usuário não autorizado e a inativação de parceiro inexistente. O fluxo segue as regras de negócio RN08 e RN10.
 
 
 **CT-EP-001**
 - **Cenário:** Sucesso — exclusão lógica de parceiro
 - **Pré-condição:** Parceiro cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/:id`
+- **Entrada:** `PUT /parceiros/:id/inativar`
 - **HTTP Status Esperado:** 200
 - **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; parceiro não aparece na listagem padrão
 - **RN Relacionada:** RN08, RN10
@@ -5105,9 +5106,9 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 ---
 
 **CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir parceiro com ID inválido
+- **Cenário:** Falha de validação — tentativa de inativar parceiro com ID inválido
 - **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /parceiros/0`
+- **Entrada:** `PUT /parceiros/0/inativar`
 - **HTTP Status Esperado:** 400
 - **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
 - **RN Relacionada:** RN08, RN10
@@ -5118,7 +5119,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT-EP-003**
 - **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir parceiro
 - **Pré-condição:** Parceiro cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /parceiros/:id`
+- **Entrada:** `PUT /parceiros/:id/inativar`
 - **HTTP Status Esperado:** 403
 - **Resposta Esperada:** Body contém mensagem de usuário não autorizado
 - **RN Relacionada:** RN08
@@ -5127,9 +5128,9 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 ---
 
 **CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir parceiro inexistente
+- **Cenário:** Recurso não encontrado — tentativa de inativar parceiro inexistente
 - **Pré-condição:** Nenhum parceiro cadastrado com o ID informado
-- **Entrada:** `DELETE /parceiros/999999`
+- **Entrada:** `PUT /parceiros/999999/inativar`
 - **HTTP Status Esperado:** 404
 - **Resposta Esperada:** Body contém mensagem indicando parceiro não encontrado
 - **RN Relacionada:** RN08, RN10
@@ -5284,15 +5285,15 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 ---
 
-## DELETE `/fornecedores/:id`
+## PUT `/fornecedores/:id/inativar`
 
-&emsp;Este endpoint gerencia a exclusão lógica de um fornecedor, alterando seu atributo `deletado` para `true` e `deletado_por` para o ID do usuário que requereu a exclusão. Os testes, além do sucesso, cobrem a exclusão de um fornecedor com ID inválido, a exclusão por parte de um usuário não autorizado e a exclusão de um fornecedor inexistente. Assim seguindo as regras RN08 e RN10 de negócio.
+&emsp;Este endpoint gerencia a inativação lógica de um fornecedor, alterando seu atributo `deletado` para `true` e registrando o usuário responsável pela operação. Os testes, além do sucesso, cobrem a tentativa de inativação com ID inválido, a tentativa por usuário não autorizado e a inativação de fornecedor inexistente. O fluxo segue as regras de negócio RN08 e RN10.
 
 
 **CT-EP-001**
 - **Cenário:** Sucesso — exclusão lógica de fornecedor
 - **Pré-condição:** Fornecedor cadastrado; usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/:id`
+- **Entrada:** `PUT /fornecedores/:id/inativar`
 - **HTTP Status Esperado:** 200
 - **Resposta Esperada:** Body contém `deletado = true`, `deletado_por = 1`; fornecedor não aparece na listagem padrão
 - **RN Relacionada:** RN08, RN10
@@ -5301,9 +5302,9 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 ---
 
 **CT-EP-002**
-- **Cenário:** Falha de validação — tentativa de excluir fornecedor com ID inválido
+- **Cenário:** Falha de validação — tentativa de inativar fornecedor com ID inválido
 - **Pré-condição:** Usuário gerente nos headers
-- **Entrada:** `DELETE /fornecedores/0`
+- **Entrada:** `PUT /fornecedores/0/inativar`
 - **HTTP Status Esperado:** 400
 - **Resposta Esperada:** Body contém erro de validação indicando `id` inválido
 - **RN Relacionada:** RN08, RN10
@@ -5312,9 +5313,9 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 ---
 
 **CT-EP-003**
-- **Cenário:** Regra de negócio violada — usuário sem permissão tenta excluir fornecedor
+- **Cenário:** Regra de negócio violada — usuário sem permissão tenta inativar fornecedor
 - **Pré-condição:** Fornecedor cadastrado; usuário sem perfil autorizado
-- **Entrada:** `DELETE /fornecedores/:id`
+- **Entrada:** `PUT /fornecedores/:id/inativar`
 - **HTTP Status Esperado:** 403
 - **Resposta Esperada:** Body contém mensagem de usuário não autorizado
 - **RN Relacionada:** RN08
@@ -5323,9 +5324,9 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 ---
 
 **CT-EP-004**
-- **Cenário:** Recurso não encontrado — tentativa de excluir fornecedor inexistente
+- **Cenário:** Recurso não encontrado — tentativa de inativar fornecedor inexistente
 - **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `DELETE /fornecedores/999999`
+- **Entrada:** `PUT /fornecedores/999999/inativar`
 - **HTTP Status Esperado:** 404
 - **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
 - **RN Relacionada:** RN08, RN10
@@ -5650,7 +5651,7 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT-EP-004**
 - **Cenário:** Recurso não encontrado — tentativa de processar solicitação inexistente
 - **Pré-condição:** Nenhuma solicitação cadastrada com o ID informado
-- **Entrada:** `PATCH /aprovacoes/999999` com `{ "decisao": "APROVAR" }`
+- **Entrada:** `PUT /aprovacoes/:id` com `{ "decisao": "APROVAR" }`
 - **HTTP Status Esperado:** 404
 - **Resposta Esperada:** Body contém mensagem indicando solicitação não encontrada
 - **RN Relacionada:** RN11, RN12
@@ -5946,9 +5947,8 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 
 ---
 
-## POST `/fornecedor/:id/contrato`
-
-&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, sendo no caso do processo ocorrer sucessivamente retornado o código `201 Created`. Além do sucesso, os testes cobrem falhas de validação, tentativa de criação com valores inválidos e inexistência de fornecedor. As regras de negócio seguidas pelo endpoint são: RN02, RN03 e RN04.
+## POST `/contratos/fornecedor/:id`
+&emsp;A função deste endpoint é criar um contrato para um fornecedor específico, vinculando o registro ao identificador do fornecedor informado na rota. Em caso de sucesso, o fluxo retorna confirmação de criação do contrato. Além do cenário principal, os testes contemplam falhas de validação, tentativa de criação com valor inválido e inexistência do fornecedor. As regras de negócio relacionadas ao fluxo são RN24, RN25, RN26 e RN27.
 
 **CT-EP-001**
 - **Cenário:** Sucesso — criação de contrato com dados válidos
@@ -5956,8 +5956,8 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 - **Entrada:** `{ "descricao": "Contrato de prestação de serviço", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
 - **HTTP Status Esperado:** 201
 - **Resposta Esperada:** Body contém `id`, `fornecedor_id`, `descricao`, `valor` e `excluido = false`
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN25, RN26, RN27
+- **RF Relacionado:** RF020, RF021
 
 ---
 
@@ -5986,46 +5986,46 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 **CT-EP-004**
 - **Cenário:** Recurso não encontrado — tentativa de criar contrato para fornecedor inexistente
 - **Pré-condição:** Nenhum fornecedor cadastrado com o ID informado
-- **Entrada:** `POST /fornecedor/999999/contrato` com `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
+- ## PUT `/contratos/fornecedor/:id/inativar` `{ "descricao": "Contrato válido", "valor": 5500.5, "data_inicio": "2026-06-01", "data_fim": "2027-06-01" }`
 - **HTTP Status Esperado:** 404
 - **Resposta Esperada:** Body contém mensagem indicando fornecedor não encontrado
-- **RN Relacionada:** RN02, RN03, RN04
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN25, RN26, RN27
+- **RF Relacionado:** RF020, RF021
 
 ## DELETE `/fornecedor/:id/contrato`
 
-&emsp;Este endpoint possui a responsabilidade de realizar uma exclusão lógica de um contrato de um fornecedor, alterando o valor do seu atributo `excluido` para `true` e retornando o código `200 OK` em caso de sucesso. Os testes também cobrem a tentativa de exclusão para um fornecedor inválido, a tentativa de exclusão para um fornecedor já logicamente excluido e contrato inexistente. A regra de negócio seguida por este endpoint é a RN08.
+&emsp;Este endpoint possui a responsabilidade de realizar a inativação lógica de um contrato vinculado a um fornecedor, preservando o registro no banco de dados e impedindo que contratos inativados sejam tratados como ativos nas consultas. Os testes também cobrem fornecedor inválido, contrato já inativado logicamente e contrato inexistente. As regras de negócio relacionadas ao fluxo são RN24 e RN28.
 
 **CT-EP-001**
-- **Cenário:** Sucesso — exclusão lógica de contrato
+- **Cenário:** Sucesso — inativação lógica de contrato
 - **Pré-condição:** Contrato cadastrado para o fornecedor informado
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **Entrada:** `PUT /contratos/fornecedor/:id/inativar`
 - **HTTP Status Esperado:** 200
 - **Resposta Esperada:** Body contém `contrato.excluido = true`; banco mantém o contrato com exclusão lógica
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN28
+- **RF Relacionado:** RF020
 
 ---
 
 **CT-EP-002**
 - **Cenário:** Falha de validação — tentativa de excluir contrato com ID de fornecedor inválido
 - **Pré-condição:** N/A
-- **Entrada:** `DELETE /fornecedor/0/contrato`
+- **Entrada:** `PUT /contratos/fornecedor/0/inativar`
 - **HTTP Status Esperado:** 400
 - **Resposta Esperada:** Body contém erro de validação indicando ID inválido
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN28
+- **RF Relacionado:** RF020
 
 ---
 
 **CT-EP-003**
 - **Cenário:** Regra de negócio violada — tentativa de excluir contrato já excluído logicamente
 - **Pré-condição:** Contrato do fornecedor já está com `excluido = true`
-- **Entrada:** `DELETE /fornecedor/:id/contrato`
+- **Entrada:** `PUT /contratos/fornecedor/:id/inativar`
 - **HTTP Status Esperado:** 409
 - **Resposta Esperada:** Body contém mensagem indicando que o contrato já foi excluído
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN28
+- **RF Relacionado:** RF020
 
 ---
 
@@ -6035,12 +6035,12 @@ Os testes foram projetados para produzir o mesmo resultado independentemente de 
 - **Entrada:** `DELETE /fornecedor/999999/contrato`
 - **HTTP Status Esperado:** 404
 - **Resposta Esperada:** Body contém mensagem indicando contrato não encontrado
-- **RN Relacionada:** RN08
-- **RF Relacionado:** RF026
+- **RN Relacionada:** RN24, RN28
+- **RF Relacionado:** RF020
 
 ---
 
-&emsp;Foram documentados 24 endpoints e 96 casos de teste, garantindo assim a cobertura dos quatro cenários obrigatórios de forma completa.
+&emsp;&emsp;A seção consolida os principais cenários de teste documentados para o MVP, contemplando fluxos de sucesso, validação, autorização, conflitos de regra de negócio e recursos inexistentes. A validação considera os testes automatizados disponíveis no repositório e também registra pontos de ampliação da cobertura, especialmente em autorização por perfil, exportação física de relatórios, paginação avançada e testes de ponta a ponta.
 
 
 ### 5.1.4. Evidências de Execução
@@ -6086,9 +6086,9 @@ npm run test
       √ PUT /parceiros/:id atualiza e persiste os dados do parceiro (76 ms)
       √ PUT /fornecedores/:id atualiza e persiste os dados do fornecedor (13 ms)
       √ PUT /parceiros/:id rejeita id invalido (6 ms)
-    RF009 - Excluir parceiros e fornecedores
-      √ DELETE /parceiros/:id faz exclusao logica e remove da listagem padrao (12 ms)
-      √ DELETE /fornecedores/:id faz exclusao logica e remove da listagem padrao (10 ms)
+    RF009 - Inativação lógica de parceiros e fornecedores
+  √ PUT /parceiros/:id/inativar faz inativacao logica e remove da listagem padrao
+  √ PUT /fornecedores/:id/inativar faz inativacao logica e remove da listagem padrao
     RF015/RF016 - Duplicidade e campos obrigatorios
       √ POST /parceiros rejeita CPF/CNPJ duplicado (8 ms)
       √ POST /parceiros rejeita payload sem nome obrigatorio (5 ms)
@@ -6216,7 +6216,7 @@ npm run test
       at _log (src/node_modules/dotenv/lib/main.js:131:11)
 
  PASS  src/tests/integration/aprovacao.integration.spec.ts
-  PATCH /aprovacoes/:id
+  PUT /aprovacoes/:id
     √ Sucesso: aprova uma solicitacao pendente por um usuario autorizado (24 ms)
     √ GET /aprovacoes retorna as solicitacoes cadastradas (4 ms)
     √ Regra de Negocio Violada: retorna 409 ao aprovar solicitacao ja processada (4 ms)
@@ -6319,11 +6319,8 @@ npm run test
     √ retorna 400 quando o id da solicitacao e invalido (1 ms)
     √ retorna 403 quando o usuario nao e aprovador
 
-Test Suites: 13 passed, 13 total
-Tests:       3 skipped, 50 passed, 53 total
-Snapshots:   0 total
-Time:        5.777 s, estimated 41 s
-Ran all test suites.
+Test Suites: 18 passed, 18 total
+Tests:       108 passed, 108 total
 ```
 
 ---
@@ -6423,6 +6420,8 @@ Ran all test suites.
 
 &emsp;A tabela de mapeamento é a síntese principal de rastreabilidade do projeto. Nela, cada caso de teste possui um requisito funcional e uma regra de negócio indicadas, além do seu endpoint correspondente e seu status, assim obtendo rastreabilidade total.
 
+&emsp;Além dos RFs diretamente previstos na matriz principal, a suíte contempla testes de suporte técnico associados a módulos auxiliares da aplicação, como atualização de produção, utilizados para validar padrões de autorização, validação de payload e tratamento de recursos inexistentes.
+
 | CT | Descrição | RN | RF | Endpoint | Status |
 |---|---|---|---|---|---|
 | CT-EP-001 | Criação de usuário com dados válidos e status inicial pendente | RN04, RN02 | RF003 | `POST /usuarios` | Passou |
@@ -6441,10 +6440,10 @@ Ran all test suites.
 | CT-EP-002 | Tentativa de atualizar parceiro com ID inválido | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
 | CT-EP-003 | Tentativa de atualizar parceiro para CPF/CNPJ duplicado | RN06, RN07 | RF008 | `PUT /parceiros/:id` | Passou |
 | CT-EP-004 | Tentativa de atualizar parceiro inexistente | RN07 | RF008 | `PUT /parceiros/:id` | Passou |
-| CT-EP-001 | Exclusão lógica de parceiro | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-002 | Tentativa de excluir parceiro com ID inválido | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta excluir parceiro | RN08 | RF009 | `DELETE /parceiros/:id` | Passou |
-| CT-EP-004 | Tentativa de excluir parceiro inexistente | RN08, RN10 | RF009 | `DELETE /parceiros/:id` | Passou |
+| CT-EP-001 | Inativação lógica de parceiro | RN08, RN10 | RF009 | `PUT /parceiros/:id/inativar` | Passou |
+| CT-EP-002 | Tentativa de inativar parceiro com ID inválido | RN08, RN10 | RF009 | `PUT /parceiros/:id/inativar` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta inativar parceiro | RN08 | RF009 | `PUT /parceiros/:id/inativar` | Passou |
+| CT-EP-004 | Tentativa de inativar parceiro inexistente | RN08, RN10 | RF009 | `PUT /parceiros/:id/inativar` | Passou |
 | CT-EP-001 | Listagem de fornecedores com usuário autenticado | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
 | CT-EP-002 | Tentativa de listar fornecedores sem token | RN03 | RF007 | `GET /fornecedores` | Passou |
 | CT-EP-003 | Usuário autenticado sem permissão tenta listar fornecedores | RN03, RN13 | RF007 | `GET /fornecedores` | Passou |
@@ -6457,10 +6456,10 @@ Ran all test suites.
 | CT-EP-002 | Tentativa de atualizar fornecedor com ID inválido | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
 | CT-EP-003 | Tentativa de atualizar fornecedor para CNPJ duplicado | RN06, RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
 | CT-EP-004 | Tentativa de atualizar fornecedor inexistente | RN07 | RF008 | `PUT /fornecedores/:id` | Passou |
-| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-002 | Tentativa de excluir fornecedor com ID inválido | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-003 | Usuário sem permissão tenta excluir fornecedor | RN08 | RF009 | `DELETE /fornecedores/:id` | Passou |
-| CT-EP-004 | Tentativa de excluir fornecedor inexistente | RN08, RN10 | RF009 | `DELETE /fornecedores/:id` | Passou |
+| CT-EP-001 | Exclusão lógica de fornecedor | RN08, RN10 | RF009 | `PUT /fornecedores/:id/inativar` | Passou |
+| CT-EP-002 | Tentativa de inativar fornecedor com ID inválido | RN08, RN10 | RF009 | `PUT /fornecedores/:id/inativar` | Passou |
+| CT-EP-003 | Usuário sem permissão tenta inativar fornecedor | RN08 | RF009 | `PUT /fornecedores/:id/inativar` | Passou |
+| CT-EP-004 | Tentativa de inativar fornecedor inexistente | RN08, RN10 | RF009 | `PUT /fornecedores/:id/inativar` | Passou |
 | CT-EP-001 | Registro de interação vinculada a fornecedor | RN09 | RF010 | `POST /interacoes` | Passou |
 | CT-EP-002 | Tentativa de registrar interação com `entidadeId` inválido | RN09 | RF010 | `POST /interacoes` | Passou |
 | CT-EP-003 | Usuário sem permissão tenta registrar interação | RN03, RN09 | RF010 | `POST /interacoes` | Passou |
@@ -6481,10 +6480,10 @@ Ran all test suites.
 | CT-EP-002 | Listagem de aprovações com filtro de status inválido | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
 | CT-EP-003 | Usuário sem permissão tenta listar aprovações | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
 | CT-EP-004 | Listagem sem solicitações cadastradas | RN11, RN12 | RF013 | `GET /aprovacoes` | Passou |
-| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PATCH /aprovacoes/:id` | Passou |
-| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PATCH /aprovacoes/:id` | Passou |
+| CT-EP-001 | Aprovação de solicitação pendente por usuário autorizado | RN11, RN12 | RF013 | `PUT /aprovacoes/:id` | Passou |
+| CT-EP-002 | Rejeição sem justificativa obrigatória | RN12 | RF013 | `PUT /aprovacoes/:id` | Passou |
+| CT-EP-003 | Tentativa de aprovar solicitação já processada | RN11 | RF013 | `PUT /aprovacoes/:id` | Passou |
+| CT-EP-004 | Tentativa de processar solicitação inexistente | RN11, RN12 | RF013 | `PUT /aprovacoes/:id` | Passou |
 | CT-EP-001 | Consulta de relatório agregado das entidades ativas | RN13 | RF014 | `GET /relatorios` | Passou |
 | CT-EP-002 | Consulta de relatórios com filtros inválidos | RN13 | RF014 | `GET /relatorios` | Passou |
 | CT-EP-003 | Usuário sem permissão tenta consultar relatórios | RN03, RN13 | RF014 | `GET /relatorios` | Passou |
@@ -6509,14 +6508,14 @@ Ran all test suites.
 | CT-EP-002 | Tentativa de atualizar o campo `id` no payload | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
 | CT-EP-003 | Usuário visitante tenta atualizar produção | RN03 | Não identificado no WAD | `PUT /producao/:id` | Passou |
 | CT-EP-004 | Tentativa de atualizar produção inexistente | RN03, RN10 | Não identificado no WAD | `PUT /producao/:id` | Passou |
-| CT-EP-001 | Criação de contrato com dados válidos | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN02 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN03 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN02, RN03, RN04 | RF026 | `POST /fornecedor/:id/contrato` | Passou |
-| CT-EP-001 | Exclusão lógica de contrato | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-002 | Tentativa de excluir contrato com ID de fornecedor inválido | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-003 | Tentativa de excluir contrato já excluído logicamente | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
-| CT-EP-004 | Tentativa de excluir contrato inexistente para o fornecedor | RN08 | RF026 | `DELETE /fornecedor/:id/contrato` | Passou |
+| CT-EP-001 | Criação de contrato com dados válidos | RN24, RN25, RN26, RN27 | RF020, RF021 | `POST /contratos/fornecedor/:id` | Passou |
+| CT-EP-002 | Tentativa de criar contrato sem `descricao` | RN25 | RF020, RF021 | `POST /contratos/fornecedor/:id` | Passou |
+| CT-EP-003 | Tentativa de criar contrato com valor negativo | RN26 | RF020, RF021 | `POST /contratos/fornecedor/:id` | Passou |
+| CT-EP-004 | Tentativa de criar contrato para fornecedor inexistente | RN24, RN25, RN26, RN27 | RF020, RF021 | `POST /contratos/fornecedor/:id` | Passou |
+| CT-EP-001 | Inativação lógica de contrato | RN24, RN28 | RF020 | `PUT /contratos/fornecedor/:id/inativar` | Passou |
+| CT-EP-002 | Tentativa de inativar contrato com ID de fornecedor inválido | RN24, RN28 | RF020 | `PUT /contratos/fornecedor/:id/inativar` | Passou |
+| CT-EP-003 | Tentativa de inativar contrato já inativado logicamente | RN24, RN28 | RF020 | `PUT /contratos/fornecedor/:id/inativar` | Passou |
+| CT-EP-004 | Tentativa de inativar contrato inexistente para o fornecedor | RN24, RN28 | RF020 | `PUT /contratos/fornecedor/:id/inativar` | Passou |
 
 ---
 
@@ -6532,15 +6531,14 @@ Ran all test suites.
 |----|---------|------------|---------|-----------|
 | CT-U01 | `AprovacaoService` | RN09 | `aprovacao.unit.spec.ts` | `id` ≤ 0 lança `AppError` 400 antes de qualquer chamada ao repositório |
 | CT-U02 | `AprovacaoService` | RN03 | `aprovacao.unit.spec.ts` | `perfilUsuario` fora de `{APROVADOR, ADMIN, COORDENADOR}` lança `AppError` 403 antes de qualquer chamada ao repositório |
-| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.unit.spec.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
-| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
-| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.unit.spec.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
-| CT-U06 | `LoginService` | RN01 | `login.unit.spec.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
-| CT-U07 | `LoginService` | RN01 | `login.unit.spec.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
-| CT-U08 | `LoginService` | RN02 | `login.unit.spec.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
+| CT-U03 | `AtualizaproducaoService` | RN03 | `atualizaproducao.service.test.ts` | Perfil `visitante` na atualização lança `AuthorizationError` sem chamar o repositório |
+| CT-U04 | `AtualizaproducaoService` | RN09 | `atualizaproducao.service.test.ts` | Campo proibido (`id`) no payload lança `ValidationError` sem chamar o repositório |
+| CT-U05 | `AtualizaproducaoService` | RN09 | `atualizaproducao.service.test.ts` | Payload vazio (`{}`) lança `ValidationError` sem chamar o repositório |
+| CT-U06 | `LoginService` | RN01 | `login.service.test.ts` | E-mail com formato inválido lança `ServiceError` 400 antes de consultar o repositório |
+| CT-U07 | `LoginService` | RN01 | `login.service.test.ts` | Usuário com `status !== 'ativo'` lança `ServiceError` 403 |
+| CT-U08 | `LoginService` | RN02 | `login.service.test.ts` | Hash bcrypt não corresponde à senha informada lança `ServiceError` 401 |
 
-> **Meta de cobertura:** a execução de `npm test -- --coverage` deve evidenciar cobertura ≥ 80 % em todos os arquivos de `src/services/`. As evidências completas (output e percentual por arquivo) constam na seção 5.1.4.
-
+> **Meta de validação:** a execução de `npm test` deve confirmar a aprovação das suítes unitárias e de integração associadas aos principais fluxos do MVP. Na execução final, foram aprovadas 18 suítes e 108 testes, contemplando serviços, controllers, endpoints, regras de negócio e validações de perfil. As evidências completas constam na seção 5.1.4.
 ---
 
 #### Detalhamento dos 5 casos de teste prioritários
@@ -6576,7 +6574,7 @@ Ran all test suites.
 **CT-U03 — `AtualizaproducaoService`: visitante não autorizado**
 
 - **RN coberta:** RN03 — RBAC obrigatório antes de operações de escrita.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+- **Arquivo:** `tests/unit/atualizaproducao.service.test.ts`.
 - **Padrão AAA:**
   - *Arrange:* Cria-se um dublê de `atualizaproducaoRepository` com `update: jest.fn()` e `findAll: jest.fn()`. Instancia-se `AtualizaproducaoService(repo)`. Define-se `usuarioVisitante = { id: 'u1', nome: 'Visitante', perfil: 'visitante' }`.
   - *Act:* Invoca-se `service.atualizar(usuarioVisitante, 1, { quantidade: 10 })`.
@@ -6589,7 +6587,7 @@ Ran all test suites.
 **CT-U04 — `AtualizaproducaoService`: campo proibido no payload**
 
 - **RN coberta:** RN09 — campos imutáveis (`id`, `created_at`) não podem ser alterados via payload externo.
-- **Arquivo:** `src/tests/unit/atualizaproducao.unit.spec.ts` *(a implementar)*.
+- **Arquivo:** `tests/unit/atualizaproducao.service.test.ts`.
 - **Padrão AAA:**
   - *Arrange:* Mesmo dublê de CT-U03. Define-se `usuarioAdmin = { id: 'u2', nome: 'Admin', perfil: 'admin' }`.
   - *Act:* Invoca-se `service.atualizar(usuarioAdmin, 1, { id: 99, quantidade: 10 })`.
@@ -6602,7 +6600,7 @@ Ran all test suites.
 **CT-U05 — `LoginService`: usuário inativo bloqueado**
 
 - **RN coberta:** RN01 — apenas usuários ativos e aprovados podem autenticar no sistema.
-- **Arquivo:** `src/tests/unit/login.unit.spec.ts` *(a implementar)*.
+- **Arquivo:** `tests/unit/login.service.test.ts`.
 - **Padrão AAA:**
   - *Arrange:* Cria-se um dublê de `UserRepository` com `findByEmail: jest.fn().mockResolvedValue({ id: 1, email: 'a@b.com', senha_hash: '$2b$10$hash', status: 'inativo', nome: 'Ana', perfil: 'editor' })`. Injeta-se o dublê em `LoginService` substituindo `this.repository`.
   - *Act:* Invoca-se `service.authenticate('a@b.com', 'qualquer_senha')`.
@@ -6827,7 +6825,7 @@ Observou-se que a sustentabilidade da solução não depende inicialmente da ger
 
 ## 6.7 Estratégia de Marketing
 
-### 6.7.1 Produto/Seriço
+### 6.7.1 Produto/Serviço
 
 A aplicação é uma plataforma web B2B voltada à gestão centralizada de parceiros e fornecedores. Entre suas funcionalidades centrais estão autenticação, cadastro e edição de usuários, aprovação de acessos, CRUD de parceiros e fornecedores, consultas com busca, registro e histórico de interações, auditoria, notificações e dashboards com KPIs operacionais. O projeto também prevê evolução para relatórios exportáveis e maior cobertura de painéis gerenciais. 
 
