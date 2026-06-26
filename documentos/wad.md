@@ -4274,7 +4274,9 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O módulo de autenticação tem como objetivo garantir que apenas usuários cadastrados, válidos e identificados possam acessar os recursos protegidos da aplicação desenvolvida para a Atvos. No MVP final, esse processo foi estruturado a partir da validação de credenciais de e-mail e senha, do armazenamento seguro das senhas em formato de hash e da manutenção do estado autenticado do usuário durante a navegação ou consumo de endpoints protegidos.
 
- A autenticação foi construída sem o uso de bibliotecas prontas de autenticação ou gerenciamento de sessão, como Passport, Auth0, NextAuth, Clerk ou Supabase Auth. Toda a lógica de validação de credenciais, geração e verificação de token, e controle de acesso por perfil foi implementada diretamente nas camadas de service (LoginService), controller (LoginController) e middleware (equireAuth, equireUsuario) da aplicação.
+ A autenticação foi construída sem o uso de bibliotecas prontas de autenticação ou gerenciamento de sessão, como Passport, Auth0, NextAuth, Clerk ou Supabase Auth. Toda a lógica de validação de credenciais, geração e verificação de token, e controle de acesso por perfil foi implementada diretamente nas camadas de service (LoginService), controller (LoginController) e middleware (
+equireAuth, 
+equireUsuario) da aplicação.
 
  A autenticação foi implementada no backend da aplicação, desenvolvido em Node.js, Express e TypeScript, com persistência dos dados em PostgreSQL/Supabase. O fluxo diferencia a autenticação utilizada pelas telas web renderizadas em EJS e a autenticação exposta por endpoints de API, mantendo separação entre rotas de interface e rotas de validação estruturada. Essa separação evita respostas híbridas e permite que cada fluxo responda de acordo com sua finalidade: redirecionamento e sessão no fluxo web; resposta estruturada e validação de token no fluxo de API.
 
@@ -6692,28 +6694,7 @@ Tests:       108 passed, 108 total
 
 &emsp;Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
 
-### 5.2.4. Priorização de melhorias identificadas nos testes
-
-&emsp;A seguir, apresenta-se a listagem priorizada das ocorrências identificadas ao longo das duas rodadas de testes, classificadas conforme a escala de criticidade de Nielsen:
-
-| Grau | Significado |
-| :--- | :--- |
-| 0 | Sem importância — não afeta a operação; não é considerado um problema de usabilidade |
-| 1 | Cosmético — não há necessidade imediata de correção, a menos que haja tempo disponível |
-| 2 | Simples — problema de baixa prioridade, mas deve ser reparado |
-| 3 | Grave — problema de alta prioridade, deve ser reparado |
-| 4 | Catastrófico — crítico, deve ser reparado antes da disponibilização do produto |
-
-| # | Ocorrência identificada | Rodada | Grau | Justificativa | Status |
-| :- | :--- | :---: | :---: | :--- | :---: |
-| 1 | Dificuldade no preenchimento dos campos do formulário de cadastro | 1ª | 3 | Afeta diretamente a conclusão do fluxo principal da aplicação, impedindo cadastros corretos | Corrigido |
-| 2 | Ausência de feedback visual claro em campos obrigatórios não preenchidos | 1ª | 3 | Impede que o usuário identifique o erro sem tentativa e erro, gerando frustração e retrabalho | Corrigido |
-| 3 | Risco de envio duplicado de cadastros por duplo clique no botão de salvar | 1ª | 3 | Pode gerar registros duplicados no banco, comprometendo a integridade dos dados | Corrigido |
-| 4 | Cadastro de fornecedor sendo salvo como parceiro pelo sistema | 2ª | 4 | Compromete a classificação dos registros e a confiabilidade dos dados em toda a aplicação | Corrigido |
-| 5 | Ausência de mensagem de confirmação após operações de edição | 2ª | 2 | Deixa o usuário sem certeza sobre o resultado da ação realizada | Corrigido |
-| 6 | Nomenclatura de alguns botões e rótulos pouco clara para usuários sem contexto prévio | 1ª | 1 | Gera leve confusão, mas não impede a conclusão das tarefas | Corrigido |
-
-### 5.2.5. Avaliação Heurística 
+### 5.2.3. Avaliação Heurística 
 
 &emsp;Após a primeira rodada de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
 
