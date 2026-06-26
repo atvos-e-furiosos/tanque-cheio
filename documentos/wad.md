@@ -6615,11 +6615,96 @@ Ran all test suites.
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-_Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização)._
+&emsp;Foram realizadas duas levas de testes com o objetivo de avaliar as user stories prioritárias e as principais funcionalidades presentes na aplicação. A primeira leva teve foco nos fluxos já disponíveis no sistema naquele momento, enquanto a segunda foi planejada para validar a versão mais completa da aplicação, incluindo novas funcionalidades implementadas após as correções iniciais.
+
+&emsp;**Primeira Rodada de Testes**
+
+&emsp;Na primeira leva realizamos testes de guerrilhas presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos pensando na familiaridade com sistemas web e permitir rápida identificações de problemas. 
+
+&emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
+
+&emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
+
+<div align="center">
+  <sub>Imagem 39 - Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 1.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 40 - Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 2.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
+
+[text](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
+
+&emsp;Durante os testes, foi observado que as maiores dificuldades ocorreram na tarefa de cadastro de novos parceiros e fornecedores. Os participantes demonstraram dúvidas principalmente em relação ao preenchimento de alguns campos e à sequência esperada para concluir o cadastro. Por outro lado, as tarefas de consulta e edição de cadastros já existentes apresentaram desempenho satisfatório, com taxa de conclusão com sucesso de 100% e sem necessidade de intervenção.
+
+&emsp;Com base nos resultados, concluiu-se que o fluxo de cadastro deve ser priorizado nas melhorias, especialmente em relação à organização dos campos, feedback visual e orientação do usuário durante o preenchimento. As funcionalidades de consulta e edição foram consideradas mais intuitivas, e por isso não foram priorizadas nas melhorias.
+
+&emsp;**Segunda Rodada de Testes**
+
+&emsp;Após a correção dos principais problemas encontrados na primeira leva, foi realizada uma segunda rodada de testes de usabilidade, agora em outro ambiente mas no formato presencial, utilizando um notebook disponibilizado pelo grupo. Essa nova etapa contou com 6 participantes de cursos de tecnologia e negócios, com idade entre 18 e 20 anos, mantendo o perfil exploratório utilizado na primeira rodada.
+
+&emsp;O objetivo da segunda leva foi validar se os erros identificados anteriormente haviam sido corrigidos e testar a versão mais completa da aplicação disponível naquele momento. Foram avaliados os fluxos de cadastro, consulta, edição e a nova funcionalidade de visualização do histórico de alterações.
+
+&emsp;Durante a execução, os participantes receberam apenas o contexto da tarefa e utilizaram o sistema de forma individual, sem orientação direta sobre onde clicar ou qual caminho seguir. Assim como na primeira leva, um integrante conduziu o teste enquanto outro registrou os comportamentos, dificuldades, comentários e ocorrências observadas.
+
+&emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
+
+<div align="center">
+  <sub>Imagem 41 - Participante realizando teste de usabilidae no sistema.</sub><br>
+  <img src="../documentos/assets/testes 3.jpeg">
+   <sub>Fonte: Elaboração própia (2026).</sub>
+</div>
+
+<div align="center">
+  <sub>Imagem 42- Participante realizando teste de usabilidade no sistema.</sub><br>
+  <img src="../documentos/assets/testes 4.jpeg">
+   <sub>Fonte: Elaboração própria (2026).</sub>
+</div>
+
+&emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
+
+[text](https://docs.google.com/spreadsheets/d/194lcDcPuR_wR-3GbDd8qnn_vHoaz4Wnrcjgvp3n_vuE/edit?gid=0#gid=0)
+
+&emsp;Os resultados da segunda rodada indicaram bom desempenho nas tarefas de consulta, edição e visualização do histórico de alterações. Todos os participantes conseguiram localizar cadastros existentes, alterar informações, registrar justificativas e consultar o histórico das modificações realizadas, compreendendo dados como data, autor, informação alterada e justificativa da mudança.
+
+&emsp;Apesar da melhora geral na navegação, foi identificada uma nova ocorrência no fluxo de cadastro: ao cadastrar um fornecedor, o sistema registrava o cadastro como parceiro. Esse problema afetou todos os participantes da segunda rodada e foi considerado grave, pois compromete a classificação correta dos registros e pode gerar inconsistências nos dados utilizados pela aplicação.
+
+&emsp;Com base nessa rodada, concluiu-se que as funcionalidades de consulta, edição e histórico de alterações estavam claras e adequadas para os usuários testados. No entanto, o fluxo de cadastro ainda exigia uma correção prioritária relacionada à diferenciação entre parceiros e fornecedores. Dessa forma, a melhoria mais importante após o segundo teste passou a ser a revisão da lógica de cadastro, garantindo que o tipo selecionado pelo usuário seja salvo corretamente no sistema.
+
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-_Posicione aqui o relatório dos testes SUS realizados._
+&emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição, visualização do histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
+
+&emsp;As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
+
+&emsp;As perguntas aplicadas e as respostas individuais de cada participante podem ser verificadas no formulário utilizado para a coleta dos dados: [text](https://docs.google.com/forms/d/e/1FAIpQLSeoSOus3OCTaj-oEm96fZB1YUepDqUPtHg4FB4SP4SZvf5dKw/viewform). Esse registro permite a conferência das respostas originais e a reprodução dos cálculos apresentados, garantindo transparência e rastreabilidade ao resultado final.
+
+&emsp;A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da aplicação. Apesar da avaliação positiva, foi identificado um erro relevante: ao cadastrar um fornecedor, o sistema registrava esse cadastro como parceiro. Essa inconsistência impactou a percepção de confiabilidade e consistência da aplicação, especialmente nas questões relacionadas a comportamentos inesperados do sistema.
+
+&emsp;Assim, o resultado SUS indica que a aplicação possui uma experiência de uso satisfatória, mas ainda exige correções pontuais antes da disponibilização final. A principal melhoria priorizada é corrigir a classificação incorreta no cadastro de fornecedores, garantindo que cada registro seja salvo conforme o tipo selecionado pelo usuário.
+
+### 5.2.3. Avaliação Heurística 
+
+&emsp;Após a primeira leva de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
+
+&emsp;Antes da segunda rodada de testes, foi realizada uma avaliação heurística para verificar se as correções haviam melhorado a experiência e se as novas funcionalidades estavam claras para o usuário. Foram analisadas três heurísticas principais: prevenção de erros, visibilidade do estado do sistema e controle e liberdade do usuário.
+
+&emsp;**Prevenção de erros:** Essa heurística foi escolhida porque o primeiro teste de guerrilha havia identificado problemas no fluxo de cadastro, principalmente no preenchimento de campos, na exibição de mensagens de erro e no risco de envio duplicado. Na avaliação, foi verificado se o sistema evitava falhas durante cadastro e edição, considerando validações, clareza dos campos e segurança antes de concluir ações importantes. Como resultado, não foram encontrados novos problemas relevantes, indicando que o fluxo passou a apresentar melhor controle contra erros.
+
+&emsp;**Visibilidade do estado do sistema:** Essa heurística foi escolhida porque as novas funcionalidades de histórico de alterações e aprovação de solicitações pendentes dependem de o usuário entender claramente o que está acontecendo no sistema. Foi analisado se a interface deixava claro o status dos cadastros e solicitações, como alterações pendentes, informações modificadas e ações disponíveis para aprovação ou reprovação. Como resultado, a navegação foi considerada clara, pois o sistema permitia compreender o andamento das solicitações sem necessidade de explicações externas.
+
+&emsp;**Controle e liberdade do usuário:** Essa heurística foi escolhida porque os fluxos de edição e aprovação envolvem ações sensíveis, capazes de alterar dados importantes do cadastro. Foi verificado se o usuário conseguia revisar informações, retornar telas, cancelar ações e confirmar decisões antes de concluir alterações ou aprovações. Como resultado, não foram encontrados problemas de usabilidade relevantes, indicando que a interface oferecia caminhos compreensíveis e seguros para a execução dessas ações.
+
+&emsp;Como resultado, não foram encontrados novos problemas de usabilidade relevantes. A análise indicou que os erros identificados na primeira rodada haviam sido corrigidos e que os fluxos revisados estavam mais claros e seguros. O cadastro passou a apresentar melhor prevenção contra erros, enquanto as funcionalidades de histórico de alterações e aprovação de solicitações pendentes se mostraram compreensíveis dentro da navegação proposta.
+
+&emsp;Dessa forma, a avaliação heurística serviu como uma etapa intermediária de validação antes da segunda leva de testes. Ela confirmou que a aplicação estava em melhores condições para ser testada novamente, agora com um escopo mais completo, incluindo cadastro, consulta, edição, histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing
 
