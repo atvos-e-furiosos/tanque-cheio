@@ -11,7 +11,7 @@ function controllerFor(tipo: EntidadeTipo) {
   return {
     async cadastrar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const data = await EntidadeService.cadastrar(tipo, req.body);
+        const data = await EntidadeService.cadastrar(tipo, req.body, usuarioId(req));
         res.status(201).json({ data });
       } catch (error) {
         next(error);
@@ -21,6 +21,20 @@ function controllerFor(tipo: EntidadeTipo) {
     async listar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
         const data = await EntidadeService.listar(tipo, req.query);
+        res.status(200).json({ data });
+      } catch (error) {
+        next(error);
+      }
+    },
+
+    async obter(req: Request, res: Response, next: NextFunction): Promise<void> {
+      try {
+        const rows = await EntidadeService.listar(tipo, { id: Number(req.params.id) });
+        const data = rows[0] ?? null;
+        if (!data) {
+          res.status(404).json({ error: 'Registro nao encontrado' });
+          return;
+        }
         res.status(200).json({ data });
       } catch (error) {
         next(error);

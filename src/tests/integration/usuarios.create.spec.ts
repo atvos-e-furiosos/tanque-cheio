@@ -18,7 +18,7 @@ describe('POST /usuarios', () => {
         nome: 'Usuario Novo',
         email: 'novo_usuario@teste.com',
         password: 'senhaSegura123!',
-        perfil: 'user'
+        perfil: 'operador'
       });
 
     // Se o WAD manda que usuário tem q ser criado, o code pode ser 201

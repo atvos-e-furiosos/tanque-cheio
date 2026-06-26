@@ -7,6 +7,34 @@ type Queryable = Pick<PoolLike, 'query'> | DatabaseClient;
 export class AprovacaoRepository {
   constructor(private readonly connectionPool: PoolLike = pool) {}
 
+  async criarSolicitacao(dados: {
+    titulo: string;
+    descricao: string;
+    dados_alteracao: Record<string, unknown>;
+  }): Promise<Solicitacao> {
+    const result = await this.connectionPool.query<Solicitacao>(
+      `
+        INSERT INTO solicitacoes (titulo, descricao, status, dados_alteracao)
+        VALUES ($1, $2, 'PENDENTE', $3)
+        RETURNING
+          id,
+          titulo,
+          descricao,
+          status,
+          dados_alteracao,
+          alteracoes_aplicadas,
+          justificativa,
+          aprovador_id,
+          decidido_em,
+          criado_em,
+          atualizado_em
+      `,
+      [dados.titulo, dados.descricao, dados.dados_alteracao],
+    );
+
+    return result.rows[0];
+  }
+
   async findAll(): Promise<Solicitacao[]> {
     const result = await this.connectionPool.query<Solicitacao>(
       `

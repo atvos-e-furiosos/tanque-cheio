@@ -75,9 +75,21 @@
 </head>
 
 <body>
+  <%
+    const profileUser = typeof usuario !== 'undefined' ? usuario : null;
+    const profileName = profileUser?.nome || 'Usuario';
+    const profileRole = profileUser?.perfil || 'Usuario';
+    const profileEmail = profileUser?.email || '-';
+    const profileInitials = profileName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join('') || 'US';
+  %>
   <div class="perfil-page">
-    <%- include('../partials/sidebar') %>
-    <%- include('../partials/header') %>
+    <%- include('../partials/sidebar', { usuario: profileUser, activePage: 'perfil', canAccessSolicitacoes }) %>
+    <%- include('../partials/header', { usuario: profileUser }) %>
 
     <main class="perfil-main">
       <h1 class="perfil-title">Perfil</h1>
@@ -86,15 +98,19 @@
       <section class="perfil-card">
         <div class="perfil-field">
           <div class="perfil-label">Nome</div>
-          <div class="perfil-value">Ana Beatriz</div>
+          <div class="perfil-value"><%= profileName %></div>
         </div>
         <div class="perfil-field">
-          <div class="perfil-label">Cargo</div>
-          <div class="perfil-value">Analista Senior</div>
+          <div class="perfil-label">E-mail</div>
+          <div class="perfil-value"><%= profileEmail %></div>
+        </div>
+        <div class="perfil-field">
+          <div class="perfil-label">Perfil</div>
+          <div class="perfil-value"><%= profileRole %></div>
         </div>
         <div class="perfil-field">
           <div class="perfil-label">Iniciais</div>
-          <div class="perfil-value">AB</div>
+          <div class="perfil-value"><%= profileInitials %></div>
         </div>
       </section>
     </main>

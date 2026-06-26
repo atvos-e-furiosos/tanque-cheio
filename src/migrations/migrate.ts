@@ -1,4 +1,5 @@
 import { query, pool } from '../config/connection';
+import bcrypt from 'bcrypt';
 
 // arquivo que cria as tabelas. pode rodar de novo sem medo, todas tem IF NOT EXISTS.
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -22,6 +23,26 @@ const runMigrations = async () => {
       )
     `);
     console.log('01 usuario');
+
+    const aprovadorSenhaHash = await bcrypt.hash(process.env.DEFAULT_APROVADOR_PASSWORD ?? 'aprovador123', 10);
+    await query(
+      `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (email) DO UPDATE
+          SET perfil = EXCLUDED.perfil,
+              status = EXCLUDED.status,
+              atualizado_em = NOW()
+        WHERE usuario.perfil <> EXCLUDED.perfil
+           OR usuario.status <> EXCLUDED.status`,
+      [
+        process.env.DEFAULT_APROVADOR_NAME ?? 'Usuario Aprovador',
+        process.env.DEFAULT_APROVADOR_EMAIL ?? 'aprovador@atvos.com',
+        aprovadorSenhaHash,
+        'aprovador',
+        'ativo',
+      ],
+    );
+    console.log('01b usuario aprovador');
 
     // 02 - parceiro
     // os produtor rural. nao apaga de verdade, so marca como deletado pra nao perder o historico.
@@ -63,6 +84,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedores (
         id                  SERIAL PRIMARY KEY,
+        nome                VARCHAR(255),
         nome_empresa        VARCHAR(255),
         sigla_empresa       VARCHAR(50),
         cpf                 VARCHAR(14),
@@ -91,6 +113,7 @@ const runMigrations = async () => {
         deletado_por        INTEGER REFERENCES usuario(id)
       )
     `);
+    await query('ALTER TABLE fornecedores ADD COLUMN IF NOT EXISTS nome VARCHAR(255)');
     console.log('03 fornecedor');
 
     // 04 - sessao
@@ -139,24 +162,21 @@ const runMigrations = async () => {
     `);
     console.log('06 historico_alteracao');
 
-    // 07 - contrato
+    // 07 - contratos
     // serve pra parceiro e pra fornecedor. o campo entidade_tipo diz qual dos dois.
     await query(`
-      CREATE TABLE IF NOT EXISTS contrato (
+      CREATE TABLE IF NOT EXISTS contratos (
         id            SERIAL PRIMARY KEY,
-        tipo          VARCHAR(100),
-        modalidade    VARCHAR(100),
-        entidade_tipo VARCHAR(100),
-        entidade_id   INTEGER NOT NULL,
-        data_inicio   DATE,
-        data_fim      DATE,
-        status        VARCHAR(50) NOT NULL DEFAULT 'ativo',
-        criado_por    INTEGER REFERENCES usuario(id),
-        criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
-        atualizado_em TIMESTAMP NOT NULL DEFAULT NOW()
+        fornecedor_id INTEGER NOT NULL,
+        descricao     TEXT NOT NULL,
+        valor         NUMERIC(12,2) NOT NULL CHECK (valor > 0),
+        data_inicio   DATE NOT NULL,
+        data_fim      DATE NOT NULL,
+        excluido      BOOLEAN NOT NULL DEFAULT false,
+        created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `);
-    console.log('07 contrato');
+    console.log('07 contratos');
 
     // 08 - alteracao
     // quando alguem pede pra mudar um cadastro cai aqui. os campos novos vao em json.
@@ -193,6 +213,27 @@ const runMigrations = async () => {
     `);
     console.log('09 aprovacao');
 
+    // 09b - solicitacoes
+    // fluxo novo usado pela tela de solicitacoes e pela API /aprovacoes.
+    await query(`
+      CREATE TABLE IF NOT EXISTS solicitacoes (
+        id SERIAL PRIMARY KEY,
+        titulo VARCHAR(255) NOT NULL,
+        descricao TEXT,
+        status VARCHAR(20) NOT NULL DEFAULT 'PENDENTE',
+        dados_alteracao JSONB,
+        alteracoes_aplicadas JSONB,
+        justificativa TEXT,
+        aprovador_id INTEGER,
+        decidido_em TIMESTAMP,
+        criado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        atualizado_em TIMESTAMP NOT NULL DEFAULT NOW(),
+        CONSTRAINT solicitacoes_status_check
+          CHECK (status IN ('PENDENTE', 'APROVADA', 'REJEITADA'))
+      )
+    `);
+    console.log('09b solicitacoes');
+
     // 10 - notificacao
     // aviso pro usuario. enquanto ele nao abre, lida_em fica null.
     await query(`
@@ -200,11 +241,24 @@ const runMigrations = async () => {
         id              SERIAL PRIMARY KEY,
         destinatario_id INTEGER REFERENCES usuario(id),
         aprovacao_id    INTEGER REFERENCES aprovacao(id),
+        titulo          VARCHAR(255) NOT NULL DEFAULT 'Nova notificacao',
+        tipo            VARCHAR(50) NOT NULL DEFAULT 'geral',
         mensagem        TEXT NOT NULL,
         lida            BOOLEAN NOT NULL DEFAULT FALSE,
         criado_em       TIMESTAMP NOT NULL DEFAULT NOW(),
-        lida_em         TIMESTAMP
+        lida_em         TIMESTAMP,
+        email_destinatario VARCHAR(255),
+        email_status    VARCHAR(50) NOT NULL DEFAULT 'skipped',
+        email_enviado_em TIMESTAMP
       )
+    `);
+    await query(`
+      ALTER TABLE notificacao
+        ADD COLUMN IF NOT EXISTS titulo VARCHAR(255) NOT NULL DEFAULT 'Nova notificacao',
+        ADD COLUMN IF NOT EXISTS tipo VARCHAR(50) NOT NULL DEFAULT 'geral',
+        ADD COLUMN IF NOT EXISTS email_destinatario VARCHAR(255),
+        ADD COLUMN IF NOT EXISTS email_status VARCHAR(50) NOT NULL DEFAULT 'skipped',
+        ADD COLUMN IF NOT EXISTS email_enviado_em TIMESTAMP
     `);
     console.log('10 notificacao');
 
@@ -229,7 +283,7 @@ const runMigrations = async () => {
     await query(`
       CREATE TABLE IF NOT EXISTS fornecedor_parceiro (
         id            SERIAL PRIMARY KEY,
-        fornecedor_id INTEGER NOT NULL REFERENCES fornecedor(id),
+        fornecedor_id INTEGER NOT NULL REFERENCES fornecedores(id),
         parceiro_id   INTEGER NOT NULL REFERENCES parceiro(id),
         criado_em     TIMESTAMP NOT NULL DEFAULT NOW(),
         UNIQUE (fornecedor_id, parceiro_id)

@@ -149,7 +149,22 @@
   color: #ffffff;
 }
 
-/* Rodapé (Configurações / Sair) */
+/* No btn ativo o ícone SVG fica branco */
+.sb-sidebar .sb-nav-btn--active .sb-nav-icon__img {
+  filter: brightness(0) invert(1);
+}
+
+/* No btn inativo o texto usa a cor padrão (azul escuro) */
+.sb-sidebar .sb-nav-btn:not(.sb-nav-btn--active) .sb-nav-label__text {
+  color: #26343d;
+}
+
+/* No btn inativo o ícone volta ao estado original */
+.sb-sidebar .sb-nav-btn:not(.sb-nav-btn--active) .sb-nav-icon__img {
+  filter: none;
+}
+
+/* Rodapé (Sair) */
 .sb-sidebar .sb-footer {
   display: flex;
   flex-direction: column;
@@ -158,6 +173,7 @@
   gap: 14px;
   padding: 20px 24px;
   position: relative;
+  margin-top: auto;
   border-top-width: 0.67px;
   border-top-style: solid;
   border-color: #d8dfe3;
@@ -210,7 +226,14 @@
   letter-spacing: 0;
   line-height: 19.5px;
   white-space: nowrap;
+  /* reset estilos nativos do <button> */
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
 }
+
 
 .sb-sidebar .sb-footer__label-text--danger {
   color: #d64545;
@@ -1638,6 +1661,9 @@
 
 /* Botão de usuário */
 .hd-header .hd-user-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
   display: flex;
   width: 173px;
   height: 51.33px;
@@ -1650,6 +1676,8 @@
   border-radius: 10px;
   border: 0.67px solid;
   border-color: #d8dfe3;
+  text-decoration: none;
+  color: inherit;
 }
 
 .hd-header .hd-user-btn__avatar {
@@ -1686,6 +1714,7 @@
   height: 36px;
   align-items: flex-start;
   position: relative;
+  overflow: hidden;
 }
 
 .hd-header .hd-user-btn__name-row {
@@ -1699,6 +1728,7 @@
   position: absolute;
   top: 2px;
   left: 0;
+  right: 0;
   font-family: "Poppins", Helvetica;
   font-weight: 600;
   color: #26343d;
@@ -1706,6 +1736,8 @@
   line-height: 19.5px;
   letter-spacing: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hd-header .hd-user-btn__role-row {

@@ -2,7 +2,7 @@ import { AppError } from '../helpers/app.error';
 import { AprovacaoRepository } from '../repositories/aprovacao.repository';
 import { ProcessarAprovacaoInput, Solicitacao } from '../repositories/models/solicitacao';
 
-const PERFIS_APROVADORES = new Set(['APROVADOR', 'ADMIN', 'COORDENADOR']);
+const PERFIS_APROVADORES = new Set(['aprovador', 'admin', 'administrador', 'gerente']);
 
 export class AprovacaoService {
   constructor(private readonly aprovacaoRepository = new AprovacaoRepository()) {}
@@ -16,7 +16,8 @@ export class AprovacaoService {
       throw new AppError('Id da solicitacao invalido', 400);
     }
 
-    if (!PERFIS_APROVADORES.has(input.perfilUsuario.toUpperCase())) {
+    const perfilNormalized = (input.perfilUsuario ?? '').trim().toLowerCase();
+    if (!perfilNormalized || !PERFIS_APROVADORES.has(perfilNormalized)) {
       throw new AppError('Usuario nao autorizado a processar aprovacoes', 403);
     }
 

@@ -1,34 +1,49 @@
+<%
+  const headerUser = typeof usuario !== 'undefined' ? usuario : null;
+  const headerName = headerUser?.nome || 'Usuario';
+  const headerRole = headerUser?.perfil || 'Usuario';
+  const headerUnread = typeof unreadNotifications !== 'undefined' ? Number(unreadNotifications) : 0;
+  const headerCanAccessNotificacoes = typeof canAccessNotificacoes !== 'undefined' ? canAccessNotificacoes : true;
+  const headerInitials = headerName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('') || 'US';
+%>
 <header class="hd-header">
   <div class="hd-greeting">
     <div class="hd-greeting__name-row">
-      <div class="hd-greeting__name">Olá, Ana Beatriz</div>
+      <div class="hd-greeting__name">Ola, <%= headerName %></div>
     </div>
     <div class="hd-greeting__sub"></div>
   </div>
   <div class="hd-actions">
-    <div class="hd-notif-btn">
+    <a class="hd-notif-btn" href="<%= headerCanAccessNotificacoes ? '/notificacoes' : '/consulta' %>" aria-label="Abrir notificacoes">
       <div class="hd-notif-btn__icon">
         <img class="hd-notif-btn__icon-img" src="/assets/icons/notificacao-icon.svg" />
       </div>
-    </div>
-    <div class="hd-notif-badge">
-      <div class="hd-notif-badge__count">3</div>
-    </div>
-    <div class="hd-user-btn">
+    </a>
+    <% if (headerUnread > 0) { %>
+      <div class="hd-notif-badge">
+        <div class="hd-notif-badge__count"><%= headerUnread > 9 ? '9+' : headerUnread %></div>
+      </div>
+    <% } %>
+    <a class="hd-user-btn" href="/perfil">
       <div class="hd-user-btn__avatar">
-        <div class="hd-user-btn__initials">AB</div>
+        <div class="hd-user-btn__initials"><%= headerInitials %></div>
       </div>
       <div class="hd-user-btn__info">
         <div class="hd-user-btn__name-row">
-          <div class="hd-user-btn__name">Ana Beatriz</div>
+          <div class="hd-user-btn__name"><%= headerName %></div>
         </div>
         <div class="hd-user-btn__role-row">
-          <div class="hd-user-btn__role">Analista Sênior</div>
+          <div class="hd-user-btn__role"><%= headerRole %></div>
         </div>
       </div>
       <div class="hd-user-btn__more">
         <img class="hd-user-btn__more-icon" src="/assets/icons/more-icon.svg" />
       </div>
-    </div>
+    </a>
   </div>
 </header>

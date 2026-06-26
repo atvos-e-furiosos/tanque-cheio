@@ -43,3 +43,33 @@ describe('GET /auth/validate', () => {
     });
   });
 });
+
+describe('POST /logout', () => {
+  it('deve limpar os cookies da sessao web e redirecionar para o login', async () => {
+    const response = await request(app)
+      .post('/logout')
+      .set('Cookie', ['atvos_token=token-web; access_token=token-api']);
+
+    expect(response.status).toBe(302);
+    expect(response.headers.location).toBe('/login');
+    expect(response.headers['set-cookie']).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('atvos_token=;'),
+        expect.stringContaining('access_token=;'),
+      ]),
+    );
+  });
+
+  it('deve manter o logout de API em /auth/logout sem redirecionamento', async () => {
+    const response = await request(app)
+      .post('/auth/logout')
+      .set('Cookie', ['access_token=token-api']);
+
+    expect(response.status).toBe(204);
+    expect(response.headers['set-cookie']).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('access_token=;'),
+      ]),
+    );
+  });
+});

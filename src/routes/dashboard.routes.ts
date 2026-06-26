@@ -9,6 +9,10 @@ const controller = new DashboardController(service);
 
 const router = Router();
 
+router.get('/dashboard', (req, res, next) => {
+  controller.index(req, res).catch(next);
+});
+
 router.get('/dashboard/kpis', (req, res, next) => {
   controller.kpis(req, res).catch(next);
 });
