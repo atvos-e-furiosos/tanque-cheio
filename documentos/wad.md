@@ -6677,7 +6677,6 @@ Ran all test suites.
 
 &emsp;Com base nessa rodada, concluiu-se que as funcionalidades de consulta, edição e histórico de alterações estavam claras e adequadas para os usuários testados. No entanto, o fluxo de cadastro ainda exigia uma correção prioritária relacionada à diferenciação entre parceiros e fornecedores. Dessa forma, a melhoria mais importante após o segundo teste passou a ser a revisão da lógica de cadastro, garantindo que o tipo selecionado pelo usuário seja salvo corretamente no sistema.
 
-
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
 &emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição e visualização do histórico de alterações, que representavam todas as funcionalidades implementadas na aplicação durante a realização dos testes.
