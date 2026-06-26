@@ -162,6 +162,17 @@ export const EntidadeService = {
     return EntidadeRepository.atualizar(tipo, id, normalizarEValidarDados(dados), usuarioId);
   },
 
+  async migrar(
+    tipoAntigo: EntidadeTipo,
+    tipoNovo: EntidadeTipo,
+    id: number,
+    dados: Record<string, unknown>,
+    usuarioId: number | null = null,
+  ) {
+    validarId(id);
+    return EntidadeRepository.migrar(tipoAntigo, tipoNovo, id, normalizarEValidarDados(dados), usuarioId);
+  },
+
   async excluir(tipo: EntidadeTipo, id: number, usuarioId: number | null) {
     validarId(id);
     return EntidadeRepository.excluir(tipo, id, usuarioId);

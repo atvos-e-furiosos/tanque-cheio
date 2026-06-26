@@ -11,7 +11,7 @@ function controllerFor(tipo: EntidadeTipo) {
   return {
     async cadastrar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const data = await EntidadeService.cadastrar(tipo, req.body);
+        const data = await EntidadeService.cadastrar(tipo, req.body, usuarioId(req));
         res.status(201).json({ data });
       } catch (error) {
         next(error);
