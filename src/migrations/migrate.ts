@@ -24,7 +24,7 @@ const runMigrations = async () => {
     `);
     console.log('01 usuario');
 
-    const aprovadorSenhaHash = await bcrypt.hash(process.env.DEFAULT_APROVADOR_PASSWORD ?? 'aprovador123', 10);
+    const aprovadorSenhaHash = await bcrypt.hash(process.env.DEFAULT_APROVADOR_PASSWORD ?? 'aprovador123', Number(process.env.BCRYPT_SALT_ROUNDS ?? 10));
     await query(
       `INSERT INTO usuario (nome, email, senha_hash, perfil, status)
        VALUES ($1, $2, $3, $4, $5)

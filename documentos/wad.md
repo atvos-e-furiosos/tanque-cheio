@@ -1,4 +1,4 @@
-# WAD - Web Application Document - Módulo 2 - Inteli
+﻿# WAD - Web Application Document - Módulo 2 - Inteli
 
 ## Atvos e furiosos
 
@@ -54,7 +54,7 @@
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="documentos/assets/infografico.5.forcas.de.porter.png">
+  <img src="./assets/infografico.5.forcas.de.porter.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -70,7 +70,7 @@ A dependência geográfica é alta para os fornecedores de terra, pois a viabili
 As barreiras de capital são elevadas, com projeções de investimento de US$ 31 bilhões no setor para cumprimento de metas ambientais (Portal da Indústria, 2023). A escassez de terras produtivas e a complexidade na obtenção de licenças ambientais também barram novos players (UDOP, 2025). Contudo, o avanço do etanol de milho, que já movimentou R$ 23 bilhões (NPagro, 2024), expande a concorrência. O CRM protege a base de fornecedores atual ao conferir maior eficiência e organização interna para reter esses parceiros.
 
 **Poder de barganha dos clientes: Alto**
-Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 1979). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
+Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 2008). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
 
 **Ameaça de produtos substitutos: Moderada e Crescente**
 Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
@@ -91,7 +91,7 @@ Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="documentos/assets/swot.png">
+  <img src="./assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -132,7 +132,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 <br>
 <div align="center">
   <sub>Figura 3 - Value Proposition Canvas</sub><br>
-  <img src="documentos/assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
+  <img src="./assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
@@ -164,21 +164,21 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 <br>
 <div align="center">
   <sub>Figura 4 - Classificação de Impacto</sub><br>
-  <img src="./assets/matriz_de_risco/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
+  <img src="./assets/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
 
 <div align="center">
   <sub>Figura 5 - Classificação de Probabilidade</sub><br>
-  <img src="./assets/matriz_de_risco/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
+  <img src="./assets/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
 
 <div align="center">
   <sub>Figura 6 - Matriz de Risco</sub><br>
-  <img src="./assets/matriz_de_risco/matriz_de_risco.png" width="100%" alt="Matriz de Risco"><br>
+  <img src="./assets/matriz.de.risco.png" width="100%" alt="Matriz de Risco"><br>
   <sup>Fonte: Elaboração própria (2026).</sup>
 </div>
 <br>
@@ -240,7 +240,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
-  <img src="documentos/assets/persona.coordenador.fornecedores.png">
+  <img src="./assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -250,7 +250,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
-  <img src="documentos/assets/persona.coordenador.parceiros.png">
+  <img src="./assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -260,7 +260,7 @@ O sucesso do projeto será determinado pela entrega do MVP funcional integrando 
 
 <div align="center">
   <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
-  <img src="documentos/assets/persona.gerente.png">
+  <img src="./assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -886,7 +886,7 @@ flowchart TD
 
 ### 3.2.2. Diagrama de Casos de Uso
 
-&emsp;Os casos documentam as interações entre usuários (atores) e o sistema, essencial para definir requisitos e na criação do sistema. No caso da Atvos eles nos permitem esquematizar a interação feitas pelos Coordenadores e Gerentes que iram utilizar nossa solução.
+&emsp;Os casos documentam as interações entre usuários (atores) e o sistema, sendo essenciais para definir requisitos e orientar a criação da solução. No contexto da Atvos, permitem esquematizar as interações realizadas pelos Coordenadores e Gerentes que utilizarão a aplicação.
 
 #### UC-01: Cadastrar usuário
 
@@ -1530,7 +1530,7 @@ classDiagram
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural
 
-&emsp;O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No nosso projeto, o fluxo consiste de quatro camadas, sendo elas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js que está sendo utilizado no projeto.
+&emsp;O diagrama de classes arquitetural contempla todas as camadas presentes na arquitetura MVC, explicitando como os fluxos são executados no sistema. No projeto, o fluxo consiste em quatro camadas: controller, service, repository e model. Cada uma delas possui uma classe ou um objeto correspondente por fluxo, tratadas pelo framework Express.js utilizado na aplicação.
 
 &emsp;Toda a organização de dados entre as camadas visa curar a dor presente na empresa, garantindo uma melhor dinâmica ao consultar os dados e uma eliminação da dispersão deles.
 
@@ -1683,7 +1683,7 @@ flowchart LR
 **Camada Controller**
 
 A camada controller possui a responsabilidade de receber as primeiras requisições HTTP por parte do usuário, atuando como um intermediário entre a interface de usuário e a lógica de negócios (Model), chamando
-No nosso projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, assim se diferindo apenas nos métodos.
+No projeto, existem seis controllers. De modo geral, cada controller possui um único atributo, que é o seu Service correspondente, diferindo-se apenas nos métodos.
 
 `AprovacaoController` é o responsável pelo processamento de decisões sobre alterações nas informações já presentes, podendo ser aprovadas ou rejeitadas. Possui o método `processar(req, res)`, que levam como argumentos a requisição do usuário (req) e a resposta à esta requisição (res), ambos são objetos de classes do framework Express.js.  
 
@@ -2463,7 +2463,7 @@ flowchart TD
 
 ## 3.3. Wireframes
 
-&emsp;Os wireframes são rascunhos feitos para ajudar durante o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do nosso projeto, construímos as telas utilizadas nas principais tarefas do nosso usuário e com isso o fluxo de telas no qual ele irá passar. Abaixo apresentamos o link e as imagens dos respectivos fluxos:
+&emsp;Os wireframes são rascunhos feitos para auxiliar o processo de planejamento de uma solução, com o objetivo de alinhar a construção e obter uma validação rápida. No contexto do projeto, foram construídas as telas utilizadas nas principais tarefas dos usuários e o fluxo de navegação correspondente. A seguir, apresentam-se o link e as imagens dos respectivos fluxos:
 
 Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B3tipo-Atvos?node-id=86-281&t=HRxnQ08nfzxaZJHX-1)
 
@@ -2471,7 +2471,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 25 - Fluxo de login</sub>
-  <img src="documentos/assets/wireframes/Login.png" width="75%">
+  <img src="./assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2487,7 +2487,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 26 - Notificações </sub>
-  <img src="documentos/assets/wireframes/Notificações.png" width="75%">
+  <img src="./assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2503,7 +2503,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
-  <img src="documentos/assets/wireframes/Cadastro.png" width="75%">
+  <img src="./assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2519,7 +2519,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 28 - Consulta de cadastros</sub>
-  <img src="documentos/assets/wireframes/Consultar.png" width="75%">
+  <img src="./assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2535,7 +2535,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
-  <img src="documentos/assets/wireframes/Editar.png" width= "75%">
+  <img src="./assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2553,7 +2553,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 30 - Visualizar Histórico</sub>
-  <img src="documentos/assets/wireframes/Histórico.png" width= "75%">
+  <img src="./assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2569,7 +2569,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 <div align="center">
   <sub>Imagem 31 - Aprovar Edições</sub>
-  <img src="documentos/assets/wireframes/Aprovar.png" width= "75%">
+  <img src="./assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -2585,7 +2585,7 @@ Link: [Wireframes](https://www.figma.com/design/pROV71ViE1TLGkvAW9qs3b/Prot%C3%B
 
 ### Conclusão
 
-&emsp;Durante a Review, nosso parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo nosso grupo irá se concentrar na construção dos protótipos de alta fidelidade dos wireframes já construídos e no planejamento de novas telas e funcionalidades específicas.
+&emsp;Durante a Review, o parceiro validou os fluxos de telas, seus elementos e suas funcionalidades. Como próximo passo, concentrou-se na construção dos protótipos de alta fidelidade dos wireframes já elaborados e no planejamento de novas telas e funcionalidades específicas.
 
 ## 3.4. Guia de estilos
 
@@ -4274,6 +4274,8 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O módulo de autenticação tem como objetivo garantir que apenas usuários cadastrados, válidos e identificados possam acessar os recursos protegidos da aplicação desenvolvida para a Atvos. No MVP final, esse processo foi estruturado a partir da validação de credenciais de e-mail e senha, do armazenamento seguro das senhas em formato de hash e da manutenção do estado autenticado do usuário durante a navegação ou consumo de endpoints protegidos.
 
+ A autenticação foi construída sem o uso de bibliotecas prontas de autenticação ou gerenciamento de sessão, como Passport, Auth0, NextAuth, Clerk ou Supabase Auth. Toda a lógica de validação de credenciais, geração e verificação de token, e controle de acesso por perfil foi implementada diretamente nas camadas de service (LoginService), controller (LoginController) e middleware (equireAuth, equireUsuario) da aplicação.
+
  A autenticação foi implementada no backend da aplicação, desenvolvido em Node.js, Express e TypeScript, com persistência dos dados em PostgreSQL/Supabase. O fluxo diferencia a autenticação utilizada pelas telas web renderizadas em EJS e a autenticação exposta por endpoints de API, mantendo separação entre rotas de interface e rotas de validação estruturada. Essa separação evita respostas híbridas e permite que cada fluxo responda de acordo com sua finalidade: redirecionamento e sessão no fluxo web; resposta estruturada e validação de token no fluxo de API.
 
 <div align="center">
@@ -4293,7 +4295,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O fluxo de login inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pela camada de rotas do Express, encaminhada ao controller responsável e processada pela camada de serviço. O serviço consulta a base de dados para localizar o usuário associado ao e-mail informado e, em seguida, compara a senha recebida com o hash armazenado no banco.
 
- A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado deve permanecer explícito no código ou em variável de ambiente, como `BCRYPT_SALT_ROUNDS`. O parâmetro está configurado como 10 rounds no repositório, valor que oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
+ A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. O parâmetro de custo é configurado explicitamente pela variável de ambiente `BCRYPT_SALT_ROUNDS`, cujo valor padrão é `10` — definido no arquivo `.env` de referência e documentado no README.md do projeto. Esse valor de 10 rounds oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
 
  Durante a autenticação, a senha digitada pelo usuário é utilizada apenas para comparação com o hash persistido. Ela não é retornada em respostas HTTP, não é registrada em logs, não é gravada em auditoria e não é armazenada novamente em texto plano. Dessa forma, mesmo em caso de acesso indevido à base de dados, a senha original não fica diretamente exposta.
 
@@ -4715,7 +4717,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 53 - Tela de login da segunda versão da aplicação</sub><br>
-  <img src="documentos/assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
+  <img src="./assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4723,7 +4725,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 54 - Dashboard da segunda versão da aplicação</sub><br>
-  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
+  <img src="./assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4731,13 +4733,13 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 55 - Listagem de parceiros ou fornecedores na sprint 4</sub><br>
-  <img src="documentos/assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <img src="./assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 56 - Formulário de cadastro ou edição na sprint 4</sub><br>
-  <img src="documentos/assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <img src="./assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4751,7 +4753,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 57 - Módulo de notificações desenvolvido na sprint 4</sub><br>
-  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
+  <img src="./assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4776,25 +4778,25 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 58 - Tela final de login da aplicação</sub><br>
-  <img src="documentos/assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
+  <img src="./assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 59 - Dashboard final com indicadores operacionais</sub><br>
-  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
+  <img src="./assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 60 - Tela final de listagem de parceiros ou fornecedores</sub><br>
-  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
+  <img src="./assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
 <div align="center">
   <sub>Imagem 61 - Tela final de cadastro ou edição com validações</sub><br>
-  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
+  <img src="./assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4812,7 +4814,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 62 - Fluxo de notificações ou aprovações consolidado na versão final</sub><br>
-  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
+  <img src="./assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -4838,7 +4840,7 @@ Um dos principais avanços foi a estruturação do fluxo de autenticação e ent
 
 <div align="center">
   <sub>Imagem 63 - Evidência de validação técnica da versão final</sub><br>
-  <img src="documentos/assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
+  <img src="./assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
 
@@ -6620,9 +6622,9 @@ Tests:       108 passed, 108 total
 
 &emsp;**Primeira Rodada de Testes**
 
-&emsp;Na primeira rodada realizamos testes de guerrilha presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos. Esse perfil foi escolhido por apresentar familiaridade com sistemas web, permitindo a rápida identificação de problemas de usabilidade durante a execução das tarefas.
+&emsp;Na primeira rodada, realizaram-se testes de guerrilha presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos. Esse perfil foi escolhido por apresentar familiaridade com sistemas web, permitindo a rápida identificação de problemas de usabilidade durante a execução das tarefas.
 
-&emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
+&emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
 &emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
 
@@ -6838,7 +6840,7 @@ O Business Model Canvas foi utilizado para organizar, de forma visual e integrad
 
 <div align="center">
   <sub>Imagem 64 - Canvas - ATVOS</sub>
-  <img src="documentos/assets/canvas.png">
+  <img src="./assets/canvas.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 
@@ -6891,7 +6893,7 @@ Para a Atvos, a promoção inicial mais importante não é publicitária; é ins
 * **Rastreabilidade:** O registro de alterações e interações contribui para preservar o histórico operacional e apoiar a tomada de decisão.
 * **Controle de acesso:** A separação entre Administrador, Editor e Observador permite restringir funcionalidades conforme o papel do usuário no sistema.
 * **Usabilidade:** A interface foi construída com foco no uso interno, oferecendo telas de cadastro, consulta e edição organizadas de forma clara e objetiva.
-* **Base técnica validada para o MVP:** O uso de Node.js e PostgreSQL/Supabasepermitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
+* **Base técnica validada para o MVP:** O uso de Node.js e PostgreSQL/Supabase permitiu validar o funcionamento da aplicação de forma simples, acessível e compatível com o escopo acadêmico do projeto.
 
 **Pontos a melhorar:**
 * **Escalabilidade do banco de dados:** O PostgreSQL/Supabase atende ao escopo do MVP, mas pode apresentar limitações em cenários com maior volume de acessos simultâneos e crescimento da base de dados.
@@ -6982,9 +6984,23 @@ PORTER, Michael E. The five competitive forces that shape strategy. Harvard Busi
 
 REUTERS. Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters, 25 jun. 2025. Disponível em: https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/. Acesso em: 24 jun. 2026.
 
-GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report, 2030. San Francisco, 2025. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
-
 SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira. Acesso em: 24 jun. 2026.
+
+AGROADVANCE. Setor sucroenergético: panorama competitivo e principais players. [S. l.], 2025. Disponível em: https://agroadvance.com.br/. Acesso em: 24 jun. 2026.
+
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Dados do mercado de distribuição de etanol e açúcar VHP. Brasília, DF: ANP, 2024. Disponível em: https://www.gov.br/anp/pt-br/assuntos/producao-e-fornecimento-de-biocombustiveis/etanol. Acesso em: 24 jun. 2026.
+
+BRASILAGRO. Eletrificação veicular pode reduzir demanda por combustíveis líquidos em 40% até 2035. [S. l.], 2021. Disponível em: https://www.brasilagro.com.br/. Acesso em: 24 jun. 2026.
+
+CANAL RURAL. Cana-de-açúcar: logística de transporte e raio de processamento. [S. l.], 2026. Disponível em: https://www.canalrural.com.br/. Acesso em: 24 jun. 2026.
+
+EIXO. Biometano avança como alternativa para transporte pesado no Brasil. [S. l.], 2025. Disponível em: https://eixo.net.br/. Acesso em: 24 jun. 2026.
+
+NPAGRO. Etanol de milho movimenta R$ 23 bilhões e ganha espaço no mercado nacional. [S. l.], 2024. Disponível em: https://npagro.com.br/. Acesso em: 24 jun. 2026.
+
+PORTAL DA INDÚSTRIA. Setor bioenergético projeta investimento de US$ 31 bilhões para cumprimento de metas ambientais. Brasília, DF: CNI, 2023. Disponível em: https://www.portaldaindustria.com.br/. Acesso em: 24 jun. 2026.
+
+UDOP – UNIÃO NACIONAL DA BIOENERGIA. Escassez de terras produtivas e barreiras regulatórias limitam novos entrantes no setor sucroenergético. [S. l.], 2025. Disponível em: https://www.udop.com.br/. Acesso em: 24 jun. 2026.
 
 
 # <a name="c9"></a>Anexos
@@ -6993,7 +7009,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 1 - Infográfico 5 Forças de Porter - ATVOS</sub>
-  <img src="documentos/assets/infografico.5.forcas.de.porter.png">
+  <img src="./assets/infografico.5.forcas.de.porter.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7002,7 +7018,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 2 - Análise SWOT - ATVOS</sub>
-  <img src="documentos/assets/swot.png">
+  <img src="./assets/swot.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7011,7 +7027,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Figura 3 - Value Proposition Canvas</sub>
-  <img src="documentos/assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
+  <img src="./assets/value.proposition.canvas.png" width="100%" alt="Value Proposition Canvas"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7020,7 +7036,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Figura 4 - Classificação de Impacto</sub>
-  <img src="./assets/matriz_de_risco/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
+  <img src="./assets/classificacao_de_impacto.png" width="100%" alt="Classificação de Impacto"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7029,7 +7045,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Figura 5 - Classificação de Probabilidade</sub>
-  <img src="./assets/matriz_de_risco/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
+  <img src="./assets/classificacao_de_probabilidade.png" width="100%" alt="Classificação de Probabilidade"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7038,7 +7054,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Figura 6 - Matriz de Risco</sub>
-  <img src="./assets/matriz_de_risco/matriz_de_risco.png" width="100%" alt="Matriz de Risco"><br>
+  <img src="./assets/matriz.de.risco.png" width="100%" alt="Matriz de Risco"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7047,7 +7063,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 3 - Persona Coordenador de Fornecedores - ATVOS</sub>
-  <img src="documentos/assets/persona.coordenador.fornecedores.png">
+  <img src="./assets/persona.coordenador.fornecedores.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7056,7 +7072,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 4 - Persona Coordenador de Parceiros - ATVOS</sub>
-  <img src="documentos/assets/persona.coordenador.parceiros.png">
+  <img src="./assets/persona.coordenador.parceiros.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7065,7 +7081,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 5 - Persona Gerente de Operações - ATVOS</sub>
-  <img src="documentos/assets/persona.gerente.png">
+  <img src="./assets/persona.gerente.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7137,7 +7153,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 25 - Fluxo de login</sub>
-  <img src="documentos/assets/wireframes/Login.png" width="75%">
+  <img src="./assets/wireframes/Login.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7146,7 +7162,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 26 - Notificações</sub>
-  <img src="documentos/assets/wireframes/Notificações.png" width="75%">
+  <img src="./assets/wireframes/Notificações.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7155,7 +7171,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 27 - Cadastro de fornecedor/parceiro</sub>
-  <img src="documentos/assets/wireframes/Cadastro.png" width="75%">
+  <img src="./assets/wireframes/Cadastro.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7164,7 +7180,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 28 - Consulta de cadastros</sub>
-  <img src="documentos/assets/wireframes/Consultar.png" width="75%">
+  <img src="./assets/wireframes/Consultar.png" width="75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7173,7 +7189,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 29 - Fluxo de alteração de cadastro</sub>
-  <img src="documentos/assets/wireframes/Editar.png" width= "75%">
+  <img src="./assets/wireframes/Editar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7182,7 +7198,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 30 - Visualizar Histórico</sub>
-  <img src="documentos/assets/wireframes/Histórico.png" width= "75%">
+  <img src="./assets/wireframes/Histórico.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7191,7 +7207,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 31 - Aprovar Edições</sub>
-  <img src="documentos/assets/wireframes/Aprovar.png" width= "75%">
+  <img src="./assets/wireframes/Aprovar.png" width= "75%">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7371,7 +7387,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 53 - Tela de login da segunda versão da aplicação</sub>
-  <img src="documentos/assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
+  <img src="./assets/login.png" width="75%" alt="Tela de login da segunda versão da aplicação"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7380,7 +7396,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 54 - Dashboard da segunda versão da aplicação</sub>
-  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
+  <img src="./assets/dashboard.png" width="75%" alt="Dashboard da segunda versão da aplicação"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7389,7 +7405,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 55 - Listagem de parceiros ou fornecedores na sprint 4</sub>
-  <img src="documentos/assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
+  <img src="./assets/listagem-cadastros1.png" width="75%" alt="Listagem de parceiros ou fornecedores na sprint 4"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7398,7 +7414,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 56 - Formulário de cadastro ou edição na sprint 4</sub>
-  <img src="documentos/assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
+  <img src="./assets/formulario-cadastro1.png" width="75%" alt="Formulário de cadastro ou edição na sprint 4"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7407,7 +7423,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 57 - Módulo de notificações desenvolvido na sprint 4</sub>
-  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
+  <img src="./assets/modulo-complementar.png" width="75%" alt="Módulo de notificações desenvolvido na sprint 4"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7416,7 +7432,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 58 - Tela final de login da aplicação</sub>
-  <img src="documentos/assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
+  <img src="./assets/login.png" width="75%" alt="Tela final de login da aplicação"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7425,7 +7441,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 59 - Dashboard final com indicadores operacionais</sub>
-  <img src="documentos/assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
+  <img src="./assets/dashboard.png" width="75%" alt="Dashboard final com indicadores operacionais"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7434,7 +7450,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 60 - Tela final de listagem de parceiros ou fornecedores</sub>
-  <img src="documentos/assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
+  <img src="./assets/listagem-cadastros.png" width="75%" alt="Tela final de listagem de parceiros ou fornecedores"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7443,7 +7459,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 61 - Tela final de cadastro ou edição com validações</sub>
-  <img src="documentos/assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
+  <img src="./assets/formulario-cadastro.png" width="75%" alt="Tela final de cadastro ou edição com validações"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7452,7 +7468,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 62 - Fluxo de notificações ou aprovações consolidado na versão final</sub>
-  <img src="documentos/assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
+  <img src="./assets/modulo-complementar.png" width="75%" alt="Fluxo de notificações ou aprovações consolidado na versão final"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7461,7 +7477,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 63 - Evidência de validação técnica da versão final</sub>
-  <img src="documentos/assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
+  <img src="./assets/validacao-tecnica.png" width="75%" alt="Evidência de validação técnica da versão final"><br>
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>
@@ -7470,7 +7486,7 @@ SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à gue
 
 <div align="center">
   <sub>Imagem 64 - Canvas - ATVOS</sub>
-  <img src="documentos/assets/canvas.png">
+  <img src="./assets/canvas.png">
   <br>
   <sub>Fonte: Elaboração própria (2026).</sub>
 </div>

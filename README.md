@@ -130,6 +130,7 @@ DATABASE_URL= [link_da_sua_base_de_dados]
 PORT=3000
 JWT_SECRET=[chave_secreta_gerada_no_passo_abaixo]
 JWT_EXPIRES_IN=1h
+BCRYPT_SALT_ROUNDS=10
 
 # SMTP para envio de notificacoes por e-mail - preencha as informações de acordo com o seu servidor SMTP
 SMTP_HOST=
@@ -149,6 +150,8 @@ No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha defi
 > node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 > ```
 > Nunca utilize uma chave previsível ou fixa em ambiente de produção.
+
+> **Custo do bcrypt (`BCRYPT_SALT_ROUNDS`):** O valor `10` é adequado para desenvolvimento e homologação, pois equilibra segurança e tempo de resposta no login. Para ambientes de produção, recomenda-se `12` ou superior, aceitando um tempo de hash ligeiramente maior em troca de maior resistência a ataques de força bruta.
 
 6. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
 

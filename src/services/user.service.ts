@@ -17,7 +17,8 @@ export class UserService {
       throw new Error('E-mail já cadastrado');
     }
 
-    const salt = await bcrypt.genSalt(10);
+    const saltRounds = Number(process.env.BCRYPT_SALT_ROUNDS ?? 10);
+    const salt = await bcrypt.genSalt(saltRounds);
     const hash = await bcrypt.hash(senha_plana, salt);
     // RN04: Novo usuário deve iniciar com status "pendente" até decisão de aprovação
     return this.repository.cadastrar(nome, email, hash, perfilNormalizado, 'pendente');
