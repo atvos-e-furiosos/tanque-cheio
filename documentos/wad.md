@@ -6615,11 +6615,11 @@ Ran all test suites.
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-&emsp;Foram realizadas duas levas de testes com o objetivo de avaliar as user stories prioritárias e as principais funcionalidades presentes na aplicação. A primeira leva teve foco nos fluxos já disponíveis no sistema naquele momento, enquanto a segunda foi planejada para validar a versão mais completa da aplicação, incluindo novas funcionalidades implementadas após as correções iniciais.
+&emsp;Foram realizadas duas rodadas de testes com o objetivo de avaliar as user stories prioritárias e as principais funcionalidades presentes na aplicação. A primeira leva teve foco nos fluxos já disponíveis no sistema naquele momento, enquanto a segunda foi planejada para validar a versão mais completa da aplicação, incluindo novas funcionalidades implementadas após as correções iniciais.
 
 &emsp;**Primeira Rodada de Testes**
 
-&emsp;Na primeira leva realizamos testes de guerrilhas presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos pensando na familiaridade com sistemas web e permitir rápida identificações de problemas. 
+&emsp;Na primeira rodada realizamos testes de guerrilha presencialmente em sala de aula no Inteli, com um total de 8 participantes de cursos de tecnologia e negócios, com média de 18 anos. Esse perfil foi escolhido por apresentar familiaridade com sistemas web, permitindo a rápida identificação de problemas de usabilidade durante a execução das tarefas.
 
 &emsp;Os testes foram conduzidos individualmente, utilizando um notebook fornecido pelo nosso grupo. Antes da execução, os participantes receberam apenas uma breve contextualização   sobre o objetivo da aplicação e as tarefas que deveriam realizar, sem orientação sobre o caminho correto dentro da interface. Um integrante da equipe conduziu o teste e outro registrou as observações, dificuldades, comentários e ocorrências percebidas durante a realização das tarefas. Esse formato permitiu observar como os usuários compreendiam os fluxos de cadastro, consulta e edição de forma mais espontânea. 
 
@@ -6647,7 +6647,7 @@ Ran all test suites.
 
 &emsp;**Segunda Rodada de Testes**
 
-&emsp;Após a correção dos principais problemas encontrados na primeira leva, foi realizada uma segunda rodada de testes de usabilidade, agora em outro ambiente mas no formato presencial, utilizando um notebook disponibilizado pelo grupo. Essa nova etapa contou com 6 participantes de cursos de tecnologia e negócios, com idade entre 18 e 20 anos, mantendo o perfil exploratório utilizado na primeira rodada.
+&emsp; Após a correção dos principais problemas encontrados na primeira leva, foi realizada uma segunda rodada de testes de usabilidade, presencialmente fora das dependências do Inteli, em um ambiente diferente da primeira aplicação, utilizando um notebook disponibilizado pelo grupo. Essa nova etapa contou com 6 participantes de cursos de tecnologia e negócios, com idade entre 18 e 20 anos, mantendo o perfil exploratório utilizado na primeira rodada.
 
 &emsp;O objetivo da segunda leva foi validar se os erros identificados anteriormente haviam sido corrigidos e testar a versão mais completa da aplicação disponível naquele momento. Foram avaliados os fluxos de cadastro, consulta, edição e a nova funcionalidade de visualização do histórico de alterações.
 
@@ -6656,7 +6656,7 @@ Ran all test suites.
 &emsp;Abaixo encontram-se imagens da realização da primeira leva de testes de guerrilha:
 
 <div align="center">
-  <sub>Imagem 41 - Participante realizando teste de usabilidae no sistema.</sub><br>
+  <sub>Imagem 41 - Participante realizando teste de usabilidade no sistema.</sub><br>
   <img src="../documentos/assets/testes 3.jpeg">
    <sub>Fonte: Elaboração própia (2026).</sub>
 </div>
@@ -6680,7 +6680,7 @@ Ran all test suites.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-&emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição, visualização do histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
+&emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição e visualização do histórico de alterações, que representavam todas as funcionalidades implementadas na aplicação durante a realização dos testes.
 
 &emsp;As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
 
@@ -6692,19 +6692,19 @@ Ran all test suites.
 
 ### 5.2.3. Avaliação Heurística 
 
-&emsp;Após a primeira leva de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
+&emsp;Após a primeira rodada de testes de guerrilha, o grupo corrigiu os principais problemas encontrados, principalmente no fluxo de cadastro. Foram ajustados pontos ligados ao preenchimento de campos, à exibição de mensagens de erro e ao risco de envio duplicado de cadastros.
 
-&emsp;Antes da segunda rodada de testes, foi realizada uma avaliação heurística para verificar se as correções haviam melhorado a experiência e se as novas funcionalidades estavam claras para o usuário. Foram analisadas três heurísticas principais: prevenção de erros, visibilidade do estado do sistema e controle e liberdade do usuário.
+&emsp;Antes da segunda rodada de testes, foi realizada uma avaliação heurística pelos integrantes da equipe, utilizando as heurísticas de usabilidade propostas por Jakob Nielsen. O objetivo foi verificar se as correções implementadas após a primeira rodada haviam melhorado a experiência do usuário e identificar possíveis problemas antes da nova rodada de testes. Para essa análise, foram selecionadas as heurísticas de prevenção de erros, visibilidade do estado do sistema e controle e liberdade do usuário, por serem as mais relacionadas às funcionalidades desenvolvidas e aos problemas identificados anteriormente.
 
 &emsp;**Prevenção de erros:** Essa heurística foi escolhida porque o primeiro teste de guerrilha havia identificado problemas no fluxo de cadastro, principalmente no preenchimento de campos, na exibição de mensagens de erro e no risco de envio duplicado. Na avaliação, foi verificado se o sistema evitava falhas durante cadastro e edição, considerando validações, clareza dos campos e segurança antes de concluir ações importantes. Como resultado, não foram encontrados novos problemas relevantes, indicando que o fluxo passou a apresentar melhor controle contra erros.
 
-&emsp;**Visibilidade do estado do sistema:** Essa heurística foi escolhida porque as novas funcionalidades de histórico de alterações e aprovação de solicitações pendentes dependem de o usuário entender claramente o que está acontecendo no sistema. Foi analisado se a interface deixava claro o status dos cadastros e solicitações, como alterações pendentes, informações modificadas e ações disponíveis para aprovação ou reprovação. Como resultado, a navegação foi considerada clara, pois o sistema permitia compreender o andamento das solicitações sem necessidade de explicações externas.
+&emsp;**Visibilidade do estado do sistema:** Essa heurística foi escolhida porque a funcionalidade de histórico de alterações depende de o usuário compreender claramente as informações apresentadas pela interface. Foi analisado se o sistema deixava evidente quais dados haviam sido alterados, quando a alteração ocorreu e quem a realizou. Como resultado, a navegação foi considerada clara e as informações puderam ser interpretadas sem dificuldades pelos avaliadores.
 
-&emsp;**Controle e liberdade do usuário:** Essa heurística foi escolhida porque os fluxos de edição e aprovação envolvem ações sensíveis, capazes de alterar dados importantes do cadastro. Foi verificado se o usuário conseguia revisar informações, retornar telas, cancelar ações e confirmar decisões antes de concluir alterações ou aprovações. Como resultado, não foram encontrados problemas de usabilidade relevantes, indicando que a interface oferecia caminhos compreensíveis e seguros para a execução dessas ações.
+&emsp;**Controle e liberdade do usuário:** Essa heurística foi escolhida porque o fluxo de edição envolve alterações em informações importantes do cadastro. Foi verificado se o usuário conseguia revisar os dados, retornar para telas anteriores, cancelar ações e confirmar alterações antes de salvá-las. Como resultado, não foram encontrados problemas de usabilidade relevantes, indicando que a interface oferecia caminhos claros e seguros para a realização dessas ações.
 
 &emsp;Como resultado, não foram encontrados novos problemas de usabilidade relevantes. A análise indicou que os erros identificados na primeira rodada haviam sido corrigidos e que os fluxos revisados estavam mais claros e seguros. O cadastro passou a apresentar melhor prevenção contra erros, enquanto as funcionalidades de histórico de alterações e aprovação de solicitações pendentes se mostraram compreensíveis dentro da navegação proposta.
 
-&emsp;Dessa forma, a avaliação heurística serviu como uma etapa intermediária de validação antes da segunda leva de testes. Ela confirmou que a aplicação estava em melhores condições para ser testada novamente, agora com um escopo mais completo, incluindo cadastro, consulta, edição, histórico de alterações e aprovação de solicitações de alteração cadastral pendentes.
+&emsp;Dessa forma, a avaliação heurística serviu como uma etapa intermediária de validação antes da segunda leva de testes. Ela confirmou que a aplicação estava em melhores condições para ser testada novamente, abrangendo os fluxos de cadastro, consulta, edição e visualização do histórico de alterações.
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing
 
