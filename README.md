@@ -128,7 +128,7 @@ git clone "https://git.inteli.edu.br/graduacao/2026-1b/t28/g01.git"
 ```env
 DATABASE_URL= [link_da_sua_base_de_dados]
 PORT=3000
-JWT_SECRET=minha-chave-secreta-de-desenvolvimento
+JWT_SECRET=[chave_secreta_gerada_no_passo_abaixo]
 JWT_EXPIRES_IN=1h
 
 # SMTP para envio de notificacoes por e-mail - preencha as informações de acordo com o seu servidor SMTP
@@ -143,6 +143,12 @@ SMTP_HELO_DOMAIN=localhost
 SMTP_TIMEOUT_MS=10000
 ``` 
 No link do seu banco de dados, troque o trecho `[YOUR_PASSWORD]` pela senha definida na sua criação, removendo os colchetes.
+
+> **Geração do JWT_SECRET:** O valor de `JWT_SECRET` deve ser uma chave aleatória e segura, com no mínimo 64 bytes. Para gerá-la, execute o seguinte comando no terminal e copie o resultado para o arquivo `.env`:
+> ```sh
+> node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+> ```
+> Nunca utilize uma chave previsível ou fixa em ambiente de produção.
 
 6. Abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src" no diretório raiz do repositório clonado utilizando `cd src`. Em seguida, instale as dependências do projeto utilizando o comando:
 
@@ -182,8 +188,24 @@ returning id, nome, email, perfil, status;
 ```
 Você criará um usuário para conseguir realizar a autenticação na plataforma.
  
-9. Agora você pode acessar a aplicação executando o comando `npm start` na pasta src e inserindo o link http://localhost:3000/ no seu navegador de preferência.
-10. O servidor está online.
+9. Para validar que a suíte de testes está passando corretamente, execute:
+
+```sh
+npm test
+```
+
+Todos os testes devem ser concluídos com sucesso (108 testes em 18 suítes). Esse passo garante que a instalação e a configuração do banco estão corretas antes de subir o servidor.
+
+10. Agora você pode acessar a aplicação executando o comando `npm start` na pasta src e inserindo o link http://localhost:3000/ no seu navegador de preferência.
+
+11. O servidor está online. Para validar os fluxos autenticados de ponta a ponta, siga o roteiro abaixo:
+
+   - **Login:** Acesse `http://localhost:3000/` e autentique-se com o e-mail e senha do usuário criado no passo 8. O sistema deve redirecionar para a tela inicial (`/inicio`).
+   - **Cadastro:** Navegue até `/novo-cadastro`, preencha os campos obrigatórios e salve. Verifique se o registro aparece na tela de consulta.
+   - **Consulta e edição:** Acesse `/consulta`, localize o cadastro criado e clique em editar. Altere um campo e salve. O sistema deve registrar a alteração no histórico.
+   - **Histórico:** Na tela de visualização do cadastro, acesse o histórico e confirme que a alteração realizada aparece com data, autor e descrição do campo modificado.
+   - **Autorização por perfil:** Faça logout e autentique-se com um usuário de perfil diferente (ex: coordenador). Verifique que as funcionalidades restritas ao administrador (ex: solicitações) não estão acessíveis.
+   - **Logout:** Clique em "Sair" na barra lateral e confirme que o redirecionamento para a tela de login ocorre e o acesso às rotas protegidas é bloqueado.
 
 ## 🗃 Histórico de lançamentos
 

@@ -6637,7 +6637,7 @@ Tests:       108 passed, 108 total
 
 &emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
-[text](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
+[Planilha de Relatório — Primeira Rodada de Testes de Usabilidade](https://docs.google.com/spreadsheets/d/1TwaES2-plmSETJtnWUbzMemn5KcqWJfeEHJAAVLlM1A/edit?gid=700059903#gid=700059903)
 
 &emsp;Durante os testes, foi observado que as maiores dificuldades ocorreram na tarefa de cadastro de novos parceiros e fornecedores. Os participantes demonstraram dúvidas principalmente em relação ao preenchimento de alguns campos e à sequência esperada para concluir o cadastro. Por outro lado, as tarefas de consulta e edição de cadastros já existentes apresentaram desempenho satisfatório, com taxa de conclusão com sucesso de 100% e sem necessidade de intervenção.
 
@@ -6667,7 +6667,7 @@ Tests:       108 passed, 108 total
 
 &emsp;A planilha pública com o relatório completo dos testes está disponível no link a seguir. Ela contém uma aba com a descrição de cada tarefa, o passo a passo esperado e os registros de execução, além de uma segunda aba destinada às ocorrências identificadas durante os testes.
 
-[text](https://docs.google.com/spreadsheets/d/194lcDcPuR_wR-3GbDd8qnn_vHoaz4Wnrcjgvp3n_vuE/edit?gid=0#gid=0)
+[Planilha de Relatório — Segunda Rodada de Testes de Usabilidade](https://docs.google.com/spreadsheets/d/194lcDcPuR_wR-3GbDd8qnn_vHoaz4Wnrcjgvp3n_vuE/edit?gid=0#gid=0)
 
 &emsp;Os resultados da segunda rodada indicaram bom desempenho nas tarefas de consulta, edição e visualização do histórico de alterações. Todos os participantes conseguiram localizar cadastros existentes, alterar informações, registrar justificativas e consultar o histórico das modificações realizadas, compreendendo dados como data, autor, informação alterada e justificativa da mudança.
 
@@ -6675,13 +6675,34 @@ Tests:       108 passed, 108 total
 
 &emsp;Com base nessa rodada, concluiu-se que as funcionalidades de consulta, edição e histórico de alterações estavam claras e adequadas para os usuários testados. No entanto, o fluxo de cadastro ainda exigia uma correção prioritária relacionada à diferenciação entre parceiros e fornecedores. Dessa forma, a melhoria mais importante após o segundo teste passou a ser a revisão da lógica de cadastro, garantindo que o tipo selecionado pelo usuário seja salvo corretamente no sistema.
 
+&emsp;**Priorização de melhorias identificadas nos testes de guerrilha**
+
+&emsp;A seguir, apresenta-se a listagem priorizada das ocorrências identificadas ao longo das duas rodadas de testes, classificadas conforme a escala de criticidade de Nielsen:
+
+| Grau | Significado |
+| :--- | :--- |
+| 0 | Sem importância — não afeta a operação; não é considerado um problema de usabilidade |
+| 1 | Cosmético — não há necessidade imediata de correção, a menos que haja tempo disponível |
+| 2 | Simples — problema de baixa prioridade, mas deve ser reparado |
+| 3 | Grave — problema de alta prioridade, deve ser reparado |
+| 4 | Catastrófico — crítico, deve ser reparado antes da disponibilização do produto |
+
+| # | Ocorrência identificada | Rodada | Grau | Justificativa | Status |
+| :- | :--- | :---: | :---: | :--- | :---: |
+| 1 | Dificuldade no preenchimento dos campos do formulário de cadastro | 1ª | 3 | Afeta diretamente a conclusão do fluxo principal da aplicação, impedindo cadastros corretos | Corrigido |
+| 2 | Ausência de feedback visual claro em campos obrigatórios não preenchidos | 1ª | 3 | Impede que o usuário identifique o erro sem tentativa e erro, gerando frustração e retrabalho | Corrigido |
+| 3 | Risco de envio duplicado de cadastros por duplo clique no botão de salvar | 1ª | 3 | Pode gerar registros duplicados no banco, comprometendo a integridade dos dados | Corrigido |
+| 4 | Cadastro de fornecedor sendo salvo como parceiro pelo sistema | 2ª | 4 | Compromete a classificação dos registros e a confiabilidade dos dados em toda a aplicação | Corrigido |
+| 5 | Ausência de mensagem de confirmação após operações de edição | 2ª | 2 | Deixa o usuário sem certeza sobre o resultado da ação realizada | Corrigido |
+| 6 | Nomenclatura de alguns botões e rótulos pouco clara para usuários sem contexto prévio | 1ª | 1 | Gera leve confusão, mas não impede a conclusão das tarefas | Corrigido |
+
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
 &emsp;Após a segunda leva de testes de usabilidade, foi aplicado o questionário SUS com 6 participantes, com o objetivo de avaliar quantitativamente a usabilidade percebida na versão mais completa da aplicação. Essa rodada contemplou os fluxos de cadastro, consulta, edição e visualização do histórico de alterações, que representavam todas as funcionalidades implementadas na aplicação durante a realização dos testes.
 
 &emsp;As respostas foram coletadas por formulário, utilizando escala de 1 a 5 para as 10 afirmações do método. No cálculo, as perguntas positivas, correspondentes aos itens 1, 3, 5, 7 e 9, tiveram 1 ponto subtraído da nota atribuída. Nas perguntas negativas, correspondentes aos itens 2, 4, 6, 8 e 10, a nota foi subtraída de 5. Ao final, a soma foi multiplicada por 2,5, gerando a pontuação SUS individual.
 
-&emsp;As perguntas aplicadas e as respostas individuais de cada participante podem ser verificadas no formulário utilizado para a coleta dos dados: [text](https://docs.google.com/forms/d/e/1FAIpQLSeoSOus3OCTaj-oEm96fZB1YUepDqUPtHg4FB4SP4SZvf5dKw/viewform). Esse registro permite a conferência das respostas originais e a reprodução dos cálculos apresentados, garantindo transparência e rastreabilidade ao resultado final.
+&emsp;As perguntas aplicadas e as respostas individuais de cada participante podem ser verificadas no formulário utilizado para a coleta dos dados: [Formulário SUS — Respostas dos Participantes](https://docs.google.com/forms/d/e/1FAIpQLSeoSOus3OCTaj-oEm96fZB1YUepDqUPtHg4FB4SP4SZvf5dKw/viewform). Esse registro permite a conferência das respostas originais e a reprodução dos cálculos apresentados, garantindo transparência e rastreabilidade ao resultado final.
 
 &emsp;A média geral obtida foi de 79,6 pontos, indicando uma boa usabilidade geral da aplicação. Apesar da avaliação positiva, foi identificado um erro relevante: ao cadastrar um fornecedor, o sistema registrava esse cadastro como parceiro. Essa inconsistência impactou a percepção de confiabilidade e consistência da aplicação, especialmente nas questões relacionadas a comportamentos inesperados do sistema.
 
