@@ -41,7 +41,7 @@ A solução foi construída com a stack EJS + Node.js + Express.js + TypeScript 
 
 ## 📝 Link de demonstração
 
-_Coloque aqui o link para o vídeo de demonstração do projeto_
+[Link do video de demonstração](https://youtu.be/AC07yEnrSJQ)
 
 ## 📁 Estrutura de pastas
 
