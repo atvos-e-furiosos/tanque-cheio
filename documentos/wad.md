@@ -70,7 +70,7 @@ A dependência geográfica é alta para os fornecedores de terra, pois a viabili
 As barreiras de capital são elevadas, com projeções de investimento de US$ 31 bilhões no setor para cumprimento de metas ambientais (Portal da Indústria, 2023). A escassez de terras produtivas e a complexidade na obtenção de licenças ambientais também barram novos players (UDOP, 2025). Contudo, o avanço do etanol de milho, que já movimentou R$ 23 bilhões (NPagro, 2024), expande a concorrência. O CRM protege a base de fornecedores atual ao conferir maior eficiência e organização interna para reter esses parceiros.
 
 **Poder de barganha dos clientes: Alto**
-Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 1979). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
+Grandes distribuidoras como Raízen, Vibra e Ipiranga concentram mais de 53% do mercado de etanol e açúcar VHP (ANP, 2024), o que pressiona os preços da Atvos (Porter, 2008). A empresa busca diferenciação por meio da liderança em CBIOs via RenovaBio (ATVOS, 2025) e na venda direta autorizada pela Lei n.º 14.292/2022. O CRM apoia essa estratégia ao garantir o rastreamento rigoroso dos dados de origem da cana, fornecendo a transparência exigida por compradores com metas climáticas estritas.
 
 **Ameaça de produtos substitutos: Moderada e Crescente**
 Como cerca de 80% da cana da Atvos é destinada ao mercado de biocombustíveis (ATVOS, 2023), a organização enfrenta o impacto de longo prazo da eletrificação veicular, que projeta reduzir a demanda por combustíveis líquidos em até 40% até 2035 (Brasilagro, 2021). Há também a concorrência do biometano para o transporte pesado (Eixo, 2025). A previsibilidade no fornecimento de matéria-prima é vital para essa transição, e o CRM assegura a resiliência da cadeia de suprimentos por meio da gestão integrada de dados.
@@ -4274,6 +4274,8 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O módulo de autenticação tem como objetivo garantir que apenas usuários cadastrados, válidos e identificados possam acessar os recursos protegidos da aplicação desenvolvida para a Atvos. No MVP final, esse processo foi estruturado a partir da validação de credenciais de e-mail e senha, do armazenamento seguro das senhas em formato de hash e da manutenção do estado autenticado do usuário durante a navegação ou consumo de endpoints protegidos.
 
+ A autenticação foi construída sem o uso de bibliotecas prontas de autenticação ou gerenciamento de sessão, como Passport, Auth0, NextAuth, Clerk ou Supabase Auth. Toda a lógica de validação de credenciais, geração e verificação de token, e controle de acesso por perfil foi implementada diretamente nas camadas de service (LoginService), controller (LoginController) e middleware (equireAuth, equireUsuario) da aplicação.
+
  A autenticação foi implementada no backend da aplicação, desenvolvido em Node.js, Express e TypeScript, com persistência dos dados em PostgreSQL/Supabase. O fluxo diferencia a autenticação utilizada pelas telas web renderizadas em EJS e a autenticação exposta por endpoints de API, mantendo separação entre rotas de interface e rotas de validação estruturada. Essa separação evita respostas híbridas e permite que cada fluxo responda de acordo com sua finalidade: redirecionamento e sessão no fluxo web; resposta estruturada e validação de token no fluxo de API.
 
 <div align="center">
@@ -4293,7 +4295,7 @@ WHERE criado_em < NOW() - INTERVAL '365 days'
 
  O fluxo de login inicia quando o usuário informa e-mail e senha na interface da aplicação. A requisição é recebida pela camada de rotas do Express, encaminhada ao controller responsável e processada pela camada de serviço. O serviço consulta a base de dados para localizar o usuário associado ao e-mail informado e, em seguida, compara a senha recebida com o hash armazenado no banco.
 
- A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. No MVP, o parâmetro de custo adotado deve permanecer explícito no código ou em variável de ambiente, como `BCRYPT_SALT_ROUNDS`. O parâmetro está configurado como 10 rounds no repositório, valor que oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
+ A senha do usuário não é persistida em texto plano. Para proteger as credenciais, a aplicação utiliza o algoritmo **Bcrypt**, apropriado para armazenamento seguro de senhas por aplicar fator de custo computacional ao processo de geração e verificação do hash. O parâmetro de custo é configurado explicitamente pela variável de ambiente `BCRYPT_SALT_ROUNDS`, cujo valor padrão é `10` — definido no arquivo `.env` de referência e documentado no README.md do projeto. Esse valor de 10 rounds oferece equilíbrio entre segurança e desempenho em ambiente de desenvolvimento e homologação, dificultando ataques de força bruta e dicionário sem comprometer de forma significativa o tempo de resposta do login.
 
  Durante a autenticação, a senha digitada pelo usuário é utilizada apenas para comparação com o hash persistido. Ela não é retornada em respostas HTTP, não é registrada em logs, não é gravada em auditoria e não é armazenada novamente em texto plano. Dessa forma, mesmo em caso de acesso indevido à base de dados, a senha original não fica diretamente exposta.
 
@@ -6982,9 +6984,23 @@ PORTER, Michael E. The five competitive forces that shape strategy. Harvard Busi
 
 REUTERS. Brazil raises biofuel levels, sees gasoline self-sufficiency. Reuters, 25 jun. 2025. Disponível em: https://www.reuters.com/business/energy/brazil-raises-biofuel-levels-sees-gasoline-self-sufficiency-2025-06-25/. Acesso em: 24 jun. 2026.
 
-GRAND VIEW RESEARCH. Customer relationship management market size, share & trends analysis report, 2030. San Francisco, 2025. Disponível em: https://www.grandviewresearch.com/industry-analysis/customer-relationship-management-crm-market. Acesso em: 24 jun. 2026.
-
 SAVARESE, Marcelo. Etanol ajuda Brasil a conter alta do petróleo em meio à guerra com o Irã. UDOP – União Nacional da Bioenergia, 31 mar. 2026. Disponível em: https://www.udop.com.br/noticia/2026/3/31/etanol-ajuda-brasil-a-conter-alta-do-petroleo-em-meio-a-guerra-com-o-ira. Acesso em: 24 jun. 2026.
+
+AGROADVANCE. Setor sucroenergético: panorama competitivo e principais players. [S. l.], 2025. Disponível em: https://agroadvance.com.br/. Acesso em: 24 jun. 2026.
+
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Dados do mercado de distribuição de etanol e açúcar VHP. Brasília, DF: ANP, 2024. Disponível em: https://www.gov.br/anp/pt-br/assuntos/producao-e-fornecimento-de-biocombustiveis/etanol. Acesso em: 24 jun. 2026.
+
+BRASILAGRO. Eletrificação veicular pode reduzir demanda por combustíveis líquidos em 40% até 2035. [S. l.], 2021. Disponível em: https://www.brasilagro.com.br/. Acesso em: 24 jun. 2026.
+
+CANAL RURAL. Cana-de-açúcar: logística de transporte e raio de processamento. [S. l.], 2026. Disponível em: https://www.canalrural.com.br/. Acesso em: 24 jun. 2026.
+
+EIXO. Biometano avança como alternativa para transporte pesado no Brasil. [S. l.], 2025. Disponível em: https://eixo.net.br/. Acesso em: 24 jun. 2026.
+
+NPAGRO. Etanol de milho movimenta R$ 23 bilhões e ganha espaço no mercado nacional. [S. l.], 2024. Disponível em: https://npagro.com.br/. Acesso em: 24 jun. 2026.
+
+PORTAL DA INDÚSTRIA. Setor bioenergético projeta investimento de US$ 31 bilhões para cumprimento de metas ambientais. Brasília, DF: CNI, 2023. Disponível em: https://www.portaldaindustria.com.br/. Acesso em: 24 jun. 2026.
+
+UDOP – UNIÃO NACIONAL DA BIOENERGIA. Escassez de terras produtivas e barreiras regulatórias limitam novos entrantes no setor sucroenergético. [S. l.], 2025. Disponível em: https://www.udop.com.br/. Acesso em: 24 jun. 2026.
 
 
 # <a name="c9"></a>Anexos
